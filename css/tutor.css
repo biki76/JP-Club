@@ -1,0 +1,239 @@
+/* tutor-polish-2 additions: state UI, responsive layout, reduced motion. */
+
+:root {
+  --focus: #4a90e2;
+  --state-listening: #4caf50;
+  --state-thinking: #ffa726;
+  --state-speaking: #42a5f5;
+  --state-idle: #9e9e9e;
+}
+
+.tutor-root :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.tutor-status[data-state="listening"] { color: var(--state-listening); }
+.tutor-status[data-state="thinking"]  { color: var(--state-thinking); }
+.tutor-status[data-state="speaking"]  { color: var(--state-speaking); }
+.tutor-status[data-state="idle"]      { color: var(--state-idle); }
+
+.tutor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.tutor-avatar {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px auto;
+  transition: transform 200ms ease-out, box-shadow 300ms ease-out;
+}
+.avatar-face { font-size: 36px; font-weight: 600; color: #1e3a5f; }
+.avatar-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  pointer-events: none;
+}
+.avatar-waveform {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+}
+.avatar-waveform span {
+  display: inline-block;
+  width: 3px;
+  height: 8px;
+  background: #42a5f5;
+  border-radius: 2px;
+  transform-origin: bottom center;
+}
+
+.tutor-avatar[data-state="listening"] .avatar-ring { animation: pulse-ring 1400ms ease-out infinite; }
+.tutor-avatar[data-state="listening"]              { animation: soft-pulse 1400ms ease-out infinite; }
+.tutor-avatar[data-state="thinking"]               { animation: slow-glow 1600ms ease-out infinite; }
+.tutor-avatar[data-state="thinking"]::after {
+  content: "•••";
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #ffa726;
+  letter-spacing: 2px;
+  animation: dots 1200ms ease-out infinite;
+}
+.tutor-avatar[data-state="speaking"] { animation: gentle-bob 1800ms ease-out infinite; }
+.tutor-avatar[data-state="speaking"] .avatar-waveform span { animation: wave-bar 800ms ease-out infinite; }
+.tutor-avatar[data-state="speaking"] .avatar-waveform span:nth-child(2) { animation-delay: 100ms; }
+.tutor-avatar[data-state="speaking"] .avatar-waveform span:nth-child(3) { animation-delay: 200ms; }
+.tutor-avatar[data-state="idle"] { animation: none; }
+
+.mic-btn[data-state="listening"] .mic-ring,
+.tutor-root[data-state="listening"] .mic-ring { animation: pulse-ring 1400ms ease-out infinite; }
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1);    opacity: 0.9; }
+  70%  { transform: scale(1.35); opacity: 0;   }
+  100% { transform: scale(1.35); opacity: 0;   }
+}
+@keyframes soft-pulse {
+  0%, 100% { transform: scale(1);    }
+  50%      { transform: scale(1.04); }
+}
+@keyframes slow-glow {
+  0%, 100% { box-shadow: 0 0 12px 2px rgba(255,167,38,0.3); }
+  50%      { box-shadow: 0 0 22px 6px rgba(255,167,38,0.6); }
+}
+@keyframes dots {
+  0%, 20%   { opacity: 0.3; }
+  50%       { opacity: 1;   }
+  80%, 100% { opacity: 0.3; }
+}
+@keyframes gentle-bob {
+  0%, 100% { transform: translateY(0);    }
+  50%      { transform: translateY(-3px); }
+}
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(1);   }
+  50%      { transform: scaleY(2.2); }
+}
+
+.conversation {
+  overflow-y: auto;
+  max-height: 60vh;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.turn {
+  padding: 8px 12px;
+  border-radius: 12px;
+  max-width: 85%;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.turn-moon { align-self: flex-start; background: #f1f8ff; }
+.turn-user { align-self: flex-end;   background: #e8f5e9; }
+
+.candidates { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; }
+.candidate-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  transition: border-color 200ms ease-out, background 200ms ease-out;
+}
+.candidate-card:hover,
+.candidate-card:focus-visible { border-color: var(--focus); background: #f5fbff; }
+.candidate-jp       { font-weight: 600; font-size: 1.05rem; }
+.candidate-furigana { font-size: 0.85rem; color: #666; }
+.candidate-en       { font-size: 0.85rem; color: #444; }
+.candidate-bn       { font-size: 0.85rem; color: #444; }
+
+.control-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-top: 1px solid #eee;
+  background: #fff;
+}
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.mic-btn {
+  align-self: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: #42a5f5;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 200ms ease-out, background 200ms ease-out;
+}
+.mic-btn:active { transform: scale(0.95); }
+.mic-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #42a5f5;
+  pointer-events: none;
+}
+
+@media (max-width: 599px) {
+  .control-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+  }
+  .conversation { padding-bottom: 200px; }
+  .candidates   { padding-bottom: 200px; }
+  .tutor-root   { display: flex; flex-direction: column; min-height: 100vh; }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .tutor-root    { max-width: 720px; margin: 0 auto; }
+  .candidate-card { padding: 12px; }
+  .conversation  { max-height: 55vh; }
+  .control-bar   { flex-direction: row; align-items: center; justify-content: space-between; }
+  .mic-btn       { order: 2; }
+  .settings-row  { order: 1; flex: 1; }
+}
+
+@media (min-width: 900px) {
+  .tutor-root {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-areas:
+      "header header"
+      "avatar conversation"
+      "avatar candidates"
+      "controls controls";
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .tutor-header { grid-area: header; }
+  .tutor-avatar { grid-area: avatar; align-self: start; margin: 0 auto; }
+  .conversation { grid-area: conversation; max-height: 60vh; }
+  .candidates   { grid-area: candidates; }
+  .control-bar  { grid-area: controls; flex-direction: row; align-items: center; justify-content: space-between; border-top: 1px solid #eee; }
+  .mic-btn      { order: 2; }
+  .settings-row { order: 1; flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutor-avatar,
+  .tutor-avatar .avatar-ring,
+  .tutor-avatar .avatar-waveform span,
+  .tutor-avatar::after,
+  .mic-btn,
+  .mic-ring {
+    animation: none !important;
+    transition: none !important;
+  }
+}
