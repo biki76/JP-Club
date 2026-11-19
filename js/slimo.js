@@ -1,507 +1,581 @@
-/* ==========================================================
-   Slimo mascot — home.html
-   - injects itself next to the "Today's phrase" card
-   - states: idle, confused, happy, sad, sleepy, love, surprised, wink
-   - auto-changes mood every 5s · tap/click → next mood + squish · hover → happy
-   - adds shimmer class to the main CTA
-   API: Slimo.set('happy') · Slimo.react('love', 2000)
-   ========================================================== */
+/* Slimo — compact engine. IIFE. Exposes window.Slimo. */
 (function () {
   'use strict';
+  if (window.__slimo_loaded__) return;
+  window.__slimo_loaded__ = true;
 
-  /* ---- CSS is embedded so a single file is enough (no separate slimo.css needed) ---- */
-  if (!document.getElementById('slimo-style')) {
-    var st = document.createElement('style');
-    st.id = 'slimo-style';
-    st.textContent = `/* ==========================================================
-   Slimo mascot + CTA shimmer — additive, home.html
-   ========================================================== */
+  var _g, _s;
+  try { _g = Storage.prototype.getItem; _s = Storage.prototype.setItem; }
+  catch (e) { _g = _s = function () {}; }
+  function readJ(k, f) { try { var v = _g.call(localStorage, k); return v ? JSON.parse(v) : f; } catch (e) { return f; } }
+  function writeJ(k, v) { try { _s.call(localStorage, k, JSON.stringify(v)); } catch (e) {} }
 
-.slimo-wrap {
-  --slimo-body: #a96cf5;
-  --slimo-dark: #8a55c9;
-  --slimo-ink: #351a6b;
-  --slimo-blush: #ffa8dd;
-  --slimo-tongue: #6b3fb0;
-  --slimo-shadow: rgba(53, 26, 107, 0.18);
+  var PREFS = 'nihongo_slimo_prefs';
+  var prefs = Object.assign({ enabled: 1, muted: 0, lastSeenDay: '', recent: [] }, readJ(PREFS, {}));
+  function savePrefs() { writeJ(PREFS, prefs); }
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  flex: 0 0 auto;
-  width: 124px;
-}
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-/* ---------- layout row around "Today's phrase" ---------- */
-.slimo-row {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-}
-.slimo-row > :first-child { flex: 1 1 0; min-width: 0; }
+  var widget, btn, bubble, bEn, bBn, menu, svg, bodyPath;
+  var st = null, bt = null;
+  var drag = null, pressT = null, lastTap = 0;
+  var dOX = 0, dOY = 0;
 
-.slimo-wrap--float {
-  position: fixed;
-  right: 1rem;
-  bottom: 5rem;
-  width: 120px;
-  z-index: 40;
-}
+  function Spring(k, c) { this.x = this.v = 0; this.k = k; this.c = c; }
+  Spring.prototype.step = function (dt) {
+    this.v += (-this.k * this.x - this.c * this.v) * dt;
+    this.x += this.v * dt;
+  };
+  Spring.prototype.impulse = function (v) { this.v += v; };
 
-@media (max-width: 640px) {
-  .slimo-row { gap: 0.5rem; }
-  .slimo-wrap { width: 92px; }
-  .slimo-bubble { font-size: 0.7rem; padding: 0.3rem 0.5rem; width: max-content; max-width: 108px; }
-}
+  var sxS = new Spring(190, 14), syS = new Spring(190, 14);
+  var lookX = 0, lookY = 0, lookTX = 0, lookTY = 0;
+  var jumpY = 0, jumpV = 0, GRAV = 2400;
 
-/* ---------- speech bubble ---------- */
-.slimo-bubble {
-  position: relative;
-  width: max-content;
-  max-width: 150px;
-  padding: 0.35rem 0.65rem;
-  border-radius: 0.9rem;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  text-align: center;
-  background: var(--surface, Canvas);
-  color: var(--text, CanvasText);
-  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-}
-.slimo-bubble::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  width: 10px;
-  height: 10px;
-  background: inherit;
-  border-right: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-  transform: translateX(-50%) rotate(45deg);
-}
+  var curState = 'idle', baseState = 'idle', curPr = 0, stateEndAt = 0;
+  var lastBubbleAt = 0, lastActivity = performance.now(), lastAnswerAt = 0, correctStreak = 0;
 
-/* ---------- character button ---------- */
-.slimo {
-  display: block;
-  width: 100%;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  border-radius: 1rem;
-}
-.slimo:focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 2px; }
-.slimo__svg { display: block; width: 100%; height: auto; overflow: visible; }
-
-/* ---------- SVG paint classes ---------- */
-.s-shadow { fill: var(--slimo-shadow); }
-.s-body   { fill: var(--slimo-body); }
-.s-dark   { fill: var(--slimo-dark); }
-.s-stem   { stroke: var(--slimo-body); stroke-width: 6; stroke-linecap: round; fill: none; }
-.s-hi     { fill: #fff; opacity: 0.5; }
-.s-white  { fill: #fff; }
-.s-blush  { fill: var(--slimo-blush); }
-.s-ink    { fill: var(--slimo-ink); }
-.s-tongue { fill: var(--slimo-tongue); }
-.s-heart  { fill: #ff5fa2; }
-.s-tear   { fill: #8fd3ff; }
-.s-line   { fill: none; stroke: var(--slimo-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.s-text   { fill: var(--slimo-body); font: 800 20px "Inter", system-ui, sans-serif; }
-
-/* ---------- state visibility ---------- */
-.slimo .f { display: none; }
-.slimo[data-state="idle"]      .f--idle,
-.slimo[data-state="confused"]  .f--confused,
-.slimo[data-state="happy"]     .f--happy,
-.slimo[data-state="sad"]       .f--sad,
-.slimo[data-state="sleepy"]    .f--sleepy,
-.slimo[data-state="love"]      .f--love,
-.slimo[data-state="surprised"] .f--surprised,
-.slimo[data-state="wink"]      .f--wink { display: inline; }
-
-/* ---------- animations ---------- */
-.slimo__body,
-.slimo__svg .s-shadow { transform-box: fill-box; transform-origin: 50% 100%; }
-
-.slimo__body { animation: slimo-breathe 3.2s ease-in-out infinite; }
-.slimo[data-state="sleepy"] .slimo__body { animation-duration: 6.5s; }
-.slimo[data-state="happy"]  .slimo__body { animation: slimo-wiggle 0.55s ease-in-out infinite; }
-.slimo[data-state="love"]   .slimo__body { animation-duration: 1.6s; }
-.slimo[data-state="surprised"] .slimo__body { animation: slimo-jump 0.5s ease-out 1; }
-.slimo[data-state="sad"]    .slimo__body { animation-duration: 5s; }
-.slimo.is-squish .slimo__body { animation: slimo-squish 0.55s ease-out 1; }
-
-.slimo__svg .s-shadow { animation: slimo-shadow 3.2s ease-in-out infinite; }
-
-.f--idle .eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: slimo-blink 4.6s infinite; }
-.f--love .heart { transform-box: fill-box; transform-origin: 50% 50%; animation: slimo-pulse 0.8s ease-in-out infinite; }
-.f--confused .q { transform-box: fill-box; transform-origin: 50% 100%; animation: slimo-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both, slimo-bob 2s ease-in-out 0.5s infinite; }
-.f--sad .tear { animation: slimo-tear 2.2s ease-in infinite; }
-.f--sleepy .z { animation: slimo-zzz 2.6s ease-in-out infinite; opacity: 0; }
-.f--sleepy .z2 { animation-delay: 0.8s; }
-.f--sleepy .z3 { animation-delay: 1.6s; }
-
-@keyframes slimo-breathe {
-  0%, 100% { transform: scale(1, 1); }
-  50%      { transform: scale(1.03, 0.955); }
-}
-@keyframes slimo-shadow {
-  0%, 100% { transform: scaleX(1); }
-  50%      { transform: scaleX(1.05); }
-}
-@keyframes slimo-wiggle {
-  0%, 100% { transform: rotate(-3deg) scale(1.02, 0.98); }
-  50%      { transform: rotate(3deg) scale(0.98, 1.03); }
-}
-@keyframes slimo-squish {
-  0%   { transform: scale(1, 1); }
-  25%  { transform: scale(1.14, 0.78); }
-  55%  { transform: scale(0.92, 1.12); }
-  80%  { transform: scale(1.03, 0.97); }
-  100% { transform: scale(1, 1); }
-}
-@keyframes slimo-jump {
-  0%   { transform: scale(1, 1); }
-  35%  { transform: translateY(-10px) scale(0.94, 1.1); }
-  100% { transform: translateY(0) scale(1, 1); }
-}
-@keyframes slimo-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95%           { transform: scaleY(0.1); }
-}
-@keyframes slimo-pulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.2); }
-}
-@keyframes slimo-pop {
-  from { transform: scale(0) rotate(-20deg); opacity: 0; }
-  to   { transform: scale(1) rotate(0); opacity: 1; }
-}
-@keyframes slimo-bob {
-  0%, 100% { transform: translateY(0) rotate(-4deg); }
-  50%      { transform: translateY(-4px) rotate(4deg); }
-}
-@keyframes slimo-tear {
-  0%   { transform: translateY(0); opacity: 0; }
-  20%  { opacity: 1; }
-  100% { transform: translateY(14px); opacity: 0; }
-}
-@keyframes slimo-zzz {
-  0%   { transform: translate(0, 8px); opacity: 0; }
-  30%  { opacity: 1; }
-  100% { transform: translate(8px, -14px); opacity: 0; }
-}
-
-/* ---------- CTA shimmer ---------- */
-.slimo-shimmer { position: relative; overflow: hidden; isolation: isolate; }
-.slimo-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
-  transform: translateX(-120%);
-  animation: slimo-shine 3.2s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-@keyframes slimo-shine {
-  0%        { transform: translateX(-120%); }
-  55%, 100% { transform: translateX(120%); }
-}
-
-/* ---------- reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .slimo__body, .slimo__svg .s-shadow, .slimo *, .slimo-shimmer::after {
-    animation: none !important;
-  }
-  .f--sleepy .z { opacity: 1; }
-}
-`;
-    document.head.appendChild(st);
-  }
-
-
-    var CYCLE = ['idle', 'confused', 'happy', 'sad', 'sleepy', 'love', 'surprised', 'wink'];
-
-  var SAY = {
-    idle:      ['Hi! I’m Slimo 👋',               'হাই! আমি স্লিমো 👋'],
-    confused:  ['Hmm… what does that mean?',     'হুম… এর মানে কী?'],
-    happy:     ['Yay! Keep going!',              'ইয়ে! চালিয়ে যাও!'],
-    sad:       ['I miss studying with you…',     'তোমার সাথে পড়তে মিস করছি…'],
-    sleepy:    ['Zzz… wake me up!',              'Zzz… আমাকে জাগাও!'],
-    love:      ['I love Japanese!',              'আমি জাপানি ভাষা ভালোবাসি!'],
-    surprised: ['Whoa!',                         'ওয়াও!'],
-    wink:      ['You’ve got this! ✨',            'তুমি পারবে! ✨']
+  var FACE = {
+    idle: 'idle', joy: 'joy', sad: 'sad', curious: 'curious',
+    sleep: 'sleep', surprised: 'surprised', celebrate: 'celebrate',
+    wink: 'wink', think: 'curious', poke: 'joy', wave: 'joy',
+    dance: 'joy', jump: 'surprised', cheer: 'joy'
+  };
+  var PRIORITY = {
+    idle: 0, think: 1, sleep: 1, wink: 2, joy: 3, sad: 3,
+    surprised: 3, dance: 4, jump: 4, celebrate: 9, poke: 2, wave: 3, cheer: 3
   };
 
-  function lang() {
-    try { return localStorage.getItem('nihongo_lang') === 'bn' ? 'bn' : 'en'; }
-    catch (e) { return 'en'; }
+  var ANCHORS = [
+    {x:215,y:150},{x:275,y:170},{x:320,y:212},{x:348,y:265},
+    {x:360,y:310},{x:305,y:328},{x:255,y:333},{x:200,y:331},
+    {x:145,y:333},{x:95,y:328},{x:40,y:310},{x:52,y:260},
+    {x:80,y:205},{x:130,y:168}
+  ];
+  var BX = 200, BY = 332, N = ANCHORS.length;
+  var aK = [130,140,150,160,170,190,200,200,200,190,170,160,150,140];
+  var aC = [ 9, 10, 10, 11, 12, 13, 14, 14, 14, 13, 12, 11, 10, 10];
+  var aS = [];
+  for (var ai = 0; ai < N; ai++) aS.push({dx: new Spring(aK[ai], aC[ai]), dy: new Spring(aK[ai], aC[ai])});
+
+  function f(v) { return Math.round(v * 100) / 100; }
+  function buildPath(pts) {
+    var d = 'M' + f(pts[0].x) + ' ' + f(pts[0].y);
+    for (var i = 0; i < pts.length; i++) {
+      var p0 = pts[(i-1+N)%N], p1 = pts[i], p2 = pts[(i+1)%N], p3 = pts[(i+2)%N];
+      var c1x = p1.x+(p2.x-p0.x)/6, c1y = p1.y+(p2.y-p0.y)/6;
+      var c2x = p2.x-(p3.x-p1.x)/6, c2y = p2.y-(p3.y-p1.y)/6;
+      d += ' C'+f(c1x)+' '+f(c1y)+' '+f(c2x)+' '+f(c2y)+' '+f(p2.x)+' '+f(p2.y);
+    }
+    return d + 'Z';
   }
 
-  /* ---------------- SVG ---------------- */
-  var EYE_L = 78, EYE_R = 122;
   var SVG = [
-    '<svg class="slimo__svg" viewBox="0 0 200 180" aria-hidden="true" focusable="false">',
-    '<ellipse class="s-shadow" cx="100" cy="166" rx="82" ry="8"/>',
-    '<g class="slimo__body">',
-      /* sprout */
-      '<path class="s-stem" d="M100 46 C100 36 97 31 100 24"/>',
-      '<ellipse class="s-body" cx="100" cy="15" rx="11" ry="13"/>',
-      '<ellipse class="s-hi" cx="96" cy="9" rx="4" ry="3" transform="rotate(-25 96 9)"/>',
-      /* body */
-      '<path class="s-body" d="M28 140 C28 112 54 96 62 72 C70 48 88 40 100 40 C112 40 130 48 138 72 C146 96 172 112 172 140 C172 153 150 158 100 158 C50 158 28 153 28 140Z"/>',
-      '<path class="s-dark" d="M28 140 C28 153 50 158 100 158 C150 158 172 153 172 140 C172 147 150 149 100 149 C50 149 28 147 28 140Z"/>',
-      '<ellipse class="s-hi" cx="70" cy="80" rx="9" ry="5" transform="rotate(-35 70 80)"/>',
-      '<circle class="s-hi" cx="58" cy="94" r="2.5"/>',
-      '<ellipse class="s-blush" cx="62" cy="118" rx="9" ry="5.5"/>',
-      '<ellipse class="s-blush" cx="138" cy="118" rx="9" ry="5.5"/>',
-
-      /* idle */
-      '<g class="f f--idle">',
-        '<g class="eyes">',
-          '<ellipse class="s-ink" cx="78" cy="100" rx="7" ry="10"/>',
-          '<ellipse class="s-ink" cx="122" cy="100" rx="7" ry="10"/>',
-          '<circle class="s-white" cx="75.5" cy="95.5" r="2.8"/>',
-          '<circle class="s-white" cx="119.5" cy="95.5" r="2.8"/>',
+    '<svg class="slimo-svg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">',
+      '<defs><clipPath id="slimo-body-clip"><path d=""/></clipPath></defs>',
+      '<ellipse class="slimo-ground" cx="200" cy="356" rx="118" ry="14"/>',
+      '<g class="slimo-antenna">',
+        '<path class="slimo-body" d="M215 150 C215 130 210 110 215 96"/>',
+        '<g class="slimo-antenna-blob">',
+          '<ellipse class="slimo-body" cx="215" cy="66" rx="34" ry="40" transform="rotate(-18 215 66)"/>',
+          '<ellipse class="slimo-hi" cx="203" cy="52" rx="10" ry="7" transform="rotate(-25 203 52)"/>',
+          '<circle class="slimo-hi-strong" cx="208" cy="49" r="3"/>',
         '</g>',
-        '<path class="s-ink" d="M94 113 Q100 111 106 113 Q106 125 100 125 Q94 125 94 113Z"/>',
-        '<ellipse class="s-tongue" cx="100" cy="121" rx="3.6" ry="2.6"/>',
+        '<text class="slimo-text slimo-q-mark" x="215" y="98" text-anchor="middle" font-size="52">?</text>',
       '</g>',
-
-      /* confused (face) */
-      '<g class="f f--confused">',
-        '<ellipse class="s-ink" cx="80" cy="102" rx="6" ry="9"/>',
-        '<ellipse class="s-ink" cx="122" cy="98" rx="6" ry="9"/>',
-        '<circle class="s-white" cx="78" cy="98" r="2.4"/>',
-        '<circle class="s-white" cx="120" cy="94" r="2.4"/>',
-        '<path class="s-line" style="stroke-width:3" d="M92 120 Q96 115 100 119 T108 117"/>',
+      '<path class="slimo-body slimo-body-path" d=""/>',
+      '<g clip-path="url(#slimo-body-clip)">',
+        '<ellipse class="slimo-dark" cx="310" cy="322" rx="220" ry="130"/>',
+        '<path class="slimo-rim" d="M 60 250 Q 80 165 200 148 Q 275 152 320 208"/>',
       '</g>',
-
-      /* happy */
-      '<g class="f f--happy">',
-        '<path class="s-line" d="M70 91 L85 100 L70 109"/>',
-        '<path class="s-line" d="M130 91 L115 100 L130 109"/>',
-        '<path class="s-ink" d="M91 112 Q100 109 109 112 Q109 130 100 130 Q91 130 91 112Z"/>',
-        '<ellipse class="s-tongue" cx="100" cy="124" rx="5" ry="3.5"/>',
+      '<ellipse class="slimo-hi" cx="120" cy="220" rx="22" ry="12" transform="rotate(-30 120 220)"/>',
+      '<circle class="slimo-hi" cx="100" cy="248" r="5"/>',
+      '<ellipse class="slimo-hi-strong" cx="158" cy="186" rx="4" ry="3" opacity=".55"/>',
+      '<g class="slimo-faces">',
+        '<g class="slimo-face slimo-face--idle">',
+          '<g class="slimo-eyes-look">',
+            '<ellipse class="slimo-eye" cx="155" cy="240" rx="14" ry="20"/>',
+            '<ellipse class="slimo-eye" cx="245" cy="240" rx="14" ry="20"/>',
+            '<circle class="slimo-eye-hi" cx="159" cy="232" r="5.5"/>',
+            '<circle class="slimo-eye-hi" cx="249" cy="232" r="5.5"/>',
+          '</g>',
+          '<ellipse class="slimo-blush" cx="122" cy="272" rx="14" ry="9"/>',
+          '<ellipse class="slimo-blush" cx="278" cy="272" rx="14" ry="9"/>',
+          '<path class="slimo-mouth" d="M188 282 Q200 278 212 282 Q212 298 200 298 Q188 298 188 282Z"/>',
+          '<ellipse class="slimo-tongue" cx="200" cy="292" rx="7" ry="5"/>',
+        '</g>',
+        '<g class="slimo-face slimo-face--joy">',
+          '<path class="slimo-stroke" d="M142 240 L162 250 L142 262"/>',
+          '<path class="slimo-stroke" d="M258 240 L238 250 L258 262"/>',
+          '<ellipse class="slimo-blush" cx="122" cy="272" rx="14" ry="9"/>',
+          '<ellipse class="slimo-blush" cx="278" cy="272" rx="14" ry="9"/>',
+          '<path class="slimo-mouth" d="M182 278 Q200 272 218 278 Q220 300 200 302 Q180 300 182 278Z"/>',
+          '<ellipse class="slimo-tongue" cx="200" cy="296" rx="8" ry="5"/>',
+        '</g>',
+        '<g class="slimo-face slimo-face--sad">',
+          '<path class="slimo-stroke-thin" d="M138 232 L162 226"/>',
+          '<path class="slimo-stroke-thin" d="M262 232 L238 226"/>',
+          '<ellipse class="slimo-eye" cx="155" cy="246" rx="13" ry="15" transform="rotate(-12 155 246)"/>',
+          '<ellipse class="slimo-eye" cx="245" cy="246" rx="13" ry="15" transform="rotate(12 245 246)"/>',
+          '<ellipse class="slimo-blush" cx="122" cy="274" rx="13" ry="8"/>',
+          '<ellipse class="slimo-blush" cx="278" cy="274" rx="13" ry="8"/>',
+          '<path class="slimo-stroke-thin" d="M186 294 Q200 286 214 294"/>',
+        '</g>',
+        '<g class="slimo-face slimo-face--curious">',
+          '<g class="slimo-eyes-look">',
+            '<ellipse class="slimo-eye" cx="155" cy="242" rx="12" ry="18"/>',
+            '<ellipse class="slimo-eye" cx="245" cy="238" rx="10" ry="15"/>',
+            '<circle class="slimo-eye-hi" cx="159" cy="234" r="5"/>',
+            '<circle class="slimo-eye-hi" cx="248" cy="232" r="4"/>',
+          '</g>',
+          '<ellipse class="slimo-blush" cx="122" cy="272" rx="13" ry="8"/>',
+          '<ellipse class="slimo-blush" cx="278" cy="272" rx="13" ry="8"/>',
+          '<path class="slimo-stroke-thin" d="M186 288 Q200 282 214 288"/>',
+        '</g>',
+        '<g class="slimo-face slimo-face--sleep">',
+          '<path class="slimo-stroke-thin" d="M138 246 L172 246"/>',
+          '<path class="slimo-stroke-thin" d="M228 246 L262 246"/>',
+          '<ellipse class="slimo-blush" cx="122" cy="272" rx="12" ry="8"/>',
+          '<ellipse class="slimo-blush" cx="278" cy="272" rx="12" ry="8"/>',
+          '<ellipse class="slimo-mouth" cx="200" cy="290" rx="6" ry="7"/>',
+        '</g>',
+        '<g class="slimo-face slimo-face--surprised">',
+          '<circle class="slimo-eye" cx="155" cy="240" r="17"/>',
+          '<circle class="slimo-eye" cx="245" cy="240" r="17"/>',
+          '<circle class="slimo-eye-hi" cx="150" cy="234" r="5.5"/>',
+          '<circle class="slimo-eye-hi" cx="240" cy="234" r="5.5"/>',
+          '<ellipse class="slimo-mouth" cx="200" cy="292" rx="10" ry="13"/>',
+        '</g>',
+        '<g class="slimo-face slimo-face--wink">',
+          '<path class="slimo-stroke" d="M142 244 Q155 236 168 244"/>',
+          '<ellipse class="slimo-eye" cx="245" cy="240" rx="14" ry="20"/>',
+          '<circle class="slimo-eye-hi" cx="249" cy="232" r="5.5"/>',
+          '<ellipse class="slimo-blush" cx="122" cy="272" rx="14" ry="9"/>',
+          '<ellipse class="slimo-blush" cx="278" cy="272" rx="14" ry="9"/>',
+          '<path class="slimo-stroke-thin" d="M184 282 Q200 296 216 282"/>',
+        '</g>',
+        '<g class="slimo-face slimo-face--celebrate">',
+          '<path class="slimo-stroke" d="M142 240 L162 250 L142 262"/>',
+          '<path class="slimo-stroke" d="M258 240 L238 250 L258 262"/>',
+          '<ellipse class="slimo-blush" cx="122" cy="272" rx="14" ry="9"/>',
+          '<ellipse class="slimo-blush" cx="278" cy="272" rx="14" ry="9"/>',
+          '<path class="slimo-mouth" d="M182 278 Q200 272 218 278 Q220 300 200 302 Q180 300 182 278Z"/>',
+          '<text class="slimo-text" x="308" y="200" font-size="40">!</text>',
+        '</g>',
       '</g>',
-
-      /* sad */
-      '<g class="f f--sad">',
-        '<path class="s-line" style="stroke-width:3" d="M68 93 L86 87"/>',
-        '<path class="s-line" style="stroke-width:3" d="M132 93 L114 87"/>',
-        '<ellipse class="s-ink" cx="78" cy="102" rx="7" ry="8" transform="rotate(-12 78 102)"/>',
-        '<ellipse class="s-ink" cx="122" cy="102" rx="7" ry="8" transform="rotate(12 122 102)"/>',
-        '<circle class="s-white" cx="76" cy="99" r="2.4"/>',
-        '<circle class="s-white" cx="120" cy="99" r="2.4"/>',
-        '<path class="s-line" style="stroke-width:3" d="M93 123 Q100 116 107 123"/>',
-        '<path class="s-tear tear" d="M86 112 Q82 119 86 122 Q90 119 86 112Z"/>',
+      '<g class="slimo-zzz">',
+        '<text class="slimo-text slimo-z slimo-z1" x="270" y="120" font-size="20">Z</text>',
+        '<text class="slimo-text slimo-z slimo-z2" x="296" y="96" font-size="26">Z</text>',
+        '<text class="slimo-text slimo-z slimo-z3" x="324" y="68" font-size="34">Z</text>',
       '</g>',
-
-      /* sleepy (face) */
-      '<g class="f f--sleepy">',
-        '<path class="s-line" d="M69 102 L87 102"/>',
-        '<path class="s-line" d="M113 102 L131 102"/>',
-        '<ellipse class="s-ink" cx="100" cy="117" rx="2.6" ry="3.6"/>',
-      '</g>',
-
-      /* love */
-      '<g class="f f--love">',
-        '<path class="s-heart heart" d="M0 7 C-11 -2 -7 -11 0 -5 C7 -11 11 -2 0 7Z" transform="translate(78 100) scale(1.2)"/>',
-        '<path class="s-heart heart" d="M0 7 C-11 -2 -7 -11 0 -5 C7 -11 11 -2 0 7Z" transform="translate(122 100) scale(1.2)"/>',
-        '<path class="s-ink" d="M92 112 Q100 110 108 112 Q106 125 100 125 Q94 125 92 112Z"/>',
-        '<ellipse class="s-tongue" cx="100" cy="120" rx="4" ry="2.8"/>',
-      '</g>',
-
-      /* surprised */
-      '<g class="f f--surprised">',
-        '<circle class="s-ink" cx="78" cy="100" r="9.5"/>',
-        '<circle class="s-ink" cx="122" cy="100" r="9.5"/>',
-        '<circle class="s-white" cx="74.5" cy="96" r="3.2"/>',
-        '<circle class="s-white" cx="118.5" cy="96" r="3.2"/>',
-        '<ellipse class="s-ink" cx="100" cy="120" rx="5" ry="7"/>',
-        '<ellipse class="s-tongue" cx="100" cy="123" rx="3" ry="3.5"/>',
-      '</g>',
-
-      /* wink */
-      '<g class="f f--wink">',
-        '<path class="s-line" d="M69 103 Q78 93 87 103"/>',
-        '<ellipse class="s-ink" cx="122" cy="100" rx="7" ry="10"/>',
-        '<circle class="s-white" cx="119.5" cy="95.5" r="2.8"/>',
-        '<path class="s-line" style="stroke-width:3.5" d="M91 113 Q100 124 109 113"/>',
-      '</g>',
-    '</g>',
-
-    /* confused "?" (outside body so it stays crisp) */
-    '<g class="f f--confused"><g class="q">',
-      '<text class="s-text" x="122" y="34" font-size="34">?</text>',
-    '</g></g>',
-
-    /* sleepy "Zzz" */
-    '<g class="f f--sleepy">',
-      '<text class="s-text z z1" x="124" y="40" font-size="14">Z</text>',
-      '<text class="s-text z z2" x="136" y="28" font-size="18">Z</text>',
-      '<text class="s-text z z3" x="150" y="12" font-size="24">Z</text>',
-    '</g>',
     '</svg>'
   ].join('');
 
-  /* ---------------- build + behaviour ---------------- */
-  var AUTO_MS = 5000;
-  var wrap, btn, bubbleText;
-  var base = 'idle', shown = 'idle', hovering = false;
-  var autoT, flashT, squishT;
+  var LINES = {
+    greetMorning: [{en:'Good morning! ☀️',bn:'শুভ সকাল! ☀️'},{en:'Morning!',bn:'সকাল!'}],
+    greetAfternoon: [{en:'Good afternoon!',bn:'শুভ অপরাহ্ন!'},{en:'Hey there! 👋',bn:'হ্যালো! 👋'}],
+    greetEvening: [{en:'Good evening! 🌙',bn:'শুভ সন্ধ্যা! 🌙'},{en:'Evening!',bn:'সন্ধ্যা!'}],
+    welcomeBack: [{en:'Welcome back! 👋',bn:'ফিরে এসেছ! 👋'},{en:'Missed you!',bn:'মিস করেছি!'}],
+    lessonComplete: [{en:'Lesson complete! 🎉',bn:'লেসন শেষ! 🎉'},{en:'You did it! ✨',bn:'তুমি পারলে! ✨'}],
+    progressTick: [{en:'Nice progress!',bn:'ভালো এগোচ্ছে!'},{en:'Keep going!',bn:'চালিয়ে যাও!'}],
+    srsAgain: [{en:'Try again!',bn:'আবার চেষ্টা!'},{en:'Tricky one!',bn:'কঠিন!'}],
+    srsHard: [{en:'Hmm…',bn:'হুম…'},{en:'Take your time.',bn:'সময় নাও।'}],
+    srsGood: [{en:'Nice!',bn:'দারুণ!'},{en:'Good job!',bn:'ভালো!'}],
+    srsEasy: [{en:'Easy! 🌟',bn:'সহজ! 🌟'},{en:'Smooth!',bn:'সাবলীল!'}],
+    srsStreak: [{en:'On a roll! ✨',bn:'দারুণ চলছে! ✨'},{en:'Streak!',bn:'ধারা!'}],
+    srsDone: [{en:'Session done!',bn:'সেশন শেষ!'},{en:'All caught up!',bn:'সব শেষ!'}],
+    streakUp: [{en:'Streak! 🔥',bn:'ধারা! 🔥'},{en:'Day after day!',bn:'দিনের পর দিন!'}],
+    streakLost: [{en:'Fresh start! 💪',bn:'নতুন শুরু! 💪'},{en:'Today counts!',bn:'আজকের দিনও গোনে!'}],
+    newBest: [{en:'New best! 🏅',bn:'নতুন সেরা! 🏅'},{en:'Record broken!',bn:'রেকর্ড ভাঙা!'}],
+    lowScore: [{en:'Try again!',bn:'আবার চেষ্টা!'},{en:'Next one’s yours!',bn:'পরেরটা তোমার!'}],
+    perfect: [{en:'Perfect! 🌟',bn:'পারফেক্ট! 🌟'},{en:'100%!',bn:'১০০%!'}],
+    bookmarkAdd: [{en:'Saved! 📌',bn:'সেভ! 📌'},{en:'Bookmarked!',bn:'বুকমার্ক!'}],
+    bookmarkDel: [{en:'Removed.',bn:'সরানো হলো।'},{en:'Un-bookmarked.',bn:'আনবুকমার্ক।'}],
+    langChange: [{en:'Language switched!',bn:'ভাষা বদলেছে!'},{en:'Let’s learn!',bn:'শেখা যাক!'}],
+    poke: [{en:'Boop!',bn:'বুপ!'},{en:'Eep!',bn:'ইক!'},{en:'Hello!',bn:'হ্যালো!'}],
+    yawn: [{en:'Yawwwn…',bn:'হাই…'},{en:'So sleepy…',bn:'ঘুম পাচ্ছে…'}],
+    wake: [{en:'Oh! I’m up!',bn:'ও! জেগে গেছি!'},{en:'Huh?!',bn:'কী?!'}]
+  };
+
+  function pickLine(k) {
+    var p = LINES[k]; if (!p || !p.length) return null;
+    var r = prefs.recent || [], avail = [];
+    for (var i = 0; i < p.length; i++) if (r.indexOf(k + ':' + i) < 0) avail.push(i);
+    if (!avail.length) for (var j = 0; j < p.length; j++) avail.push(j);
+    var idx = avail[Math.floor(Math.random() * avail.length)];
+    r.unshift(k + ':' + idx); prefs.recent = r.slice(0, 10); savePrefs();
+    return p[idx];
+  }
 
   function build() {
-    wrap = document.createElement('div');
-    wrap.className = 'slimo-wrap';
-    wrap.innerHTML =
-      '<div class="slimo-bubble" aria-live="polite"><span></span></div>' +
-      '<button type="button" class="slimo" data-state="idle" ' +
-      'data-aria-label-en="Slimo mascot. Press to change mood." ' +
-      'data-aria-label-bn="স্লিমো মাসকট। মুড বদলাতে চাপুন।">' + SVG + '</button>';
-    btn = wrap.querySelector('.slimo');
-    bubbleText = wrap.querySelector('.slimo-bubble span');
-    refreshLang();
+    widget = document.createElement('div');
+    widget.className = 'slimo-widget';
+    widget.setAttribute('role', 'region');
+    if (!prefs.enabled) widget.hidden = true;
 
-    btn.addEventListener('pointerenter', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      hovering = true;
-      show(base === 'sleepy' ? 'surprised' : 'happy');
+    bubble = document.createElement('div');
+    bubble.className = 'slimo-bubble';
+    bubble.setAttribute('role', 'status');
+    bubble.setAttribute('aria-live', 'polite');
+    bubble.setAttribute('data-open', 'false');
+    bubble.innerHTML = '<span class="slimo-bubble__en"></span><span class="slimo-bubble__bn"></span>';
+    bEn = bubble.querySelector('.slimo-bubble__en');
+    bBn = bubble.querySelector('.slimo-bubble__bn');
+    bubble.addEventListener('click', closeBubble);
+
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slimo-button';
+    btn.setAttribute('data-face', 'idle');
+    btn.setAttribute('aria-label', 'Slimo mascot. Press to poke.');
+    btn.innerHTML = SVG;
+
+    menu = document.createElement('div');
+    menu.className = 'slimo-menu';
+    menu.setAttribute('data-open', 'false');
+    menu.innerHTML =
+      '<button type="button" data-action="mute">Mute</button>' +
+      '<button type="button" data-action="hide">Hide</button>' +
+      '<button type="button" data-action="dance">Dance!</button>' +
+      '<button type="button" data-action="jump">Jump!</button>';
+    menu.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-action]'); if (!b) return;
+      var a = b.getAttribute('data-action');
+      if (a === 'mute') { prefs.muted = !prefs.muted; savePrefs(); say({en: prefs.muted ? 'Muted.' : 'Unmuted.', bn: prefs.muted ? 'মিউট।' : 'আনমিউট।'}); }
+      if (a === 'hide') hide();
+      if (a === 'dance') setState('dance', 2400);
+      if (a === 'jump') setState('jump', 900);
+      closeMenu();
     });
-    btn.addEventListener('pointerleave', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      hovering = false;
-      show(base);
+
+    widget.appendChild(bubble);
+    widget.appendChild(btn);
+    widget.appendChild(menu);
+
+    svg = btn.querySelector('svg');
+    bodyPath = svg.querySelector('.slimo-body-path');
+    bindPointer();
+    bindKeyboard();
+
+    if (document.querySelector('.shell-bottomnav, [data-bottom-nav]')) widget.classList.add('slimo-widget--above-nav');
+  }
+
+  function bindPointer() {
+    btn.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.pointerType === 'mouse') btn.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false, t: performance.now() };
+      pressT = setTimeout(function () { if (drag && !drag.moved) openMenu(); }, 550);
     });
-    btn.addEventListener('click', function () {
-      next();
-      squish();
-      startAuto(); /* restart the 5s timer after a tap */
+    btn.addEventListener('pointermove', function (e) {
+      var r = btn.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      lookTX = Math.max(-1, Math.min(1, (e.clientX - cx) / (r.width * 1.6))) * 10;
+      lookTY = Math.max(-1, Math.min(1, (e.clientY - cy) / (r.height * 1.6))) * 8;
+      lastActivity = performance.now();
+      if (!drag) return;
+      var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        drag.moved = true; clearTimeout(pressT);
+        dOX = dx * 0.45; dOY = dy * 0.45;
+        sxS.x = dx * 0.004; syS.x = -dy * 0.002;
+        setFace('surprised');
+      }
+    });
+    function end(e) {
+      if (!drag) return;
+      clearTimeout(pressT);
+      try { if (e.pointerType === 'mouse') btn.releasePointerCapture(e.pointerId); } catch (er) {}
+      var wasDrag = drag.moved, dt = performance.now() - drag.t;
+      drag = null;
+      if (wasDrag) { dOX = dOY = 0; sxS.impulse(-6); syS.impulse(4); setState(baseState, 0); return; }
+      if (dt < 320 && lastTap && performance.now() - lastTap < 320) { lastTap = 0; setState('dance', 2400); return; }
+      lastTap = performance.now();
+      setState('poke', 500); squash(0.9); say(pickLine('poke'), 1600);
+    }
+    btn.addEventListener('pointerup', end);
+    btn.addEventListener('pointercancel', end);
+    btn.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') lookTX = lookTY = 0; });
+  }
+
+  function bindKeyboard() {
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault(); setState('poke', 500); squash(0.9); say(pickLine('poke'), 1600);
+      } else if (e.key === 'Escape') { closeMenu(); closeBubble(); }
     });
   }
 
-  function show(state) {
-    shown = state;
-    btn.setAttribute('data-state', state);
-    var s = SAY[state];
-    bubbleText.setAttribute('data-en', s[0]);
-    bubbleText.setAttribute('data-bn', s[1]);
-    bubbleText.textContent = s[lang() === 'bn' ? 1 : 0];
+  function say(msg, dur) {
+    if (prefs.muted || !bubble) return;
+    var now = performance.now();
+    if (now - lastBubbleAt < 4000) return;
+    lastBubbleAt = now;
+    if (typeof msg === 'string') msg = { en: msg, bn: msg };
+    if (!msg || !msg.en) return;
+    if (!msg.bn) msg.bn = msg.en;
+    bEn.textContent = msg.en; bBn.textContent = msg.bn;
+    bubble.setAttribute('data-open', 'true');
+    widget.classList.add('slimo-talking');
+    clearTimeout(bt); bt = setTimeout(closeBubble, dur || 3200);
+  }
+  function closeBubble() {
+    if (!bubble) return;
+    bubble.setAttribute('data-open', 'false');
+    widget.classList.remove('slimo-talking');
+  }
+  function openMenu() { if (menu) menu.setAttribute('data-open', 'true'); }
+  function closeMenu() { if (menu) menu.setAttribute('data-open', 'false'); }
+
+  function setFace(f) { if (btn) btn.setAttribute('data-face', f); }
+
+  function setState(name, dur, priority) {
+    if (!btn) return;
+    var face = FACE[name] || 'idle';
+    var p = priority !== undefined ? priority : (PRIORITY[name] || 3);
+    var now = performance.now();
+    if (now < stateEndAt && p < curPr) return;
+    if (name === curState && !dur) return;
+    curState = name; curPr = p; setFace(face);
+    if (dur) {
+      stateEndAt = now + dur;
+      clearTimeout(st);
+      st = setTimeout(function () { if (performance.now() >= stateEndAt - 8) setState(baseState, 0, PRIORITY[baseState] || 0); }, dur + 10);
+    } else { stateEndAt = 0; baseState = name; }
+    if (name === 'celebrate' && !reduceMotion) squash(0.9);
+    if (name === 'jump' && !reduceMotion) doJump(520);
+    if (name === 'dance' && !reduceMotion) squash(0.6);
+    if (name === 'poke' && !reduceMotion) squash(0.9);
   }
 
-  function refreshLang() {
-    var l = lang();
-    btn.setAttribute('aria-label', btn.getAttribute('data-aria-label-' + l));
-    show(shown);
-  }
-
-  function squish() {
-    btn.classList.remove('is-squish');
-    void btn.offsetWidth; /* restart animation */
-    btn.classList.add('is-squish');
-    clearTimeout(squishT);
-    squishT = setTimeout(function () { btn.classList.remove('is-squish'); }, 600);
-  }
-
-  /* advance to the next mood */
-  function next() {
-    base = CYCLE[(CYCLE.indexOf(base) + 1) % CYCLE.length];
-    show(base);
-  }
-
-  /* auto-change every 5 seconds */
-  function startAuto() {
-    clearInterval(autoT);
-    autoT = setInterval(function () {
-      if (document.hidden || hovering) return;
-      next();
-      squish();
-    }, AUTO_MS);
-  }
-
-  /* ---------------- mounting ---------------- */
-  function findLabel() {
-    var nodes = document.querySelectorAll('[data-en]');
-    for (var i = 0; i < nodes.length; i++) {
-      if (/today['’]s phrase/i.test(nodes[i].getAttribute('data-en') || '')) return nodes[i];
+  function squash(amt) {
+    if (reduceMotion) return;
+    syS.impulse(-amt * 9); sxS.impulse(amt * 4.5);
+    for (var i = 0; i < N; i++) {
+      var k = 1 - (BY - ANCHORS[i].y) / (BY - 100);
+      var fv = (Math.random() * 2 - 1) * amt * 60 * k;
+      aS[i].dx.impulse(fv); aS[i].dy.impulse(-Math.abs(fv) * 0.6);
     }
-    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (w.nextNode()) {
-      if (/today['’]s phrase|আজকের বাক্য/i.test(w.currentNode.nodeValue)) return w.currentNode.parentElement;
+  }
+  function doJump(force) {
+    if (reduceMotion) return;
+    squash(1.0);
+    setTimeout(function () { if (jumpY === 0) { jumpV = -force; syS.impulse(6); } }, 90);
+  }
+
+  var running = false, rafId = 0, lastT = 0;
+  var idleT = null, idleYawned = false;
+
+  function start() {
+    if (running) return;
+    running = true; lastT = performance.now();
+    rafId = requestAnimationFrame(frame);
+  }
+  function stop() { running = false; cancelAnimationFrame(rafId); }
+
+  function frame(now) {
+    if (!running) return;
+    var dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    update(dt, now);
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function update(dt, now) {
+    var slow = (curState === 'sleep' || curState === 'idle' && now - lastActivity > 20000);
+    var freq = slow ? 1.1 : 1.5, amp = slow ? 0.025 : 0.012;
+    var breath = 1 + Math.sin(now / 1000 * freq) * amp;
+
+    sxS.step(dt); syS.step(dt);
+    var lk = Math.min(1, dt * 10);
+    lookX += (lookTX - lookX) * lk; lookY += (lookTY - lookY) * lk;
+
+    if (stateEndAt && now >= stateEndAt) { stateEndAt = 0; setState(baseState, 0, PRIORITY[baseState] || 0); }
+
+    if (jumpV !== 0 || jumpY !== 0) {
+      jumpV += GRAV * dt; jumpY += jumpV * dt;
+      if (jumpY >= 0) { jumpY = 0; if (jumpV > 180) squash(0.8); jumpV = 0; }
     }
-    return null;
-  }
 
-  function findAnchor() {
-    var marked = document.querySelector('[data-slimo-anchor]');
-    if (marked) return marked;
-    var label = findLabel();
-    if (!label) return null;
-    var el = label;
-    while (el.parentElement) {
-      var p = el.parentElement;
-      if (p === document.body || p.tagName === 'MAIN' || p.querySelector('h1')) break;
-      el = p;
+    var sX = 1 + sxS.x * 0.02;
+    sX = 1 + (sX - 1) * 0.55;
+    var sY = 1 - (sX - 1) * 0.8;
+
+    var pts = new Array(N);
+    for (var i = 0; i < N; i++) {
+      var a = ANCHORS[i];
+      aS[i].dx.step(dt); aS[i].dy.step(dt);
+      var yt = (BY - a.y) / (BY - 100);
+      var bX = 1 + (sX - 1) * yt;
+      var bY = 1 + (sY - 1) * yt * breath;
+      pts[i] = {
+        x: BX + (a.x - BX) * bX + aS[i].dx.x + dOX,
+        y: BY + (a.y - BY) * bY + aS[i].dy.x + dOY + jumpY
+      };
     }
-    if (el === label && label.parentElement && label.parentElement.tagName !== 'MAIN') el = label.parentElement;
-    return el;
-  }
+    bodyPath.setAttribute('d', buildPath(pts));
 
-  var mounted = false;
-  function mount(anchor) {
-    if (mounted) return;
-    mounted = true;
-    build();
-    if (anchor && anchor.parentNode) {
-      var row = document.createElement('div');
-      row.className = 'slimo-row';
-      anchor.parentNode.insertBefore(row, anchor);
-      row.appendChild(anchor);
-      row.appendChild(wrap);
-    } else {
-      wrap.classList.add('slimo-wrap--float');
-      document.body.appendChild(wrap);
+    var eyes = svg.querySelectorAll('.slimo-eyes-look');
+    for (var e = 0; e < eyes.length; e++) eyes[e].setAttribute('transform', 'translate(' + lookX.toFixed(2) + ' ' + lookY.toFixed(2) + ')');
+
+    var sh = svg.querySelector('.slimo-ground');
+    if (sh) {
+      var t2 = Math.max(0, -jumpY) / 300;
+      var sc = 1 - Math.min(0.45, t2);
+      sh.setAttribute('transform', 'translate(200 356) scale(' + sc.toFixed(3) + ' 1) translate(-200 -356)');
     }
-    show('idle');
-    startAuto();
 
-    new MutationObserver(refreshLang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    window.addEventListener('storage', function (e) { if (e.key === 'nihongo_lang') refreshLang(); });
+    if (!idleT) scheduleIdle();
+    checkIdle(now);
   }
 
-  function waitFor(find, found, timeoutMs, notFound) {
-    var r = find();
-    if (r) { found(r); return; }
-    var mo = new MutationObserver(function () {
-      var x = find();
-      if (x) { mo.disconnect(); found(x); }
-    });
-    mo.observe(document.body, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); if (notFound) notFound(); }, timeoutMs);
+  function scheduleIdle() {
+    idleT = setTimeout(function () {
+      idleT = null;
+      if (!running || document.hidden) return;
+      if (curState === 'idle') {
+        var r = Math.random();
+        if (r < 0.3) { lookTX = (Math.random() * 2 - 1) * 8; lookTY = (Math.random() * 2 - 1) * 5; setTimeout(function () { lookTX = lookTY = 0; }, 900); }
+        else if (r < 0.55 && !reduceMotion) jumpV = -180;
+        else doBlink();
+      }
+    }, 4500 + Math.random() * 6000);
   }
 
-  function findCta() {
-    var marked = document.querySelector('[data-shimmer]');
-    if (marked) return marked;
-    var els = document.querySelectorAll('a, button');
-    for (var i = 0; i < els.length; i++) {
-      var t = els[i].getAttribute('data-en') || els[i].textContent || '';
-      if (/start lesson 1/i.test(t)) return els[i];
+  function doBlink() {
+    var g = svg.querySelectorAll('.slimo-eyes-look');
+    for (var i = 0; i < g.length; i++) {
+      (function (gg) {
+        gg.classList.add('slimo-blink');
+        setTimeout(function () { gg.classList.remove('slimo-blink'); }, 220);
+      })(g[i]);
     }
-    return null;
+    if (Math.random() < 0.18) setTimeout(doBlink, 180);
   }
 
-  function init() {
-    waitFor(findAnchor, mount, 6000, function () { mount(null); });
-    waitFor(findCta, function (el) { el.classList.add('slimo-shimmer'); }, 6000);
+  function checkIdle(now) {
+    var idle = now - lastActivity;
+    if (idle > 120000 && curState !== 'sleep') { setState('sleep', 0, 1); idleYawned = true; }
+    else if (idle > 45000 && !idleYawned && curState === 'idle') { idleYawned = true; setState('sleep', 5000, 1); say(pickLine('yawn'), 2000); }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
+    document.addEventListener(evt, function () {
+      lastActivity = performance.now(); idleYawned = false;
+      if (curState === 'sleep') { setState('surprised', 900, 3); say(pickLine('wake'), 1500); }
+    }, true);
+  });
+
+  var _origSet = _s;
+  try {
+    Storage.prototype.setItem = function (key, value) {
+      var old = null; try { old = _g.call(this, key); } catch (e) {}
+      var r = _origSet.call(this, key, value);
+      try { onChange(key, old, value); } catch (e) {}
+      return r;
+    };
+  } catch (e) {}
+
+  function safeJ(s) { try { return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  function entriesOf(v) { if (!v) return []; if (Array.isArray(v)) return v; if (Array.isArray(v.log)) return v.log; if (Array.isArray(v.entries)) return v.entries; return []; }
+
+  function onChange(key, oldRaw, newRaw) {
+    if (!prefs.enabled) return;
+    if (key === 'nihongo_progress') {
+      var a = safeJ(oldRaw) || {}, b = safeJ(newRaw) || {};
+      var aC = (a.completedLessons || []).length, bC = (b.completedLessons || []).length;
+      if (bC > aC) {
+        setState('celebrate', 3200, 9);
+        say({ en: 'Lesson complete! 🎉', bn: 'লেসন শেষ! 🎉' }, 3200);
+      } else if ((b.currentLessonProgress || 0) > (a.currentLessonProgress || 0)) {
+        setState('joy', 1400, 3); say(pickLine('progressTick'), 1800);
+      }
+      return;
+    }
+    if (key === 'nihongo_srs_log') {
+      var aE = entriesOf(safeJ(oldRaw)), bE = entriesOf(safeJ(newRaw));
+      if (bE.length <= aE.length) return;
+      var last = bE[bE.length - 1]; if (!last) return;
+      var g = last.grade || last.result || last.q;
+      if (g === 'again') { correctStreak = 0; setState('sad', 1800, 3); say(pickLine('srsAgain'), 2200); }
+      else if (g === 'hard') { setState('think', 1600, 1); say(pickLine('srsHard'), 1800); }
+      else if (g === 'good') { correctStreak++; setState('joy', 1400, 3); if (correctStreak >= 3) { setState('wink', 1600, 2); say(pickLine('srsStreak'), 2000); } }
+      else if (g === 'easy') { correctStreak++; setState('jump', 900, 4); say(pickLine('srsEasy'), 1800); }
+      return;
+    }
+    if (key === 'nihongo_srs_meta') {
+      var a2 = safeJ(oldRaw) || {}, b2 = safeJ(newRaw) || {};
+      var aS2 = a2.streakCurrent || 0, bS2 = b2.streakCurrent || 0;
+      if (bS2 > aS2) {
+        if (bS2 === 7 || bS2 === 30 || bS2 === 100) { setState('celebrate', 3200, 9); say({ en: bS2 + '-day streak! 🏆', bn: bS2 + '-দিনের ধারা! 🏆' }, 3200); }
+        else { setState('jump', 900, 4); say({ en: bS2 + '-day streak! 🔥', bn: bS2 + '-দিনের ধারা! 🔥' }, 2200); }
+      } else if (bS2 === 0 && aS2 > 0) { setState('sad', 1800, 3); say(pickLine('streakLost'), 2400); }
+      return;
+    }
+    if (key === 'nihongo_quiz_history' || key === 'nihongo_kanji_quiz_history') {
+      var a3 = safeJ(oldRaw) || [], b3 = safeJ(newRaw) || [];
+      if (b3.length <= a3.length) return;
+      var lastR = b3[b3.length - 1], tot = lastR.total || 100, prevBest = 0;
+      a3.forEach(function (r) { if ((r.score || 0) > prevBest) prevBest = r.score || 0; });
+      if ((lastR.score || 0) > prevBest && prevBest > 0) { setState('celebrate', 3000, 9); say(pickLine('newBest'), 2400); }
+      else if ((lastR.score || 0) === tot && tot > 0) { setState('dance', 2600, 4); say(pickLine('perfect'), 2400); }
+      else if ((lastR.score || 0) < tot * 0.6) { setState('sad', 1800, 3); say(pickLine('lowScore'), 2400); }
+      return;
+    }
+    if (key === 'nihongo_placement_result') { setState('joy', 2400, 3); say({ en: 'Placement done!', bn: 'প্লেসমেন্ট শেষ!' }, 2400); return; }
+    if (key === 'nihongo_bookmarks') {
+      var a4 = safeJ(oldRaw) || [], b4 = safeJ(newRaw) || [];
+      if (b4.length > a4.length) { setState('wink', 1500, 2); say(pickLine('bookmarkAdd'), 1600); }
+      else if (b4.length < a4.length) { setState('think', 1500, 1); say(pickLine('bookmarkDel'), 1600); }
+      return;
+    }
+    if (key === 'nihongo_lang') { setState('wave', 1400, 3); say(pickLine('langChange'), 1600); }
+  }
+
+  function hide() { if (widget) widget.hidden = true; prefs.enabled = 0; savePrefs(); stop(); }
+  function show() { if (widget) widget.hidden = false; prefs.enabled = 1; savePrefs(); start(); }
+
+  var mounted = false, visIO = null;
+  function mount() {
+    if (mounted) return; mounted = true;
+    build(); document.body.appendChild(widget);
+    try { visIO = new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0 }); visIO.observe(widget); }
+    catch (e) { start(); }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    var today = new Date().toISOString().slice(0, 10);
+    if (prefs.lastSeenDay !== today) {
+      var h = new Date().getHours();
+      var gk = h < 12 ? 'greetMorning' : (h < 18 ? 'greetAfternoon' : 'greetEvening');
+      prefs.lastSeenDay = today; savePrefs();
+      setState('wave', 1800, 3); say(pickLine(gk), 2400);
+    }
+    setState('idle', 0, 0);
+    start();
+  }
+
+  window.Slimo = {
+    react: function (ev) {
+      var h = {
+        lessonComplete: function () { setState('celebrate', 3200, 9); say({ en: 'Lesson complete! 🎉', bn: 'লেসন শেষ! 🎉' }); },
+        correct: function () { setState('joy', 1400, 3); say({ en: 'Correct! ✓', bn: 'সঠিক! ✓' }); },
+        wrong: function () { setState('sad', 1600, 3); say({ en: 'Not quite.', bn: 'একদম না।' }); },
+        celebrate: function () { setState('celebrate', 3200, 9); },
+        dance: function () { setState('dance', 2400, 4); },
+        jump: function () { setState('jump', 900, 4); },
+        wave: function () { setState('wave', 1600, 3); },
+        proud: function () { setState('joy', 2400, 3); }
+      };
+      if (h[ev]) try { h[ev](); } catch (e) {}
+    },
+    setState: setState,
+    say: function (m, d) { say(m, d); },
+    mute: function () { prefs.muted = 1; savePrefs(); },
+    unmute: function () { prefs.muted = 0; savePrefs(); },
+    show: show, hide: hide,
+    set: function (n, d) { setState(n, d); },
+    _state: function () { return curState; }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
 })();
