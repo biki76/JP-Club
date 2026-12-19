@@ -12,7 +12,7 @@
     },
     "N4": {
       "indexFile": "n4-index.json",
-      "setCount": 20,
+      "setCount": 15,
       "meta": {
         "minutes": 115,
         "passTotalPct": 50,

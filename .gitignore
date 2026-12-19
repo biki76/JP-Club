@@ -8,3 +8,4 @@ package-lock.json
 data/lessons/**/*.bak
 .bak-tw/
 val.txt
+_zip_src/

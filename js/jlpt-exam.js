@@ -113,7 +113,7 @@
   async function fetchLevelIndex(level) {
     if (state.levelIndexes[level]) return state.levelIndexes[level];
     try {
-      const r = await fetch('data/exams/' + level.toLowerCase() + '-index.json');
+      const r = await fetch('data/exams/' + level.toLowerCase() + '-index.json?v=' + Date.now());
       if (!r.ok) return { sets: [] };
       const d = await r.json();
       state.levelIndexes[level] = d;
@@ -126,7 +126,7 @@
   async function fetchTrackCatalog() {
     if (state.trackCatalog) return state.trackCatalog;
     try {
-      const r = await fetch('data/tracks/index.json');
+      const r = await fetch('data/tracks/index.json?v=' + Date.now());
       if (!r.ok) return null;
       state.trackCatalog = await r.json();
       return state.trackCatalog;
@@ -228,7 +228,7 @@
 
   async function startExam(meta) {
     try {
-      const r = await fetch('data/exams/' + meta.file);
+      const r = await fetch('data/exams/' + meta.file + '?v=' + Date.now());
       const exam = await r.json();
       exam._isTrack = false;
       state.activeExam = exam;
@@ -248,7 +248,7 @@
 
   async function startTrack(meta) {
     try {
-      const r = await fetch('data/tracks/' + meta.file);
+      const r = await fetch('data/tracks/' + meta.file + '?v=' + Date.now());
       const tr = await r.json();
       tr._isTrack = true;
       state.activeExam = tr;
