@@ -128,12 +128,22 @@
       if (i >= lines.length) return;
       const line = lines[i++];
       if (!line.text) return next();
+      if (line.audio) {
+        const au = new Audio(line.audio);
+        au.playbackRate = baseRate;
+        if ('preservesPitch' in au) au.preservesPitch = true;
+        au.onended = next;
+        au.onerror = function () {
+          const u = new SpeechSynthesisUtterance(line.text);
+          u.lang = 'ja-JP'; u.rate = baseRate; u.onend = next; u.onerror = next;
+          window.speechSynthesis.speak(u);
+        };
+        au.play().catch(next);
+        return;
+      }
       const u = new SpeechSynthesisUtterance(line.text);
       u.lang = 'ja-JP';
       u.rate = baseRate;
-      if (line.role === 'male') { u.voice = maleV; u.pitch = 0.85; }
-      else if (line.role === 'female') { u.voice = femaleV; u.pitch = 1.18; }
-      else { u.voice = voices[0] || null; u.pitch = 1.0; }
       u.onend = next;
       u.onerror = next;
       window.speechSynthesis.speak(u);

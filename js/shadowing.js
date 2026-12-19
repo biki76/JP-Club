@@ -13,6 +13,7 @@
     playingIdx: -1,
     isPlayingAll: false,
     playToken: 0,
+    activeAudio: null,
     completed: loadCompleted(),
     recorder: null,
     chunks: [],
@@ -59,6 +60,13 @@
     state.playToken += 1;
     state.playingIdx = -1;
     state.isPlayingAll = false;
+    if (state.activeAudio) {
+      try {
+        state.activeAudio.pause();
+        state.activeAudio.src = '';
+      } catch (_) {}
+      state.activeAudio = null;
+    }
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (_) {}
     }
@@ -89,19 +97,7 @@
     }
   }
 
-  function pickVoice(role) {
-    if (!('speechSynthesis' in window)) return null;
-    const voices = window.speechSynthesis.getVoices().filter(function (v) { return /ja/i.test(v.lang); });
-    if (!voices.length) return null;
-    return role === 'B' ? (voices[1] || voices[0]) : voices[0];
-  }
-
-  function speakLine(line, token, onDone) {
-    if (state.roleMute !== 'none' && line.role === state.roleMute) {
-      // Role-play pause for user to speak their turn (~2.4s)
-      setTimeout(function () { if (token === state.playToken) onDone(); }, 2400);
-      return;
-    }
+  function speakFallbackTTS(line, token, onDone) {
     if (!('speechSynthesis' in window)) {
       onDone();
       return;
@@ -110,12 +106,38 @@
     const u = new SpeechSynthesisUtterance(line.ja);
     u.lang = 'ja-JP';
     u.rate = state.speed;
-    u.voice = pickVoice(line.role);
-    u.pitch = line.role === 'B' ? 1.15 : 0.92;
+    u.pitch = 1.0;
     const done = function () { if (token === state.playToken) onDone(); };
     u.onend = done;
     u.onerror = done;
     window.speechSynthesis.speak(u);
+  }
+
+  function speakLine(line, token, onDone) {
+    if (state.roleMute !== 'none' && line.role === state.roleMute) {
+      setTimeout(function () { if (token === state.playToken) onDone(); }, 2400);
+      return;
+    }
+    if (line.audio) {
+      const audio = new Audio(line.audio);
+      audio.playbackRate = state.speed;
+      if ('preservesPitch' in audio) audio.preservesPitch = true;
+      state.activeAudio = audio;
+      const finish = function () {
+        if (state.activeAudio === audio) state.activeAudio = null;
+        if (token === state.playToken) onDone();
+      };
+      audio.onended = finish;
+      audio.onerror = function () {
+        if (state.activeAudio === audio) state.activeAudio = null;
+        if (token === state.playToken) speakFallbackTTS(line, token, onDone);
+      };
+      audio.play().catch(function () {
+        if (token === state.playToken) speakFallbackTTS(line, token, onDone);
+      });
+      return;
+    }
+    speakFallbackTTS(line, token, onDone);
   }
 
   function playDialogue(startIdx) {
@@ -223,7 +245,7 @@
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'sh-card';
-      empty.textContent = bn ? 'এই ট্র্যাকের সংলাপ লোড হচ্ছে বা Part 2-এ যুক্ত হবে।' : 'Dialogues for this track load in Part 2.';
+      empty.textContent = bn ? 'এই ট্র্যাকের সংলাপ পাওয়া যায়নি।' : 'No dialogues found for this track.';
       els.list.appendChild(empty);
       return;
     }
@@ -361,7 +383,7 @@
         const tok = state.playToken;
         state.playingIdx = idx;
         syncLineHighlight(true);
-        speakLine({ role: ln.role, ja: ln.ja }, tok, function () {
+        speakLine({ role: ln.role, ja: ln.ja, audio: ln.audio }, tok, function () {
           state.playingIdx = -1;
           syncLineHighlight(false);
         });
