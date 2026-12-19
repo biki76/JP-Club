@@ -4,16 +4,23 @@
   const STORAGE_KEY = 'jpclub_shadowing_progress';
   const PREFS_KEY = 'jpclub_prefs';
 
+  const SVG = {
+    speaker: '<svg class="sh-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+    stop: '<svg class="sh-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+    mic: '<svg class="sh-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>',
+    play: '<svg class="sh-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+    check: '<svg class="sh-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    back: '<svg class="sh-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+  };
+
   const state = {
     track: 'elem',
     cache: {},
     activeDialog: null,
-    roleMute: 'none', // 'none' | 'A' | 'B'
+    roleMute: 'none',
     speed: 1.0,
     playingIdx: -1,
     isPlayingAll: false,
-    playToken: 0,
-    activeAudio: null,
     completed: loadCompleted(),
     recorder: null,
     chunks: [],
@@ -56,21 +63,18 @@
     els.pill.textContent = state.completed.length + (isBn() ? 'টি সম্পন্ন' : ' Done');
   }
 
-  function stopPlayback() {
-    state.playToken += 1;
+  function resetPlaybackUI() {
     state.playingIdx = -1;
     state.isPlayingAll = false;
-    if (state.activeAudio) {
-      try {
-        state.activeAudio.pause();
-        state.activeAudio.src = '';
-      } catch (_) {}
-      state.activeAudio = null;
-    }
-    if ('speechSynthesis' in window) {
+    syncLineHighlight(false);
+  }
+
+  function stopPlayback() {
+    if (window.JPClubAudioBus) window.JPClubAudioBus.stopAll();
+    else if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (_) {}
     }
-    syncLineHighlight(false);
+    resetPlaybackUI();
   }
 
   function syncLineHighlight(shouldScroll) {
@@ -91,77 +95,71 @@
     if (playBtn) {
       const bn = isBn();
       playBtn.className = state.isPlayingAll ? 'sh-btn sh-btn-danger' : 'sh-btn sh-btn-primary';
-      playBtn.textContent = state.isPlayingAll
-        ? (bn ? '⏹ থামান' : '⏹ Stop')
-        : (bn ? '🔊 সংলাপ শুনুন' : '🔊 Play Dialogue');
+      playBtn.innerHTML = state.isPlayingAll
+        ? SVG.stop + '<span>' + (bn ? 'থামান' : 'Stop') + '</span>'
+        : SVG.speaker + '<span>' + (bn ? 'সংলাপ শুনুন' : 'Play Dialogue') + '</span>';
     }
   }
 
-  function speakFallbackTTS(line, token, onDone) {
-    if (!('speechSynthesis' in window)) {
-      onDone();
-      return;
-    }
-    try { window.speechSynthesis.cancel(); } catch (_) {}
-    const u = new SpeechSynthesisUtterance(line.ja);
-    u.lang = 'ja-JP';
-    u.rate = state.speed;
-    u.pitch = 1.0;
-    const done = function () { if (token === state.playToken) onDone(); };
-    u.onend = done;
-    u.onerror = done;
-    window.speechSynthesis.speak(u);
-  }
-
-  function speakLine(line, token, onDone) {
+  function playLineWithBus(line, token, onDone) {
+    const bus = window.JPClubAudioBus;
+    if (!bus || !bus.isCurrent(token)) return;
     if (state.roleMute !== 'none' && line.role === state.roleMute) {
-      setTimeout(function () { if (token === state.playToken) onDone(); }, 2400);
+      setTimeout(function () { if (bus.isCurrent(token)) onDone(); }, 2400);
       return;
     }
     if (line.audio) {
-      const audio = new Audio(line.audio);
-      audio.playbackRate = state.speed;
-      if ('preservesPitch' in audio) audio.preservesPitch = true;
-      state.activeAudio = audio;
-      const finish = function () {
-        if (state.activeAudio === audio) state.activeAudio = null;
-        if (token === state.playToken) onDone();
-      };
-      audio.onended = finish;
-      audio.onerror = function () {
-        if (state.activeAudio === audio) state.activeAudio = null;
-        if (token === state.playToken) speakFallbackTTS(line, token, onDone);
-      };
-      audio.play().catch(function () {
-        if (token === state.playToken) speakFallbackTTS(line, token, onDone);
+      bus.playUrl(line.audio, state.speed, token, onDone, function () {
+        bus.speakTTS(line.ja, state.speed, token, onDone);
       });
-      return;
+    } else {
+      bus.speakTTS(line.ja, state.speed, token, onDone);
     }
-    speakFallbackTTS(line, token, onDone);
   }
 
   function playDialogue(startIdx) {
     const dlg = state.activeDialog;
-    if (!dlg || !Array.isArray(dlg.lines)) return;
-    stopPlayback();
-    const token = state.playToken;
+    if (!dlg || !Array.isArray(dlg.lines) || !window.JPClubAudioBus) return;
+    const token = window.JPClubAudioBus.claim(resetPlaybackUI);
     state.isPlayingAll = true;
 
     function step(idx) {
-      if (token !== state.playToken) return;
+      if (!window.JPClubAudioBus.isCurrent(token)) return;
       if (idx >= dlg.lines.length) {
-        state.playingIdx = -1;
-        state.isPlayingAll = false;
-        syncLineHighlight(false);
+        resetPlaybackUI();
         return;
       }
       state.playingIdx = idx;
       syncLineHighlight(true);
-      speakLine(dlg.lines[idx], token, function () {
+      playLineWithBus(dlg.lines[idx], token, function () {
         setTimeout(function () { step(idx + 1); }, 320);
       });
     }
     step(startIdx || 0);
+  }
+
+  function buildSceneFigure(dlg, bn) {
+    const tag = (dlg.tag_en || '').toLowerCase();
+    let iconPath = '<circle cx="48" cy="36" r="10"/><path d="M32 62c0-9 7-15 16-15s16 6 16 15"/><circle cx="112" cy="36" r="10"/><path d="M96 62c0-9 7-15 16-15s16 6 16 15"/><path d="M68 28h24M68 38h16"/>';
+    if (tag.indexOf('clinic') !== -1 || tag.indexOf('care') !== -1 || tag.indexOf('leave') !== -1) {
+      iconPath = '<rect x="52" y="18" width="56" height="44" rx="8"/><path d="M80 28v24M68 40h24"/>';
+    } else if (tag.indexOf('store') !== -1 || tag.indexOf('hospitality') !== -1) {
+      iconPath = '<path d="M44 26h72l-6 34H50z"/><path d="M62 26v-6a18 18 0 0 1 36 0v6"/><line x1="60" y1="42" x2="100" y2="42"/>';
+    } else if (tag.indexOf('direction') !== -1 || tag.indexOf('schedule') !== -1) {
+      iconPath = '<circle cx="60" cy="40" r="18"/><path d="M60 30v10l7 5"/><path d="M92 26h28v28H92z"/><path d="M98 40h16"/>';
+    } else if (tag.indexOf('phone') !== -1 || tag.indexOf('it') !== -1 || tag.indexOf('remote') !== -1) {
+      iconPath = '<rect x="44" y="20" width="72" height="40" rx="6"/><line x1="68" y1="66" x2="92" y2="66"/><path d="M60 36l10 8-10 8M78 52h18"/>';
+    } else if (tag.indexOf('factory') !== -1 || tag.indexOf('manufacturing') !== -1) {
+      iconPath = '<path d="M40 60V34l22 10V34l22 10V24h36v36z"/><circle cx="102" cy="42" r="6"/>';
+    }
+    const fig = document.createElement('figure');
+    fig.className = 'sh-scene';
+    fig.innerHTML =
+      '<svg viewBox="0 0 160 80" width="160" height="80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' +
+      (bn ? dlg.tag_bn : dlg.tag_en) + '">' + iconPath + '</svg>' +
+      '<figcaption><strong>' + dlg.level + ' · ' + (bn ? dlg.tag_bn : dlg.tag_en) + '</strong><span>' +
+      (bn ? dlg.title_bn : dlg.title_en) + '</span></figcaption>';
+    return fig;
   }
 
   async function toggleRecord() {
@@ -175,10 +173,12 @@
       state.isRecording = false;
       if (recBtn) {
         recBtn.className = 'sh-btn sh-btn-primary';
-        recBtn.textContent = bn ? '🎙️ রেকর্ড করুন' : '🎙️ Record Voice';
+        recBtn.innerHTML = SVG.mic + '<span>' + (bn ? 'রেকর্ড করুন' : 'Record Voice') + '</span>';
       }
       return;
     }
+
+    stopPlayback();
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       if (statusEl) statusEl.textContent = bn ? 'এই ব্রাউজারে মাইক্রোফোন রেকর্ডিং সমর্থিত নয়।' : 'Microphone recording not supported in this browser.';
@@ -203,7 +203,7 @@
       state.isRecording = true;
       if (recBtn) {
         recBtn.className = 'sh-btn sh-btn-danger';
-        recBtn.textContent = bn ? '⏹ রেকর্ডিং থামান' : '⏹ Stop Recording';
+        recBtn.innerHTML = SVG.stop + '<span>' + (bn ? 'রেকর্ডিং থামান' : 'Stop Recording') + '</span>';
       }
       if (statusEl) statusEl.textContent = bn ? 'রেকর্ডিং চলছে... জাপানি বাক্যটি বলুন।' : 'Recording... speak the Japanese lines now.';
     } catch (_) {
@@ -212,15 +212,15 @@
   }
 
   function playRecording() {
-    if (!state.recordingUrl) return;
-    const audio = new Audio(state.recordingUrl);
-    audio.play().catch(function () {});
+    if (!state.recordingUrl || !window.JPClubAudioBus) return;
+    const token = window.JPClubAudioBus.claim(resetPlaybackUI);
+    window.JPClubAudioBus.playUrl(state.recordingUrl, 1.0, token, null, null);
   }
 
   async function loadTrack(trackKey) {
     if (state.cache[trackKey]) return state.cache[trackKey];
     try {
-      const r = await fetch('data/shadowing/' + trackKey + '.json');
+      const r = await fetch('data/shadowing/' + trackKey + '.json?v=' + Date.now());
       if (!r.ok) return [];
       const d = await r.json();
       state.cache[trackKey] = Array.isArray(d.dialogues) ? d.dialogues : [];
@@ -258,7 +258,7 @@
       card.innerHTML =
         '<div class="sh-card-top">' +
           '<span class="sh-badge">' + dlg.level + ' · ' + (bn ? dlg.tag_bn : dlg.tag_en) + '</span>' +
-          (done ? '<span class="sh-done-tag">' + (bn ? '✓ সম্পন্ন' : '✓ Done') + '</span>' : '') +
+          (done ? '<span class="sh-done-tag">' + SVG.check + '<span>' + (bn ? 'সম্পন্ন' : 'Done') + '</span></span>' : '') +
         '</div>' +
         '<div class="sh-card-jp"></div>' +
         '<div class="sh-card-sub"></div>';
@@ -288,7 +288,7 @@
     const backBtn = document.createElement('button');
     backBtn.type = 'button';
     backBtn.className = 'sh-btn';
-    backBtn.textContent = bn ? '← তালিকায় ফিরুন' : '← Back';
+    backBtn.innerHTML = SVG.back + '<span>' + (bn ? 'তালিকায় ফিরুন' : 'Back') + '</span>';
     backBtn.addEventListener('click', showList);
 
     const rightControls = document.createElement('div');
@@ -298,7 +298,7 @@
     playAll.id = 'sh-play-all';
     playAll.type = 'button';
     playAll.className = 'sh-btn sh-btn-primary';
-    playAll.textContent = bn ? '🔊 সংলাপ শুনুন' : '🔊 Play Dialogue';
+    playAll.innerHTML = SVG.speaker + '<span>' + (bn ? 'সংলাপ শুনুন' : 'Play Dialogue') + '</span>';
     playAll.addEventListener('click', function () {
       if (state.isPlayingAll) stopPlayback();
       else playDialogue(0);
@@ -307,7 +307,9 @@
     const doneBtn = document.createElement('button');
     doneBtn.type = 'button';
     doneBtn.className = 'sh-btn' + (done ? ' sh-btn-success' : '');
-    doneBtn.textContent = done ? (bn ? '✓ সম্পন্ন' : '✓ Completed') : (bn ? 'সম্পন্ন চিহ্নিত করুন' : 'Mark Done');
+    doneBtn.innerHTML = done
+      ? SVG.check + '<span>' + (bn ? 'সম্পন্ন' : 'Completed') + '</span>'
+      : '<span>' + (bn ? 'সম্পন্ন চিহ্নিত করুন' : 'Mark Done') + '</span>';
     doneBtn.addEventListener('click', function () {
       const idx = state.completed.indexOf(dlg.id);
       if (idx === -1) state.completed.push(dlg.id);
@@ -321,6 +323,8 @@
     topBar.appendChild(backBtn);
     topBar.appendChild(rightControls);
     els.stage.appendChild(topBar);
+
+    els.stage.appendChild(buildSceneFigure(dlg, bn));
 
     const modeBar = document.createElement('div');
     modeBar.className = 'sh-controls';
@@ -355,8 +359,8 @@
         (bn ? 'অফলাইনে নিজের কণ্ঠ রেকর্ড করে মডেলের সাথে তুলনা করুন (ডিভাইসেই থাকে)।' : 'Record locally on device to compare your pronunciation with the model.') +
       '</span>' +
       '<div class="sh-controls">' +
-        '<button type="button" id="sh-rec-btn" class="sh-btn sh-btn-primary">' + (bn ? '🎙️ রেকর্ড করুন' : '🎙️ Record Voice') + '</button>' +
-        '<button type="button" id="sh-play-rec" class="sh-btn"' + (state.recordingUrl ? '' : ' hidden') + '>' + (bn ? '▶️ নিজের কণ্ঠ শুনুন' : '▶️ Play My Voice') + '</button>' +
+        '<button type="button" id="sh-rec-btn" class="sh-btn sh-btn-primary">' + SVG.mic + '<span>' + (bn ? 'রেকর্ড করুন' : 'Record Voice') + '</span></button>' +
+        '<button type="button" id="sh-play-rec" class="sh-btn"' + (state.recordingUrl ? '' : ' hidden') + '>' + SVG.play + '<span>' + (bn ? 'নিজের কণ্ঠ শুনুন' : 'Play My Voice') + '</span></button>' +
       '</div>';
     els.stage.appendChild(recBox);
     recBox.querySelector('#sh-rec-btn').addEventListener('click', toggleRecord);
@@ -375,18 +379,15 @@
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'sh-btn';
-      btn.textContent = '🔊';
-      btn.setAttribute('aria-label', 'Listen');
+      btn.className = 'sh-btn sh-btn-icon';
+      btn.innerHTML = SVG.speaker;
+      btn.setAttribute('aria-label', bn ? 'শুনুন' : 'Listen');
       btn.addEventListener('click', function () {
-        stopPlayback();
-        const tok = state.playToken;
+        if (!window.JPClubAudioBus) return;
+        const tok = window.JPClubAudioBus.claim(resetPlaybackUI);
         state.playingIdx = idx;
         syncLineHighlight(true);
-        speakLine({ role: ln.role, ja: ln.ja, audio: ln.audio }, tok, function () {
-          state.playingIdx = -1;
-          syncLineHighlight(false);
-        });
+        playLineWithBus({ role: ln.role, ja: ln.ja, audio: ln.audio }, tok, resetPlaybackUI);
       });
 
       head.appendChild(sp);

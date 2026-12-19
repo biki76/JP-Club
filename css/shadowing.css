@@ -272,3 +272,48 @@
     transition: none;
   }
 }
+
+.sh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.sh-btn-icon {
+  padding: 6px 8px;
+}
+.sh-done-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sh-ico {
+  flex-shrink: 0;
+}
+.sh-scene {
+  margin: 0;
+  padding: calc(var(--s-2) * 1.5);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--s-2) * 1.5);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--s-2) * 1.5);
+}
+.sh-scene svg {
+  width: 5.5rem;
+  height: auto;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.sh-scene figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+.sh-scene figcaption strong {
+  color: var(--ink);
+  font-size: var(--fs-sm);
+}

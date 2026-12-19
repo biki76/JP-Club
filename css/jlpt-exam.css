@@ -349,3 +349,13 @@
   border-left: 3px solid var(--primary);
   font-weight: 700;
 }
+
+.ex-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ex-figure svg {
+  max-width: 18rem;
+}

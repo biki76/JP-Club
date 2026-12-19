@@ -212,7 +212,7 @@
               <div class="kn-phrase-ja">${item.ja}</div>
               <div class="kn-phrase-furi">${item.furigana} · ${item.romaji}</div>
             </div>
-            <button type="button" class="kn-btn" data-speak="${item.ja}" data-audio="${item.audio || ''}" aria-label="Listen to ${item.romaji}">🔊</button>
+            <button type="button" class="kn-btn" data-speak="${item.ja}" data-audio="${item.audio || ''}" aria-label="Listen to ${item.romaji}"></button>
           </div>
           <div class="kn-phrase-bn">${item.bn}</div>
           <div class="kn-phrase-en">${item.en}</div>

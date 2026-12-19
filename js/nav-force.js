@@ -12,13 +12,13 @@
       { key: 'quiz', icon: 'quiz', href: 'quiz.html', label: { en: 'Quiz', bn: 'কুইজ' } },
       { key: 'kanji', icon: 'kanji', href: 'kanji.html', label: { en: 'Kanji', bn: 'কাঞ্জি' } },
         { key: 'kanji-lab', icon: 'lab', href: 'kanji-lab.html', label: { en: 'Kanji Lab', bn: 'কাঞ্জি ল্যাব' } },
-      { key: 'readers', icon: 'book', href: 'readers.html', label: { en: 'Readers & Bridge', bn: 'রিডার ও ব্রিজ' } },
-      { key: 'jlpt-exam', icon: 'practice', href: 'jlpt-exam.html', label: { en: 'JLPT Simulator', bn: 'JLPT সিমুলেটর' } },
-      { key: 'shadowing', icon: 'practice', href: 'shadowing.html', label: { en: 'Speaking Lab', bn: 'স্পিকিং ল্যাব' } }
+      { key: 'readers', icon: 'readers', href: 'readers.html', label: { en: 'Readers & Bridge', bn: 'রিডার ও ব্রিজ' } },
+      { key: 'jlpt-exam', icon: 'exam', href: 'jlpt-exam.html', label: { en: 'JLPT Simulator', bn: 'JLPT সিমুলেটর' } },
+      { key: 'shadowing', icon: 'speaking', href: 'shadowing.html', label: { en: 'Speaking Lab', bn: 'স্পিকিং ল্যাব' } }
     ] },
     { title: { en: 'Explore', bn: 'অন্বেষণ' }, items: [
       { key: 'search', icon: 'search', href: 'search.html', label: { en: 'Search', bn: 'অনুসন্ধান' } },
-      { key: 'dictionary', icon: 'book', href: 'dictionary.html', label: { en: 'Dictionary', bn: 'অভিধান' } },
+      { key: 'dictionary', icon: 'dict', href: 'dictionary.html', label: { en: 'Dictionary', bn: 'অভিধান' } },
       { key: 'progress', icon: 'progress', href: 'progress.html', label: { en: 'Progress', bn: 'অগ্রগতি' } },
       { key: 'placement', icon: 'placement', href: 'placement.html', label: { en: 'Placement', bn: 'প্লেসমেন্ট' } },
         { key: 'credits', icon: 'credits', href: 'credits.html', label: { en: 'Credits', bn: 'লাইসেন্স' } }

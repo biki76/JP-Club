@@ -64,100 +64,134 @@
   }
 
 
-  function renderIllustration(ill, bn) {
-    if (!ill || !ill.kind) return null;
+  const EX_SVG = {
+    speaker: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+  };
+
+  function inferSceneFromQuestion(q) {
+    const blob = ((q.prompt || '') + ' ' + (q.script || '') + ' ' + (q.options || []).join(' '));
+    if (/ボールペン|えんぴつ|けしゴム|じしょ|ノート|テスト/.test(blob)) {
+      return {
+        kind: 'stationery',
+        en: 'Exam kit reference (pen, eraser, dictionary)',
+        bn: 'পরীক্ষার উপকরণ রেফারেন্স (কলম, ইরেজার, অভিধান)',
+        svg: '<rect x="18" y="16" width="58" height="44" rx="6"/><line x1="28" y1="28" x2="66" y2="28"/><line x1="28" y1="40" x2="58" y2="40"/><path d="M108 54l32-32 8 8-32 32-12 4z"/><rect x="176" y="24" width="46" height="28" rx="5"/><line x1="196" y1="24" x2="196" y2="52"/>'
+      };
+    }
+    if (/スーパー|たまご|ぎゅうにゅう|パン|さとう|買/.test(blob)) {
+      return {
+        kind: 'grocery',
+        en: 'Shopping list reference',
+        bn: 'কেনাকাটার তালিকা রেফারেন্স',
+        svg: '<path d="M34 24h76l-8 36H42z"/><path d="M54 24v-6a18 18 0 0 1 36 0v6"/><circle cx="152" cy="42" r="14"/><rect x="184" y="22" width="30" height="38" rx="4"/>'
+      };
+    }
+    if (/よやく|レストラン|四人|五人|テーブル/.test(blob)) {
+      return {
+        kind: 'restaurant',
+        en: 'Restaurant reservation reference',
+        bn: 'রেস্তোরাঁ বুকিং রেফারেন্স',
+        svg: '<rect x="34" y="34" width="84" height="14" rx="4"/><line x1="46" y1="48" x2="46" y2="62"/><line x1="106" y1="48" x2="106" y2="62"/><circle cx="164" cy="30" r="8"/><circle cx="192" cy="30" r="8"/><path d="M150 56c0-8 6-12 14-12s14 4 14 12M178 56c0-8 6-12 14-12s14 4 14 12"/>'
+      };
+    }
+    if (/パーティー|そうじ|いす|おさら|のみもの/.test(blob)) {
+      return {
+        kind: 'party',
+        en: 'Room & party preparation reference',
+        bn: 'কক্ষ ও পার্টি প্রস্তুতি রেফারেন্স',
+        svg: '<rect x="26" y="24" width="52" height="36" rx="6"/><line x1="36" y1="60" x2="36" y2="68"/><line x1="68" y1="60" x2="68" y2="68"/><circle cx="122" cy="42" r="18"/><path d="M168 22h28l-4 38h-20z"/>'
+      };
+    }
+    if (/かさ|傘/.test(blob)) {
+      return {
+        kind: 'umbrella',
+        en: 'Umbrella comparison reference',
+        bn: 'ছাতার তুলনা রেফারেন্স',
+        svg: '<path d="M36 42a24 24 0 0 1 48 0z"/><path d="M60 42v18a4 4 0 0 1-8 0"/><path d="M108 42a24 24 0 0 1 48 0z"/><path d="M132 42v18a4 4 0 0 1-8 0"/><path d="M180 42a20 20 0 0 1 40 0z"/><path d="M200 42v16a4 4 0 0 1-8 0"/>'
+      };
+    }
+    if (/えき|駅|五時|六時|時|しんかんせん|切符/.test(blob)) {
+      return {
+        kind: 'schedule',
+        en: 'Time & station meetup reference',
+        bn: 'সময় ও স্টেশন সাক্ষাৎ রেফারেন্স',
+        svg: '<circle cx="62" cy="40" r="22"/><path d="M62 28v12l9 6"/><rect x="122" y="22" width="96" height="36" rx="8"/><line x1="138" y1="36" x2="202" y2="36"/><line x1="138" y1="46" x2="178" y2="46"/>'
+      };
+    }
+    return {
+      kind: 'dialogue',
+      en: 'Listening conversation scene',
+      bn: 'শ্রবণ কথোপকথন দৃশ্য',
+      svg: '<circle cx="64" cy="30" r="10"/><path d="M46 58c0-10 8-16 18-16s18 6 18 16"/><circle cx="176" cy="30" r="10"/><path d="M158 58c0-10 8-16 18-16s18 6 18 16"/><path d="M98 32h44M106 42h28"/>'
+    };
+  }
+
+  function renderIllustration(q, bn) {
+    if (!q || (q.section !== 'listening' && !q.illustration)) return null;
+    const scene = inferSceneFromQuestion(q);
     const fig = document.createElement('figure');
     fig.className = 'ex-figure';
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 320 76');
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', bn ? ill.caption_bn : ill.caption_en);
-
-    const drawRect = (x, y, w, h, fill) => {
-      const r = document.createElementNS(svgNS, 'rect');
-      r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h);
-      r.setAttribute('rx', 6); r.setAttribute('fill', fill);
-      svg.appendChild(r);
-    };
-    const drawText = (x, y, txt) => {
-      const t = document.createElementNS(svgNS, 'text');
-      t.setAttribute('x', x); t.setAttribute('y', y);
-      t.setAttribute('fill', 'currentColor'); t.setAttribute('font-size', '12');
-      t.textContent = txt;
-      svg.appendChild(t);
-    };
-
-    if (ill.kind === 'umbrella') {
-      drawRect(12, 16, 86, 44, 'var(--bg)'); drawText(24, 43, '黒 Kuro');
-      drawRect(116, 16, 86, 44, 'var(--bg)'); drawText(128, 43, '赤 Aka');
-      drawRect(220, 16, 86, 44, 'var(--bg)'); drawText(232, 43, '青 Ao');
-    } else if (ill.kind === 'map') {
-      drawRect(12, 14, 136, 48, 'var(--bg)'); drawText(24, 43, '駅 / Eki');
-      drawRect(168, 14, 140, 48, 'var(--bg)'); drawText(180, 43, '201 / 部屋');
-    } else if (ill.kind === 'schedule') {
-      drawRect(12, 14, 142, 48, 'var(--bg)'); drawText(24, 43, '時間 / Time');
-      drawRect(172, 14, 136, 48, 'var(--bg)'); drawText(184, 43, '切符 / Seat');
-    } else {
-      drawRect(12, 14, 140, 48, 'var(--bg)'); drawText(24, 43, '男 Male');
-      drawRect(168, 14, 140, 48, 'var(--bg)'); drawText(180, 43, '女 Female');
-    }
-
-    const cap = document.createElement('figcaption');
-    cap.textContent = bn ? ill.caption_bn : ill.caption_en;
-    fig.appendChild(svg);
-    fig.appendChild(cap);
+    fig.innerHTML =
+      '<svg viewBox="0 0 240 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' +
+      (bn ? scene.bn : scene.en) + '">' + scene.svg + '</svg>' +
+      '<figcaption>' + (bn ? scene.bn : scene.en) + '</figcaption>';
     return fig;
   }
 
-  function speakRoleLines(q, container) {
-    if (!('speechSynthesis' in window)) return;
-    try { window.speechSynthesis.cancel(); } catch (_) {}
+  function speakRoleLines(q, container, playBtn, bn) {
+    const bus = window.JPClubAudioBus;
+    if (!bus) return;
+    if (playBtn && playBtn.dataset.playing === '1') {
+      bus.stopAll();
+      return;
+    }
+
+    const rowEls = container ? Array.from(container.querySelectorAll('.ex-line')) : [];
+    const setIdle = function () {
+      rowEls.forEach(function (el) { el.classList.remove('is-speaking'); });
+      if (playBtn) {
+        playBtn.dataset.playing = '0';
+        playBtn.innerHTML = EX_SVG.speaker + '<span>' + (bn ? 'অডিও শুনুন' : 'Play Listening Audio') + '</span>';
+      }
+    };
+
+    const token = bus.claim(setIdle);
+    if (playBtn) {
+      playBtn.dataset.playing = '1';
+      playBtn.innerHTML = EX_SVG.stop + '<span>' + (bn ? 'থামান' : 'Stop Audio') + '</span>';
+    }
+
     const lines = Array.isArray(q.lines) && q.lines.length
       ? q.lines
       : [{ role: 'narrator', speaker: '', text: q.script || '' }];
-    const voices = window.speechSynthesis.getVoices().filter(function (v) { return /ja/i.test(v.lang); });
-    const maleV = voices[0] || null;
-    const femaleV = voices[1] || voices[0] || null;
     const baseRate = getRate();
-    const rowEls = container ? Array.from(container.querySelectorAll('.ex-line')) : [];
 
     let i = 0;
     function next() {
+      if (!bus.isCurrent(token)) return;
       rowEls.forEach(function (el, idx) { el.classList.toggle('is-speaking', idx === i); });
-      if (i >= lines.length) return;
-      const line = lines[i++];
-      if (!line.text) return next();
-      if (line.audio) {
-        const au = new Audio(line.audio);
-        au.playbackRate = baseRate;
-        if ('preservesPitch' in au) au.preservesPitch = true;
-        au.onended = next;
-        au.onerror = function () {
-          const u = new SpeechSynthesisUtterance(line.text);
-          u.lang = 'ja-JP'; u.rate = baseRate; u.onend = next; u.onerror = next;
-          window.speechSynthesis.speak(u);
-        };
-        au.play().catch(next);
+      if (i >= lines.length) {
+        setIdle();
         return;
       }
-      const u = new SpeechSynthesisUtterance(line.text);
-      u.lang = 'ja-JP';
-      u.rate = baseRate;
-      u.onend = next;
-      u.onerror = next;
-      window.speechSynthesis.speak(u);
+      const line = lines[i++];
+      if (!line.text && !line.audio) return next();
+      if (line.audio) {
+        bus.playUrl(line.audio, baseRate, token, next, function () {
+          bus.speakTTS(line.text || '', baseRate, token, next);
+        });
+      } else {
+        bus.speakTTS(line.text || '', baseRate, token, next);
+      }
     }
     next();
   }
 
   function speak(text) {
-    if (!text || !('speechSynthesis' in window)) return;
-    try { window.speechSynthesis.cancel(); } catch (_) {}
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ja-JP';
-    u.rate = getRate();
-    window.speechSynthesis.speak(u);
+    if (!window.JPClubAudioBus) return;
+    const tok = window.JPClubAudioBus.claim();
+    window.JPClubAudioBus.speakTTS(text, getRate(), tok);
   }
 
   function stopTimer() {
@@ -432,9 +466,9 @@
           d.textContent = (ln.speaker ? ln.speaker + '：' : '') + ln.text;
           linesBox.appendChild(d);
         });
-        playBtn.addEventListener('click', function () { speakRoleLines(q, linesBox); });
+        playBtn.addEventListener('click', function () { speakRoleLines(q, linesBox, playBtn, bn); });
         card.appendChild(playBtn);
-        const fig = renderIllustration(q.illustration, bn);
+        const fig = renderIllustration(q, bn);
         if (fig) card.appendChild(fig);
         card.appendChild(linesBox);
       }
