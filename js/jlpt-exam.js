@@ -63,6 +63,84 @@
     }
   }
 
+
+  function renderIllustration(ill, bn) {
+    if (!ill || !ill.kind) return null;
+    const fig = document.createElement('figure');
+    fig.className = 'ex-figure';
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 320 76');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', bn ? ill.caption_bn : ill.caption_en);
+
+    const drawRect = (x, y, w, h, fill) => {
+      const r = document.createElementNS(svgNS, 'rect');
+      r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h);
+      r.setAttribute('rx', 6); r.setAttribute('fill', fill);
+      svg.appendChild(r);
+    };
+    const drawText = (x, y, txt) => {
+      const t = document.createElementNS(svgNS, 'text');
+      t.setAttribute('x', x); t.setAttribute('y', y);
+      t.setAttribute('fill', 'currentColor'); t.setAttribute('font-size', '12');
+      t.textContent = txt;
+      svg.appendChild(t);
+    };
+
+    if (ill.kind === 'umbrella') {
+      drawRect(12, 16, 86, 44, 'var(--bg)'); drawText(24, 43, '黒 Kuro');
+      drawRect(116, 16, 86, 44, 'var(--bg)'); drawText(128, 43, '赤 Aka');
+      drawRect(220, 16, 86, 44, 'var(--bg)'); drawText(232, 43, '青 Ao');
+    } else if (ill.kind === 'map') {
+      drawRect(12, 14, 136, 48, 'var(--bg)'); drawText(24, 43, '駅 / Eki');
+      drawRect(168, 14, 140, 48, 'var(--bg)'); drawText(180, 43, '201 / 部屋');
+    } else if (ill.kind === 'schedule') {
+      drawRect(12, 14, 142, 48, 'var(--bg)'); drawText(24, 43, '時間 / Time');
+      drawRect(172, 14, 136, 48, 'var(--bg)'); drawText(184, 43, '切符 / Seat');
+    } else {
+      drawRect(12, 14, 140, 48, 'var(--bg)'); drawText(24, 43, '男 Male');
+      drawRect(168, 14, 140, 48, 'var(--bg)'); drawText(180, 43, '女 Female');
+    }
+
+    const cap = document.createElement('figcaption');
+    cap.textContent = bn ? ill.caption_bn : ill.caption_en;
+    fig.appendChild(svg);
+    fig.appendChild(cap);
+    return fig;
+  }
+
+  function speakRoleLines(q, container) {
+    if (!('speechSynthesis' in window)) return;
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+    const lines = Array.isArray(q.lines) && q.lines.length
+      ? q.lines
+      : [{ role: 'narrator', speaker: '', text: q.script || '' }];
+    const voices = window.speechSynthesis.getVoices().filter(function (v) { return /ja/i.test(v.lang); });
+    const maleV = voices[0] || null;
+    const femaleV = voices[1] || voices[0] || null;
+    const baseRate = getRate();
+    const rowEls = container ? Array.from(container.querySelectorAll('.ex-line')) : [];
+
+    let i = 0;
+    function next() {
+      rowEls.forEach(function (el, idx) { el.classList.toggle('is-speaking', idx === i); });
+      if (i >= lines.length) return;
+      const line = lines[i++];
+      if (!line.text) return next();
+      const u = new SpeechSynthesisUtterance(line.text);
+      u.lang = 'ja-JP';
+      u.rate = baseRate;
+      if (line.role === 'male') { u.voice = maleV; u.pitch = 0.85; }
+      else if (line.role === 'female') { u.voice = femaleV; u.pitch = 1.18; }
+      else { u.voice = voices[0] || null; u.pitch = 1.0; }
+      u.onend = next;
+      u.onerror = next;
+      window.speechSynthesis.speak(u);
+    }
+    next();
+  }
+
   function speak(text) {
     if (!text || !('speechSynthesis' in window)) return;
     try { window.speechSynthesis.cancel(); } catch (_) {}
@@ -335,8 +413,20 @@
         playBtn.type = 'button';
         playBtn.className = 'ex-btn ex-btn-primary';
         playBtn.textContent = bn ? '🔊 শ্রবণ অডিও শুনুন' : '🔊 Play Listening Audio';
-        playBtn.addEventListener('click', function () { speak(q.script); });
+        const linesBox = document.createElement('div');
+        linesBox.className = 'ex-lines';
+        const rawLines = Array.isArray(q.lines) && q.lines.length ? q.lines : [{ speaker: '', text: q.script }];
+        rawLines.forEach(function (ln) {
+          const d = document.createElement('div');
+          d.className = 'ex-line';
+          d.textContent = (ln.speaker ? ln.speaker + '：' : '') + ln.text;
+          linesBox.appendChild(d);
+        });
+        playBtn.addEventListener('click', function () { speakRoleLines(q, linesBox); });
         card.appendChild(playBtn);
+        const fig = renderIllustration(q.illustration, bn);
+        if (fig) card.appendChild(fig);
+        card.appendChild(linesBox);
       }
 
       const pr = document.createElement('div');
