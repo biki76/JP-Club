@@ -5,19 +5,19 @@
   C.navGroups = [
     { title: { en: 'Learn', bn: 'শিখুন' }, items: [
       { key: 'home', icon: 'home', href: 'home.html', label: { en: 'Home', bn: 'হোম' } },
-        { key: 'kana', icon: 'book', href: 'kana.html', label: { en: 'Kana & Basics', bn: 'কানা ও বেসিকস' } },
+        { key: 'kana', icon: 'kana', href: 'kana.html', label: { en: 'Kana & Basics', bn: 'কানা ও বেসিকস' } },
       { key: 'lessons', icon: 'book', href: 'lessons.html', label: { en: 'Lessons', bn: 'পাঠসমূহ' } },
-      { key: 'tutor', icon: 'practice', href: 'tutor.html', label: { en: 'AI Tutor', bn: 'এআই টিউটর' } },
-      { key: 'flashcards', icon: 'practice', href: 'flashcards.html', label: { en: 'Flashcards', bn: 'ফ্ল্যাশকার্ড' } },
-      { key: 'quiz', icon: 'practice', href: 'quiz.html', label: { en: 'Quiz', bn: 'কুইজ' } },
+      { key: 'tutor', icon: 'tutor', href: 'tutor.html', label: { en: 'AI Tutor', bn: 'এআই টিউটর' } },
+      { key: 'flashcards', icon: 'cards', href: 'flashcards.html', label: { en: 'Flashcards', bn: 'ফ্ল্যাশকার্ড' } },
+      { key: 'quiz', icon: 'quiz', href: 'quiz.html', label: { en: 'Quiz', bn: 'কুইজ' } },
       { key: 'kanji', icon: 'kanji', href: 'kanji.html', label: { en: 'Kanji', bn: 'কাঞ্জি' } },
-        { key: 'kanji-lab', icon: 'kanji', href: 'kanji-lab.html', label: { en: 'Kanji Lab', bn: 'কাঞ্জি ল্যাব' } }
+        { key: 'kanji-lab', icon: 'lab', href: 'kanji-lab.html', label: { en: 'Kanji Lab', bn: 'কাঞ্জি ল্যাব' } }
     ] },
     { title: { en: 'Explore', bn: 'অন্বেষণ' }, items: [
       { key: 'search', icon: 'search', href: 'search.html', label: { en: 'Search', bn: 'অনুসন্ধান' } },
-      { key: 'progress', icon: 'practice', href: 'progress.html', label: { en: 'Progress', bn: 'অগ্রগতি' } },
-      { key: 'placement', icon: 'book', href: 'placement.html', label: { en: 'Placement', bn: 'প্লেসমেন্ট' } },
-        { key: 'credits', icon: 'book', href: 'credits.html', label: { en: 'Credits', bn: 'লাইসেন্স' } }
+      { key: 'progress', icon: 'progress', href: 'progress.html', label: { en: 'Progress', bn: 'অগ্রগতি' } },
+      { key: 'placement', icon: 'placement', href: 'placement.html', label: { en: 'Placement', bn: 'প্লেসমেন্ট' } },
+        { key: 'credits', icon: 'credits', href: 'credits.html', label: { en: 'Credits', bn: 'লাইসেন্স' } }
     ] }
   ];
   C.bottomNav = [
