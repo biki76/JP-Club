@@ -13,10 +13,46 @@
       "tip_en": "Open with お疲れ様です and ask お時間よろしいでしょうか before reporting. Use いたしました (humble) for your own completed action.",
       "tip_bn": "অফিসে রিপোর্ট করার আগে お疲れ様です এবং お時間よろしいでしょうか (আপনার কি একটু সময় হবে?) দিয়ে শুরু করুন। নিজের কাজ সম্পন্ন বোঝাতে বিনয়ী রূপ いたしました ব্যবহার হয়।",
       "lines": [
-        { "role": "A", "speaker_en": "Staff (A)", "speaker_bn": "কর্মী (A)", "ja": "部長、お疲れ様です。今、少し お時間 よろしいでしょうか。", "furigana": "ぶちょう、おつかれさまです。いま、すこし おじかん よろしいでしょうか。", "bn": "বস, শুভেচ্ছা। এখন কি আপনার একটু সময় হবে?", "en": "Manager, thank you for your hard work. Do you have a moment right now?", "audio": "" },
-        { "role": "B", "speaker_en": "Manager (B)", "speaker_bn": "ম্যানেজার (B)", "ja": "はい、大丈夫ですよ。どうしましたか。", "furigana": "はい、だいじょうぶですよ。どうしましたか。", "bn": "হ্যাঁ, বলুন। কী হয়েছে?", "en": "Yes, go ahead. What is it?", "audio": "" },
-        { "role": "A", "speaker_en": "Staff (A)", "speaker_bn": "কর্মী (A)", "ja": "先週 ご依頼いただいた 報告書が 完成いたしました。ご確認いただけますでしょうか。", "furigana": "せんしゅう ごいらいいただいた ほうこくしょが かんせいいたしました。ごかくにんいただけますでしょうか。", "bn": "গত সপ্তাহে আপনি যে রিপোর্টটি করতে বলেছিলেন, তা তৈরি হয়ে গেছে। আপনি কি একটু দেখে দেবেন?", "en": "The report you requested last week is complete. Could you please review it?", "audio": "" },
-        { "role": "B", "speaker_en": "Manager (B)", "speaker_bn": "ম্যানেজার (B)", "ja": "ありがとう。今日の 夕方までに 確認して、返事を しますね。", "furigana": "ありがとう。きょうの ゆうがたまでに かくにんして、へんじを しますね。", "bn": "ধন্যবাদ। আজ বিকেলের মধ্যে দেখে আমি জানাব।", "en": "Thanks. I will check it by this evening and get back to you.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Staff (A)",
+          "speaker_bn": "কর্মী (A)",
+          "ja": "部長、お疲れ様です。今、少し お時間 よろしいでしょうか。",
+          "furigana": "ぶちょう、おつかれさまです。いま、すこし おじかん よろしいでしょうか。",
+          "bn": "বস, শুভেচ্ছা। এখন কি আপনার একটু সময় হবে?",
+          "en": "Manager, thank you for your hard work. Do you have a moment right now?",
+          "audio": "assets/audio/shadowing/sh-biz-01-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Manager (B)",
+          "speaker_bn": "ম্যানেজার (B)",
+          "ja": "はい、大丈夫ですよ。どうしましたか。",
+          "furigana": "はい、だいじょうぶですよ。どうしましたか。",
+          "bn": "হ্যাঁ, বলুন। কী হয়েছে?",
+          "en": "Yes, go ahead. What is it?",
+          "audio": "assets/audio/shadowing/sh-biz-01-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Staff (A)",
+          "speaker_bn": "কর্মী (A)",
+          "ja": "先週 ご依頼いただいた 報告書が 完成いたしました。ご確認いただけますでしょうか。",
+          "furigana": "せんしゅう ごいらいいただいた ほうこくしょが かんせいいたしました。ごかくにんいただけますでしょうか。",
+          "bn": "গত সপ্তাহে আপনি যে রিপোর্টটি করতে বলেছিলেন, তা তৈরি হয়ে গেছে। আপনি কি একটু দেখে দেবেন?",
+          "en": "The report you requested last week is complete. Could you please review it?",
+          "audio": "assets/audio/shadowing/sh-biz-01-L03.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Manager (B)",
+          "speaker_bn": "ম্যানেজার (B)",
+          "ja": "ありがとう。今日の 夕方までに 確認して、返事を しますね。",
+          "furigana": "ありがとう。きょうの ゆうがたまでに かくにんして、へんじを しますね。",
+          "bn": "ধন্যবাদ। আজ বিকেলের মধ্যে দেখে আমি জানাব।",
+          "en": "Thanks. I will check it by this evening and get back to you.",
+          "audio": "assets/audio/shadowing/sh-biz-01-L04.mp3"
+        }
       ]
     },
     {
@@ -30,10 +66,46 @@
       "tip_en": "Never use さん for people inside your own company when speaking to an outside client (say 佐藤は, not 佐藤さんは).",
       "tip_bn": "বাইরের ক্লায়েন্টের সাথে কথা বলার সময় নিজের কোম্পানির সহকর্মীর নামের শেষে さん বসানো হয় না (যেমন 佐藤は, 佐藤さんは নয়)।",
       "lines": [
-        { "role": "A", "speaker_en": "Reception (A)", "speaker_bn": "রিসেপশন (A)", "ja": "お電話 ありがとうございます。さくら商事で ございます。", "furigana": "おでんわ ありがとうございます。さくらしょうじで ございます。", "bn": "ফোন করার জন্য ধন্যবাদ। সাকুরা ট্রেডিং থেকে বলছি।", "en": "Thank you for calling. This is Sakura Trading.", "audio": "" },
-        { "role": "B", "speaker_en": "Client (B)", "speaker_bn": "ক্লায়েন্ট (B)", "ja": "お世話になっております。青葉製作所の 鈴木と 申します。営業部の 佐藤様は いらっしゃいますか。", "furigana": "おせわになっております。あおばせいさくしょの すずきと もうします。えいぎょうぶの さとうさまは いらっしゃいますか。", "bn": "নমস্কার। আমি আওবা ম্যানুফ্যাকচারিংয়ের সুজুকি বলছি। সেলস বিভাগের সাতো-সান কি আছেন?", "en": "Thank you for your continued support. This is Suzuki from Aoba Manufacturing. Is Sato-san from Sales available?", "audio": "" },
-        { "role": "A", "speaker_en": "Reception (A)", "speaker_bn": "রিসেপশন (A)", "ja": "申し訳ございません。佐藤は ただいま 外出しております。十六時ごろ 戻る 予定です。", "furigana": "もうしわけございません。さとうは ただいま がいしゅつしております。じゅうろくじごろ もどる よていです。", "bn": "দুঃখিত, সাতো এই মুহূর্তে বাইরে আছেন। বিকেল ৪টার দিকে ফেরার কথা আছে।", "en": "I am very sorry. Sato is out of the office right now and is scheduled to return around 4:00 PM.", "audio": "" },
-        { "role": "B", "speaker_en": "Client (B)", "speaker_bn": "ক্লায়েন্ট (B)", "ja": "わかりました。では、戻られましたら 折り返し お電話いただけますか。", "furigana": "わかりました。では、もどられましたら おりかえし おでんわいただけますか。", "bn": "বুঝেছি। তাহলে উনি ফিরলে কি আমাকে একটু কল ব্যাক করতে বলবেন?", "en": "Understood. Then when they return, could you ask them to call me back?", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Reception (A)",
+          "speaker_bn": "রিসেপশন (A)",
+          "ja": "お電話 ありがとうございます。さくら商事で ございます。",
+          "furigana": "おでんわ ありがとうございます。さくらしょうじで ございます。",
+          "bn": "ফোন করার জন্য ধন্যবাদ। সাকুরা ট্রেডিং থেকে বলছি।",
+          "en": "Thank you for calling. This is Sakura Trading.",
+          "audio": "assets/audio/shadowing/sh-biz-02-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Client (B)",
+          "speaker_bn": "ক্লায়েন্ট (B)",
+          "ja": "お世話になっております。青葉製作所の 鈴木と 申します。営業部の 佐藤様は いらっしゃいますか。",
+          "furigana": "おせわになっております。あおばせいさくしょの すずきと もうします。えいぎょうぶの さとうさまは いらっしゃいますか。",
+          "bn": "নমস্কার। আমি আওবা ম্যানুফ্যাকচারিংয়ের সুজুকি বলছি। সেলস বিভাগের সাতো-সান কি আছেন?",
+          "en": "Thank you for your continued support. This is Suzuki from Aoba Manufacturing. Is Sato-san from Sales available?",
+          "audio": "assets/audio/shadowing/sh-biz-02-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Reception (A)",
+          "speaker_bn": "রিসেপশন (A)",
+          "ja": "申し訳ございません。佐藤は ただいま 外出しております。十六時ごろ 戻る 予定です。",
+          "furigana": "もうしわけございません。さとうは ただいま がいしゅつしております。じゅうろくじごろ もどる よていです。",
+          "bn": "দুঃখিত, সাতো এই মুহূর্তে বাইরে আছেন। বিকেল ৪টার দিকে ফেরার কথা আছে।",
+          "en": "I am very sorry. Sato is out of the office right now and is scheduled to return around 4:00 PM.",
+          "audio": "assets/audio/shadowing/sh-biz-02-L03.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Client (B)",
+          "speaker_bn": "ক্লায়েন্ট (B)",
+          "ja": "わかりました。では、戻られましたら 折り返し お電話いただけますか。",
+          "furigana": "わかりました。では、もどられましたら おりかえし おでんわいただけますか。",
+          "bn": "বুঝেছি। তাহলে উনি ফিরলে কি আমাকে একটু কল ব্যাক করতে বলবেন?",
+          "en": "Understood. Then when they return, could you ask them to call me back?",
+          "audio": "assets/audio/shadowing/sh-biz-02-L04.mp3"
+        }
       ]
     },
     {
@@ -47,9 +119,36 @@
       "tip_en": "Always state the impact on today's tasks and who can cover or when you will follow up — key to Japanese workplace trust.",
       "tip_bn": "ছুটি চাওয়ার সময় আজকের কাজের ওপর কী প্রভাব পড়বে এবং কে দায়িত্ব নেবে তা স্পষ্টভাবে বলা জাপানি কর্মক্ষেত্রে অত্যন্ত গুরুত্বপূর্ণ।",
       "lines": [
-        { "role": "A", "speaker_en": "Employee (A)", "speaker_bn": "কর্মী (A)", "ja": "おはようございます。今朝から 高熱が 出てしまいまして、本日は お休みを いただいても よろしいでしょうか。", "furigana": "おはようございます。けさから こうねつが でてしまいまして、ほんじつは おやすみを いただいても よろしいでしょうか。", "bn": "সুপ্রভাত। আজ সকাল থেকে আমার বেশ জ্বর এসেছে, আজ কি আমি ছুটি নিতে পারি?", "en": "Good morning. I came down with a high fever this morning; may I take the day off today?", "audio": "" },
-        { "role": "B", "speaker_en": "Lead (B)", "speaker_bn": "টিম লিড (B)", "ja": "それは 大変ですね。わかりました。無理を せず、しっかり 休んでください。", "furigana": "それは たいへんですね。わかりました。むりを せず、しっかり やすんでください。", "bn": "তাই নাকি, খুব কষ্টের কথা। ঠিক আছে, জোর না করে ভালোভাবে বিশ্রাম নিন।", "en": "That sounds rough. Understood. Please do not push yourself and get plenty of rest.", "audio": "" },
-        { "role": "A", "speaker_en": "Employee (A)", "speaker_bn": "কর্মী (A)", "ja": "ありがとうございます。午後の 会議資料は 共有フォルダに 保存してあります。ご迷惑を おかけして 申し訳ありません。", "furigana": "ありがとうございます。ごごの かいぎしりょうは きょうゆうフォルダに ほぞんしてあります。ごめいわくを おかけして もうしわけありません。", "bn": "ধন্যবাদ। বিকেলের মিটিংয়ের ফাইলগুলো শেয়ার্ড ফোল্ডারে সেভ করা আছে। অসুবিধার জন্য আন্তরিকভাবে দুঃখিত।", "en": "Thank you. This afternoon's meeting materials are saved in the shared folder. I apologize for the trouble.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Employee (A)",
+          "speaker_bn": "কর্মী (A)",
+          "ja": "おはようございます。今朝から 高熱が 出てしまいまして、本日は お休みを いただいても よろしいでしょうか。",
+          "furigana": "おはようございます。けさから こうねつが でてしまいまして、ほんじつは おやすみを いただいても よろしいでしょうか。",
+          "bn": "সুপ্রভাত। আজ সকাল থেকে আমার বেশ জ্বর এসেছে, আজ কি আমি ছুটি নিতে পারি?",
+          "en": "Good morning. I came down with a high fever this morning; may I take the day off today?",
+          "audio": "assets/audio/shadowing/sh-biz-03-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Lead (B)",
+          "speaker_bn": "টিম লিড (B)",
+          "ja": "それは 大変ですね。わかりました。無理を せず、しっかり 休んでください。",
+          "furigana": "それは たいへんですね。わかりました。むりを せず、しっかり やすんでください。",
+          "bn": "তাই নাকি, খুব কষ্টের কথা। ঠিক আছে, জোর না করে ভালোভাবে বিশ্রাম নিন।",
+          "en": "That sounds rough. Understood. Please do not push yourself and get plenty of rest.",
+          "audio": "assets/audio/shadowing/sh-biz-03-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Employee (A)",
+          "speaker_bn": "কর্মী (A)",
+          "ja": "ありがとうございます。午後の 会議資料は 共有フォルダに 保存してあります。ご迷惑を おかけして 申し訳ありません。",
+          "furigana": "ありがとうございます。ごごの かいぎしりょうは きょうゆうフォルダに ほぞんしてあります。ごめいわくを おかけして もうしわけありません。",
+          "bn": "ধন্যবাদ। বিকেলের মিটিংয়ের ফাইলগুলো শেয়ার্ড ফোল্ডারে সেভ করা আছে। অসুবিধার জন্য আন্তরিকভাবে দুঃখিত।",
+          "en": "Thank you. This afternoon's meeting materials are saved in the shared folder. I apologize for the trouble.",
+          "audio": "assets/audio/shadowing/sh-biz-03-L03.mp3"
+        }
       ]
     },
     {
@@ -63,9 +162,36 @@
       "tip_en": "ちょうだいいたします (humble 'receive') is standard when accepting a client's business card (名刺) with both hands.",
       "tip_bn": "ক্লায়েন্টের ভিজিটিং কার্ড (名刺) দুই হাতে নেওয়ার সময় ちょうだいいたします (বিনয়ের সাথে গ্রহণ করছি) বলা আদর্শ নিয়ম।",
       "lines": [
-        { "role": "A", "speaker_en": "Host (A)", "speaker_bn": "আয়োজক (A)", "ja": "本日は お忙しい中 お越しいただき、誠に ありがとうございます。", "furigana": "ほんじつは おいそがしいなか おこしいただき、まことに ありがとうございます。", "bn": "ব্যস্ততার মাঝেও আজ আসার জন্য আপনাকে অশেষ ধন্যবাদ।", "en": "Thank you very much for taking time out of your busy schedule to visit us today.", "audio": "" },
-        { "role": "B", "speaker_en": "Guest (B)", "speaker_bn": "অতিথি (B)", "ja": "こちらこそ お時間を いただき 感謝いたします。企画部の 渡辺と 申します。", "furigana": "こちらこそ おじかんを いただき かんしゃいたします。きかくぶの わたなべと もうします。", "bn": "আপনাকেও সময় দেওয়ার জন্য কৃতজ্ঞতা জানাই। আমি প্ল্যানিং বিভাগের ওয়াতানাবে।", "en": "Likewise, I appreciate your time. I am Watanabe from the Planning Department.", "audio": "" },
-        { "role": "A", "speaker_en": "Host (A)", "speaker_bn": "আয়োজক (A)", "ja": "頂戴いたします。では、さっそく 本日の 議題に 入らせていただきます。", "furigana": "ちょうだいいたします。では、さっそく ほんじつの ぎだいに はいらせていただきます。", "bn": "বিনয়ের সাথে গ্রহণ করছি। তাহলে চলুন আজকের মূল আলোচ্য বিষয়ে চলে যাই।", "en": "I humbly receive your card. Now, let us move right into today's agenda.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Host (A)",
+          "speaker_bn": "আয়োজক (A)",
+          "ja": "本日は お忙しい中 お越しいただき、誠に ありがとうございます。",
+          "furigana": "ほんじつは おいそがしいなか おこしいただき、まことに ありがとうございます。",
+          "bn": "ব্যস্ততার মাঝেও আজ আসার জন্য আপনাকে অশেষ ধন্যবাদ।",
+          "en": "Thank you very much for taking time out of your busy schedule to visit us today.",
+          "audio": "assets/audio/shadowing/sh-biz-04-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Guest (B)",
+          "speaker_bn": "অতিথি (B)",
+          "ja": "こちらこそ お時間を いただき 感謝いたします。企画部の 渡辺と 申します。",
+          "furigana": "こちらこそ おじかんを いただき かんしゃいたします。きかくぶの わたなべと もうします。",
+          "bn": "আপনাকেও সময় দেওয়ার জন্য কৃতজ্ঞতা জানাই। আমি প্ল্যানিং বিভাগের ওয়াতানাবে।",
+          "en": "Likewise, I appreciate your time. I am Watanabe from the Planning Department.",
+          "audio": "assets/audio/shadowing/sh-biz-04-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Host (A)",
+          "speaker_bn": "আয়োজক (A)",
+          "ja": "頂戴いたします。では、さっそく 本日の 議題に 入らせていただきます。",
+          "furigana": "ちょうだいいたします。では、さっそく ほんじつの ぎだいに はいらせていただきます。",
+          "bn": "বিনয়ের সাথে গ্রহণ করছি। তাহলে চলুন আজকের মূল আলোচ্য বিষয়ে চলে যাই।",
+          "en": "I humbly receive your card. Now, let us move right into today's agenda.",
+          "audio": "assets/audio/shadowing/sh-biz-04-L03.mp3"
+        }
       ]
     }
   ]

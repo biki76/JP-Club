@@ -13,10 +13,46 @@
       "tip_en": "Notice SOV order: ダッカから (from Dhaka) + 来ました (came) — identical to Bengali 'ঢাকা থেকে এসেছি'.",
       "tip_bn": "SOV বাক্যগঠন লক্ষ্য করুন: ダッカから (ঢাকা থেকে) + 来ました (এসেছি) — বাংলার হুবহু সমান্তরাল।",
       "lines": [
-        { "role": "A", "speaker_en": "Tanaka (A)", "speaker_bn": "তানাকা (A)", "ja": "はじめまして。田中で す。どうぞ よろしく おねがいします。", "furigana": "はじめまして。たなかです。どうぞ よろしく おねがいします。", "bn": "প্রথম সাক্ষাতে আনন্দিত হলাম। আমি তানাকা। আশা করি আমাদের সম্পর্ক ভালো হবে।", "en": "Nice to meet you. I am Tanaka. Pleased to meet you.", "audio": "" },
-        { "role": "B", "speaker_en": "Rahim (B)", "speaker_bn": "রহিম (B)", "ja": "はじめまして。ラヒムです。バングラデシュの ダッカから 来ました。", "furigana": "はじめまして。ラヒムです。バングラデシュの ダッカから きました。", "bn": "প্রথম সাক্ষাতে আনন্দিত হলাম। আমি রহিম। বাংলাদেশের ঢাকা থেকে এসেছি।", "en": "Nice to meet you. I am Rahim. I came from Dhaka, Bangladesh.", "audio": "" },
-        { "role": "A", "speaker_en": "Tanaka (A)", "speaker_bn": "তানাকা (A)", "ja": "日本語が とても 上手ですね。どのくらい 勉強しましたか。", "furigana": "にほんごが とても じょうずですね。どのくらい べんきょうしましたか。", "bn": "আপনার জাপানি তো বেশ ভালো! কতদিন ধরে শিখছেন?", "en": "Your Japanese is very good. How long have you studied?", "audio": "" },
-        { "role": "B", "speaker_en": "Rahim (B)", "speaker_bn": "রহিম (B)", "ja": "まだ 六か月ぐらいです。毎日 コツコツ 練習して います。", "furigana": "まだ ろっかげつぐらいです。まいにち コツコツ れんしゅうして います。", "bn": "মাত্র ছয় মাসের মতো হয়েছে। প্রতিদিন একটু একটু করে অনুশীলন করছি।", "en": "Only about six months so far. I practice steadily every day.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Tanaka (A)",
+          "speaker_bn": "তানাকা (A)",
+          "ja": "はじめまして。田中で す。どうぞ よろしく おねがいします。",
+          "furigana": "はじめまして。たなかです。どうぞ よろしく おねがいします。",
+          "bn": "প্রথম সাক্ষাতে আনন্দিত হলাম। আমি তানাকা। আশা করি আমাদের সম্পর্ক ভালো হবে।",
+          "en": "Nice to meet you. I am Tanaka. Pleased to meet you.",
+          "audio": "assets/audio/shadowing/sh-elem-01-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Rahim (B)",
+          "speaker_bn": "রহিম (B)",
+          "ja": "はじめまして。ラヒムです。バングラデシュの ダッカから 来ました。",
+          "furigana": "はじめまして。ラヒムです。バングラデシュの ダッカから きました。",
+          "bn": "প্রথম সাক্ষাতে আনন্দিত হলাম। আমি রহিম। বাংলাদেশের ঢাকা থেকে এসেছি।",
+          "en": "Nice to meet you. I am Rahim. I came from Dhaka, Bangladesh.",
+          "audio": "assets/audio/shadowing/sh-elem-01-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Tanaka (A)",
+          "speaker_bn": "তানাকা (A)",
+          "ja": "日本語が とても 上手ですね。どのくらい 勉強しましたか。",
+          "furigana": "にほんごが とても じょうずですね。どのくらい べんきょうしましたか。",
+          "bn": "আপনার জাপানি তো বেশ ভালো! কতদিন ধরে শিখছেন?",
+          "en": "Your Japanese is very good. How long have you studied?",
+          "audio": "assets/audio/shadowing/sh-elem-01-L03.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Rahim (B)",
+          "speaker_bn": "রহিম (B)",
+          "ja": "まだ 六か月ぐらいです。毎日 コツコツ 練習して います。",
+          "furigana": "まだ ろっかげつぐらいです。まいにち コツコツ れんしゅうして います。",
+          "bn": "মাত্র ছয় মাসের মতো হয়েছে। প্রতিদিন একটু একটু করে অনুশীলন করছি।",
+          "en": "Only about six months so far. I practice steadily every day.",
+          "audio": "assets/audio/shadowing/sh-elem-01-L04.mp3"
+        }
       ]
     },
     {
@@ -30,10 +66,46 @@
       "tip_en": "店員 (staff) uses polite Keigo; as a customer, おねがいします (please) is natural and polite.",
       "tip_bn": "দোকানদার ভদ্র কেইগো ব্যবহার করেন; ক্রেতা হিসেবে おねがいします (দয়া করে করুন) বলাই সবচেয়ে স্বাভাবিক।",
       "lines": [
-        { "role": "B", "speaker_en": "Staff (B)", "speaker_bn": "কর্মী (B)", "ja": "いらっしゃいませ。お弁当は 温めますか。", "furigana": "いらっしゃいませ。おべんとうは あたためますか。", "bn": "স্বাগতম। বেন্তোটি কি গরম করে দেব?", "en": "Welcome. Would you like your bento warmed up?", "audio": "" },
-        { "role": "A", "speaker_en": "Customer (A)", "speaker_bn": "ক্রেতা (A)", "ja": "はい、おねがいします。あと、お箸を 一膳 ください。", "furigana": "はい、おねがいします。あと、おはしを いちぜん ください。", "bn": "হ্যাঁ, দয়া করে গরম করে দিন। আর এক জোড়া চপস্টিক দিন।", "en": "Yes, please. Also, one pair of chopsticks please.", "audio": "" },
-        { "role": "B", "speaker_en": "Staff (B)", "speaker_bn": "কর্মী (B)", "ja": "かしこまりました。レジ袋は ご利用に なりますか。", "furigana": "かしこまりました。レジぶくろは ごりように なりますか。", "bn": "নিশ্চয়ই। শপিং ব্যাগ কি লাগবে?", "en": "Certainly. Will you need a plastic bag?", "audio": "" },
-        { "role": "A", "speaker_en": "Customer (A)", "speaker_bn": "ক্রেতা (A)", "ja": "いいえ、大丈夫です。カードで 払います。", "furigana": "いいえ、だいじょうぶです。カードで はらいます。", "bn": "না, লাগবে না। কার্ডে পেমেন্ট করব।", "en": "No, I'm fine. I will pay by card.", "audio": "" }
+        {
+          "role": "B",
+          "speaker_en": "Staff (B)",
+          "speaker_bn": "কর্মী (B)",
+          "ja": "いらっしゃいませ。お弁当は 温めますか。",
+          "furigana": "いらっしゃいませ。おべんとうは あたためますか。",
+          "bn": "স্বাগতম। বেন্তোটি কি গরম করে দেব?",
+          "en": "Welcome. Would you like your bento warmed up?",
+          "audio": "assets/audio/shadowing/sh-elem-02-L01.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Customer (A)",
+          "speaker_bn": "ক্রেতা (A)",
+          "ja": "はい、おねがいします。あと、お箸を 一膳 ください。",
+          "furigana": "はい、おねがいします。あと、おはしを いちぜん ください。",
+          "bn": "হ্যাঁ, দয়া করে গরম করে দিন। আর এক জোড়া চপস্টিক দিন।",
+          "en": "Yes, please. Also, one pair of chopsticks please.",
+          "audio": "assets/audio/shadowing/sh-elem-02-L02.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Staff (B)",
+          "speaker_bn": "কর্মী (B)",
+          "ja": "かしこまりました。レジ袋は ご利用に なりますか。",
+          "furigana": "かしこまりました。レジぶくろは ごりように なりますか。",
+          "bn": "নিশ্চয়ই। শপিং ব্যাগ কি লাগবে?",
+          "en": "Certainly. Will you need a plastic bag?",
+          "audio": "assets/audio/shadowing/sh-elem-02-L03.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Customer (A)",
+          "speaker_bn": "ক্রেতা (A)",
+          "ja": "いいえ、大丈夫です。カードで 払います。",
+          "furigana": "いいえ、だいじょうぶです。カードで はらいます。",
+          "bn": "না, লাগবে না। কার্ডে পেমেন্ট করব।",
+          "en": "No, I'm fine. I will pay by card.",
+          "audio": "assets/audio/shadowing/sh-elem-02-L04.mp3"
+        }
       ]
     },
     {
@@ -47,10 +119,46 @@
       "tip_en": "Use すみません (excuse me) to open politely before asking どこですか.",
       "tip_bn": "কোথাও যাওয়ার পথ জিজ্ঞাসা করার আগে বিনয়ের সাথে すみません বলে শুরু করুন।",
       "lines": [
-        { "role": "A", "speaker_en": "Traveler (A)", "speaker_bn": "ভ্রমণকারী (A)", "ja": "すみません、この 近くに 地下鉄の 駅は ありますか。", "furigana": "すみません、この ちかくに ちかてつの えきは ありますか。", "bn": "শুনছেন, এই আশেপাশে কোনো পাতাল রেল স্টেশন আছে কি?", "en": "Excuse me, is there a subway station near here?", "audio": "" },
-        { "role": "B", "speaker_en": "Local (B)", "speaker_bn": "স্থানীয় ব্যক্তি (B)", "ja": "ええ、この 道を まっすぐ 行って、二つ目の 信号を 右に 曲がってください。", "furigana": "ええ、この みちを まっすぐ いって、ふたつめの しんごうを みぎに まがってください。", "bn": "হ্যাঁ, এই রাস্তা ধরে সোজা গিয়ে দ্বিতীয় সিগন্যালে ডান দিকে ঘুরুন।", "en": "Yes, go straight down this road and turn right at the second traffic light.", "audio": "" },
-        { "role": "A", "speaker_en": "Traveler (A)", "speaker_bn": "ভ্রমণকারী (A)", "ja": "歩いて どのくらい かかりますか。", "furigana": "あるいて どのくらい かかりますか。", "bn": "হেঁটে যেতে কতক্ষণ লাগবে?", "en": "About how long does it take on foot?", "audio": "" },
-        { "role": "B", "speaker_en": "Local (B)", "speaker_bn": "স্থানীয় ব্যক্তি (B)", "ja": "五分ぐらいです。すぐ 見えますよ。", "furigana": "ごふんぐらいです。すぐ みえますよ。", "bn": "পাঁচ মিনিটের মতো লাগবে। গেলেই চোখে পড়বে।", "en": "About five minutes. You will see it right away.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Traveler (A)",
+          "speaker_bn": "ভ্রমণকারী (A)",
+          "ja": "すみません、この 近くに 地下鉄の 駅は ありますか。",
+          "furigana": "すみません、この ちかくに ちかてつの えきは ありますか。",
+          "bn": "শুনছেন, এই আশেপাশে কোনো পাতাল রেল স্টেশন আছে কি?",
+          "en": "Excuse me, is there a subway station near here?",
+          "audio": "assets/audio/shadowing/sh-elem-03-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Local (B)",
+          "speaker_bn": "স্থানীয় ব্যক্তি (B)",
+          "ja": "ええ、この 道を まっすぐ 行って、二つ目の 信号を 右に 曲がってください。",
+          "furigana": "ええ、この みちを まっすぐ いって、ふたつめの しんごうを みぎに まがってください。",
+          "bn": "হ্যাঁ, এই রাস্তা ধরে সোজা গিয়ে দ্বিতীয় সিগন্যালে ডান দিকে ঘুরুন।",
+          "en": "Yes, go straight down this road and turn right at the second traffic light.",
+          "audio": "assets/audio/shadowing/sh-elem-03-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Traveler (A)",
+          "speaker_bn": "ভ্রমণকারী (A)",
+          "ja": "歩いて どのくらい かかりますか。",
+          "furigana": "あるいて どのくらい かかりますか。",
+          "bn": "হেঁটে যেতে কতক্ষণ লাগবে?",
+          "en": "About how long does it take on foot?",
+          "audio": "assets/audio/shadowing/sh-elem-03-L03.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Local (B)",
+          "speaker_bn": "স্থানীয় ব্যক্তি (B)",
+          "ja": "五分ぐらいです。すぐ 見えますよ。",
+          "furigana": "ごふんぐらいです。すぐ みえますよ。",
+          "bn": "পাঁচ মিনিটের মতো লাগবে। গেলেই চোখে পড়বে।",
+          "en": "About five minutes. You will see it right away.",
+          "audio": "assets/audio/shadowing/sh-elem-03-L04.mp3"
+        }
       ]
     },
     {
@@ -64,10 +172,46 @@
       "tip_en": "〜んです adds explanatory tone when telling a doctor what's wrong.",
       "tip_bn": "ডাক্তারকে নিজের সমস্যার কারণ ব্যাখ্যা করার সময় ক্রিয়ার সাথে 〜んです যোগ করা হয়।",
       "lines": [
-        { "role": "B", "speaker_en": "Doctor (B)", "speaker_bn": "ডাক্তার (B)", "ja": "今日は どう しましたか。", "furigana": "きょうは どう しましたか。", "bn": "আজ কী সমস্যা হয়েছে?", "en": "What brings you in today?", "audio": "" },
-        { "role": "A", "speaker_en": "Patient (A)", "speaker_bn": "রোগী (A)", "ja": "きのうの 夜から のどが 痛くて、少し 熱も あるんです。", "furigana": "きのうの よるから のどが いたくて、すこし ねつも あるんです。", "bn": "গতকাল রাত থেকে গলা ব্যথা করছে, আর সামান্য জ্বরও আছে।", "en": "Since last night my throat has hurt, and I also have a slight fever.", "audio": "" },
-        { "role": "B", "speaker_en": "Doctor (B)", "speaker_bn": "ডাক্তার (B)", "ja": "そうですか。口を 大きく 開けて ください。お薬を 出しますね。", "furigana": "そうですか。くちを おおきく あけて ください。おくすりを だしますね。", "bn": "তাই নাকি। মুখটা বড় করে হাঁ করুন। আমি ওষুধ লিখে দিচ্ছি।", "en": "I see. Please open your mouth wide. I will prescribe some medicine.", "audio": "" },
-        { "role": "A", "speaker_en": "Patient (A)", "speaker_bn": "রোগী (A)", "ja": "ありがとう ございます。お大事に します。", "furigana": "ありがとう ございます。おだいじに します。", "bn": "অনেক ধন্যবাদ। আমি নিজের যত্ন নেব।", "en": "Thank you very much. I will take care.", "audio": "" }
+        {
+          "role": "B",
+          "speaker_en": "Doctor (B)",
+          "speaker_bn": "ডাক্তার (B)",
+          "ja": "今日は どう しましたか。",
+          "furigana": "きょうは どう しましたか。",
+          "bn": "আজ কী সমস্যা হয়েছে?",
+          "en": "What brings you in today?",
+          "audio": "assets/audio/shadowing/sh-elem-04-L01.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Patient (A)",
+          "speaker_bn": "রোগী (A)",
+          "ja": "きのうの 夜から のどが 痛くて、少し 熱も あるんです。",
+          "furigana": "きのうの よるから のどが いたくて、すこし ねつも あるんです。",
+          "bn": "গতকাল রাত থেকে গলা ব্যথা করছে, আর সামান্য জ্বরও আছে।",
+          "en": "Since last night my throat has hurt, and I also have a slight fever.",
+          "audio": "assets/audio/shadowing/sh-elem-04-L02.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Doctor (B)",
+          "speaker_bn": "ডাক্তার (B)",
+          "ja": "そうですか。口を 大きく 開けて ください。お薬を 出しますね。",
+          "furigana": "そうですか。くちを おおきく あけて ください。おくすりを だしますね。",
+          "bn": "তাই নাকি। মুখটা বড় করে হাঁ করুন। আমি ওষুধ লিখে দিচ্ছি।",
+          "en": "I see. Please open your mouth wide. I will prescribe some medicine.",
+          "audio": "assets/audio/shadowing/sh-elem-04-L03.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Patient (A)",
+          "speaker_bn": "রোগী (A)",
+          "ja": "ありがとう ございます。お大事に します。",
+          "furigana": "ありがとう ございます。おだいじに します。",
+          "bn": "অনেক ধন্যবাদ। আমি নিজের যত্ন নেব।",
+          "en": "Thank you very much. I will take care.",
+          "audio": "assets/audio/shadowing/sh-elem-04-L04.mp3"
+        }
       ]
     }
   ]

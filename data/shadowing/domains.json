@@ -13,10 +13,46 @@
       "tip_en": "In Japanese factories, immediately say 止めます (stopping) and report unusual sounds (異音) — never touch a moving belt.",
       "tip_bn": "জাপানি কারখানায় মেশিনে অস্বাভাবিক শব্দ (異音) শুনলে কখনোই চলন্ত মেশিনে হাত দেবেন না—সাথে সাথে থামিয়ে সুপারভাইজারকে জানাতে হয়।",
       "lines": [
-        { "role": "A", "speaker_en": "Operator (A)", "speaker_bn": "অপারেটর (A)", "ja": "班長、すみません。三番ラインの 機械から 変な 音が しています。", "furigana": "はんちょう、すみません。さんばんラインの きかいから へんな おとが しています。", "bn": "সুপারভাইজার, শুনুন। ৩ নম্বর লাইনের মেশিন থেকে অদ্ভুত শব্দ হচ্ছে।", "en": "Team leader, excuse me. The machine on Line 3 is making a strange sound.", "audio": "" },
-        { "role": "B", "speaker_en": "Supervisor (B)", "speaker_bn": "সুপারভাইজার (B)", "ja": "すぐ 確認するよ。安全のため、まず 緊急停止ボタンを 押して 機械を 止めてください。", "furigana": "すぐ かくにんするよ。あんぜんのため、まず きんきゅうていしボタンを おして きかいを とめてください。", "bn": "আমি এখনই দেখছি। নিরাপত্তার জন্য আগে ইমার্জেন্সি স্টপ বাটন চেপে মেশিন বন্ধ করুন।", "en": "I will check right away. For safety, first press the emergency stop button and halt the machine.", "audio": "" },
-        { "role": "A", "speaker_en": "Operator (A)", "speaker_bn": "অপারেটর (A)", "ja": "はい、機械を 止めました。電源オフ、よし！", "furigana": "はい、きかいを とめました。でんげんオフ、よし！", "bn": "জ্বী, মেশিন বন্ধ করেছি। পাওয়ার অফ, ঠিক আছে!", "en": "Yes, machine stopped. Power off, confirmed!", "audio": "" },
-        { "role": "B", "speaker_en": "Supervisor (B)", "speaker_bn": "সুপারভাইজার (B)", "ja": "早い 報告 ありがとう。部品が 緩んでいるだけだから、点検が 終わるまで 待機してね。", "furigana": "はやい ほうこく ありがとう。ぶひんが ゆるんでいるだけだから、てんけんが おわるまで たいきしてね。", "bn": "দ্রুত জানানোর জন্য ধন্যবাদ। শুধু একটি যন্ত্রাংশ ঢিলে হয়েছে, পরীক্ষা শেষ না হওয়া পর্যন্ত অপেক্ষা করো।", "en": "Thanks for reporting quickly. A part is just loose, so please stand by until inspection finishes.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Operator (A)",
+          "speaker_bn": "অপারেটর (A)",
+          "ja": "班長、すみません。三番ラインの 機械から 変な 音が しています。",
+          "furigana": "はんちょう、すみません。さんばんラインの きかいから へんな おとが しています。",
+          "bn": "সুপারভাইজার, শুনুন। ৩ নম্বর লাইনের মেশিন থেকে অদ্ভুত শব্দ হচ্ছে।",
+          "en": "Team leader, excuse me. The machine on Line 3 is making a strange sound.",
+          "audio": "assets/audio/shadowing/sh-dom-01-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Supervisor (B)",
+          "speaker_bn": "সুপারভাইজার (B)",
+          "ja": "すぐ 確認するよ。安全のため、まず 緊急停止ボタンを 押して 機械を 止めてください。",
+          "furigana": "すぐ かくにんするよ。あんぜんのため、まず きんきゅうていしボタンを おして きかいを とめてください。",
+          "bn": "আমি এখনই দেখছি। নিরাপত্তার জন্য আগে ইমার্জেন্সি স্টপ বাটন চেপে মেশিন বন্ধ করুন।",
+          "en": "I will check right away. For safety, first press the emergency stop button and halt the machine.",
+          "audio": "assets/audio/shadowing/sh-dom-01-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Operator (A)",
+          "speaker_bn": "অপারেটর (A)",
+          "ja": "はい、機械を 止めました。電源オフ、よし！",
+          "furigana": "はい、きかいを とめました。でんげんオフ、よし！",
+          "bn": "জ্বী, মেশিন বন্ধ করেছি। পাওয়ার অফ, ঠিক আছে!",
+          "en": "Yes, machine stopped. Power off, confirmed!",
+          "audio": "assets/audio/shadowing/sh-dom-01-L03.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Supervisor (B)",
+          "speaker_bn": "সুপারভাইজার (B)",
+          "ja": "早い 報告 ありがとう。部品が 緩んでいるだけだから、点検が 終わるまで 待機してね。",
+          "furigana": "はやい ほうこく ありがとう。ぶひんが ゆるんでいるだけだから、てんけんが おわるまで たいきしてね。",
+          "bn": "দ্রুত জানানোর জন্য ধন্যবাদ। শুধু একটি যন্ত্রাংশ ঢিলে হয়েছে, পরীক্ষা শেষ না হওয়া পর্যন্ত অপেক্ষা করো।",
+          "en": "Thanks for reporting quickly. A part is just loose, so please stand by until inspection finishes.",
+          "audio": "assets/audio/shadowing/sh-dom-01-L04.mp3"
+        }
       ]
     },
     {
@@ -30,10 +66,46 @@
       "tip_en": "〜ております is polite ongoing state; 抜く (ぬく) means 'to omit/leave out' an ingredient.",
       "tip_bn": "খাবারের উপাদান বাদ দেওয়ার অর্থে 抜く (নুকু) ব্যবহৃত হয়; এটি রেস্তোরাঁ ও হোটেল সেবায় অত্যন্ত প্রয়োজনীয় শব্দ।",
       "lines": [
-        { "role": "A", "speaker_en": "Server (A)", "speaker_bn": "সার্ভার (A)", "ja": "いらっしゃいませ。ご注文は お決まりでしょうか。", "furigana": "いらっしゃいませ。ごちゅうもんは おきまりでしょうか。", "bn": "স্বাগতম। আপনি কি অর্ডার ঠিক করেছেন?", "en": "Welcome. Have you decided on your order?", "audio": "" },
-        { "role": "B", "speaker_en": "Guest (B)", "speaker_bn": "অতিথি (B)", "ja": "この 野菜カレーを お願いします。あの、卵の アレルギーが あるんですが、入っていますか。", "furigana": "この やさいカレーを おねがいします。あの、たまごの アレルギーが あるんですが、はいっていますか。", "bn": "এই সবজি কারিটি দিন। আচ্ছা, আমার ডিমে অ্যালার্জি আছে—এতে কি ডিম দেওয়া আছে?", "en": "This vegetable curry, please. Um, I have an egg allergy—does it contain egg?", "audio": "" },
-        { "role": "A", "speaker_en": "Server (A)", "speaker_bn": "সার্ভার (A)", "ja": "かしこまりました。念のため キッチンに 確認してまいりますので、少々 お待ちください。", "furigana": "かしこまりました。ねんのため キッチンに かくにんしてまいりますので、しょうしょう おまちください。", "bn": "নিশ্চয়ই। নিশ্চিত হওয়ার জন্য আমি রান্নাঘরে জিজ্ঞাসা করে আসছি, দয়া করে একটু অপেক্ষা করুন।", "en": "Certainly. Just to be sure, I will check with the kitchen, so please wait a moment.", "audio": "" },
-        { "role": "A", "speaker_en": "Server (A)", "speaker_bn": "সার্ভার (A)", "ja": "お待たせいたしました。卵は 使っておりませんので、安心して お召し上がりいただけます。", "furigana": "おまたせいたしました。たまごは つかっておりませんので、あんしんして おめしあがりいただけます。", "bn": "অপেক্ষা করানোর জন্য দুঃখিত। এতে ডিম ব্যবহার করা হয়নি, তাই আপনি নিশ্চিন্তে খেতে পারেন।", "en": "Thank you for waiting. No egg is used, so you may enjoy it with peace of mind.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Server (A)",
+          "speaker_bn": "সার্ভার (A)",
+          "ja": "いらっしゃいませ。ご注文は お決まりでしょうか。",
+          "furigana": "いらっしゃいませ。ごちゅうもんは おきまりでしょうか。",
+          "bn": "স্বাগতম। আপনি কি অর্ডার ঠিক করেছেন?",
+          "en": "Welcome. Have you decided on your order?",
+          "audio": "assets/audio/shadowing/sh-dom-02-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Guest (B)",
+          "speaker_bn": "অতিথি (B)",
+          "ja": "この 野菜カレーを お願いします。あの、卵の アレルギーが あるんですが、入っていますか。",
+          "furigana": "この やさいカレーを おねがいします。あの、たまごの アレルギーが あるんですが、はいっていますか。",
+          "bn": "এই সবজি কারিটি দিন। আচ্ছা, আমার ডিমে অ্যালার্জি আছে—এতে কি ডিম দেওয়া আছে?",
+          "en": "This vegetable curry, please. Um, I have an egg allergy—does it contain egg?",
+          "audio": "assets/audio/shadowing/sh-dom-02-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Server (A)",
+          "speaker_bn": "সার্ভার (A)",
+          "ja": "かしこまりました。念のため キッチンに 確認してまいりますので、少々 お待ちください。",
+          "furigana": "かしこまりました。ねんのため キッチンに かくにんしてまいりますので、しょうしょう おまちください。",
+          "bn": "নিশ্চয়ই। নিশ্চিত হওয়ার জন্য আমি রান্নাঘরে জিজ্ঞাসা করে আসছি, দয়া করে একটু অপেক্ষা করুন।",
+          "en": "Certainly. Just to be sure, I will check with the kitchen, so please wait a moment.",
+          "audio": "assets/audio/shadowing/sh-dom-02-L03.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Server (A)",
+          "speaker_bn": "সার্ভার (A)",
+          "ja": "お待たせいたしました。卵は 使っておりませんので、安心して お召し上がりいただけます。",
+          "furigana": "おまたせいたしました。たまごは つかっておりませんので、あんしんして おめしあがりいただけます。",
+          "bn": "অপেক্ষা করানোর জন্য দুঃখিত। এতে ডিম ব্যবহার করা হয়নি, তাই আপনি নিশ্চিন্তে খেতে পারেন।",
+          "en": "Thank you for waiting. No egg is used, so you may enjoy it with peace of mind.",
+          "audio": "assets/audio/shadowing/sh-dom-02-L04.mp3"
+        }
       ]
     },
     {
@@ -47,10 +119,46 @@
       "tip_en": "Key Japanese IT terms: 朝会 (ちょうかい, standup), 再現 (さいげん, reproduce), 修正 (しゅうせい, fix), レビュー (code review).",
       "tip_bn": "জাপানি আইটি অফিসের মূল শব্দ: 朝会 (স্ট্যান্ডআপ মিটিং), 再現 (বাগ রিপ্রোডিউস করা), 修正 (ফিক্স করা), レビュー (কোড রিভিউ)।",
       "lines": [
-        { "role": "B", "speaker_en": "Tech Lead (B)", "speaker_bn": "টেক লিড (B)", "ja": "タレクさん、昨日の ログイン画面の 不具合は どうなりましたか。", "furigana": "タレクさん、きのうの ログインがめんの ふぐあいは どうなりましたか。", "bn": "তারেক-সান, গতকালের লগইন স্ক্রিনের বাগটির কী অবস্থা?", "en": "Tarek-san, how did things go with yesterday's login screen bug?", "audio": "" },
-        { "role": "A", "speaker_en": "Engineer (A)", "speaker_bn": "ইঞ্জিনিয়ার (A)", "ja": "原因を 特定して、ローカル環境で 修正を 終えました。今、自動テストを 回しています。", "furigana": "げんいんを とくていして、ローカルかんきょうで しゅうせいを おえました。いま、じどうテストを まわしています。", "bn": "মূল কারণ শনাক্ত করে লোকাল এনভায়রনমেন্টে ফিক্স শেষ করেছি। এখন অটোমেটেড টেস্ট চালাচ্ছি।", "en": "I identified the root cause and finished the fix locally. I am running automated tests now.", "audio": "" },
-        { "role": "B", "speaker_en": "Tech Lead (B)", "speaker_bn": "টেক লিড (B)", "ja": "いいですね。テストが 通ったら、プルリクエストを 出してもらえますか。", "furigana": "いいですね。テストが とおったら、プルリクエストを だしてもらえますか。", "bn": "দারুণ। টেস্ট পাস করলে কি পুল রিকোয়েস্ট পাঠাবেন?", "en": "Great. Once tests pass, could you open a pull request?", "audio": "" },
-        { "role": "A", "speaker_en": "Engineer (A)", "speaker_bn": "ইঞ্জিনিয়ার (A)", "ja": "承知しました。午前中に 提出しますので、レビュー よろしくお願いいたします。", "furigana": "しょうちしました。ごぜんちゅうに ていしゅつしますので、レビュー よろしく おねがいいたします。", "bn": "নিশ্চয়ই। দুপুরের আগেই সাবমিট করব, দয়া করে রিভিউ করে দেবেন।", "en": "Understood. I will submit it before noon; thank you in advance for the review.", "audio": "" }
+        {
+          "role": "B",
+          "speaker_en": "Tech Lead (B)",
+          "speaker_bn": "টেক লিড (B)",
+          "ja": "タレクさん、昨日の ログイン画面の 不具合は どうなりましたか。",
+          "furigana": "タレクさん、きのうの ログインがめんの ふぐあいは どうなりましたか。",
+          "bn": "তারেক-সান, গতকালের লগইন স্ক্রিনের বাগটির কী অবস্থা?",
+          "en": "Tarek-san, how did things go with yesterday's login screen bug?",
+          "audio": "assets/audio/shadowing/sh-dom-03-L01.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Engineer (A)",
+          "speaker_bn": "ইঞ্জিনিয়ার (A)",
+          "ja": "原因を 特定して、ローカル環境で 修正を 終えました。今、自動テストを 回しています。",
+          "furigana": "げんいんを とくていして、ローカルかんきょうで しゅうせいを おえました。いま、じどうテストを まわしています。",
+          "bn": "মূল কারণ শনাক্ত করে লোকাল এনভায়রনমেন্টে ফিক্স শেষ করেছি। এখন অটোমেটেড টেস্ট চালাচ্ছি।",
+          "en": "I identified the root cause and finished the fix locally. I am running automated tests now.",
+          "audio": "assets/audio/shadowing/sh-dom-03-L02.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Tech Lead (B)",
+          "speaker_bn": "টেক লিড (B)",
+          "ja": "いいですね。テストが 通ったら、プルリクエストを 出してもらえますか。",
+          "furigana": "いいですね。テストが とおったら、プルリクエストを だしてもらえますか。",
+          "bn": "দারুণ। টেস্ট পাস করলে কি পুল রিকোয়েস্ট পাঠাবেন?",
+          "en": "Great. Once tests pass, could you open a pull request?",
+          "audio": "assets/audio/shadowing/sh-dom-03-L03.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Engineer (A)",
+          "speaker_bn": "ইঞ্জিনিয়ার (A)",
+          "ja": "承知しました。午前中に 提出しますので、レビュー よろしくお願いいたします。",
+          "furigana": "しょうちしました。ごぜんちゅうに ていしゅつしますので、レビュー よろしく おねがいいたします。",
+          "bn": "নিশ্চয়ই। দুপুরের আগেই সাবমিট করব, দয়া করে রিভিউ করে দেবেন।",
+          "en": "Understood. I will submit it before noon; thank you in advance for the review.",
+          "audio": "assets/audio/shadowing/sh-dom-03-L04.mp3"
+        }
       ]
     },
     {
@@ -64,10 +172,46 @@
       "tip_en": "In Kaigo (介護), always speak at eye level, use warm polite forms (〜ましょうか), and announce every step before assisting movement.",
       "tip_bn": "কাইগো (介護) সেবায় সবসময় নরম সুরে, চোখের উচ্চতায় কথা বলতে হয় এবং ধরার বা সাহায্য করার আগে প্রতিটি ধাপ জানিয়ে নিতে হয়।",
       "lines": [
-        { "role": "A", "speaker_en": "Caregiver (A)", "speaker_bn": "কেয়ারগিভার (A)", "ja": "高橋さん、おはようございます。よく 眠れましたか。", "furigana": "たかはしさん、おはようございます。よく ねむれましたか。", "bn": "তাকাহাশি-সান, সুপ্রভাত। রাতে কি ভালো ঘুম হয়েছে?", "en": "Takahashi-san, good morning. Were you able to sleep well?", "audio": "" },
-        { "role": "B", "speaker_en": "Resident (B)", "speaker_bn": "বাসিন্দা (B)", "ja": "おはよう。ええ、ぐっすり 眠れたよ。ちょっと のどが 渇いたね。", "furigana": "おはよう。ええ、ぐっすり ねむれたよ。ちょっと のどが かわいたね。", "bn": "সুপ্রভাত। হ্যাঁ, দারুণ ঘুম হয়েছে। একটু গলা শুকিয়ে আছে।", "en": "Good morning. Yes, I slept soundly. I am a little thirsty.", "audio": "" },
-        { "role": "A", "speaker_en": "Caregiver (A)", "speaker_bn": "কেয়ারগিভার (A)", "ja": "温かい お茶を お持ちしますね。その あと、ゆっくり 食堂へ 移動しましょうか。", "furigana": "あたたかい おちゃを おもちしますね。その あと、ゆっくり しょくどうへ いどうしましょうか。", "bn": "আমি গরম চা নিয়ে আসছি। এরপর ধীরে ধীরে ডাইনিং রুমে যাই, কেমন?", "en": "I will bring you some warm tea. After that, shall we slowly head to the dining room?", "audio": "" },
-        { "role": "B", "speaker_en": "Resident (B)", "speaker_bn": "বাসিন্দা (B)", "ja": "いつも ありがとう。ゆっくり お願いします。", "furigana": "いつも ありがとう。ゆっくり おねがいします。", "bn": "সবসময়ের মতোই ধন্যবাদ। একটু ধীরে ধীরে নিয়ে যেও।", "en": "Thank you as always. Slowly, please.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Caregiver (A)",
+          "speaker_bn": "কেয়ারগিভার (A)",
+          "ja": "高橋さん、おはようございます。よく 眠れましたか。",
+          "furigana": "たかはしさん、おはようございます。よく ねむれましたか。",
+          "bn": "তাকাহাশি-সান, সুপ্রভাত। রাতে কি ভালো ঘুম হয়েছে?",
+          "en": "Takahashi-san, good morning. Were you able to sleep well?",
+          "audio": "assets/audio/shadowing/sh-dom-04-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Resident (B)",
+          "speaker_bn": "বাসিন্দা (B)",
+          "ja": "おはよう。ええ、ぐっすり 眠れたよ。ちょっと のどが 渇いたね。",
+          "furigana": "おはよう。ええ、ぐっすり ねむれたよ。ちょっと のどが かわいたね。",
+          "bn": "সুপ্রভাত। হ্যাঁ, দারুণ ঘুম হয়েছে। একটু গলা শুকিয়ে আছে।",
+          "en": "Good morning. Yes, I slept soundly. I am a little thirsty.",
+          "audio": "assets/audio/shadowing/sh-dom-04-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Caregiver (A)",
+          "speaker_bn": "কেয়ারগিভার (A)",
+          "ja": "温かい お茶を お持ちしますね。その あと、ゆっくり 食堂へ 移動しましょうか。",
+          "furigana": "あたたかい おちゃを おもちしますね。その あと、ゆっくり しょくどうへ いどうしましょうか。",
+          "bn": "আমি গরম চা নিয়ে আসছি। এরপর ধীরে ধীরে ডাইনিং রুমে যাই, কেমন?",
+          "en": "I will bring you some warm tea. After that, shall we slowly head to the dining room?",
+          "audio": "assets/audio/shadowing/sh-dom-04-L03.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Resident (B)",
+          "speaker_bn": "বাসিন্দা (B)",
+          "ja": "いつも ありがとう。ゆっくり お願いします。",
+          "furigana": "いつも ありがとう。ゆっくり おねがいします。",
+          "bn": "সবসময়ের মতোই ধন্যবাদ। একটু ধীরে ধীরে নিয়ে যেও।",
+          "en": "Thank you as always. Slowly, please.",
+          "audio": "assets/audio/shadowing/sh-dom-04-L04.mp3"
+        }
       ]
     }
   ]

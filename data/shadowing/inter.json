@@ -13,9 +13,36 @@
       "tip_en": "〜てしまって (regrettable completion) softens an apology when a train delays you.",
       "tip_bn": "ট্রেন দেরির কারণে দুঃখ প্রকাশ করার সময় 〜てしまって ব্যবহার করলে বিনয় ও আন্তরিকতা প্রকাশ পায়।",
       "lines": [
-        { "role": "A", "speaker_en": "Sadia (A)", "speaker_bn": "সাদিয়া (A)", "ja": "もしもし、ケンジさん？ ごめん、電車が 事故で 止まってしまって、二十分ほど 遅れそうなんだ。", "furigana": "もしもし、ケンジさん？ ごめん、でんしゃが じこで とまってしまって、にじゅっぷんほど おくれそうなんだ。", "bn": "হ্যালো, কেনজি-সান? দুঃখিত, দুর্ঘটনার কারণে ট্রেন আটকে যাওয়ায় প্রায় বিশ মিনিট দেরি হতে পারে।", "en": "Hello, Kenji? Sorry, the train stopped due to an accident, so I'll likely be about 20 minutes late.", "audio": "" },
-        { "role": "B", "speaker_en": "Kenji (B)", "speaker_bn": "কেনজি (B)", "ja": "わかった、教えてくれて ありがとう。急がなくて いいよ。駅前の 本屋で 見てるから。", "furigana": "わかった、おしえてくれて ありがとう。いそがなくて いいよ。えきまえの ほんやで みてるから。", "bn": "বুঝেছি, জানানোর জন্য ধন্যবাদ। তাড়াহুড়ো কোরো না। আমি স্টেশনের সামনের বইয়ের দোকানে দেখছি।", "en": "Got it, thanks for letting me know. No need to rush—I'll browse the bookstore in front of the station.", "audio": "" },
-        { "role": "A", "speaker_en": "Sadia (A)", "speaker_bn": "সাদিয়া (A)", "ja": "助かるよ。着いたら すぐ メッセージを 送るね。", "furigana": "たすかるよ。ついたら すぐ メッセージを おくるね。", "bn": "অনেক উপকার হলো। পৌঁছালেই সাথে সাথে মেসেজ দেব।", "en": "That helps a lot. I'll send a message as soon as I arrive.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Sadia (A)",
+          "speaker_bn": "সাদিয়া (A)",
+          "ja": "もしもし、ケンジさん？ ごめん、電車が 事故で 止まってしまって、二十分ほど 遅れそうなんだ。",
+          "furigana": "もしもし、ケンジさん？ ごめん、でんしゃが じこで とまってしまって、にじゅっぷんほど おくれそうなんだ。",
+          "bn": "হ্যালো, কেনজি-সান? দুঃখিত, দুর্ঘটনার কারণে ট্রেন আটকে যাওয়ায় প্রায় বিশ মিনিট দেরি হতে পারে।",
+          "en": "Hello, Kenji? Sorry, the train stopped due to an accident, so I'll likely be about 20 minutes late.",
+          "audio": "assets/audio/shadowing/sh-inter-01-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Kenji (B)",
+          "speaker_bn": "কেনজি (B)",
+          "ja": "わかった、教えてくれて ありがとう。急がなくて いいよ。駅前の 本屋で 見てるから。",
+          "furigana": "わかった、おしえてくれて ありがとう。いそがなくて いいよ。えきまえの ほんやで みてるから。",
+          "bn": "বুঝেছি, জানানোর জন্য ধন্যবাদ। তাড়াহুড়ো কোরো না। আমি স্টেশনের সামনের বইয়ের দোকানে দেখছি।",
+          "en": "Got it, thanks for letting me know. No need to rush—I'll browse the bookstore in front of the station.",
+          "audio": "assets/audio/shadowing/sh-inter-01-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Sadia (A)",
+          "speaker_bn": "সাদিয়া (A)",
+          "ja": "助かるよ。着いたら すぐ メッセージを 送るね。",
+          "furigana": "たすかるよ。ついたら すぐ メッセージを おくるね。",
+          "bn": "অনেক উপকার হলো। পৌঁছালেই সাথে সাথে মেসেজ দেব।",
+          "en": "That helps a lot. I'll send a message as soon as I arrive.",
+          "audio": "assets/audio/shadowing/sh-inter-01-L03.mp3"
+        }
       ]
     },
     {
@@ -29,10 +56,46 @@
       "tip_en": "〜んですが trails off politely so the listener offers help—a core N3 conversational pattern.",
       "tip_bn": "বাক্যের শেষে 〜んですが রেখে দিলে শ্রোতা নিজে থেকেই সাহায্যের হাত বাড়িয়ে দেন—এটি N3 কথোপকথনের মূল কৌশল।",
       "lines": [
-        { "role": "A", "speaker_en": "Resident (A)", "speaker_bn": "ভাড়াটিয়া (A)", "ja": "お世話になっております。桜ハイツ 302号室の カリムと 申しますが、エアコンが 動かなくなってしまったんですが。", "furigana": "おせわになっております。さくらハイツ さんまるにごうしつの カリムと もうしますが、エアコンが うごかなくなってしまったんですが。", "bn": "নমস্কার। আমি সাকুরা হাইটসের ৩০২ নম্বর রুমের করিম বলছি, আমার এসিটা কাজ করা বন্ধ করে দিয়েছে।", "en": "Hello, this is Karim in Sakura Heights Room 302. My air conditioner has stopped working.", "audio": "" },
-        { "role": "B", "speaker_en": "Manager (B)", "speaker_bn": "ম্যানেজার (B)", "ja": "ご不便を おかけして 申し訳ございません。リモコンの 電池は 新しいものに 交換されましたか。", "furigana": "ごふべんを おかけして もうしわけございません。リモコンの でんちは あたらしいものに こうかんされましたか。", "bn": "অসুবিধার জন্য আন্তরিকভাবে দুঃখিত। রিমোটের ব্যাটারি কি নতুন লাগিয়ে দেখেছেন?", "en": "We apologize for the inconvenience. Have you tried replacing the remote batteries with new ones?", "audio": "" },
-        { "role": "A", "speaker_en": "Resident (A)", "speaker_bn": "ভাড়াটিয়া (A)", "ja": "はい、試しましたが 本体の ランプが 点滅したままなんです。", "furigana": "はい、ためしましたが ほんたいの ランプが てんめつしたままなんです。", "bn": "হ্যাঁ, চেষ্টা করেছি, কিন্তু মূল ইউনিটের বাতিটা কেবল মিটমিট করছে।", "en": "Yes, I tried, yet the indicator light on the main unit keeps blinking.", "audio": "" },
-        { "role": "B", "speaker_en": "Manager (B)", "speaker_bn": "ম্যানেজার (B)", "ja": "承知いたしました。明日の 午後に 修理の 担当者を 向かわせます。", "furigana": "しょうちいたしました。あしたの ごごに しゅうりの たんとうしゃを むかわせます。", "bn": "বুঝতে পেরেছি। আগামীকাল বিকেলে মেরামত কর্মীকে পাঠিয়ে দেব।", "en": "Understood. We will send a repair technician tomorrow afternoon.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Resident (A)",
+          "speaker_bn": "ভাড়াটিয়া (A)",
+          "ja": "お世話になっております。桜ハイツ 302号室の カリムと 申しますが、エアコンが 動かなくなってしまったんですが。",
+          "furigana": "おせわになっております。さくらハイツ さんまるにごうしつの カリムと もうしますが、エアコンが うごかなくなってしまったんですが。",
+          "bn": "নমস্কার। আমি সাকুরা হাইটসের ৩০২ নম্বর রুমের করিম বলছি, আমার এসিটা কাজ করা বন্ধ করে দিয়েছে।",
+          "en": "Hello, this is Karim in Sakura Heights Room 302. My air conditioner has stopped working.",
+          "audio": "assets/audio/shadowing/sh-inter-02-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Manager (B)",
+          "speaker_bn": "ম্যানেজার (B)",
+          "ja": "ご不便を おかけして 申し訳ございません。リモコンの 電池は 新しいものに 交換されましたか。",
+          "furigana": "ごふべんを おかけして もうしわけございません。リモコンの でんちは あたらしいものに こうかんされましたか。",
+          "bn": "অসুবিধার জন্য আন্তরিকভাবে দুঃখিত। রিমোটের ব্যাটারি কি নতুন লাগিয়ে দেখেছেন?",
+          "en": "We apologize for the inconvenience. Have you tried replacing the remote batteries with new ones?",
+          "audio": "assets/audio/shadowing/sh-inter-02-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Resident (A)",
+          "speaker_bn": "ভাড়াটিয়া (A)",
+          "ja": "はい、試しましたが 本体の ランプが 点滅したままなんです。",
+          "furigana": "はい、ためしましたが ほんたいの ランプが てんめつしたままなんです。",
+          "bn": "হ্যাঁ, চেষ্টা করেছি, কিন্তু মূল ইউনিটের বাতিটা কেবল মিটমিট করছে।",
+          "en": "Yes, I tried, yet the indicator light on the main unit keeps blinking.",
+          "audio": "assets/audio/shadowing/sh-inter-02-L03.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Manager (B)",
+          "speaker_bn": "ম্যানেজার (B)",
+          "ja": "承知いたしました。明日の 午後に 修理の 担当者を 向かわせます。",
+          "furigana": "しょうちいたしました。あしたの ごごに しゅうりの たんとうしゃを むかわせます。",
+          "bn": "বুঝতে পেরেছি। আগামীকাল বিকেলে মেরামত কর্মীকে পাঠিয়ে দেব।",
+          "en": "Understood. We will send a repair technician tomorrow afternoon.",
+          "audio": "assets/audio/shadowing/sh-inter-02-L04.mp3"
+        }
       ]
     },
     {
@@ -46,9 +109,36 @@
       "tip_en": "一方で (on the other hand) contrasts two viewpoints cleanly in N3–N2 discussions.",
       "tip_bn": "দুটি ভিন্ন দৃষ্টিভঙ্গির তুলনা করতে N3–N2 আলোচনায় 一方で (অন্যদিকে) দারুণ কার্যকর।",
       "lines": [
-        { "role": "A", "speaker_en": "Colleague A", "speaker_bn": "সহকর্মী A", "ja": "在宅勤務に なってから、通勤時間が なくなった おかげで 自分の 時間が 増えましたね。", "furigana": "ざいたくきんむに なってから、つうきんじかんが なくなった おかげで じぶんの じかんが ふえましたね。", "bn": "বাসা থেকে কাজ শুরু হওয়ার পর যাতায়াতের সময় বেঁচে যাওয়ায় নিজের জন্য সময় বেড়েছে, তাই না?", "en": "Since switching to remote work, having no commute has given us more personal time, hasn't it?", "audio": "" },
-        { "role": "B", "speaker_en": "Colleague B", "speaker_bn": "সহকর্মী B", "ja": "確かに そうですね。一方で、雑談の 機会が 減って、新しい アイデアが 生まれにくいという 声も あります。", "furigana": "たしかに そうですね。いっぽうで、ざつだんの きかいが へって、あたらしい アイデアが うまれにくいという こえも あります。", "bn": "তা ঠিক। অন্যদিকে, অনানুষ্ঠানিক আড্ডার সুযোগ কমে যাওয়ায় নতুন আইডিয়া তৈরি হওয়া কঠিন—এমন মতও আছে।", "en": "That's certainly true. On the other hand, some say fewer casual chats make it harder to spark new ideas.", "audio": "" },
-        { "role": "A", "speaker_en": "Colleague A", "speaker_bn": "সহকর্মী A", "ja": "だからこそ、週に 一回は 対面で 集まる ハイブリッド形式が 理想的かも しれません。", "furigana": "だからこそ、しゅうに いっかいは たいめんで あつまる ハイブリッドけいしきが りそうてきかも しれません。", "bn": "সেজন্যই হয়তো সপ্তাহে একদিন সরাসরি অফিসে মিলিত হওয়ার হাইব্রিড পদ্ধতিটাই আদর্শ।", "en": "That's precisely why a hybrid format meeting in person once a week might be ideal.", "audio": "" }
+        {
+          "role": "A",
+          "speaker_en": "Colleague A",
+          "speaker_bn": "সহকর্মী A",
+          "ja": "在宅勤務に なってから、通勤時間が なくなった おかげで 自分の 時間が 増えましたね。",
+          "furigana": "ざいたくきんむに なってから、つうきんじかんが なくなった おかげで じぶんの じかんが ふえましたね。",
+          "bn": "বাসা থেকে কাজ শুরু হওয়ার পর যাতায়াতের সময় বেঁচে যাওয়ায় নিজের জন্য সময় বেড়েছে, তাই না?",
+          "en": "Since switching to remote work, having no commute has given us more personal time, hasn't it?",
+          "audio": "assets/audio/shadowing/sh-inter-03-L01.mp3"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Colleague B",
+          "speaker_bn": "সহকর্মী B",
+          "ja": "確かに そうですね。一方で、雑談の 機会が 減って、新しい アイデアが 生まれにくいという 声も あります。",
+          "furigana": "たしかに そうですね。いっぽうで、ざつだんの きかいが へって、あたらしい アイデアが うまれにくいという こえも あります。",
+          "bn": "তা ঠিক। অন্যদিকে, অনানুষ্ঠানিক আড্ডার সুযোগ কমে যাওয়ায় নতুন আইডিয়া তৈরি হওয়া কঠিন—এমন মতও আছে।",
+          "en": "That's certainly true. On the other hand, some say fewer casual chats make it harder to spark new ideas.",
+          "audio": "assets/audio/shadowing/sh-inter-03-L02.mp3"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Colleague A",
+          "speaker_bn": "সহকর্মী A",
+          "ja": "だからこそ、週に 一回は 対面で 集まる ハイブリッド形式が 理想的かも しれません。",
+          "furigana": "だからこそ、しゅうに いっかいは たいめんで あつまる ハイブリッドけいしきが りそうてきかも しれません。",
+          "bn": "সেজন্যই হয়তো সপ্তাহে একদিন সরাসরি অফিসে মিলিত হওয়ার হাইব্রিড পদ্ধতিটাই আদর্শ।",
+          "en": "That's precisely why a hybrid format meeting in person once a week might be ideal.",
+          "audio": "assets/audio/shadowing/sh-inter-03-L03.mp3"
+        }
       ]
     }
   ]
