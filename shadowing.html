@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadowing & Speaking Lab · JP-Club</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/tokens-extra.css">
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/a11y.css">
+<link rel="stylesheet" href="css/theme-v2.css">
+<link rel="stylesheet" href="css/typography-jp.css">
+<link rel="stylesheet" href="css/reader-controls.css">
+<link rel="stylesheet" href="css/inline-lookup.css">
+<link rel="stylesheet" href="css/shadowing.css">
+<link rel="stylesheet" href="./css/slimo.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
+
+<header class="sh-header">
+  <div class="sh-head-left">
+    <a href="home.html" class="sh-back" data-en="← Home" data-bn="← হোম">← Home</a>
+    <h1 data-en="Shadowing & Speaking Lab" data-bn="শ্যাডোয়িং ও স্পিকিং ল্যাব">Shadowing &amp; Speaking Lab</h1>
+  </div>
+  <div class="sh-head-right">
+    <span id="sh-progress-pill" class="sh-pill" aria-live="polite">0 Done</span>
+  </div>
+</header>
+
+<main id="main" class="sh-main">
+  <nav class="sh-tabs" role="tablist" aria-label="Speaking tracks">
+    <button type="button" class="sh-tab is-active" role="tab" aria-selected="true" data-track="elem" data-en="Elementary" data-bn="প্রাথমিক">Elementary</button>
+    <button type="button" class="sh-tab" role="tab" aria-selected="false" data-track="inter" data-en="Intermediate" data-bn="মধ্যম">Intermediate</button>
+    <button type="button" class="sh-tab" role="tab" aria-selected="false" data-track="business" data-en="Business" data-bn="বিজনেস">Business</button>
+    <button type="button" class="sh-tab" role="tab" aria-selected="false" data-track="domains" data-en="SSW / IT / Care" data-bn="SSW / IT / কেয়ার">SSW / IT / Care</button>
+  </nav>
+
+  <section id="sh-list" class="sh-grid" aria-live="polite"></section>
+  <article id="sh-stage" class="sh-stage" hidden></article>
+</main>
+
+<script src="js/cloud.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/reader-controls.js" defer></script>
+<script src="js/inline-lookup.js" defer></script>
+<script src="js/shadowing.js" defer></script>
+<script src="js/microcopy.js" defer></script>
+<script src="./js/slimo.js" defer></script>
+</body>
+</html>
