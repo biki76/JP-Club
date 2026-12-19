@@ -5,6 +5,7 @@
   C.navGroups = [
     { title: { en: 'Learn', bn: 'শিখুন' }, items: [
       { key: 'home', icon: 'home', href: 'home.html', label: { en: 'Home', bn: 'হোম' } },
+        { key: 'kana', icon: 'book', href: 'kana.html', label: { en: 'Kana & Basics', bn: 'কানা ও বেসিকস' } },
       { key: 'lessons', icon: 'book', href: 'lessons.html', label: { en: 'Lessons', bn: 'পাঠসমূহ' } },
       { key: 'tutor', icon: 'practice', href: 'tutor.html', label: { en: 'AI Tutor', bn: 'এআই টিউটর' } },
       { key: 'flashcards', icon: 'practice', href: 'flashcards.html', label: { en: 'Flashcards', bn: 'ফ্ল্যাশকার্ড' } },
@@ -14,7 +15,8 @@
     { title: { en: 'Explore', bn: 'অন্বেষণ' }, items: [
       { key: 'search', icon: 'search', href: 'search.html', label: { en: 'Search', bn: 'অনুসন্ধান' } },
       { key: 'progress', icon: 'practice', href: 'progress.html', label: { en: 'Progress', bn: 'অগ্রগতি' } },
-      { key: 'placement', icon: 'book', href: 'placement.html', label: { en: 'Placement', bn: 'প্লেসমেন্ট' } }
+      { key: 'placement', icon: 'book', href: 'placement.html', label: { en: 'Placement', bn: 'প্লেসমেন্ট' } },
+        { key: 'credits', icon: 'book', href: 'credits.html', label: { en: 'Credits', bn: 'লাইসেন্স' } }
     ] }
   ];
   C.bottomNav = [
