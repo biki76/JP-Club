@@ -55,6 +55,7 @@
   font-size: var(--fs-sm);
 }
 .kt-tab.is-active { background: var(--primary); color: var(--surface); }
+.kt-toolbar[hidden] { display: none; }
 .kt-toolbar {
   display: flex;
   flex-wrap: wrap;

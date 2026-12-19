@@ -240,7 +240,7 @@
 
     canvas.addEventListener('pointerdown', (e) => { drawing = true; canvas.setPointerCapture(e.pointerId); current = [pt(e)]; state.paths.push(current); redraw(); });
     canvas.addEventListener('pointermove', (e) => { if (!drawing) return; current.push(pt(e)); redraw(); });
-    const end = () => { drawing = false; };
+    const end = () => { if (!drawing) return; drawing = false; if (current.length < 2) state.paths.pop(); redraw(); };
     canvas.addEventListener('pointerup', end);
     canvas.addEventListener('pointercancel', end);
 
