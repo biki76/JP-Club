@@ -1,0 +1,209 @@
+.dc-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3, 0.75rem);
+  padding: var(--s-4, 1rem) var(--s-5, 1.25rem);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.dc-header-left,
+.dc-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3, 0.75rem);
+}
+.dc-back {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.dc-header h1 {
+  margin: 0;
+  font-size: var(--fs-xl);
+  color: var(--ink);
+}
+.dc-pill {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-glow);
+  color: var(--primary);
+}
+.dc-main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--s-4, 1rem);
+}
+.dc-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-2, 0.5rem);
+  margin-bottom: var(--s-3, 0.75rem);
+}
+@media (max-width: 36rem) {
+  .dc-controls {
+    grid-template-columns: 1fr;
+  }
+}
+.dc-input,
+.dc-select {
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  padding: var(--s-2, 0.5rem) var(--s-3, 0.75rem);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+.dc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2, 0.5rem);
+  margin-bottom: var(--s-3, 0.75rem);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--s-2, 0.5rem);
+}
+.dc-tab,
+.dc-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+.dc-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-muted);
+  padding: var(--s-2, 0.5rem) var(--s-3, 0.75rem);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.dc-tab.is-active {
+  background: var(--primary);
+  color: var(--surface);
+}
+.dc-hint {
+  margin: 0 0 var(--s-4, 1rem);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+.dc-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+  gap: var(--s-3, 0.75rem);
+}
+.dc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: var(--s-4, 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1, 0.25rem);
+}
+.dc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-2, 0.5rem);
+}
+.dc-ja {
+  font-family: var(--font-jp);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--ink);
+}
+.dc-furi {
+  font-family: var(--font-jp);
+  font-size: var(--fs-xs);
+  color: var(--primary);
+}
+.dc-romaji {
+  font-size: var(--fs-xs);
+  color: var(--ink-subtle);
+}
+.dc-bn {
+  font-family: var(--font-bn);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: var(--lh-bn);
+}
+.dc-en {
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+}
+.dc-example {
+  margin-top: var(--s-1, 0.25rem);
+  padding: var(--s-2, 0.5rem);
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+.dc-example-jp {
+  font-family: var(--font-jp);
+  color: var(--ink);
+  font-weight: 600;
+  display: block;
+}
+.dc-card-foot {
+  margin-top: auto;
+  padding-top: var(--s-2, 0.5rem);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2, 0.5rem);
+}
+.dc-card-actions {
+  display: flex;
+  gap: var(--s-1, 0.25rem);
+}
+.dc-btn {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.dc-btn.is-saved {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--surface);
+}
+.dc-lesson-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.dc-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--s-5, 1.25rem);
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+.dc-more-wrap {
+  text-align: center;
+  margin-top: var(--s-4, 1rem);
+}
+.dc-input:focus-visible,
+.dc-select:focus-visible,
+.dc-tab:focus-visible,
+.dc-btn:focus-visible,
+.dc-lesson-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.dc-main { padding-bottom: 5.5rem; }

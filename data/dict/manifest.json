@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "schema": "jpclub-dict-v1",
+  "totalVocab": 1812,
+  "totalGrammar": 217,
+  "lessons": [
+    "minna-001",
+    "minna-002",
+    "minna-003",
+    "minna-004",
+    "minna-005",
+    "minna-006",
+    "minna-007",
+    "minna-008",
+    "minna-009",
+    "minna-010",
+    "minna-011",
+    "minna-012",
+    "minna-013",
+    "minna-014",
+    "minna-015",
+    "minna-016",
+    "minna-017",
+    "minna-018",
+    "minna-019",
+    "minna-020",
+    "minna-021",
+    "minna-022",
+    "minna-023",
+    "minna-024",
+    "minna-025",
+    "minna-026",
+    "minna-027",
+    "minna-028",
+    "minna-029",
+    "minna-030",
+    "minna-031",
+    "minna-032",
+    "minna-033",
+    "minna-034",
+    "minna-035",
+    "minna-036",
+    "minna-037",
+    "minna-038",
+    "minna-039",
+    "minna-040",
+    "minna-041",
+    "minna-042",
+    "minna-043",
+    "minna-044",
+    "minna-045",
+    "minna-046",
+    "minna-047",
+    "minna-048",
+    "minna-049",
+    "minna-050"
+  ],
+  "shards": {
+    "a": {
+      "file": "shard-a.json",
+      "count": 317
+    },
+    "ka": {
+      "file": "shard-ka.json",
+      "count": 329
+    },
+    "sa": {
+      "file": "shard-sa.json",
+      "count": 273
+    },
+    "ta": {
+      "file": "shard-ta.json",
+      "count": 235
+    },
+    "na": {
+      "file": "shard-na.json",
+      "count": 93
+    },
+    "ha": {
+      "file": "shard-ha.json",
+      "count": 208
+    },
+    "ma": {
+      "file": "shard-ma.json",
+      "count": 115
+    },
+    "ya": {
+      "file": "shard-ya.json",
+      "count": 73
+    },
+    "ra": {
+      "file": "shard-ra.json",
+      "count": 43
+    },
+    "wa": {
+      "file": "shard-wa.json",
+      "count": 23
+    },
+    "other": {
+      "file": "shard-other.json",
+      "count": 103
+    }
+  },
+  "grammarFile": "grammar.json",
+  "kanjiMapFile": "kanji-map.json"
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictionary & Grammar Browser · JP-Club</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/tokens-extra.css">
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/a11y.css">
+<link rel="stylesheet" href="css/theme-v2.css">
+<link rel="stylesheet" href="css/typography-jp.css">
+<link rel="stylesheet" href="css/dictionary.css">
+<link rel="stylesheet" href="./css/slimo.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
+
+<header class="dc-header">
+  <div class="dc-header-left">
+    <a href="home.html" class="dc-back" data-en="← Home" data-bn="← হোম">← Home</a>
+    <h1 data-en="Dictionary & Grammar" data-bn="অভিধান ও ব্যাকরণ">Dictionary & Grammar</h1>
+  </div>
+  <div class="dc-header-right">
+    <span id="dc-count-pill" class="dc-pill" aria-live="polite">0</span>
+  </div>
+</header>
+
+<main id="main" class="dc-main">
+  <section class="dc-controls" aria-label="Dictionary search and filters">
+    <input
+      id="dc-search"
+      type="search"
+      class="dc-input"
+      autocomplete="off"
+      placeholder="Search Japanese, romaji, English, or Bengali..."
+      aria-label="Search dictionary"
+    >
+    <select id="dc-lesson-filter" class="dc-select" aria-label="Filter by lesson">
+      <option value="all" data-en="All Lessons" data-bn="সব পাঠ">All Lessons</option>
+    </select>
+  </section>
+
+  <nav class="dc-tabs" role="tablist" aria-label="Dictionary sections">
+    <button type="button" class="dc-tab is-active" role="tab" aria-selected="true" data-tab="vocab" data-en="Vocabulary" data-bn="শব্দভান্ডার">Vocabulary</button>
+    <button type="button" class="dc-tab" role="tab" aria-selected="false" data-tab="grammar" data-en="Grammar" data-bn="ব্যাকরণ">Grammar</button>
+    <button type="button" class="dc-tab" role="tab" aria-selected="false" data-tab="saved" data-en="Saved" data-bn="সংরক্ষিত">Saved</button>
+  </nav>
+
+  <p class="dc-hint" data-en="Tip: Double-click or select any Japanese word inside Lessons, Kana, or Kanji Lab for instant inline lookup." data-bn="টিপস: পাঠ, কানা বা কাঞ্জি ল্যাবে যেকোনো জাপানি শব্দে ডাবল-ক্লিক বা সিলেক্ট করলে তাৎক্ষণিক অর্থ দেখতে পাবেন।">
+    Tip: Double-click or select any Japanese word inside Lessons, Kana, or Kanji Lab for instant inline lookup.
+  </p>
+
+  <section id="dc-results" class="dc-results" aria-live="polite"></section>
+  <div id="dc-more-wrap" class="dc-more-wrap" hidden>
+    <button type="button" id="dc-load-more" class="dc-btn" data-en="Load more" data-bn="আরও দেখুন">Load more</button>
+  </div>
+</main>
+
+<script src="js/cloud.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/dictionary.js" defer></script>
+<script src="js/microcopy.js" defer></script>
+<script src="./js/slimo.js" defer></script>
+</body>
+</html>

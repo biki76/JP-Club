@@ -1,0 +1,135 @@
+.il-popover {
+  position: fixed;
+  z-index: 80;
+  width: min(21rem, calc(100vw - 1.5rem));
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: var(--s-3, 0.75rem) var(--s-4, 1rem);
+  box-shadow: 0 12px 28px -8px var(--ink-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2, 0.5rem);
+}
+.il-popover[hidden] {
+  display: none;
+}
+.il-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-2, 0.5rem);
+}
+.il-word-wrap {
+  min-width: 0;
+}
+.il-ja {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  word-break: break-word;
+}
+.il-furi {
+  font-family: var(--font-jp);
+  font-size: var(--fs-xs);
+  color: var(--primary);
+  font-weight: 600;
+}
+.il-romaji {
+  font-size: var(--fs-xs);
+  color: var(--ink-subtle);
+  margin-left: var(--s-1, 0.25rem);
+}
+.il-close {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  border-radius: 8px;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.il-meanings {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s-2, 0.5rem);
+  background: var(--bg);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.il-bn {
+  font-family: var(--font-bn);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: var(--lh-bn);
+}
+.il-en {
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+}
+.il-empty {
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+  margin: 0;
+}
+.il-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2, 0.5rem);
+  font-size: var(--fs-xs);
+}
+.il-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-glow);
+  color: var(--primary);
+  font-weight: 700;
+}
+.il-lesson-link,
+.il-open-dict {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--fs-xs);
+}
+.il-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2, 0.5rem);
+  padding-top: var(--s-1, 0.25rem);
+  border-top: 1px solid var(--border);
+}
+.il-btn {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.il-btn.is-saved {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--surface);
+}
+.il-btn:focus-visible,
+.il-close:focus-visible,
+.il-lesson-link:focus-visible,
+.il-open-dict:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
