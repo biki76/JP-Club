@@ -314,3 +314,9 @@
     transform: none;
   }
 }
+
+.rd-grid[hidden],
+.rd-filters[hidden],
+.rd-detail[hidden] {
+  display: none;
+}
