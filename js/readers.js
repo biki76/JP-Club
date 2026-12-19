@@ -13,7 +13,10 @@
     activeItem: null,
     activeKind: null,
     showTranslation: true,
-    progress: loadProgress()
+    progress: loadProgress(),
+    playingIdx: -1,
+    isPlayingAll: false,
+    playToken: 0
   };
 
   const els = {
@@ -57,20 +60,117 @@
     }
   }
 
-  function speak(text) {
-    if (!text) return;
-    const rate = getRate();
-    if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') {
-      window.AudioEngine.speak(text);
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function updatePlayAllButton() {
+    const btn = document.getElementById('rd-play-all');
+    if (!btn) return;
+    const bn = isBn();
+    if (state.isPlayingAll) {
+      btn.className = 'rd-btn rd-btn-stop';
+      btn.setAttribute('aria-pressed', 'true');
+      btn.setAttribute('data-en', '⏹ Stop');
+      btn.setAttribute('data-bn', '⏹ থামান');
+      btn.textContent = bn ? '⏹ থামান' : '⏹ Stop';
+    } else {
+      btn.className = 'rd-btn rd-btn-primary';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('data-en', '🔊 Play All');
+      btn.setAttribute('data-bn', '🔊 পুরোটা শুনুন');
+      btn.textContent = bn ? '🔊 পুরোটা শুনুন' : '🔊 Play All';
+    }
+  }
+
+  function syncPlayingHighlight(shouldScroll) {
+    const cards = els.detail.querySelectorAll('.rd-sentence');
+    cards.forEach(function (card, idx) {
+      const active = idx === state.playingIdx;
+      card.classList.toggle('is-playing', active);
+      if (active) {
+        card.setAttribute('aria-current', 'true');
+        if (shouldScroll) {
+          card.scrollIntoView({
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+            block: 'center'
+          });
+        }
+      } else {
+        card.removeAttribute('aria-current');
+      }
+    });
+    updatePlayAllButton();
+  }
+
+  function stopPlayback() {
+    state.playToken += 1;
+    state.playingIdx = -1;
+    state.isPlayingAll = false;
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    syncPlayingHighlight(false);
+  }
+
+  function speakUtterance(text, token, onDone) {
+    if (!text || !('speechSynthesis' in window)) {
+      onDone();
       return;
     }
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ja-JP';
-      u.rate = rate;
-      window.speechSynthesis.speak(u);
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP';
+    u.rate = getRate();
+    const finish = function () {
+      if (token !== state.playToken) return;
+      onDone();
+    };
+    u.onend = finish;
+    u.onerror = finish;
+    window.speechSynthesis.speak(u);
+  }
+
+  function playSingleSentence(idx) {
+    if (!state.activeItem || !Array.isArray(state.activeItem.sentences)) return;
+    const s = state.activeItem.sentences[idx];
+    if (!s) return;
+    stopPlayback();
+    const token = state.playToken;
+    state.playingIdx = idx;
+    state.isPlayingAll = false;
+    syncPlayingHighlight(true);
+    speakUtterance(s.jp, token, function () {
+      state.playingIdx = -1;
+      syncPlayingHighlight(false);
+    });
+  }
+
+  function playAllSequence(startIdx) {
+    if (!state.activeItem || !Array.isArray(state.activeItem.sentences)) return;
+    const list = state.activeItem.sentences;
+    if (!list.length) return;
+
+    stopPlayback();
+    const token = state.playToken;
+    state.isPlayingAll = true;
+
+    function step(idx) {
+      if (token !== state.playToken) return;
+      if (idx >= list.length) {
+        state.playingIdx = -1;
+        state.isPlayingAll = false;
+        syncPlayingHighlight(false);
+        return;
+      }
+      state.playingIdx = idx;
+      syncPlayingHighlight(true);
+      speakUtterance(list[idx].jp, token, function () {
+        setTimeout(function () { step(idx + 1); }, 260);
+      });
     }
+
+    step(startIdx || 0);
   }
 
   function updatePill() {
@@ -93,6 +193,7 @@
   }
 
   function showList() {
+    stopPlayback();
     state.activeItem = null;
     state.activeKind = null;
     els.detail.hidden = true;
@@ -113,7 +214,7 @@
       const empty = document.createElement('div');
       empty.className = 'rd-empty';
       empty.textContent = state.tab === 'bridge'
-        ? (bn ? 'ইন্টারমিডিয়েট ব্রিজ ডেটা (Part 2) এখনো লোড হয়নি।' : 'Intermediate Bridge lessons (Part 2) not added yet.')
+        ? (bn ? 'ইন্টারমিডিয়েট ব্রিজ ডেটা এখনো লোড হয়নি।' : 'Intermediate Bridge lessons not loaded yet.')
         : (bn ? 'কোনো রিডার পাওয়া যায়নি।' : 'No readers found.');
       els.list.appendChild(empty);
       return;
@@ -176,13 +277,14 @@
   }
 
   function openDetail(kind, item) {
+    stopPlayback();
     state.activeKind = kind;
     state.activeItem = item;
     els.list.hidden = true;
     els.filters.hidden = true;
     els.detail.hidden = false;
     renderDetail();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 
   function renderDetail() {
@@ -200,6 +302,8 @@
     const backBtn = document.createElement('button');
     backBtn.type = 'button';
     backBtn.className = 'rd-btn';
+    backBtn.setAttribute('data-en', '← Back to list');
+    backBtn.setAttribute('data-bn', '← তালিকায় ফিরুন');
     backBtn.textContent = bn ? '← তালিকায় ফিরুন' : '← Back to list';
     backBtn.addEventListener('click', showList);
 
@@ -209,17 +313,19 @@
     actions.style.flexWrap = 'wrap';
 
     const playAll = document.createElement('button');
+    playAll.id = 'rd-play-all';
     playAll.type = 'button';
     playAll.className = 'rd-btn rd-btn-primary';
-    playAll.textContent = bn ? '🔊 পুরোটা শুনুন' : '🔊 Play All';
     playAll.addEventListener('click', function () {
-      const fullText = (item.sentences || []).map(function (s) { return s.jp; }).join(' ');
-      speak(fullText);
+      if (state.isPlayingAll) stopPlayback();
+      else playAllSequence(0);
     });
 
     const trBtn = document.createElement('button');
     trBtn.type = 'button';
     trBtn.className = 'rd-btn';
+    trBtn.setAttribute('data-en', state.showTranslation ? 'Hide Translation' : 'Show Translation');
+    trBtn.setAttribute('data-bn', state.showTranslation ? 'অনুবাদ লুকান' : 'অনুবাদ দেখুন');
     trBtn.textContent = state.showTranslation
       ? (bn ? 'অনুবাদ লুকান' : 'Hide Translation')
       : (bn ? 'অনুবাদ দেখুন' : 'Show Translation');
@@ -231,6 +337,8 @@
     const doneBtn = document.createElement('button');
     doneBtn.type = 'button';
     doneBtn.className = 'rd-btn' + (done ? ' rd-btn-done' : '');
+    doneBtn.setAttribute('data-en', done ? '✓ Completed' : 'Mark Completed');
+    doneBtn.setAttribute('data-bn', done ? '✓ পড়া হয়েছে' : 'সম্পন্ন চিহ্নিত করুন');
     doneBtn.textContent = done
       ? (bn ? '✓ পড়া হয়েছে' : '✓ Completed')
       : (bn ? 'সম্পন্ন চিহ্নিত করুন' : 'Mark Completed');
@@ -260,13 +368,23 @@
     if (item.grammar_focus) {
       const sov = document.createElement('div');
       sov.className = 'rd-sov-box';
-      sov.textContent = (bn ? 'ব্যাকরণ ফোকাস (' + item.grammar_focus.pattern + '): ' + item.grammar_focus.note_bn : 'Grammar Focus (' + item.grammar_focus.pattern + '): ' + item.grammar_focus.note_en);
+      sov.textContent = bn
+        ? 'ব্যাকরণ ফোকাস (' + item.grammar_focus.pattern + '): ' + item.grammar_focus.note_bn
+        : 'Grammar Focus (' + item.grammar_focus.pattern + '): ' + item.grammar_focus.note_en;
       els.detail.appendChild(sov);
     }
 
-    (item.sentences || []).forEach(function (s) {
+    (item.sentences || []).forEach(function (s, idx) {
       const box = document.createElement('div');
       box.className = 'rd-sentence';
+      box.dataset.idx = String(idx);
+
+      const badge = document.createElement('span');
+      badge.className = 'rd-playing-badge';
+      badge.setAttribute('data-en', '🔊 Playing');
+      badge.setAttribute('data-bn', '🔊 চলছে');
+      badge.textContent = bn ? '🔊 চলছে' : '🔊 Playing';
+      box.appendChild(badge);
 
       const top = document.createElement('div');
       top.className = 'rd-sentence-top';
@@ -283,10 +401,10 @@
 
       const spk = document.createElement('button');
       spk.type = 'button';
-      spk.className = 'rd-btn';
-      spk.setAttribute('aria-label', 'Listen');
+      spk.className = 'rd-btn rd-spk-btn';
+      spk.setAttribute('aria-label', bn ? 'শুনুন' : 'Listen');
       spk.textContent = '🔊';
-      spk.addEventListener('click', function () { speak(s.jp); });
+      spk.addEventListener('click', function () { playSingleSentence(idx); });
 
       top.appendChild(textWrap);
       top.appendChild(spk);
@@ -356,6 +474,8 @@
       qBox.appendChild(opts);
       els.detail.appendChild(qBox);
     }
+
+    syncPlayingHighlight(false);
   }
 
   els.tabs.forEach(function (btn) {
@@ -382,6 +502,8 @@
     if (state.activeItem) renderDetail();
     else renderList();
   });
+
+  window.addEventListener('pagehide', stopPlayback);
 
   document.addEventListener('DOMContentLoaded', async function () {
     try {
