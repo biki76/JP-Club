@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JLPT Exam Simulator &amp; Skill Tracks · JP-Club</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/tokens-extra.css">
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/a11y.css">
+<link rel="stylesheet" href="css/theme-v2.css">
+<link rel="stylesheet" href="css/typography-jp.css">
+<link rel="stylesheet" href="css/reader-controls.css">
+<link rel="stylesheet" href="css/jlpt-exam.css">
+<link rel="stylesheet" href="./css/slimo.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
+
+<header class="ex-header">
+  <div class="ex-head-left">
+    <a href="home.html" class="ex-back" data-en="← Home" data-bn="← হোম">← Home</a>
+    <h1 data-en="JLPT Simulator" data-bn="JLPT মক সিমুলেটর">JLPT Simulator</h1>
+  </div>
+  <div class="ex-head-right">
+    <span id="ex-timer-pill" class="ex-pill" hidden aria-live="off">00:00</span>
+    <span id="ex-passed-pill" class="ex-pill" aria-live="polite">0 Passed</span>
+  </div>
+</header>
+
+<main id="main" class="ex-main">
+  <nav class="ex-tabs" role="tablist" aria-label="JLPT modes">
+    <button type="button" class="ex-tab is-active" role="tab" aria-selected="true" data-mode="exams" data-en="Mock Exams (N5–N1)" data-bn="মক পরীক্ষা (N5–N1)">Mock Exams (N5–N1)</button>
+    <button type="button" class="ex-tab" role="tab" aria-selected="false" data-mode="tracks" data-en="Skill Tracks (N5–N1)" data-bn="স্কিল ট্র্যাক (N5–N1)">Skill Tracks (N5–N1)</button>
+  </nav>
+
+  <section id="ex-level-bar" class="ex-level-bar" aria-label="JLPT level filter">
+    <button type="button" class="ex-chip is-active" data-level="N5">N5</button>
+    <button type="button" class="ex-chip" data-level="N4">N4</button>
+    <button type="button" class="ex-chip" data-level="N3">N3</button>
+    <button type="button" class="ex-chip" data-level="N2">N2</button>
+    <button type="button" class="ex-chip" data-level="N1">N1</button>
+    <label class="ex-toggle">
+      <input type="checkbox" id="ex-timed-toggle" checked>
+      <span data-en="Timed Mode" data-bn="টাইমার চালু">Timed Mode</span>
+    </label>
+  </section>
+
+  <p class="ex-notice" data-en="Original Practice Mock — structured to mirror JLPT sections & pass cutoffs (not official JEES past papers)." data-bn="মৌলিক অনুশীলন মক টেস্ট — JLPT-এর বিভাগ ও পাস-কাটঅফ অনুসরণে নির্মিত (অফিশিয়াল JEES প্রশ্নপত্র নয়)।">
+    Original Practice Mock — structured to mirror JLPT sections &amp; pass cutoffs (not official JEES past papers).
+  </p>
+
+  <section id="ex-lobby" class="ex-grid" aria-live="polite"></section>
+  <section id="ex-runner" class="ex-runner" hidden></section>
+  <section id="ex-result" class="ex-result" hidden></section>
+</main>
+
+<script src="js/cloud.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/reader-controls.js" defer></script>
+<script src="js/jlpt-exam.js" defer></script>
+<script src="js/microcopy.js" defer></script>
+<script src="./js/slimo.js" defer></script>
+</body>
+</html>

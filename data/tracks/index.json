@@ -1,0 +1,170 @@
+{
+  "version": "1.0.0",
+  "tracks": [
+    {
+      "id": "track-n5-vocab",
+      "level": "N5",
+      "skill": "vocab",
+      "skill_en": "Vocabulary",
+      "skill_bn": "শব্দভান্ডার",
+      "title_en": "N5 Core Vocabulary Drill",
+      "title_bn": "N5 মূল শব্দভান্ডার অনুশীলন",
+      "questionCount": 6,
+      "file": "modules/n5-vocab.json"
+    },
+    {
+      "id": "track-n4-vocab",
+      "level": "N4",
+      "skill": "vocab",
+      "skill_en": "Vocabulary",
+      "skill_bn": "শব্দভান্ডার",
+      "title_en": "N4 Core Vocabulary Drill",
+      "title_bn": "N4 মূল শব্দভান্ডার অনুশীলন",
+      "questionCount": 6,
+      "file": "modules/n4-vocab.json"
+    },
+    {
+      "id": "track-n3-vocab",
+      "level": "N3",
+      "skill": "vocab",
+      "skill_en": "Vocabulary",
+      "skill_bn": "শব্দভান্ডার",
+      "title_en": "N3 Core Vocabulary Drill",
+      "title_bn": "N3 মূল শব্দভান্ডার অনুশীলন",
+      "questionCount": 12,
+      "file": "modules/n3-vocab.json"
+    },
+    {
+      "id": "track-n2-vocab",
+      "level": "N2",
+      "skill": "vocab",
+      "skill_en": "Vocabulary",
+      "skill_bn": "শব্দভান্ডার",
+      "title_en": "N2 Core Vocabulary Drill",
+      "title_bn": "N2 মূল শব্দভান্ডার অনুশীলন",
+      "questionCount": 6,
+      "file": "modules/n2-vocab.json"
+    },
+    {
+      "id": "track-n1-vocab",
+      "level": "N1",
+      "skill": "vocab",
+      "skill_en": "Vocabulary",
+      "skill_bn": "শব্দভান্ডার",
+      "title_en": "N1 Core Vocabulary Drill",
+      "title_bn": "N1 মূল শব্দভান্ডার অনুশীলন",
+      "questionCount": 6,
+      "file": "modules/n1-vocab.json"
+    },
+    {
+      "id": "track-n5-grammar",
+      "level": "N5",
+      "skill": "grammar",
+      "skill_en": "Grammar",
+      "skill_bn": "ব্যাকরণ",
+      "title_en": "N5 Grammar Pattern Drill",
+      "title_bn": "N5 ব্যাকরণ অনুশীলন",
+      "questionCount": 2,
+      "file": "modules/n5-grammar.json"
+    },
+    {
+      "id": "track-n4-grammar",
+      "level": "N4",
+      "skill": "grammar",
+      "skill_en": "Grammar",
+      "skill_bn": "ব্যাকরণ",
+      "title_en": "N4 Grammar Pattern Drill",
+      "title_bn": "N4 ব্যাকরণ অনুশীলন",
+      "questionCount": 2,
+      "file": "modules/n4-grammar.json"
+    },
+    {
+      "id": "track-n3-grammar",
+      "level": "N3",
+      "skill": "grammar",
+      "skill_en": "Grammar",
+      "skill_bn": "ব্যাকরণ",
+      "title_en": "N3 Grammar Pattern Drill",
+      "title_bn": "N3 ব্যাকরণ অনুশীলন",
+      "questionCount": 10,
+      "file": "modules/n3-grammar.json"
+    },
+    {
+      "id": "track-n2-grammar",
+      "level": "N2",
+      "skill": "grammar",
+      "skill_en": "Grammar",
+      "skill_bn": "ব্যাকরণ",
+      "title_en": "N2 Grammar Pattern Drill",
+      "title_bn": "N2 ব্যাকরণ অনুশীলন",
+      "questionCount": 2,
+      "file": "modules/n2-grammar.json"
+    },
+    {
+      "id": "track-n1-grammar",
+      "level": "N1",
+      "skill": "grammar",
+      "skill_en": "Grammar",
+      "skill_bn": "ব্যাকরণ",
+      "title_en": "N1 Grammar Pattern Drill",
+      "title_bn": "N1 ব্যাকরণ অনুশীলন",
+      "questionCount": 2,
+      "file": "modules/n1-grammar.json"
+    },
+    {
+      "id": "track-n5-reading",
+      "level": "N5",
+      "skill": "reading",
+      "skill_en": "Reading",
+      "skill_bn": "পাঠবোধ",
+      "title_en": "Starter Passage Check",
+      "title_bn": "প্রাথমিক অনুচ্ছেদ যাচাই",
+      "questionCount": 1,
+      "file": "modules/n5-reading.json"
+    },
+    {
+      "id": "track-n4-reading",
+      "level": "N4",
+      "skill": "reading",
+      "skill_en": "Reading",
+      "skill_bn": "পাঠবোধ",
+      "title_en": "Everyday Notice Check",
+      "title_bn": "দৈনন্দিন বিজ্ঞপ্তি যাচাই",
+      "questionCount": 1,
+      "file": "modules/n4-reading.json"
+    },
+    {
+      "id": "track-n3-reading",
+      "level": "N3",
+      "skill": "reading",
+      "skill_en": "Reading",
+      "skill_bn": "পাঠবোধ",
+      "title_en": "Intermediate Reading (Temabetsu)",
+      "title_bn": "ইন্টারমিডিয়েট পাঠ (টেমাবেৎসু)",
+      "questionCount": 6,
+      "file": "modules/n3-reading.json"
+    },
+    {
+      "id": "track-n2-reading",
+      "level": "N2",
+      "skill": "reading",
+      "skill_en": "Reading",
+      "skill_bn": "পাঠবোধ",
+      "title_en": "Upper-Intermediate Reading",
+      "title_bn": "উচ্চ-ইন্টারমিডিয়েট পাঠ",
+      "questionCount": 4,
+      "file": "modules/n2-reading.json"
+    },
+    {
+      "id": "track-n1-reading",
+      "level": "N1",
+      "skill": "reading",
+      "skill_en": "Reading",
+      "skill_bn": "পাঠবোধ",
+      "title_en": "Advanced Essay Check",
+      "title_bn": "উন্নত প্রবন্ধ যাচাই",
+      "questionCount": 6,
+      "file": "modules/n1-reading.json"
+    }
+  ]
+}

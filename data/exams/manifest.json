@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "levels": {
+    "N5": {
+      "indexFile": "n5-index.json",
+      "setCount": 20,
+      "meta": {
+        "minutes": 90,
+        "passTotalPct": 45,
+        "passSectionPct": 32
+      }
+    },
+    "N4": {
+      "indexFile": "n4-index.json",
+      "setCount": 20,
+      "meta": {
+        "minutes": 115,
+        "passTotalPct": 50,
+        "passSectionPct": 32
+      }
+    },
+    "N3": {
+      "indexFile": "n3-index.json",
+      "setCount": 20,
+      "meta": {
+        "minutes": 140,
+        "passTotalPct": 53,
+        "passSectionPct": 32
+      }
+    },
+    "N2": {
+      "indexFile": "n2-index.json",
+      "setCount": 20,
+      "meta": {
+        "minutes": 155,
+        "passTotalPct": 50,
+        "passSectionPct": 32
+      }
+    },
+    "N1": {
+      "indexFile": "n1-index.json",
+      "setCount": 20,
+      "meta": {
+        "minutes": 170,
+        "passTotalPct": 56,
+        "passSectionPct": 32
+      }
+    }
+  }
+}
