@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "strokes": [
+    { "id": "yoko", "ja": "横画 (よこかく)", "symbol": "一", "en": "Horizontal stroke", "bn": "অনুভূমিক রেখা", "tip_en": "Draw smoothly from left to right with a firm stop.", "tip_bn": "বাম থেকে ডানে টেনে শেষে হালকা থামুন।" },
+    { "id": "tate", "ja": "縦画 (たてかく)", "symbol": "丨", "en": "Vertical stroke", "bn": "উল্লম্ব রেখা", "tip_en": "Pull straight down from top to bottom.", "tip_bn": "উপর থেকে নিচে সোজা টানুন।" },
+    { "id": "harai-l", "ja": "左払い (ひだりばらい)", "symbol": "丿", "en": "Left sweep", "bn": "বাম দিকে বাঁকা টান", "tip_en": "Curve downward to the left, lifting the pen gently.", "tip_bn": "নিচে বাম দিকে বাঁকিয়ে শেষে কলম হালকা তুলে নিন।" },
+    { "id": "harai-r", "ja": "右払い (みぎばらい)", "symbol": "㇏", "en": "Right sweep", "bn": "ডান দিকে বাঁকা টান", "tip_en": "Sweep down-right, press briefly, then release.", "tip_bn": "নিচে ডান দিকে টেনে হালকা চাপ দিয়ে ছেড়ে দিন।" },
+    { "id": "ten", "ja": "点 (てん)", "symbol": "丶", "en": "Dot", "bn": "বিন্দু / ফোঁটা", "tip_en": "Short downward-right press; never a round circle.", "tip_bn": "ছোট ও তির্যক চাপ; গোল বিন্দু নয়।" },
+    { "id": "hane", "ja": "はね", "symbol": "亅", "en": "Hook", "bn": "হুক / বাঁকা খোঁচা", "tip_en": "Pause at the end of a stroke, then flick sharply upward.", "tip_bn": "রেখার শেষে থেমে তীক্ষ্ণভাবে উপরে ঝাঁকুনি দিন।" },
+    { "id": "ore", "ja": "折れ (おれ)", "symbol": "┐", "en": "Corner / bend", "bn": "কোণ / বাঁক", "tip_en": "Pause cleanly at the corner before changing direction — one continuous stroke.", "tip_bn": "কোণে সামান্য থেমে দিক বদলান — এটি একটিই অবিচ্ছিন্ন রেখা।" },
+    { "id": "magari", "ja": "曲がり (まがり)", "symbol": "乚", "en": "Rounded curve", "bn": "গোলাকার বাঁক", "tip_en": "Curve smoothly without a sharp stop, ending with a small upward flick.", "tip_bn": "তীক্ষ্ণ কোণ না করে মসৃণ বাঁক নিয়ে শেষে হালকা উপরে তুলুন।" }
+  ],
+  "rules": [
+    { "num": 1, "en": "Top to bottom", "bn": "উপর থেকে নিচে", "example": "三・言", "desc_en": "Always write upper strokes before lower ones.", "desc_bn": "সবসময় উপরের রেখা আগে এবং নিচের রেখা পরে লিখুন।" },
+    { "num": 2, "en": "Left to right", "bn": "বাম থেকে ডানে", "example": "川・明", "desc_en": "Write left components before right components.", "desc_bn": "বাম পাশের অংশ আগে এবং ডান পাশের অংশ পরে লিখুন।" },
+    { "num": 3, "en": "Horizontal before vertical", "bn": "অনুভূমিকের পর উল্লম্ব", "example": "十・木", "desc_en": "When strokes cross, draw the horizontal line first.", "desc_bn": "দুটি রেখা ছেদ করলে অনুভূমিক রেখা আগে টানুন।" },
+    { "num": 4, "en": "Center before sides", "bn": "মাঝখানের পর দুই পাশ", "example": "小・水", "desc_en": "For symmetrical shapes, draw the central vertical line first.", "desc_bn": "প্রতিসম কাঞ্জিতে মাঝের রেখা আগে লিখে দুই পাশের বিন্দু দিন।" },
+    { "num": 5, "en": "Outside before inside, close bottom last", "bn": "বাইরের ফ্রেম আগে, নিচ বন্ধ শেষে", "example": "日・国", "desc_en": "Draw the outer box, fill the inside, then seal the bottom line.", "desc_bn": "বাইরের ঘর এঁকে ভেতরের অংশ লিখুন, শেষে নিচের রেখা বন্ধ করুন।" },
+    { "num": 6, "en": "Center piercing stroke last", "bn": "মাঝখান ভেদ করা রেখা শেষে", "example": "中・車", "desc_en": "A vertical stroke cutting through the whole kanji is written last.", "desc_bn": "পুরো কাঞ্জি ভেদ করে যাওয়া উল্লম্ব রেখা সবার শেষে লিখুন।" },
+    { "num": 7, "en": "Bottom-left enclosures last", "bn": "নিচ-বামের ঘের (しんにょう) শেষে", "example": "道・近", "desc_en": "Write the inner component first, then wrap the road/movement radical.", "desc_bn": "ভেতরের অংশ আগে লিখে শেষে বাঁ-নিচের ঘের (⻌) টানুন।" }
+  ]
+}

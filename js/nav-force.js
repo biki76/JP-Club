@@ -10,7 +10,8 @@
       { key: 'tutor', icon: 'practice', href: 'tutor.html', label: { en: 'AI Tutor', bn: 'এআই টিউটর' } },
       { key: 'flashcards', icon: 'practice', href: 'flashcards.html', label: { en: 'Flashcards', bn: 'ফ্ল্যাশকার্ড' } },
       { key: 'quiz', icon: 'practice', href: 'quiz.html', label: { en: 'Quiz', bn: 'কুইজ' } },
-      { key: 'kanji', icon: 'kanji', href: 'kanji.html', label: { en: 'Kanji', bn: 'কাঞ্জি' } }
+      { key: 'kanji', icon: 'kanji', href: 'kanji.html', label: { en: 'Kanji', bn: 'কাঞ্জি' } },
+        { key: 'kanji-lab', icon: 'kanji', href: 'kanji-lab.html', label: { en: 'Kanji Lab', bn: 'কাঞ্জি ল্যাব' } }
     ] },
     { title: { en: 'Explore', bn: 'অন্বেষণ' }, items: [
       { key: 'search', icon: 'search', href: 'search.html', label: { en: 'Search', bn: 'অনুসন্ধান' } },

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanji Lab · JP-Club</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/tokens-extra.css">
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/a11y.css">
+<link rel="stylesheet" href="css/theme-v2.css">
+<link rel="stylesheet" href="css/typography-jp.css">
+<link rel="stylesheet" href="css/kanji-trainer.css">
+<link rel="stylesheet" href="css/reader-controls.css">
+<link rel="stylesheet" href="./css/slimo.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
+
+<header class="kt-header">
+  <div class="kt-head-left">
+    <a href="home.html" class="kt-back" data-en="← Home" data-bn="← হোম">← Home</a>
+    <h1 data-en="Kanji Lab" data-bn="কাঞ্জি ল্যাব">Kanji Lab</h1>
+  </div>
+  <div class="kt-head-right">
+    <span id="kt-progress-pill" class="kt-pill" aria-live="polite">0 / 140</span>
+    <a href="credits.html" class="kt-link" data-en="Credits" data-bn="লাইসেন্স">Credits</a>
+  </div>
+</header>
+
+<main id="main" class="kt-main">
+  <nav class="kt-tabs" role="tablist" aria-label="Kanji curriculum sections">
+    <button type="button" class="kt-tab is-active" role="tab" aria-selected="true" data-tab="strokes" data-en="Strokes & Rules" data-bn="স্ট্রোক ও নিয়ম">Strokes & Rules</button>
+    <button type="button" class="kt-tab" role="tab" aria-selected="false" data-tab="radicals" data-en="60 Radicals" data-bn="৬০টি র‍্যাডিক্যাল">60 Radicals</button>
+    <button type="button" class="kt-tab" role="tab" aria-selected="false" data-tab="n5" data-en="N5 Kanji (80)" data-bn="N5 কাঞ্জি (৮০)">N5 Kanji (80)</button>
+    <button type="button" class="kt-tab" role="tab" aria-selected="false" data-tab="canvas" data-en="Writing Canvas" data-bn="লেখার ক্যানভাস">Writing Canvas</button>
+  </nav>
+
+  <section id="kt-toolbar" class="kt-toolbar" hidden></section>
+  <section id="kt-content" class="kt-content" aria-live="polite"></section>
+</main>
+
+<script src="js/cloud.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/kanji-trainer.js" defer></script>
+<script src="js/microcopy.js" defer></script>
+<script src="js/reader-controls.js" defer></script>
+<script src="./js/slimo.js" defer></script>
+</body>
+</html>

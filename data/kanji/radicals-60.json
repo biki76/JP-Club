@@ -1,0 +1,606 @@
+{
+  "version": "1.0.0",
+  "license": "EDRDG KRADFILE/RADKFILE (CC BY-SA 4.0) + JP-Club Original BN/EN",
+  "radicals": [
+    {
+      "id": "rad-01",
+      "char": "一",
+      "ja": "いち",
+      "strokes": 1,
+      "pos": "other",
+      "en": "one",
+      "bn": "এক",
+      "examples": "一・三・上"
+    },
+    {
+      "id": "rad-02",
+      "char": "丨",
+      "ja": "たてぼう",
+      "strokes": 1,
+      "pos": "other",
+      "en": "line",
+      "bn": "রেখা",
+      "examples": "中・川・引"
+    },
+    {
+      "id": "rad-03",
+      "char": "丶",
+      "ja": "てん",
+      "strokes": 1,
+      "pos": "other",
+      "en": "dot",
+      "bn": "বিন্দু",
+      "examples": "主・丸・太"
+    },
+    {
+      "id": "rad-04",
+      "char": "丿",
+      "ja": "の",
+      "strokes": 1,
+      "pos": "other",
+      "en": "slash",
+      "bn": "তির্যক টান",
+      "examples": "久・乗・千"
+    },
+    {
+      "id": "rad-05",
+      "char": "乙",
+      "ja": "おつ",
+      "strokes": 1,
+      "pos": "other",
+      "en": "second / bend",
+      "bn": "বাঁক",
+      "examples": "九・乱・乳"
+    },
+    {
+      "id": "rad-06",
+      "char": "二",
+      "ja": "に",
+      "strokes": 2,
+      "pos": "other",
+      "en": "two",
+      "bn": "দুই",
+      "examples": "五・元・云"
+    },
+    {
+      "id": "rad-07",
+      "char": "人",
+      "ja": "ひと・にんべん",
+      "strokes": 2,
+      "pos": "hen",
+      "en": "person",
+      "bn": "মানুষ",
+      "examples": "休・体・作"
+    },
+    {
+      "id": "rad-08",
+      "char": "儿",
+      "ja": "ひとあし",
+      "strokes": 2,
+      "pos": "ashi",
+      "en": "legs",
+      "bn": "পা / মানুষ",
+      "examples": "先・兄・見"
+    },
+    {
+      "id": "rad-09",
+      "char": "入",
+      "ja": "いる",
+      "strokes": 2,
+      "pos": "other",
+      "en": "enter",
+      "bn": "প্রবেশ",
+      "examples": "入・全・両"
+    },
+    {
+      "id": "rad-10",
+      "char": "八",
+      "ja": "はち",
+      "strokes": 2,
+      "pos": "kanmuri",
+      "en": "eight / divide",
+      "bn": "আট / ভাগ",
+      "examples": "六・公・分"
+    },
+    {
+      "id": "rad-11",
+      "char": "力",
+      "ja": "ちから",
+      "strokes": 2,
+      "pos": "tsukuri",
+      "en": "power",
+      "bn": "শক্তি",
+      "examples": "動・助・勉"
+    },
+    {
+      "id": "rad-12",
+      "char": "刀",
+      "ja": "かたな・りっとう",
+      "strokes": 2,
+      "pos": "tsukuri",
+      "en": "sword / knife",
+      "bn": "ছুরি / কাটা",
+      "examples": "切・分・別"
+    },
+    {
+      "id": "rad-13",
+      "char": "十",
+      "ja": "じゅう",
+      "strokes": 2,
+      "pos": "other",
+      "en": "ten",
+      "bn": "দশ",
+      "examples": "千・午・半"
+    },
+    {
+      "id": "rad-14",
+      "char": "口",
+      "ja": "くち",
+      "strokes": 3,
+      "pos": "hen",
+      "en": "mouth",
+      "bn": "মুখ",
+      "examples": "右・名・味"
+    },
+    {
+      "id": "rad-15",
+      "char": "囗",
+      "ja": "くにがまえ",
+      "strokes": 3,
+      "pos": "kamae",
+      "en": "enclosure",
+      "bn": "ঘের / সীমানা",
+      "examples": "国・図・回"
+    },
+    {
+      "id": "rad-16",
+      "char": "土",
+      "ja": "つち",
+      "strokes": 3,
+      "pos": "hen",
+      "en": "earth / soil",
+      "bn": "মাটি",
+      "examples": "地・場・坂"
+    },
+    {
+      "id": "rad-17",
+      "char": "大",
+      "ja": "だい",
+      "strokes": 3,
+      "pos": "kanmuri",
+      "en": "big",
+      "bn": "বড়",
+      "examples": "天・太・夫"
+    },
+    {
+      "id": "rad-18",
+      "char": "女",
+      "ja": "おんな",
+      "strokes": 3,
+      "pos": "hen",
+      "en": "woman",
+      "bn": "নারী",
+      "examples": "母・妹・好"
+    },
+    {
+      "id": "rad-19",
+      "char": "子",
+      "ja": "こ",
+      "strokes": 3,
+      "pos": "hen",
+      "en": "child",
+      "bn": "শিশু",
+      "examples": "学・字・好"
+    },
+    {
+      "id": "rad-20",
+      "char": "宀",
+      "ja": "うかんむり",
+      "strokes": 3,
+      "pos": "kanmuri",
+      "en": "roof",
+      "bn": "ছাদ / ঘর",
+      "examples": "家・安・室"
+    },
+    {
+      "id": "rad-21",
+      "char": "寸",
+      "ja": "すん",
+      "strokes": 3,
+      "pos": "tsukuri",
+      "en": "measure / inch",
+      "bn": "পরিমাপ",
+      "examples": "時・寺・対"
+    },
+    {
+      "id": "rad-22",
+      "char": "小",
+      "ja": "しょう",
+      "strokes": 3,
+      "pos": "kanmuri",
+      "en": "small",
+      "bn": "ছোট",
+      "examples": "少・当・光"
+    },
+    {
+      "id": "rad-23",
+      "char": "山",
+      "ja": "やま",
+      "strokes": 3,
+      "pos": "hen",
+      "en": "mountain",
+      "bn": "পাহাড়",
+      "examples": "山・岩・島"
+    },
+    {
+      "id": "rad-24",
+      "char": "川",
+      "ja": "かわ",
+      "strokes": 3,
+      "pos": "other",
+      "en": "river",
+      "bn": "নদী",
+      "examples": "川・州・順"
+    },
+    {
+      "id": "rad-25",
+      "char": "工",
+      "ja": "たくみ",
+      "strokes": 3,
+      "pos": "hen",
+      "en": "craft / work",
+      "bn": "কাজ / শিল্প",
+      "examples": "工・左・空"
+    },
+    {
+      "id": "rad-26",
+      "char": "广",
+      "ja": "まだれ",
+      "strokes": 3,
+      "pos": "tare",
+      "en": "dotted cliff / shelter",
+      "bn": "আশ্রয় / ঘর",
+      "examples": "店・広・度"
+    },
+    {
+      "id": "rad-27",
+      "char": "弓",
+      "ja": "ゆみ",
+      "strokes": 3,
+      "pos": "hen",
+      "en": "bow",
+      "bn": "ধনুক",
+      "examples": "引・強・弱"
+    },
+    {
+      "id": "rad-28",
+      "char": "彳",
+      "ja": "ぎょうにんべん",
+      "strokes": 3,
+      "pos": "hen",
+      "en": "step / go",
+      "bn": "পদক্ষেপ / চলা",
+      "examples": "行・後・待"
+    },
+    {
+      "id": "rad-29",
+      "char": "心",
+      "ja": "こころ・りっしんべん",
+      "strokes": 4,
+      "pos": "ashi",
+      "en": "heart / mind",
+      "bn": "মন / হৃদয়",
+      "examples": "思・急・忙"
+    },
+    {
+      "id": "rad-30",
+      "char": "手",
+      "ja": "て・てへん",
+      "strokes": 4,
+      "pos": "hen",
+      "en": "hand",
+      "bn": "হাত",
+      "examples": "持・打・指"
+    },
+    {
+      "id": "rad-31",
+      "char": "文",
+      "ja": "ぶん",
+      "strokes": 4,
+      "pos": "other",
+      "en": "writing / pattern",
+      "bn": "লেখা / সাহিত্য",
+      "examples": "文・対・産"
+    },
+    {
+      "id": "rad-32",
+      "char": "日",
+      "ja": "ひ・にちへん",
+      "strokes": 4,
+      "pos": "hen",
+      "en": "sun / day",
+      "bn": "সূর্য / দিন",
+      "examples": "明・時・早"
+    },
+    {
+      "id": "rad-33",
+      "char": "月",
+      "ja": "つき・にくづき",
+      "strokes": 4,
+      "pos": "hen",
+      "en": "moon / body",
+      "bn": "চাঁদ / শরীর",
+      "examples": "明・朝・服"
+    },
+    {
+      "id": "rad-34",
+      "char": "木",
+      "ja": "き・きへん",
+      "strokes": 4,
+      "pos": "hen",
+      "en": "tree / wood",
+      "bn": "গাছ / কাঠ",
+      "examples": "本・林・森"
+    },
+    {
+      "id": "rad-35",
+      "char": "止",
+      "ja": "とめる",
+      "strokes": 4,
+      "pos": "other",
+      "en": "stop",
+      "bn": "থামা",
+      "examples": "正・歩・歳"
+    },
+    {
+      "id": "rad-36",
+      "char": "水",
+      "ja": "みず・さんずい",
+      "strokes": 4,
+      "pos": "hen",
+      "en": "water",
+      "bn": "পানি",
+      "examples": "海・池・泳"
+    },
+    {
+      "id": "rad-37",
+      "char": "火",
+      "ja": "ひ・れっか",
+      "strokes": 4,
+      "pos": "hen",
+      "en": "fire",
+      "bn": "আগুন",
+      "examples": "火・秋・熱"
+    },
+    {
+      "id": "rad-38",
+      "char": "犬",
+      "ja": "いぬ・けものへん",
+      "strokes": 4,
+      "pos": "hen",
+      "en": "dog / animal",
+      "bn": "কুকুর / প্রাণী",
+      "examples": "犬・猫・独"
+    },
+    {
+      "id": "rad-39",
+      "char": "王",
+      "ja": "たまへん",
+      "strokes": 4,
+      "pos": "hen",
+      "en": "king / jewel",
+      "bn": "রাজা / রত্ন",
+      "examples": "国・理・現"
+    },
+    {
+      "id": "rad-40",
+      "char": "田",
+      "ja": "た",
+      "strokes": 5,
+      "pos": "hen",
+      "en": "rice field",
+      "bn": "ধানক্ষেত",
+      "examples": "男・町・思"
+    },
+    {
+      "id": "rad-41",
+      "char": "目",
+      "ja": "め・めへん",
+      "strokes": 5,
+      "pos": "hen",
+      "en": "eye",
+      "bn": "চোখ",
+      "examples": "見・着・眠"
+    },
+    {
+      "id": "rad-42",
+      "char": "石",
+      "ja": "いし・いしへん",
+      "strokes": 5,
+      "pos": "hen",
+      "en": "stone",
+      "bn": "পাথর",
+      "examples": "石・研・砂"
+    },
+    {
+      "id": "rad-43",
+      "char": "示",
+      "ja": "しめすへん",
+      "strokes": 5,
+      "pos": "hen",
+      "en": "altar / show",
+      "bn": "ধর্ম / দেখানো",
+      "examples": "社・神・祝"
+    },
+    {
+      "id": "rad-44",
+      "char": "禾",
+      "ja": "のぎへん",
+      "strokes": 5,
+      "pos": "hen",
+      "en": "grain",
+      "bn": "শস্য",
+      "examples": "秋・私・科"
+    },
+    {
+      "id": "rad-45",
+      "char": "立",
+      "ja": "たつ",
+      "strokes": 5,
+      "pos": "hen",
+      "en": "stand",
+      "bn": "দাঁড়ানো",
+      "examples": "立・音・新"
+    },
+    {
+      "id": "rad-46",
+      "char": "竹",
+      "ja": "たけかんむり",
+      "strokes": 6,
+      "pos": "kanmuri",
+      "en": "bamboo",
+      "bn": "বাঁশ",
+      "examples": "答・算・箱"
+    },
+    {
+      "id": "rad-47",
+      "char": "米",
+      "ja": "こめ",
+      "strokes": 6,
+      "pos": "hen",
+      "en": "rice",
+      "bn": "চাল",
+      "examples": "米・料・精"
+    },
+    {
+      "id": "rad-48",
+      "char": "糸",
+      "ja": "いとへん",
+      "strokes": 6,
+      "pos": "hen",
+      "en": "thread",
+      "bn": "সুতা",
+      "examples": "紙・終・絵"
+    },
+    {
+      "id": "rad-49",
+      "char": "耳",
+      "ja": "みみ",
+      "strokes": 6,
+      "pos": "hen",
+      "en": "ear",
+      "bn": "কান",
+      "examples": "聞・職・聖"
+    },
+    {
+      "id": "rad-50",
+      "char": "肉",
+      "ja": "にく",
+      "strokes": 6,
+      "pos": "other",
+      "en": "meat / flesh",
+      "bn": "মাংস",
+      "examples": "肉・育・胃"
+    },
+    {
+      "id": "rad-51",
+      "char": "艹",
+      "ja": "くさかんむり",
+      "strokes": 3,
+      "pos": "kanmuri",
+      "en": "grass / plant",
+      "bn": "ঘাস / উদ্ভিদ",
+      "examples": "花・茶・薬"
+    },
+    {
+      "id": "rad-52",
+      "char": "虫",
+      "ja": "むしへん",
+      "strokes": 6,
+      "pos": "hen",
+      "en": "insect",
+      "bn": "পোকা",
+      "examples": "虫・強・風"
+    },
+    {
+      "id": "rad-53",
+      "char": "衣",
+      "ja": "ころもへん",
+      "strokes": 6,
+      "pos": "hen",
+      "en": "clothes",
+      "bn": "পোশাক",
+      "examples": "初・袋・表"
+    },
+    {
+      "id": "rad-54",
+      "char": "言",
+      "ja": "ごんべん",
+      "strokes": 7,
+      "pos": "hen",
+      "en": "speech / word",
+      "bn": "কথা / ভাষা",
+      "examples": "話・語・読"
+    },
+    {
+      "id": "rad-55",
+      "char": "貝",
+      "ja": "かい",
+      "strokes": 7,
+      "pos": "ashi",
+      "en": "shell / money",
+      "bn": "ঝিনুক / অর্থ",
+      "examples": "買・売・貯"
+    },
+    {
+      "id": "rad-56",
+      "char": "足",
+      "ja": "あしへん",
+      "strokes": 7,
+      "pos": "hen",
+      "en": "foot / leg",
+      "bn": "পা",
+      "examples": "足・走・路"
+    },
+    {
+      "id": "rad-57",
+      "char": "車",
+      "ja": "くるまへん",
+      "strokes": 7,
+      "pos": "hen",
+      "en": "vehicle / wheel",
+      "bn": "গাড়ি / চাকা",
+      "examples": "車・転・軽"
+    },
+    {
+      "id": "rad-58",
+      "char": "⻌",
+      "ja": "しんにょう",
+      "strokes": 3,
+      "pos": "nyou",
+      "en": "road / movement",
+      "bn": "পথ / গতি",
+      "examples": "道・近・送"
+    },
+    {
+      "id": "rad-59",
+      "char": "金",
+      "ja": "かねへん",
+      "strokes": 8,
+      "pos": "hen",
+      "en": "metal / gold",
+      "bn": "ধাতু / সোনা",
+      "examples": "金・銀・鉄"
+    },
+    {
+      "id": "rad-60",
+      "char": "門",
+      "ja": "もんがまえ",
+      "strokes": 8,
+      "pos": "kamae",
+      "en": "gate",
+      "bn": "ফটক / দরজা",
+      "examples": "門・間・開"
+    }
+  ]
+}
