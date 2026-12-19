@@ -21,6 +21,7 @@
       { key: 'dictionary', icon: 'dict', href: 'dictionary.html', label: { en: 'Dictionary', bn: 'অভিধান' } },
       { key: 'progress', icon: 'progress', href: 'progress.html', label: { en: 'Progress', bn: 'অগ্রগতি' } },
       { key: 'placement', icon: 'placement', href: 'placement.html', label: { en: 'Placement', bn: 'প্লেসমেন্ট' } },
+        { key: 'offline-packs', icon: 'offline', href: 'offline-packs.html', label: { en: 'Offline Packs', bn: 'অফলাইন প্যাক' } },
         { key: 'credits', icon: 'credits', href: 'credits.html', label: { en: 'Credits', bn: 'লাইসেন্স' } }
     ] }
   ];

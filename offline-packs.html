@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline Packs · JP-Club</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/tokens-extra.css">
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/a11y.css">
+<link rel="stylesheet" href="css/theme-v2.css">
+<link rel="stylesheet" href="css/typography-jp.css">
+<link rel="stylesheet" href="css/offline-packs.css">
+<link rel="stylesheet" href="./css/slimo.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
+
+<header class="op-header">
+  <div class="op-head-left">
+    <a href="home.html" class="op-back" data-en="← Home" data-bn="← হোম">← Home</a>
+    <h1 data-en="Offline Pack Manager" data-bn="অফলাইন প্যাক ম্যানেজার">Offline Pack Manager</h1>
+  </div>
+  <div class="op-head-right">
+    <span id="op-net-pill" class="op-pill" aria-live="polite">Online</span>
+  </div>
+</header>
+
+<main id="main" class="op-main">
+  <section class="op-storage-card" aria-labelledby="op-storage-title">
+    <div class="op-storage-top">
+      <div>
+        <h2 id="op-storage-title" data-en="Device Storage" data-bn="ডিভাইস স্টোরেজ">Device Storage</h2>
+        <p id="op-storage-meta" class="op-muted" data-en="Checking local cache usage..." data-bn="লোকাল ক্যাশ হিসাব করা হচ্ছে...">Checking local cache usage...</p>
+      </div>
+      <button type="button" id="op-clear-all" class="op-btn op-btn-danger" data-en="Clear All Packs" data-bn="সব প্যাক মুছুন">Clear All Packs</button>
+    </div>
+    <div class="op-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="op-storage-bar">
+      <div class="op-bar-fill" id="op-storage-fill"></div>
+    </div>
+    <p class="op-note" data-en="Packs are stored in the browser Cache API on this device. Your study progress stays lightweight in localStorage and syncs automatically." data-bn="অফলাইন প্যাকগুলো এই ডিভাইসের ব্রাউজার ক্যাশে সংরক্ষিত থাকে। আপনার অগ্রগতি হালকাভাবে localStorage-এ থেকে স্বয়ংক্রিয়ভাবে সিঙ্ক হয়।">
+      Packs are stored in the browser Cache API on this device. Your study progress stays lightweight in localStorage and syncs automatically.
+    </p>
+  </section>
+
+  <section id="op-list" class="op-grid" aria-live="polite"></section>
+</main>
+
+<script src="js/cloud.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/offline-packs.js" defer></script>
+<script src="js/microcopy.js" defer></script>
+<script src="./js/slimo.js" defer></script>
+</body>
+</html>

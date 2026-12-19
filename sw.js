@@ -1,3 +1,4 @@
+// bust 1797704996
 /* Service worker v134
  *  - Never caches *.supabase.co (per-user JWTs).
  *  - Precaches the app shell (pages, css, js, offline page) so the site works
@@ -116,7 +117,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((k) => k.indexOf(`nihongo-${VERSION}-`) !== 0)
+        keys.filter(k => !String(k).startsWith('jpclub-pack-') && (k.indexOf(`nihongo-${VERSION}-`)) !== 0)
             .map((k) => caches.delete(k))
       )
     ).then(() => self.clients.claim())
