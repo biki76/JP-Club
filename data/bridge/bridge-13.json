@@ -1,0 +1,72 @@
+{
+  "id": "b13",
+  "num": 13,
+  "level": "N4→N3",
+  "title_jp": "〜ばかり (限定・直後)",
+  "title_en": "Only / Just Did",
+  "title_bn": "শুধুই / এইমাত্র",
+  "grammar_focus": {
+    "pattern": "〜ばかり",
+    "note_en": "After nouns/te-form: 'only/always' (বাংলার 'শুধুই'); after ta-form: 'just finished' (বাংলার 'এইমাত্র').",
+    "note_bn": "বিশেষ্যের পর বসলে 'শুধুই' এবং ত-ফর্মের পর বসলে 'এইমাত্র শেষ হয়েছে' বোঝায়।"
+  },
+  "sentences": [
+    {
+      "jp": "さっき ひるごはんを たべた ばかりです。",
+      "furi": "さっき ひるごはんを たべた ばかりです。",
+      "en": "I just ate lunch a moment ago.",
+      "bn": "আমি এইমাত্র দুপুরের খাবার খেয়েছি।"
+    },
+    {
+      "jp": "あまい もの ばかり たべると はに よくないです。",
+      "furi": "あまい もの ばかり たべると はに よくないです。",
+      "en": "Eating only sweet things is bad for your teeth.",
+      "bn": "শুধু মিষ্টি খাবার খেলে দাঁতের ক্ষতি হয়।"
+    },
+    {
+      "jp": "にほんに きた ばかりなので まだ みちが わかりません。",
+      "furi": "にほんに きた ばかりなので まだ みちが わかりません。",
+      "en": "Since I just arrived in Japan, I still don't know the roads.",
+      "bn": "এইমাত্র জাপানে এসেছি, তাই এখনো রাস্তাঘাট চিনি না।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "直後",
+      "furi": "ちょくご",
+      "en": "right after",
+      "bn": "ঠিক পরেই"
+    },
+    {
+      "jp": "限定",
+      "furi": "げんてい",
+      "en": "restriction",
+      "bn": "সীমাবদ্ধতা"
+    },
+    {
+      "jp": "道",
+      "furi": "みち",
+      "en": "road/way",
+      "bn": "রাস্তা"
+    }
+  ],
+  "question": {
+    "q_en": "Why doesn't the speaker know the roads yet?",
+    "q_bn": "বক্তা এখনো রাস্তাঘাট চেনেন না কেন?",
+    "options": [
+      {
+        "en": "Just arrived in Japan",
+        "bn": "এইমাত্র জাপানে এসেছেন"
+      },
+      {
+        "en": "Forgot their glasses",
+        "bn": "চশমা ভুলে গেছেন"
+      },
+      {
+        "en": "No map app",
+        "bn": "ম্যাপ অ্যাপ নেই"
+      }
+    ],
+    "answer": 0
+  }
+}

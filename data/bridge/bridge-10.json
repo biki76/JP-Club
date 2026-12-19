@@ -1,0 +1,72 @@
+{
+  "id": "b10",
+  "num": 10,
+  "level": "N4→N3",
+  "title_jp": "〜たびに (反復)",
+  "title_en": "Every Time",
+  "title_bn": "যতবারই / প্রতিবারই",
+  "grammar_focus": {
+    "pattern": "〜たびに",
+    "note_en": "Connects a recurring trigger and outcome—mirrors Bengali 'যতবারই ... ততবারই ...' clause ordering.",
+    "note_bn": "প্রতিবার একই ঘটনা ঘটার ক্ষেত্রে ব্যবহৃত হয়—বাংলার 'যতবারই ... ততবারই ...' কাঠামোর মতো।"
+  },
+  "sentences": [
+    {
+      "jp": "この うたを きく たびに ふるさとを おもいだします。",
+      "furi": "この うたを きく たびに ふるさとを おもいだします。",
+      "en": "Every time I hear this song, I remember my hometown.",
+      "bn": "এই গানটা যতবারই শুনি, দেশের কথা মনে পড়ে।"
+    },
+    {
+      "jp": "にほんへ いく たびに あたらしい はっけんが あります。",
+      "furi": "にほんへ いく たびに あたらしい はっけんが あります。",
+      "en": "Every time I visit Japan, there are new discoveries.",
+      "bn": "যতবারই জাপানে যাই, নতুন কিছু আবিষ্কার করি।"
+    },
+    {
+      "jp": "あう たびに かれの にほんごは じょうずに なっている。",
+      "furi": "あう たびに かれの にほんごは じょうずに なっている。",
+      "en": "Every time we meet, his Japanese is getting better.",
+      "bn": "যতবার দেখা হয়, ওর জাপানি আরও ভালো হয়ে উঠছে।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "発見",
+      "furi": "はっけん",
+      "en": "discovery",
+      "bn": "আবিষ্কার"
+    },
+    {
+      "jp": "故郷",
+      "furi": "ふるさと",
+      "en": "hometown",
+      "bn": "জন্মভূমি"
+    },
+    {
+      "jp": "思い出す",
+      "furi": "おもいだす",
+      "en": "to recall",
+      "bn": "মনে পড়া"
+    }
+  ],
+  "question": {
+    "q_en": "What happens when the speaker hears the song?",
+    "q_bn": "গানটি শুনলে বক্তার কী মনে পড়ে?",
+    "options": [
+      {
+        "en": "School exams",
+        "bn": "স্কুলের পরীক্ষা"
+      },
+      {
+        "en": "Hometown",
+        "bn": "নিজের দেশ/গ্রাম"
+      },
+      {
+        "en": "A movie",
+        "bn": "একটি সিনেমা"
+      }
+    ],
+    "answer": 1
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "b19",
+  "num": 19,
+  "level": "N4→N3",
+  "title_jp": "〜ながら / 〜つつ (同時・逆接)",
+  "title_en": "While Doing / Even Though",
+  "title_bn": "করতে করতে / সত্ত্বেও",
+  "grammar_focus": {
+    "pattern": "〜ながら",
+    "note_en": "Same subject doing two actions at once (বাংলার 'করতে করতে'), or gentle contrast ('even though').",
+    "note_bn": "একই কর্তা একসাথে দুটি কাজ করলে বাংলার 'করতে করতে' (শুনতে শুনতে হাঁটা), আর বিপরীত অর্থে 'সত্ত্বেও' বোঝায়।"
+  },
+  "sentences": [
+    {
+      "jp": "おんがくを ききながら ジョギングします。",
+      "furi": "おんがくを ききながら ジョギングします。",
+      "en": "I jog while listening to music.",
+      "bn": "গান শুনতে শুনতে জগিং করি।"
+    },
+    {
+      "jp": "わるいと しりながら よふかしして しまいました。",
+      "furi": "わるいと しりながら よふかしして しまいました。",
+      "en": "Even though I knew it's bad, I stayed up late.",
+      "bn": "ক্ষতিকর জেনেও রাত জেগে ফেলেছি।"
+    },
+    {
+      "jp": "えがおで あいさつしながら みせに はいりました。",
+      "furi": "えがおで あいさつしながら みせに はいりました。",
+      "en": "I entered the shop while greeting with a smile.",
+      "bn": "হাসিমুখে অভিবাদন জানাতে জানাতে দোকানে ঢুকলাম।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "夜更かし",
+      "furi": "よふかし",
+      "en": "staying up late",
+      "bn": "রাত জাগা"
+    },
+    {
+      "jp": "笑顔",
+      "furi": "えがお",
+      "en": "smiling face",
+      "bn": "হাসিমুখ"
+    },
+    {
+      "jp": "同時",
+      "furi": "どうじ",
+      "en": "simultaneous",
+      "bn": "একই সাথে"
+    }
+  ],
+  "question": {
+    "q_en": "What bad habit did the speaker admit to?",
+    "q_bn": "বক্তা কোন খারাপ অভ্যাসের কথা স্বীকার করলেন?",
+    "options": [
+      {
+        "en": "Skipping breakfast",
+        "bn": "নাশতা না করা"
+      },
+      {
+        "en": "Staying up late",
+        "bn": "রাত জাগা"
+      },
+      {
+        "en": "Forgetting keys",
+        "bn": "চাবি ভুলে যাওয়া"
+      }
+    ],
+    "answer": 1
+  }
+}

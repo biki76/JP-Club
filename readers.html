@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graded Readers & Intermediate Bridge · JP-Club</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/tokens-extra.css">
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/a11y.css">
+<link rel="stylesheet" href="css/theme-v2.css">
+<link rel="stylesheet" href="css/typography-jp.css">
+<link rel="stylesheet" href="css/reader-controls.css">
+<link rel="stylesheet" href="css/inline-lookup.css">
+<link rel="stylesheet" href="css/readers.css">
+<link rel="stylesheet" href="./css/slimo.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
+
+<header class="rd-header">
+  <div class="rd-header-left">
+    <a href="home.html" class="rd-back" data-en="← Home" data-bn="← হোম">← Home</a>
+    <h1 data-en="Readers & Bridge" data-bn="রিডার ও ব্রিজ">Readers &amp; Bridge</h1>
+  </div>
+  <div class="rd-header-right">
+    <span id="rd-progress-pill" class="rd-pill" aria-live="polite">0 / 74</span>
+  </div>
+</header>
+
+<main id="main" class="rd-main">
+  <nav class="rd-tabs" role="tablist" aria-label="Reading tracks">
+    <button type="button" class="rd-tab is-active" role="tab" aria-selected="true" data-tab="readers" data-en="Graded Readers (50)" data-bn="গ্রেডেড রিডার (৫০)">Graded Readers (50)</button>
+    <button type="button" class="rd-tab" role="tab" aria-selected="false" data-tab="bridge" data-en="Intermediate Bridge (24)" data-bn="ইন্টারমিডিয়েট ব্রিজ (২৪)">Intermediate Bridge (24)</button>
+  </nav>
+
+  <section id="rd-filters" class="rd-filters" aria-label="Level filters">
+    <button type="button" class="rd-chip is-active" data-level="all" data-en="All" data-bn="সব">All</button>
+    <button type="button" class="rd-chip" data-level="N5" data-en="N5 (1–25)" data-bn="N5 (১–২৫)">N5 (1–25)</button>
+    <button type="button" class="rd-chip" data-level="N4" data-en="N4 (26–50)" data-bn="N4 (২৬–৫০)">N4 (26–50)</button>
+  </section>
+
+  <section id="rd-list" class="rd-grid" aria-live="polite"></section>
+
+  <article id="rd-detail" class="rd-detail" hidden></article>
+</main>
+
+<script src="js/cloud.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/reader-controls.js" defer></script>
+<script src="js/inline-lookup.js" defer></script>
+<script src="js/readers.js" defer></script>
+<script src="js/microcopy.js" defer></script>
+<script src="./js/slimo.js" defer></script>
+</body>
+</html>

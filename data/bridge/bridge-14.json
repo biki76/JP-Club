@@ -1,0 +1,72 @@
+{
+  "id": "b14",
+  "num": 14,
+  "level": "N4→N3",
+  "title_jp": "〜ほど (程度)",
+  "title_en": "To The Extent That",
+  "title_bn": "এতটাই যে / মতো",
+  "grammar_focus": {
+    "pattern": "〜ほど",
+    "note_en": "Shows degree or comparison—like Bengali 'এতটাই ... যে' or 'মতো' in negative comparisons.",
+    "note_bn": "তুলনা বা মাত্রা বোঝায়—বাংলার 'এতটাই যে...' অথবা 'ওর মতো নয়' ভাব প্রকাশ করে।"
+  },
+  "sentences": [
+    {
+      "jp": "きょうは きのう ほど さむく ありません。",
+      "furi": "きょうは きのう ほど さむく ありません。",
+      "en": "Today is not as cold as yesterday.",
+      "bn": "আজ গতকালের মতো অত ঠান্ডা নয়।"
+    },
+    {
+      "jp": "なみだが でる ほど うれしかったです。",
+      "furi": "なみだが でる ほど うれしかったです。",
+      "en": "I was so happy that tears came out.",
+      "bn": "চোখে পানি আসার মতো আনন্দ পেয়েছিলাম।"
+    },
+    {
+      "jp": "べんきょうすれば する ほど にほんごは おもしろくなる。",
+      "furi": "べんきょうすれば する ほど にほんごは おもしろくなる。",
+      "en": "The more you study, the more interesting Japanese becomes.",
+      "bn": "যতই পড়বে, জাপানি ভাষা ততই মজার হয়ে উঠবে।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "程度",
+      "furi": "ていど",
+      "en": "degree/extent",
+      "bn": "মাত্রা"
+    },
+    {
+      "jp": "涙",
+      "furi": "なみだ",
+      "en": "tears",
+      "bn": "অশ্রু"
+    },
+    {
+      "jp": "比較",
+      "furi": "ひかく",
+      "en": "comparison",
+      "bn": "তুলনা"
+    }
+  ],
+  "question": {
+    "q_en": "How does today's temperature compare to yesterday?",
+    "q_bn": "গতকালের তুলনায় আজকের আবহাওয়া কেমন?",
+    "options": [
+      {
+        "en": "Colder",
+        "bn": "বেশি ঠান্ডা"
+      },
+      {
+        "en": "Not as cold",
+        "bn": "অত ঠান্ডা নয়"
+      },
+      {
+        "en": "Snowing heavily",
+        "bn": "ভারী তুষারপাত"
+      }
+    ],
+    "answer": 1
+  }
+}

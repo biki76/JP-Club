@@ -1,0 +1,72 @@
+{
+  "id": "b17",
+  "num": 17,
+  "level": "N4→N3",
+  "title_jp": "〜らしい (推量・典型)",
+  "title_en": "Seems Like / Typical Of",
+  "title_bn": "মনে হচ্ছে / সুলভ",
+  "grammar_focus": {
+    "pattern": "〜らしい",
+    "note_en": "Marks hearsay/inference ('seems like') or typicality ('true to form', like Bengali 'শীতসুলভ / শিক্ষকসুলভ').",
+    "note_bn": "শোনা কথা বা অনুমানে 'মনে হচ্ছে' এবং স্বভাবগত বৈশিষ্ট্যে বাংলার '-সুলভ' (যেমন বসন্তসুলভ) বোঝায়।"
+  },
+  "sentences": [
+    {
+      "jp": "てんきよほうによると あしたは はれる らしいです。",
+      "furi": "てんきよほうによると あしたは はれる らしいです。",
+      "en": "According to the forecast, it seems tomorrow will be sunny.",
+      "bn": "আবহাওয়ার পূর্বাভাস অনুযায়ী আগামীকাল রোদ উঠবে বলে মনে হচ্ছে।"
+    },
+    {
+      "jp": "きょうは はる らしい あたたかい ひですね。",
+      "furi": "きょうは はる らしい あたたかい ひですね。",
+      "en": "Today is a warm, spring-like day.",
+      "bn": "আজ বসন্তসুলভ সুন্দর উষ্ণ একটি দিন।"
+    },
+    {
+      "jp": "かれは きのう たいへん だった らしい。",
+      "furi": "かれは きのう たいへん だった らしい。",
+      "en": "It seems he had a tough time yesterday.",
+      "bn": "শুনলাম গতকাল ওর বেশ ঝামেলা গিয়েছিল।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "天気予報",
+      "furi": "てんきよほう",
+      "en": "weather forecast",
+      "bn": "আবহাওয়ার পূর্বাভাস"
+    },
+    {
+      "jp": "典型",
+      "furi": "てんけい",
+      "en": "typical",
+      "bn": "আদর্শ/স্বভাবসুলভ"
+    },
+    {
+      "jp": "推量",
+      "furi": "すいりょう",
+      "en": "inference",
+      "bn": "অনুমান"
+    }
+  ],
+  "question": {
+    "q_en": "What does the forecast say about tomorrow?",
+    "q_bn": "আবহাওয়ার পূর্বাভাস আগামীকাল সম্পর্কে কী বলছে?",
+    "options": [
+      {
+        "en": "Sunny",
+        "bn": "রোদেলা"
+      },
+      {
+        "en": "Typhoon",
+        "bn": "ঘূর্ণিঝড়"
+      },
+      {
+        "en": "Heavy snow",
+        "bn": "ভারী তুষারপাত"
+      }
+    ],
+    "answer": 0
+  }
+}

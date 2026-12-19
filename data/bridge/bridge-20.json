@@ -1,0 +1,72 @@
+{
+  "id": "b20",
+  "num": 20,
+  "level": "N4→N3",
+  "title_jp": "〜っぱなし (放置)",
+  "title_en": "Left In A State",
+  "title_bn": "ওভাবেই ফেলে রাখা",
+  "grammar_focus": {
+    "pattern": "〜っぱなし",
+    "note_en": "Verb stem + っぱなし expresses leaving something undone/running—like Bengali 'চালিয়ে রেখে দেওয়া / খোলা ফেলে রাখা'.",
+    "note_bn": "কোনো কাজ শেষ না করে বা বন্ধ না করে ওভাবেই ফেলে রাখা বোঝায়—বাংলার 'জ্বালিয়ে রেখে দেওয়া'-এর মতো।"
+  },
+  "sentences": [
+    {
+      "jp": "でんきを つけっぱなしで ねてしまいました。",
+      "furi": "でんきを つけっぱなしで ねてしまいました。",
+      "en": "I fell asleep leaving the light on.",
+      "bn": "বাতি জ্বালিয়ে রেখেই ঘুমিয়ে পড়েছি।"
+    },
+    {
+      "jp": "ずっと たちっぱなしで あしが つかれました。",
+      "furi": "ずっと たちっぱなしで あしが つかれました。",
+      "en": "My legs got tired from standing nonstop.",
+      "bn": "টানা দাঁড়িয়ে থেকে পা ব্যথা হয়ে গেছে।"
+    },
+    {
+      "jp": "ドアを あけっぱなしに しないでください。",
+      "furi": "ドアを あけっぱなしに しないでください。",
+      "en": "Please do not leave the door wide open.",
+      "bn": "দরজাটা খোলা ফেলে রাখবেন না।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "放置",
+      "furi": "ほうち",
+      "en": "leaving unattended",
+      "bn": "ফেলে রাখা"
+    },
+    {
+      "jp": "電気",
+      "furi": "でんき",
+      "en": "light/electricity",
+      "bn": "বাতি/বিদ্যুৎ"
+    },
+    {
+      "jp": "疲れる",
+      "furi": "つかれる",
+      "en": "to get tired",
+      "bn": "ক্লান্ত হওয়া"
+    }
+  ],
+  "question": {
+    "q_en": "Why did the speaker's legs get tired?",
+    "q_bn": "বক্তার পা কেন ব্যথা হয়ে গেল?",
+    "options": [
+      {
+        "en": "Standing nonstop",
+        "bn": "টানা দাঁড়িয়ে থাকার কারণে"
+      },
+      {
+        "en": "Climbing stairs",
+        "bn": "সিঁড়ি বেয়ে ওঠায়"
+      },
+      {
+        "en": "Cycling uphill",
+        "bn": "উঁচু পথে সাইকেল চালানোয়"
+      }
+    ],
+    "answer": 0
+  }
+}

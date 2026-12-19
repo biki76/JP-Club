@@ -1,0 +1,72 @@
+{
+  "id": "b03",
+  "num": 3,
+  "level": "N4→N3",
+  "title_jp": "〜ことになる (決定)",
+  "title_en": "It Has Been Decided",
+  "title_bn": "বাহ্যিক সিদ্ধান্ত হওয়া",
+  "grammar_focus": {
+    "pattern": "〜ことになる",
+    "note_en": "Used when a rule or external circumstance decides the outcome—similar to Bengali passive-feeling 'ঠিক হয়েছে'.",
+    "note_bn": "নিজের ইচ্ছা নয়, বরং নিয়ম বা অন্যের কারণে কোনো সিদ্ধান্ত হলে ব্যবহৃত হয়—বাংলার 'ঠিক হয়েছে'-এর মতো।"
+  },
+  "sentences": [
+    {
+      "jp": "らいねん おおさかの してんで はたらくことに なりました。",
+      "furi": "らいねん おおさかの してんで はたらくことに なりました。",
+      "en": "It was decided that I will work at the Osaka branch next year.",
+      "bn": "আগামী বছর ওসাকা শাখায় কাজ করার সিদ্ধান্ত হয়েছে।"
+    },
+    {
+      "jp": "この へやでは くつを ぬぐことに なっています。",
+      "furi": "この へやでは くつを ぬぐことに なっています。",
+      "en": "The rule is to take off shoes in this room.",
+      "bn": "এই ঘরে জুতো খুলে ঢোকার নিয়ম আছে।"
+    },
+    {
+      "jp": "あしたの しあいは ちゅうしに なることに なりました。",
+      "furi": "あしたの しあいは ちゅうしに なることに なりました。",
+      "en": "It has been decided that tomorrow's match is canceled.",
+      "bn": "আগামীকালের ম্যাচটি বাতিল করার সিদ্ধান্ত হয়েছে।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "支店",
+      "furi": "してん",
+      "en": "branch office",
+      "bn": "শাখা অফিস"
+    },
+    {
+      "jp": "中止",
+      "furi": "ちゅうし",
+      "en": "cancellation",
+      "bn": "বাতিল"
+    },
+    {
+      "jp": "決定",
+      "furi": "けってい",
+      "en": "official decision",
+      "bn": "সিদ্ধান্ত"
+    }
+  ],
+  "question": {
+    "q_en": "Where will the speaker work next year?",
+    "q_bn": "বক্তা আগামী বছর কোথায় কাজ করবেন?",
+    "options": [
+      {
+        "en": "Tokyo HQ",
+        "bn": "টোকিও সদর দপ্তরে"
+      },
+      {
+        "en": "Osaka branch",
+        "bn": "ওসাকা শাখায়"
+      },
+      {
+        "en": "Online only",
+        "bn": "শুধু অনলাইনে"
+      }
+    ],
+    "answer": 1
+  }
+}

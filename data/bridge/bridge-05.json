@@ -1,0 +1,72 @@
+{
+  "id": "b05",
+  "num": 5,
+  "level": "N4→N3",
+  "title_jp": "〜ておく (準備)",
+  "title_en": "Doing In Advance",
+  "title_bn": "আগেই করে রাখা",
+  "grammar_focus": {
+    "pattern": "〜ておく",
+    "note_en": "Matches Bengali '-এ রাখা' (গুছিয়ে রাখা, কিনে রাখা) for advance preparation before an event.",
+    "note_bn": "আগেভাগে প্রস্তুতি নেওয়ার ক্ষেত্রে বাংলার '-এ রাখা' (কিনে রাখা, তৈরি করে রাখা)-এর হুবহু সমান্তরাল।"
+  },
+  "sentences": [
+    {
+      "jp": "りょこうの まえに きっぷを かっておきます。",
+      "furi": "りょこうの まえに きっぷを かっておきます。",
+      "en": "I will buy the tickets in advance before the trip.",
+      "bn": "ভ্রমণের আগেই টিকিট কিনে রাখব।"
+    },
+    {
+      "jp": "かいぎの しりょうを コピーしておきました。",
+      "furi": "かいぎの しりょうを コピーしておきました。",
+      "en": "I copied the meeting handouts beforehand.",
+      "bn": "মিটিংয়ের কাগজপত্র আগেই ফটোকপি করে রেখেছি।"
+    },
+    {
+      "jp": "まどは あけたままに しておいてください。",
+      "furi": "まどは あけたままに しておいてください。",
+      "en": "Please leave the window open as it is.",
+      "bn": "জানালাটা খোলাই রেখে দিন।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "準備",
+      "furi": "じゅんび",
+      "en": "preparation",
+      "bn": "প্রস্তুতি"
+    },
+    {
+      "jp": "資料",
+      "furi": "しりょう",
+      "en": "documents/handouts",
+      "bn": "নথিপত্র"
+    },
+    {
+      "jp": "会議",
+      "furi": "かいぎ",
+      "en": "meeting",
+      "bn": "মিটিং"
+    }
+  ],
+  "question": {
+    "q_en": "What was prepared beforehand for the meeting?",
+    "q_bn": "মিটিংয়ের জন্য আগে কী প্রস্তুত রাখা হয়েছে?",
+    "options": [
+      {
+        "en": "Coffee",
+        "bn": "কফি"
+      },
+      {
+        "en": "Copied handouts",
+        "bn": "ফটোকপি করা কাগজপত্র"
+      },
+      {
+        "en": "Projector",
+        "bn": "প্রজেক্টর"
+      }
+    ],
+    "answer": 1
+  }
+}

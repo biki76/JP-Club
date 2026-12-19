@@ -1,0 +1,72 @@
+{
+  "id": "b23",
+  "num": 23,
+  "level": "N4→N3",
+  "title_jp": "敬語の 基本 (尊敬語・謙譲語)",
+  "title_en": "Polite Keigo Basics",
+  "title_bn": "সম্মানসূচক কেইগো বেসিকস",
+  "grammar_focus": {
+    "pattern": "いらっしゃる / いただく",
+    "note_en": "Bengali already distinguishes তুই/তুমি/আপনি—Japanese Keigo elevates the listener (尊敬語) or humbles oneself (謙譲語).",
+    "note_bn": "বাংলায় যেমন তুই/তুমি/আপনি ভেদ আছে, জাপানি কেইগোতে অন্যকে সম্মান (尊敬語) এবং নিজেকে বিনয়ী (謙譲語) করা হয়।"
+  },
+  "sentences": [
+    {
+      "jp": "せんせいは もう いらっしゃいましたか。",
+      "furi": "せんせいは もう いらっしゃいましたか。",
+      "en": "Has the teacher arrived yet?",
+      "bn": "শিক্ষক কি ইতিমধ্যেই এসে পৌঁছেছেন?"
+    },
+    {
+      "jp": "おてがみを いただき ありがとう ございます。",
+      "furi": "おてがみを いただき ありがとう ございます。",
+      "en": "Thank you for your letter (humbly received).",
+      "bn": "আপনার চিঠি পেয়ে আমি কৃতজ্ঞ।"
+    },
+    {
+      "jp": "あした じゅうじに うかがいます。",
+      "furi": "あした じゅうじに うかがいます。",
+      "en": "I will humbly visit at 10 tomorrow.",
+      "bn": "আগামীকাল সকাল ১০টায় আপনার ওখানে আসব।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "尊敬語",
+      "furi": "そんけいご",
+      "en": "honorific language",
+      "bn": "সম্মানসূচক ভাষা"
+    },
+    {
+      "jp": "謙譲語",
+      "furi": "けんじょうご",
+      "en": "humble language",
+      "bn": "বিনয়সূচক ভাষা"
+    },
+    {
+      "jp": "伺う",
+      "furi": "うかがう",
+      "en": "to visit/ask (humble)",
+      "bn": "যাওয়া/জিজ্ঞাসা করা (বিনয়ী)"
+    }
+  ],
+  "question": {
+    "q_en": "What time will the speaker humbly visit tomorrow?",
+    "q_bn": "বক্তা আগামীকাল কয়টায় যাবেন?",
+    "options": [
+      {
+        "en": "9:00",
+        "bn": "৯টায়"
+      },
+      {
+        "en": "10:00",
+        "bn": "১০টায়"
+      },
+      {
+        "en": "12:00",
+        "bn": "১২টায়"
+      }
+    ],
+    "answer": 1
+  }
+}

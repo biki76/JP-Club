@@ -1,0 +1,72 @@
+{
+  "id": "b09",
+  "num": 9,
+  "level": "N4→N3",
+  "title_jp": "〜おかげで / 〜せいで",
+  "title_en": "Thanks To / Because Of",
+  "title_bn": "কল্যাণে / কারণে (দোষ)",
+  "grammar_focus": {
+    "pattern": "〜おかげで / 〜せいで",
+    "note_en": "おかげで credits a positive cause (বাংলার 'জন্য / কৃপায়'); せいで blames a negative cause (বাংলার 'দোষে / কারণে').",
+    "note_bn": "ভালো ফলাফলের কারণে おかげで ('কল্যাণে') এবং খারাপ ফলাফলের কারণে せいで ('দোষে') ব্যবহৃত হয়।"
+  },
+  "sentences": [
+    {
+      "jp": "せんせいの おかげで N4に ごうかくできました。",
+      "furi": "せんせいの おかげで N4に ごうかくできました。",
+      "en": "Thanks to my teacher, I passed N4.",
+      "bn": "শিক্ষকের সহায়তায় আমি N4 পাস করতে পেরেছি।"
+    },
+    {
+      "jp": "じゅうたいの せいで ひこうきに おくれそうに なりました。",
+      "furi": "じゅうたいの せいで ひこうきに おくれそうに なりました。",
+      "en": "Because of the traffic jam, I nearly missed my flight.",
+      "bn": "যানজটের কারণে প্রায় ফ্লাইট মিস করতে বসেছিলাম।"
+    },
+    {
+      "jp": "まいにちの 復習の おかげで じしんが つきました。",
+      "furi": "まいにちの ふくしゅうの おかげで じしんが つきました。",
+      "en": "Thanks to daily review, I gained confidence.",
+      "bn": "প্রতিদিনের রিভিশনের ফলে আত্মবিশ্বাস বেড়েছে।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "渋滞",
+      "furi": "じゅうたい",
+      "en": "traffic jam",
+      "bn": "যানজট"
+    },
+    {
+      "jp": "復習",
+      "furi": "ふくしゅう",
+      "en": "review",
+      "bn": "পুনরাবৃত্তি"
+    },
+    {
+      "jp": "自信",
+      "furi": "じしん",
+      "en": "confidence",
+      "bn": "আত্মবিশ্বাস"
+    }
+  ],
+  "question": {
+    "q_en": "What caused the near-missed flight?",
+    "q_bn": "কিসের কারণে ফ্লাইট প্রায় মিস হচ্ছিল?",
+    "options": [
+      {
+        "en": "Rain",
+        "bn": "বৃষ্টি"
+      },
+      {
+        "en": "Traffic jam",
+        "bn": "যানজট"
+      },
+      {
+        "en": "Alarm failure",
+        "bn": "অ্যালার্ম না বাজা"
+      }
+    ],
+    "answer": 1
+  }
+}

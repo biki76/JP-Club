@@ -1,0 +1,72 @@
+{
+  "id": "b15",
+  "num": 15,
+  "level": "N4→N3",
+  "title_jp": "〜について / 〜に対して",
+  "title_en": "About / Toward",
+  "title_bn": "সম্পর্কে / প্রতি",
+  "grammar_focus": {
+    "pattern": "〜について / 〜に対して",
+    "note_en": "について = 'about/regarding' (বাংলার 'সম্পর্কে'); に対して = 'toward/in contrast to' (বাংলার 'প্রতি / বিপরীতে').",
+    "note_bn": "কোনো বিষয় নিয়ে বললে について ('সম্পর্কে') এবং কারো প্রতি আচরণ বা বৈপরীত্যে に対して ('প্রতি') বসে।"
+  },
+  "sentences": [
+    {
+      "jp": "にほんの ぶんかに ついて はっぴょうします。",
+      "furi": "にほんの ぶんかに ついて はっぴょうします。",
+      "en": "I will present about Japanese culture.",
+      "bn": "জাপানের সংস্কৃতি সম্পর্কে উপস্থাপনা করব।"
+    },
+    {
+      "jp": "おきゃくさまに たいして ていねいに はなします。",
+      "furi": "おきゃくさまに たいして ていねいに はなします。",
+      "en": "We speak politely toward customers.",
+      "bn": "গ্রাহকদের প্রতি ভদ্রভাবে কথা বলি।"
+    },
+    {
+      "jp": "あにが 静かなのに たいして おとうとは にぎやかだ。",
+      "furi": "あにが しずかなのに たいして おとうとは にぎやかだ。",
+      "en": "In contrast to my quiet older brother, my younger brother is lively.",
+      "bn": "বড় ভাই শান্ত, তার বিপরীতে ছোট ভাই খুব চঞ্চল।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "発表",
+      "furi": "はっぴょう",
+      "en": "presentation",
+      "bn": "উপস্থাপনা"
+    },
+    {
+      "jp": "文化",
+      "furi": "ぶんか",
+      "en": "culture",
+      "bn": "সংস্কৃতি"
+    },
+    {
+      "jp": "丁寧",
+      "furi": "ていねい",
+      "en": "polite",
+      "bn": "ভদ্র"
+    }
+  ],
+  "question": {
+    "q_en": "What is the presentation topic?",
+    "q_bn": "উপস্থাপনার বিষয় কী?",
+    "options": [
+      {
+        "en": "Japanese culture",
+        "bn": "জাপানের সংস্কৃতি"
+      },
+      {
+        "en": "World history",
+        "bn": "বিশ্ব ইতিহাস"
+      },
+      {
+        "en": "Sports rules",
+        "bn": "খেলার নিয়ম"
+      }
+    ],
+    "answer": 0
+  }
+}

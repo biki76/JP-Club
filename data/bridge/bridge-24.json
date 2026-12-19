@@ -1,0 +1,72 @@
+{
+  "id": "b24",
+  "num": 24,
+  "level": "N4→N3",
+  "title_jp": "〜だけでなく〜も (追加)",
+  "title_en": "Not Only ... But Also",
+  "title_bn": "শুধু ... নয়, ... ও",
+  "grammar_focus": {
+    "pattern": "〜だけでなく〜も",
+    "note_en": "Direct structural twin of Bengali 'শুধু ... নয়, ... ও'—cleanly ties N4 clauses into fluent N3 sentences.",
+    "note_bn": "সরাসরি বাংলার 'শুধু ... নয়, ... ও' কাঠামোর মতো—N4 থেকে সাবলীল N3 বাক্য গঠনে দারুণ কার্যকর।"
+  },
+  "sentences": [
+    {
+      "jp": "かのじょは にほんご だけでなく えいごも じょうずです。",
+      "furi": "かのじょは にほんご だけでなく えいごも じょうずです。",
+      "en": "She is good not only at Japanese, but also at English.",
+      "bn": "তিনি শুধু জাপানিতেই নয়, ইংরেজিতেও দক্ষ।"
+    },
+    {
+      "jp": "この アプリは べんりな だけでなく オフラインでも つかえます。",
+      "furi": "この アプリは べんりな だけでなく オフラインでも つかえます。",
+      "en": "This app is not only convenient, it also works offline.",
+      "bn": "এই অ্যাপটি শুধু সুবিধাজনকই নয়, অফলাইনেও কাজ করে।"
+    },
+    {
+      "jp": "よむ だけでなく こえに だして れんしゅうしましょう。",
+      "furi": "よむ だけでなく こえに だして れんしゅうしましょう。",
+      "en": "Let's not only read, but also practice aloud.",
+      "bn": "শুধু পড়া নয়, বরং জোরে উচ্চারণ করেও অনুশীলন করি।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "追加",
+      "furi": "ついか",
+      "en": "addition",
+      "bn": "সংযোজন"
+    },
+    {
+      "jp": "オフライン",
+      "furi": "オフライン",
+      "en": "offline",
+      "bn": "অফলাইন"
+    },
+    {
+      "jp": "上手",
+      "furi": "じょうず",
+      "en": "skilled",
+      "bn": "দক্ষ"
+    }
+  ],
+  "question": {
+    "q_en": "What extra feature does the app have?",
+    "q_bn": "অ্যাপটির অতিরিক্ত সুবিধা কী?",
+    "options": [
+      {
+        "en": "Works offline",
+        "bn": "অফলাইনেও কাজ করে"
+      },
+      {
+        "en": "Needs high-speed Wi-Fi",
+        "bn": "দ্রুত ওয়াই-ফাই লাগে"
+      },
+      {
+        "en": "Audio only",
+        "bn": "শুধু অডিও"
+      }
+    ],
+    "answer": 0
+  }
+}

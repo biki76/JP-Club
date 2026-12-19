@@ -1,0 +1,221 @@
+{
+  "version": "1.0.0",
+  "lessons": [
+    {
+      "id": "b01",
+      "num": 1,
+      "level": "N4→N3",
+      "title_jp": "〜ようになる (変化)",
+      "title_en": "Becoming Able To (Change)",
+      "title_bn": "সক্ষম হয়ে ওঠা (পরিবর্তন)",
+      "file": "bridge-01.json"
+    },
+    {
+      "id": "b02",
+      "num": 2,
+      "level": "N4→N3",
+      "title_jp": "〜ことにする (決心)",
+      "title_en": "Deciding To Do",
+      "title_bn": "নিজেকে দিয়ে সিদ্ধান্ত নেওয়া",
+      "file": "bridge-02.json"
+    },
+    {
+      "id": "b03",
+      "num": 3,
+      "level": "N4→N3",
+      "title_jp": "〜ことになる (決定)",
+      "title_en": "It Has Been Decided",
+      "title_bn": "বাহ্যিক সিদ্ধান্ত হওয়া",
+      "file": "bridge-03.json"
+    },
+    {
+      "id": "b04",
+      "num": 4,
+      "level": "N4→N3",
+      "title_jp": "〜てみる (試行)",
+      "title_en": "Trying Something Out",
+      "title_bn": "করে দেখা (পরীক্ষা)",
+      "file": "bridge-04.json"
+    },
+    {
+      "id": "b05",
+      "num": 5,
+      "level": "N4→N3",
+      "title_jp": "〜ておく (準備)",
+      "title_en": "Doing In Advance",
+      "title_bn": "আগেই করে রাখা",
+      "file": "bridge-05.json"
+    },
+    {
+      "id": "b06",
+      "num": 6,
+      "level": "N4→N3",
+      "title_jp": "〜てしまう (完了・後悔)",
+      "title_en": "Completing or Regret",
+      "title_bn": "সম্পূর্ণ করা বা আফসোস",
+      "file": "bridge-06.json"
+    },
+    {
+      "id": "b07",
+      "num": 7,
+      "level": "N4→N3",
+      "title_jp": "〜はずだ (確信)",
+      "title_en": "Expectation / Should Be",
+      "title_bn": "নিশ্চয়ই হওয়ার কথা",
+      "file": "bridge-07.json"
+    },
+    {
+      "id": "b08",
+      "num": 8,
+      "level": "N4→N3",
+      "title_jp": "〜わけではない (部分否定)",
+      "title_en": "Not Necessarily",
+      "title_bn": "তার মানে এই নয় যে",
+      "file": "bridge-08.json"
+    },
+    {
+      "id": "b09",
+      "num": 9,
+      "level": "N4→N3",
+      "title_jp": "〜おかげで / 〜せいで",
+      "title_en": "Thanks To / Because Of",
+      "title_bn": "কল্যাণে / কারণে (দোষ)",
+      "file": "bridge-09.json"
+    },
+    {
+      "id": "b10",
+      "num": 10,
+      "level": "N4→N3",
+      "title_jp": "〜たびに (反復)",
+      "title_en": "Every Time",
+      "title_bn": "যতবারই / প্রতিবারই",
+      "file": "bridge-10.json"
+    },
+    {
+      "id": "b11",
+      "num": 11,
+      "level": "N4→N3",
+      "title_jp": "〜うちに (期間)",
+      "title_en": "While Still / Before",
+      "title_bn": "থাকতেই / চলাকালীন",
+      "file": "bridge-11.json"
+    },
+    {
+      "id": "b12",
+      "num": 12,
+      "level": "N4→N3",
+      "title_jp": "〜によって (手段・違い)",
+      "title_en": "Depending On / By Means Of",
+      "title_bn": "অনুযায়ী / মাধ্যমে",
+      "file": "bridge-12.json"
+    },
+    {
+      "id": "b13",
+      "num": 13,
+      "level": "N4→N3",
+      "title_jp": "〜ばかり (限定・直後)",
+      "title_en": "Only / Just Did",
+      "title_bn": "শুধুই / এইমাত্র",
+      "file": "bridge-13.json"
+    },
+    {
+      "id": "b14",
+      "num": 14,
+      "level": "N4→N3",
+      "title_jp": "〜ほど (程度)",
+      "title_en": "To The Extent That",
+      "title_bn": "এতটাই যে / মতো",
+      "file": "bridge-14.json"
+    },
+    {
+      "id": "b15",
+      "num": 15,
+      "level": "N4→N3",
+      "title_jp": "〜について / 〜に対して",
+      "title_en": "About / Toward",
+      "title_bn": "সম্পর্কে / প্রতি",
+      "file": "bridge-15.json"
+    },
+    {
+      "id": "b16",
+      "num": 16,
+      "level": "N4→N3",
+      "title_jp": "〜ために / 〜ように (目的)",
+      "title_en": "In Order To (Volitional vs State)",
+      "title_bn": "জন্য / যাতে করে",
+      "file": "bridge-16.json"
+    },
+    {
+      "id": "b17",
+      "num": 17,
+      "level": "N4→N3",
+      "title_jp": "〜らしい (推量・典型)",
+      "title_en": "Seems Like / Typical Of",
+      "title_bn": "মনে হচ্ছে / সুলভ",
+      "file": "bridge-17.json"
+    },
+    {
+      "id": "b18",
+      "num": 18,
+      "level": "N4→N3",
+      "title_jp": "〜ようだ / 〜みたいだ",
+      "title_en": "Looks Like / As If",
+      "title_bn": "মতো মনে হচ্ছে",
+      "file": "bridge-18.json"
+    },
+    {
+      "id": "b19",
+      "num": 19,
+      "level": "N4→N3",
+      "title_jp": "〜ながら / 〜つつ (同時・逆接)",
+      "title_en": "While Doing / Even Though",
+      "title_bn": "করতে করতে / সত্ত্বেও",
+      "file": "bridge-19.json"
+    },
+    {
+      "id": "b20",
+      "num": 20,
+      "level": "N4→N3",
+      "title_jp": "〜っぱなし (放置)",
+      "title_en": "Left In A State",
+      "title_bn": "ওভাবেই ফেলে রাখা",
+      "file": "bridge-20.json"
+    },
+    {
+      "id": "b21",
+      "num": 21,
+      "level": "N4→N3",
+      "title_jp": "〜かける (途中・寸前)",
+      "title_en": "Halfway / About To",
+      "title_bn": "শুরু করে থামা / প্রায়",
+      "file": "bridge-21.json"
+    },
+    {
+      "id": "b22",
+      "num": 22,
+      "level": "N4→N3",
+      "title_jp": "〜てほしい (願望)",
+      "title_en": "Wanting Someone To Do",
+      "title_bn": "কারো কাছে চাওয়া",
+      "file": "bridge-22.json"
+    },
+    {
+      "id": "b23",
+      "num": 23,
+      "level": "N4→N3",
+      "title_jp": "敬語の 基本 (尊敬語・謙譲語)",
+      "title_en": "Polite Keigo Basics",
+      "title_bn": "সম্মানসূচক কেইগো বেসিকস",
+      "file": "bridge-23.json"
+    },
+    {
+      "id": "b24",
+      "num": 24,
+      "level": "N4→N3",
+      "title_jp": "〜だけでなく〜も (追加)",
+      "title_en": "Not Only ... But Also",
+      "title_bn": "শুধু ... নয়, ... ও",
+      "file": "bridge-24.json"
+    }
+  ]
+}

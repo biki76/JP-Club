@@ -1,0 +1,72 @@
+{
+  "id": "b12",
+  "num": 12,
+  "level": "N4→N3",
+  "title_jp": "〜によって (手段・違い)",
+  "title_en": "Depending On / By Means Of",
+  "title_bn": "অনুযায়ী / মাধ্যমে",
+  "grammar_focus": {
+    "pattern": "〜によって",
+    "note_en": "Covers 'depending on' (বাংলার 'ভেদে / অনুযায়ী') and 'by means of' (বাংলার 'দ্বারা / মাধ্যমে').",
+    "note_bn": "বাক্যের প্রসঙ্গ অনুযায়ী বাংলার 'ভেদে' (দেশভেদে ভিন্ন) অথবা 'মাধ্যমে / দ্বারা' অর্থ প্রকাশ করে।"
+  },
+  "sentences": [
+    {
+      "jp": "くにに よって しょくじの マナーは ちがいます。",
+      "furi": "くにに よって しょくじの マナーは ちがいます。",
+      "en": "Dining manners differ depending on the country.",
+      "bn": "দেশভেদে খাবারের শিষ্টাচার ভিন্ন হয়।"
+    },
+    {
+      "jp": "インターネットに よって せかいが ちかく なりました。",
+      "furi": "インターネットに よって せかいが ちかく なりました。",
+      "en": "Through the internet, the world has become closer.",
+      "bn": "ইন্টারনেটের মাধ্যমে পৃথিবী আরও কাছাকাছি এসেছে।"
+    },
+    {
+      "jp": "きせつに よって くだものの ねだんが かわります。",
+      "furi": "きせつに よって くだものの ねだんが かわります。",
+      "en": "Fruit prices change depending on the season.",
+      "bn": "ঋতুভেদে ফলের দাম বদলায়।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "季節",
+      "furi": "きせつ",
+      "en": "season",
+      "bn": "ঋতু"
+    },
+    {
+      "jp": "値段",
+      "furi": "ねだん",
+      "en": "price",
+      "bn": "দাম"
+    },
+    {
+      "jp": "手段",
+      "furi": "しゅだん",
+      "en": "means/method",
+      "bn": "মাধ্যম"
+    }
+  ],
+  "question": {
+    "q_en": "What changes depending on the season?",
+    "q_bn": "ঋতুভেদে কী বদলায়?",
+    "options": [
+      {
+        "en": "Train schedules",
+        "bn": "ট্রেনের সময়সূচি"
+      },
+      {
+        "en": "Fruit prices",
+        "bn": "ফলের দাম"
+      },
+      {
+        "en": "School hours",
+        "bn": "স্কুলের সময়"
+      }
+    ],
+    "answer": 1
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "b02",
+  "num": 2,
+  "level": "N4→N3",
+  "title_jp": "〜ことにする (決心)",
+  "title_en": "Deciding To Do",
+  "title_bn": "নিজেকে দিয়ে সিদ্ধান্ত নেওয়া",
+  "grammar_focus": {
+    "pattern": "〜ことにする",
+    "note_en": "Marks a personal decision. Parallels Bengali SOV 'ঠিক করেছি / সিদ্ধান্ত নিয়েছি' placed after the action clause.",
+    "note_bn": "নিজের নেওয়া সিদ্ধান্ত বোঝায়। বাংলার 'ঠিক করেছি যে...' কাঠামোর মতো মূল কাজের পর বাক্যের শেষে বসে।"
+  },
+  "sentences": [
+    {
+      "jp": "らいげつから まいあさ はしることに しました。",
+      "furi": "らいげつから まいあさ はしることに しました。",
+      "en": "I decided to run every morning starting next month.",
+      "bn": "আগামী মাস থেকে প্রতিদিন সকালে দৌড়ানোর সিদ্ধান্ত নিয়েছি।"
+    },
+    {
+      "jp": "きょうは あめなので でかけないことに します。",
+      "furi": "きょうは あめなので でかけないことに します。",
+      "en": "Since it is raining today, I will decide not to go out.",
+      "bn": "আজ বৃষ্টি হচ্ছে, তাই বাইরে না যাওয়ার সিদ্ধান্ত নিলাম।"
+    },
+    {
+      "jp": "まいばん 十分だけ ニュースを きくことに しています。",
+      "furi": "まいばん じゅっぷんだけ ニュースを きくことに しています。",
+      "en": "I make it a rule to listen to news for 10 minutes nightly.",
+      "bn": "প্রতি রাতে ১০ মিনিট খবর শোনার নিয়ম করেছি।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "決心",
+      "furi": "けっしん",
+      "en": "decision",
+      "bn": "সিদ্ধান্ত"
+    },
+    {
+      "jp": "規則",
+      "furi": "きそく",
+      "en": "rule",
+      "bn": "নিয়ম"
+    },
+    {
+      "jp": "毎晩",
+      "furi": "まいばん",
+      "en": "every night",
+      "bn": "প্রতি রাতে"
+    }
+  ],
+  "question": {
+    "q_en": "Why is the speaker staying inside today?",
+    "q_bn": "বক্তা আজ কেন বাইরে যাচ্ছেন না?",
+    "options": [
+      {
+        "en": "Too tired",
+        "bn": "খুব ক্লান্ত"
+      },
+      {
+        "en": "It is raining",
+        "bn": "বৃষ্টি হচ্ছে"
+      },
+      {
+        "en": "Has a meeting",
+        "bn": "মিটিং আছে"
+      }
+    ],
+    "answer": 1
+  }
+}

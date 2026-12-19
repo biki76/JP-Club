@@ -1,0 +1,72 @@
+{
+  "id": "b18",
+  "num": 18,
+  "level": "N4→N3",
+  "title_jp": "〜ようだ / 〜みたいだ",
+  "title_en": "Looks Like / As If",
+  "title_bn": "মতো মনে হচ্ছে",
+  "grammar_focus": {
+    "pattern": "〜ようだ / 〜みたいだ",
+    "note_en": "Based on direct observation (eyes/ears); みたいだ is the casual conversational pair. Matches Bengali 'মনে হচ্ছে / যেন'.",
+    "note_bn": "নিজে দেখে বা শুনে অনুমান করলে ようだ (এবং কথ্য রূপে みたいだ) বসে—বাংলার 'যেন / মনে হচ্ছে'-এর মতো।"
+  },
+  "sentences": [
+    {
+      "jp": "そとは もう あめが やんだ ようです。",
+      "furi": "そとは もう あめが やんだ ようです。",
+      "en": "It looks like the rain has already stopped outside.",
+      "bn": "মনে হচ্ছে বাইরে বৃষ্টি ইতিমধ্যেই থেমে গেছে।"
+    },
+    {
+      "jp": "あの 雲は わたあめ みたいですね。",
+      "furi": "あの くもは わたあめ みたいですね。",
+      "en": "That cloud looks just like cotton candy.",
+      "bn": "ওই মেঘটা ঠিক হাওয়াই মিঠাইয়ের মতো দেখতে।"
+    },
+    {
+      "jp": "だれか へやに いる ような おとが した。",
+      "furi": "だれか へやに いる ような おとが した。",
+      "en": "There was a sound as if someone were in the room.",
+      "bn": "মনে হলো ঘরের ভেতর যেন কেউ আছে, এমন শব্দ পেলাম।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "雲",
+      "furi": "くも",
+      "en": "cloud",
+      "bn": "মেঘ"
+    },
+    {
+      "jp": "止む",
+      "furi": "やむ",
+      "en": "to stop (rain)",
+      "bn": "থামা"
+    },
+    {
+      "jp": "音",
+      "furi": "おと",
+      "en": "sound",
+      "bn": "শব্দ"
+    }
+  ],
+  "question": {
+    "q_en": "What is the cloud compared to?",
+    "q_bn": "মেঘটিকে কিসের সাথে তুলনা করা হয়েছে?",
+    "options": [
+      {
+        "en": "A mountain",
+        "bn": "পাহাড়"
+      },
+      {
+        "en": "Cotton candy",
+        "bn": "হাওয়াই মিঠাই"
+      },
+      {
+        "en": "A ship",
+        "bn": "জাহাজ"
+      }
+    ],
+    "answer": 1
+  }
+}

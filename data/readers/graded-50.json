@@ -1,0 +1,2355 @@
+{
+  "version": "1.0.0",
+  "readers": [
+    {
+      "id": "r01",
+      "num": 1,
+      "level": "N5",
+      "title_jp": "わたしの あさ",
+      "title_en": "My Morning",
+      "title_bn": "আমার সকাল",
+      "sentences": [
+        {
+          "jp": "わたしは まいあさ 六時に おきます。",
+          "furi": "わたしは まいあさ ろくじに おきます。",
+          "en": "I wake up at 6 every morning.",
+          "bn": "আমি প্রতিদিন সকাল ৬টায় ঘুম থেকে উঠি।"
+        },
+        {
+          "jp": "あさごはんに パンと たまごを たべます。",
+          "furi": "あさごはんに パンと たまごを たべます。",
+          "en": "I eat bread and eggs for breakfast.",
+          "bn": "সকালের নাশতায় রুটি আর ডিম খাই।"
+        },
+        {
+          "jp": "七時半に いえを でます。",
+          "furi": "しちじはんに いえを でます。",
+          "en": "I leave home at 7:30.",
+          "bn": "সাড়ে ৭টায় বাসা থেকে বের হই।"
+        }
+      ],
+      "question": {
+        "q_en": "What time does the speaker wake up?",
+        "q_bn": "বক্তা কয়টায় ঘুম থেকে ওঠেন?",
+        "options": [
+          {
+            "en": "6:00 AM",
+            "bn": "সকাল ৬টায়"
+          },
+          {
+            "en": "7:30 AM",
+            "bn": "সকাল ৭:৩০-এ"
+          },
+          {
+            "en": "8:00 AM",
+            "bn": "সকাল ৮টায়"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r02",
+      "num": 2,
+      "level": "N5",
+      "title_jp": "あたらしい ともだち",
+      "title_en": "A New Friend",
+      "title_bn": "নতুন বন্ধু",
+      "sentences": [
+        {
+          "jp": "きょう がっこうで さとうさんに あいました。",
+          "furi": "きょう がっこうで さとうさんに あいました。",
+          "en": "Today I met Sato-san at school.",
+          "bn": "আজ স্কুলে সাতো-সানের সাথে দেখা হলো।"
+        },
+        {
+          "jp": "さとうさんは おおさかの ひとです。",
+          "furi": "さとうさんは おおさかの ひとです。",
+          "en": "Sato-san is from Osaka.",
+          "bn": "সাতো-সান ওসাকার মানুষ।"
+        },
+        {
+          "jp": "いっしょに ひるごはんを たべました。",
+          "furi": "いっしょに ひるごはんを たべました。",
+          "en": "We ate lunch together.",
+          "bn": "আমরা একসাথে দুপুরের খাবার খেলাম।"
+        }
+      ],
+      "question": {
+        "q_en": "Where is Sato-san from?",
+        "q_bn": "সাতো-সান কোথাকার মানুষ?",
+        "options": [
+          {
+            "en": "Tokyo",
+            "bn": "টোকিও"
+          },
+          {
+            "en": "Osaka",
+            "bn": "ওসাকা"
+          },
+          {
+            "en": "Kyoto",
+            "bn": "কিয়োতো"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r03",
+      "num": 3,
+      "level": "N5",
+      "title_jp": "えきの ちかくの カフェ",
+      "title_en": "Cafe Near the Station",
+      "title_bn": "স্টেশনের কাছের ক্যাফে",
+      "sentences": [
+        {
+          "jp": "えきの まえに ちいさい カフェが あります。",
+          "furi": "えきの まえに ちいさい カフェが あります。",
+          "en": "There is a small cafe in front of the station.",
+          "bn": "স্টেশনের সামনে একটি ছোট ক্যাফে আছে।"
+        },
+        {
+          "jp": "そこの コーヒーは とても おいしいです。",
+          "furi": "そこの コーヒーは とても おいしいです。",
+          "en": "The coffee there is very delicious.",
+          "bn": "সেখানকার কফি খুব সুস্বাদু।"
+        },
+        {
+          "jp": "わたしは よく 本を よみに いきます。",
+          "furi": "わたしは よく ほんを よみに いきます。",
+          "en": "I often go there to read books.",
+          "bn": "আমি প্রায়ই সেখানে বই পড়তে যাই।"
+        }
+      ],
+      "question": {
+        "q_en": "Why does the speaker often visit the cafe?",
+        "q_bn": "বক্তা কেন প্রায়ই ক্যাফেতে যান?",
+        "options": [
+          {
+            "en": "To meet a teacher",
+            "bn": "শিক্ষকের সাথে দেখা করতে"
+          },
+          {
+            "en": "To read books",
+            "bn": "বই পড়তে"
+          },
+          {
+            "en": "To work part-time",
+            "bn": "খণ্ডকালীন কাজ করতে"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r04",
+      "num": 4,
+      "level": "N5",
+      "title_jp": "スーパーで かいもの",
+      "title_en": "Shopping at the Supermarket",
+      "title_bn": "সুপারমার্কেটে কেনাকাটা",
+      "sentences": [
+        {
+          "jp": "きのう スーパーへ いきました。",
+          "furi": "きのう スーパーへ いきました。",
+          "en": "Yesterday I went to the supermarket.",
+          "bn": "গতকাল আমি সুপারমার্কেটে গিয়েছিলাম।"
+        },
+        {
+          "jp": "りんごを みっつと ぎゅうにゅうを かいました。",
+          "furi": "りんごを みっつと ぎゅうにゅうを かいました。",
+          "en": "I bought three apples and milk.",
+          "bn": "তিনটি আপেল আর দুধ কিনেছিলাম।"
+        },
+        {
+          "jp": "ぜんぶで 六百円でした。",
+          "furi": "ぜんぶで ろっぴゃくえんでした。",
+          "en": "The total was 600 yen.",
+          "bn": "সব মিলিয়ে ৬০০ ইয়েন হয়েছিল।"
+        }
+      ],
+      "question": {
+        "q_en": "How much did everything cost?",
+        "q_bn": "সব মিলিয়ে কত খরচ হয়েছিল?",
+        "options": [
+          {
+            "en": "500 yen",
+            "bn": "৫০০ ইয়েন"
+          },
+          {
+            "en": "600 yen",
+            "bn": "৬০০ ইয়েন"
+          },
+          {
+            "en": "800 yen",
+            "bn": "৮০০ ইয়েন"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r05",
+      "num": 5,
+      "level": "N5",
+      "title_jp": "わたしの かぞく",
+      "title_en": "My Family",
+      "title_bn": "আমার পরিবার",
+      "sentences": [
+        {
+          "jp": "わたしの かぞくは 四人です。",
+          "furi": "わたしの かぞくは よにんです。",
+          "en": "There are four people in my family.",
+          "bn": "আমার পরিবারে চারজন মানুষ আছেন।"
+        },
+        {
+          "jp": "ちちと ははと いもうとが います。",
+          "furi": "ちちと ははと いもうとが います。",
+          "en": "I have a father, mother, and younger sister.",
+          "bn": "আমার বাবা, মা আর ছোট বোন আছে।"
+        },
+        {
+          "jp": "いもうとは こうこうせいです。",
+          "furi": "いもうとは こうこうせいです。",
+          "en": "My younger sister is a high school student.",
+          "bn": "আমার ছোট বোন হাই স্কুলে পড়ে।"
+        }
+      ],
+      "question": {
+        "q_en": "Who is the high school student?",
+        "q_bn": "হাই স্কুলের শিক্ষার্থী কে?",
+        "options": [
+          {
+            "en": "The speaker",
+            "bn": "বক্তা নিজে"
+          },
+          {
+            "en": "Older brother",
+            "bn": "বড় ভাই"
+          },
+          {
+            "en": "Younger sister",
+            "bn": "ছোট বোন"
+          }
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "r06",
+      "num": 6,
+      "level": "N5",
+      "title_jp": "あめの ひ",
+      "title_en": "A Rainy Day",
+      "title_bn": "বৃষ্টির দিন",
+      "sentences": [
+        {
+          "jp": "きょうは あさがら あめが ふっています。",
+          "furi": "きょうは あさから あめが ふっています。",
+          "en": "It has been raining since morning today.",
+          "bn": "আজ সকাল থেকে বৃষ্টি হচ্ছে।"
+        },
+        {
+          "jp": "かさを もって でんしゃに のりました。",
+          "furi": "かさを もって でんしゃに のりました。",
+          "en": "I took an umbrella and got on the train.",
+          "bn": "ছাতা নিয়ে ট্রেনে উঠলাম।"
+        },
+        {
+          "jp": "あめは ちょっと さむいですが しずかです。",
+          "furi": "あめは ちょっと さむいですが しずかです。",
+          "en": "The rain is a bit cold, but peaceful.",
+          "bn": "বৃষ্টি একটু ঠান্ডা, তবে পরিবেশটা শান্ত।"
+        }
+      ],
+      "question": {
+        "q_en": "How did the speaker travel today?",
+        "q_bn": "বক্তা আজ কীভাবে যাতায়াত করেছেন?",
+        "options": [
+          {
+            "en": "By train",
+            "bn": "ট্রেনে"
+          },
+          {
+            "en": "By bicycle",
+            "bn": "সাইকেলে"
+          },
+          {
+            "en": "By taxi",
+            "bn": "ট্যাক্সিতে"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r07",
+      "num": 7,
+      "level": "N5",
+      "title_jp": "にほんごの べんきょう",
+      "title_en": "Studying Japanese",
+      "title_bn": "জাপানি ভাষা শেখা",
+      "sentences": [
+        {
+          "jp": "まいにち 三十分 にほんごを べんきょうします。",
+          "furi": "まいにち さんじゅっぷん にほんごを べんきょうします。",
+          "en": "I study Japanese for 30 minutes every day.",
+          "bn": "প্রতিদিন ৩০ মিনিট জাপানি ভাষা পড়ি।"
+        },
+        {
+          "jp": "ひらがなと カタカナは もう よめます。",
+          "furi": "ひらがなと カタカナは もう よめます。",
+          "en": "I can already read Hiragana and Katakana.",
+          "bn": "হিরাগানা আর কাতাকানা আমি ইতিমধ্যেই পড়তে পারি।"
+        },
+        {
+          "jp": "いまは かんじを すこしずつ おぼえています。",
+          "furi": "いまは かんじを すこしずつ おぼえています。",
+          "en": "Now I am memorizing kanji little by little.",
+          "bn": "এখন একটু একটু করে কাঞ্জি মুখস্থ করছি।"
+        }
+      ],
+      "question": {
+        "q_en": "What is the speaker currently learning?",
+        "q_bn": "বক্তা এখন কী শিখছেন?",
+        "options": [
+          {
+            "en": "Hiragana",
+            "bn": "হিরাগানা"
+          },
+          {
+            "en": "Kanji",
+            "bn": "কাঞ্জি"
+          },
+          {
+            "en": "Business keigo",
+            "bn": "বিজনেস কেইগো"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r08",
+      "num": 8,
+      "level": "N5",
+      "title_jp": "にちようびの こうえん",
+      "title_en": "Sunday at the Park",
+      "title_bn": "রবিবারের পার্ক",
+      "sentences": [
+        {
+          "jp": "にちようびに こうえんへ いきました。",
+          "furi": "にちようびに こうえんへ いきました。",
+          "en": "On Sunday I went to the park.",
+          "bn": "রবিবার আমি পার্কে গিয়েছিলাম।"
+        },
+        {
+          "jp": "こどもたちが サッカーを していました。",
+          "furi": "こどもたちが サッカーを していました。",
+          "en": "Children were playing soccer.",
+          "bn": "বাচ্চারা ফুটবল খেলছিল।"
+        },
+        {
+          "jp": "わたしは ベンチで おんがくを ききました。",
+          "furi": "わたしは ベンチで おんがくを ききました。",
+          "en": "I listened to music on a bench.",
+          "bn": "আমি বেঞ্চে বসে গান শুনলাম।"
+        }
+      ],
+      "question": {
+        "q_en": "What did the speaker do at the park?",
+        "q_bn": "বক্তা পার্কে কী করলেন?",
+        "options": [
+          {
+            "en": "Played soccer",
+            "bn": "ফুটবল খেললেন"
+          },
+          {
+            "en": "Listened to music",
+            "bn": "গান শুনলেন"
+          },
+          {
+            "en": "Ran 5 km",
+            "bn": "৫ কিমি দৌড়ালেন"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r09",
+      "num": 9,
+      "level": "N5",
+      "title_jp": "すきな たべもの",
+      "title_en": "Favorite Food",
+      "title_bn": "প্রিয় খাবার",
+      "sentences": [
+        {
+          "jp": "わたしは カレーが だいすきです。",
+          "furi": "わたしは カレーが だいすきです。",
+          "en": "I love curry.",
+          "bn": "আমি কারি ভীষণ পছন্দ করি।"
+        },
+        {
+          "jp": "からい カレーも あまい カレーも すきです。",
+          "furi": "からい カレーも あまい カレーも すきです。",
+          "en": "I like both spicy curry and mild curry.",
+          "bn": "ঝাল কারি আর মিষ্টি কারি দুটোই আমার পছন্দ।"
+        },
+        {
+          "jp": "こんしゅうの どようびに いえで つくります。",
+          "furi": "こんしゅうの どようびに いえで つくります。",
+          "en": "I will make it at home this Saturday.",
+          "bn": "এই শনিবার বাসায় রান্না করব।"
+        }
+      ],
+      "question": {
+        "q_en": "When will the speaker cook curry?",
+        "q_bn": "বক্তা কবে কারি রান্না করবেন?",
+        "options": [
+          {
+            "en": "Friday",
+            "bn": "শুক্রবার"
+          },
+          {
+            "en": "Saturday",
+            "bn": "শনিবার"
+          },
+          {
+            "en": "Sunday",
+            "bn": "রবিবার"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r10",
+      "num": 10,
+      "level": "N5",
+      "title_jp": "としょかんで",
+      "title_en": "At the Library",
+      "title_bn": "লাইব্রেরিতে",
+      "sentences": [
+        {
+          "jp": "がっこうの としょかんは とても しずかです。",
+          "furi": "がっこうの としょかんは とても しずかです。",
+          "en": "The school library is very quiet.",
+          "bn": "স্কুলের লাইব্রেরিটা খুব শান্ত।"
+        },
+        {
+          "jp": "ここで しゅくだいを するのが すきです。",
+          "furi": "ここで しゅくだいを するのが すきです。",
+          "en": "I like doing homework here.",
+          "bn": "এখানে বাড়ির কাজ করতে আমার ভালো লাগে।"
+        },
+        {
+          "jp": "きょうは にほんの れきしの 本を かりました。",
+          "furi": "きょうは にほんの れきしの ほんを かりました。",
+          "en": "Today I borrowed a Japanese history book.",
+          "bn": "আজ জাপানের ইতিহাসের একটি বই ধার নিলাম।"
+        }
+      ],
+      "question": {
+        "q_en": "What book did the speaker borrow?",
+        "q_bn": "বক্তা কোন বইটি ধার নিলেন?",
+        "options": [
+          {
+            "en": "A dictionary",
+            "bn": "একটি অভিধান"
+          },
+          {
+            "en": "A history book",
+            "bn": "ইতিহাসের বই"
+          },
+          {
+            "en": "A cookbook",
+            "bn": "রান্নার বই"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r11",
+      "num": 11,
+      "level": "N5",
+      "title_jp": "わたしの へや",
+      "title_en": "My Room",
+      "title_bn": "আমার ঘর",
+      "sentences": [
+        {
+          "jp": "わたしの へやは 二かいに あります。",
+          "furi": "わたしの へやは にかいに あります。",
+          "en": "My room is on the second floor.",
+          "bn": "আমার ঘরটা দোতলায়।"
+        },
+        {
+          "jp": "つくえの うえに パソコンと ランプが あります。",
+          "furi": "つくえの うえに パソコンと ランプが あります。",
+          "en": "There is a laptop and a lamp on the desk.",
+          "bn": "টেবিলের ওপর ল্যাপটপ আর বাতি আছে।"
+        },
+        {
+          "jp": "まどから おおきい きが みえます。",
+          "furi": "まどから おおきい きが みえます。",
+          "en": "A big tree is visible from the window.",
+          "bn": "জানালা দিয়ে একটি বড় গাছ দেখা যায়।"
+        }
+      ],
+      "question": {
+        "q_en": "What can be seen from the window?",
+        "q_bn": "জানালা দিয়ে কী দেখা যায়?",
+        "options": [
+          {
+            "en": "A big tree",
+            "bn": "একটি বড় গাছ"
+          },
+          {
+            "en": "A train station",
+            "bn": "একটি ট্রেন স্টেশন"
+          },
+          {
+            "en": "A river",
+            "bn": "একটি নদী"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r12",
+      "num": 12,
+      "level": "N5",
+      "title_jp": "はじめての でんしゃ",
+      "title_en": "First Train Ride",
+      "title_bn": "প্রথম ট্রেন ভ্রমণ",
+      "sentences": [
+        {
+          "jp": "きょう はじめて ひとりで でんしゃに のりました。",
+          "furi": "きょう はじめて ひとりで でんしゃに のりました。",
+          "en": "Today I rode the train alone for the first time.",
+          "bn": "আজ প্রথমবার একা ট্রেনে উঠলাম।"
+        },
+        {
+          "jp": "きっぷを かうのは すこし むずかしかったです。",
+          "furi": "きっぷを かうのは すこし むずかしかったです。",
+          "en": "Buying a ticket was a little difficult.",
+          "bn": "টিকিট কেনাটা একটু কঠিন ছিল।"
+        },
+        {
+          "jp": "でも ぶじに えきに つきました。",
+          "furi": "でも ぶじに えきに つきました。",
+          "en": "However, I arrived at the station safely.",
+          "bn": "তবুও নিরাপদে স্টেশনে পৌঁছে গেলাম।"
+        }
+      ],
+      "question": {
+        "q_en": "What was a little difficult?",
+        "q_bn": "কোন কাজটা একটু কঠিন ছিল?",
+        "options": [
+          {
+            "en": "Finding a seat",
+            "bn": "আসন খোঁজা"
+          },
+          {
+            "en": "Buying a ticket",
+            "bn": "টিকিট কেনা"
+          },
+          {
+            "en": "Opening the door",
+            "bn": "দরজা খোলা"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r13",
+      "num": 13,
+      "level": "N5",
+      "title_jp": "なつの よる",
+      "title_en": "Summer Night",
+      "title_bn": "গ্রীষ্মের রাত",
+      "sentences": [
+        {
+          "jp": "なつは とても あついです。",
+          "furi": "なつは とても あついです。",
+          "en": "Summer is very hot.",
+          "bn": "গ্রীষ্মকাল খুব গরম।"
+        },
+        {
+          "jp": "よるに かぞくと つめたい スイカを たべます。",
+          "furi": "よるに かぞくと つめたい スイカを たべます。",
+          "en": "At night we eat cold watermelon with family.",
+          "bn": "রাতে পরিবারের সাথে ঠান্ডা তরমুজ খাই।"
+        },
+        {
+          "jp": "そとの かぜが きもちいいです。",
+          "furi": "そとの かぜが きもちいいです。",
+          "en": "The evening breeze outside feels nice.",
+          "bn": "বাইরের বাতাসটা খুব আরামদায়ক।"
+        }
+      ],
+      "question": {
+        "q_en": "What does the family eat at night?",
+        "q_bn": "রাতে পরিবার মিলে কী খায়?",
+        "options": [
+          {
+            "en": "Ice cream",
+            "bn": "আইসক্রিম"
+          },
+          {
+            "en": "Cold watermelon",
+            "bn": "ঠান্ডা তরমুজ"
+          },
+          {
+            "en": "Hot soup",
+            "bn": "গরম স্যুপ"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r14",
+      "num": 14,
+      "level": "N5",
+      "title_jp": "たんじょうびの プレゼント",
+      "title_en": "Birthday Gift",
+      "title_bn": "জন্মদিনের উপহার",
+      "sentences": [
+        {
+          "jp": "らいしゅう ははの たんじょうびです。",
+          "furi": "らいしゅう ははの たんじょうびです。",
+          "en": "Next week is my mother's birthday.",
+          "bn": "আগামী সপ্তাহে আমার মায়ের জন্মদিন।"
+        },
+        {
+          "jp": "あかい スカーフと はなを かいました。",
+          "furi": "あかい スカーフと はなを かいました。",
+          "en": "I bought a red scarf and flowers.",
+          "bn": "একটি লাল স্কার্ফ আর ফুল কিনেছি।"
+        },
+        {
+          "jp": "ははは きっと よろこぶと おもいます。",
+          "furi": "ははは きっと よろこぶと おもいます。",
+          "en": "I think Mom will surely be happy.",
+          "bn": "আমার মনে হয় মা নিশ্চয়ই খুব খুশি হবেন।"
+        }
+      ],
+      "question": {
+        "q_en": "What color is the scarf?",
+        "q_bn": "স্কার্ফটির রঙ কী?",
+        "options": [
+          {
+            "en": "Blue",
+            "bn": "নীল"
+          },
+          {
+            "en": "Red",
+            "bn": "লাল"
+          },
+          {
+            "en": "Green",
+            "bn": "সবুজ"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r15",
+      "num": 15,
+      "level": "N5",
+      "title_jp": "いぬの ポチ",
+      "title_en": "Pochi the Dog",
+      "title_bn": "পোচি কুকুর",
+      "sentences": [
+        {
+          "jp": "となりのかぞくは ポチという いぬを かっています。",
+          "furi": "となりの かぞくは ポチという いぬを かっています。",
+          "en": "The neighbor's family keeps a dog named Pochi.",
+          "bn": "পাশের বাসার পরিবারে পোচি নামে একটি কুকুর আছে।"
+        },
+        {
+          "jp": "ポチは とても げんきで よく はしります。",
+          "furi": "ポチは とても げんきで よく はしります。",
+          "en": "Pochi is very energetic and runs a lot.",
+          "bn": "পোচি খুব চটপটে আর অনেক দৌড়ায়।"
+        },
+        {
+          "jp": "あさ あうと しっぽを ふります。",
+          "furi": "あさ あうと しっぽを ふります。",
+          "en": "When we meet in the morning, it wags its tail.",
+          "bn": "সকালে দেখা হলে ও লেজ নাড়ে।"
+        }
+      ],
+      "question": {
+        "q_en": "Who owns Pochi?",
+        "q_bn": "পোচি কার কুকুর?",
+        "options": [
+          {
+            "en": "The speaker",
+            "bn": "বক্তার নিজের"
+          },
+          {
+            "en": "The neighbor's family",
+            "bn": "পাশের বাসার পরিবারের"
+          },
+          {
+            "en": "A teacher",
+            "bn": "একজন শিক্ষকের"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r16",
+      "num": 16,
+      "level": "N5",
+      "title_jp": "しゅうまつの りょうり",
+      "title_en": "Weekend Cooking",
+      "title_bn": "সপ্তাহান্তের রান্না",
+      "sentences": [
+        {
+          "jp": "どようびの ゆうがたに やさいいためを つくりました。",
+          "furi": "どようびの ゆうがたに やさいいためを つくりました。",
+          "en": "On Saturday evening I made stir-fried vegetables.",
+          "bn": "শনিবার সন্ধ্যায় সবজি ভাজি রান্না করলাম।"
+        },
+        {
+          "jp": "キャベツと にんじんと たまねぎを いれました。",
+          "furi": "キャベツと にんじんと たまねぎを いれました。",
+          "en": "I put in cabbage, carrots, and onions.",
+          "bn": "বাঁধাকপি, গাজর আর পেঁয়াজ দিলাম।"
+        },
+        {
+          "jp": "かんたんで とても おいしかったです。",
+          "furi": "かんたんで とても おいしかったです。",
+          "en": "It was easy and very tasty.",
+          "bn": "সহজ ছিল আর খুব মজারও হয়েছে।"
+        }
+      ],
+      "question": {
+        "q_en": "Which vegetable is NOT mentioned?",
+        "q_bn": "কোন সবজির কথা উল্লেখ করা হয়নি?",
+        "options": [
+          {
+            "en": "Cabbage",
+            "bn": "বাঁধাকপি"
+          },
+          {
+            "en": "Tomato",
+            "bn": "টমেটো"
+          },
+          {
+            "en": "Onion",
+            "bn": "পেঁয়াজ"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r17",
+      "num": 17,
+      "level": "N5",
+      "title_jp": "ゆうびんきょくへ",
+      "title_en": "To the Post Office",
+      "title_bn": "ডাকঘরে যাওয়া",
+      "sentences": [
+        {
+          "jp": "くにの かぞくに てがみを かきました。",
+          "furi": "くにの かぞくに てがみを かきました。",
+          "en": "I wrote a letter to my family back home.",
+          "bn": "দেশের পরিবারের কাছে একটি চিঠি লিখলাম।"
+        },
+        {
+          "jp": "ひるやすみに ゆうびんきょくで きってを かいました。",
+          "furi": "ひるやすみに ゆうびんきょくで きってを かいました。",
+          "en": "During lunch break I bought stamps at the post office.",
+          "bn": "দুপুরের বিরতিতে ডাকঘর থেকে ডাকটিকিট কিনলাম।"
+        },
+        {
+          "jp": "一しゅうかんぐらいで とどくそうです。",
+          "furi": "いっしゅうかんぐらいで とどくそうです。",
+          "en": "They say it arrives in about one week.",
+          "bn": "শুনলাম প্রায় এক সপ্তাহের মধ্যে পৌঁছে যাবে।"
+        }
+      ],
+      "question": {
+        "q_en": "When did the speaker buy stamps?",
+        "q_bn": "বক্তা কখন ডাকটিকিট কিনলেন?",
+        "options": [
+          {
+            "en": "At night",
+            "bn": "রাতে"
+          },
+          {
+            "en": "During lunch break",
+            "bn": "দুপুরের বিরতিতে"
+          },
+          {
+            "en": "Before breakfast",
+            "bn": "নাশতার আগে"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r18",
+      "num": 18,
+      "level": "N5",
+      "title_jp": "バスを まつ",
+      "title_en": "Waiting for the Bus",
+      "title_bn": "বাসের অপেক্ষায়",
+      "sentences": [
+        {
+          "jp": "あさ 八時に バスていに いきました。",
+          "furi": "あさ はちじに バスていに いきました。",
+          "en": "At 8 AM I went to the bus stop.",
+          "bn": "সকাল ৮টায় বাসস্টপে গেলাম।"
+        },
+        {
+          "jp": "みちが こんでいて バスが 五ふん おくれました。",
+          "furi": "みちが こんでいて バスが ごふん おくれました。",
+          "en": "Roads were crowded, so the bus was 5 minutes late.",
+          "bn": "রাস্তায় জ্যাম থাকায় বাস ৫ মিনিট দেরি করল।"
+        },
+        {
+          "jp": "でも じゅぎょうには まにあいました。",
+          "furi": "でも じゅぎょうには まにあいました。",
+          "en": "Still, I made it in time for class.",
+          "bn": "তবুও ক্লাসে সময়মতো পৌঁছাতে পারলাম।"
+        }
+      ],
+      "question": {
+        "q_en": "Did the speaker arrive on time for class?",
+        "q_bn": "বক্তা কি সময়মতো ক্লাসে পৌঁছালেন?",
+        "options": [
+          {
+            "en": "Yes",
+            "bn": "হ্যাঁ"
+          },
+          {
+            "en": "No, 5 minutes late",
+            "bn": "না, ৫ মিনিট দেরি হয়েছে"
+          },
+          {
+            "en": "Class was canceled",
+            "bn": "ক্লাস বাতিল ছিল"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r19",
+      "num": 19,
+      "level": "N5",
+      "title_jp": "わたしの しゅみ",
+      "title_en": "My Hobby",
+      "title_bn": "আমার শখ",
+      "sentences": [
+        {
+          "jp": "わたしの しゅみは しゃしんを とることです。",
+          "furi": "わたしの しゅみは しゃしんを とることです。",
+          "en": "My hobby is taking photos.",
+          "bn": "আমার শখ হলো ছবি তোলা।"
+        },
+        {
+          "jp": "とくに ゆうやけの そらが すきです。",
+          "furi": "とくに ゆうやけの そらが すきです。",
+          "en": "I especially like sunset skies.",
+          "bn": "বিশেষ করে গোধূলির আকাশ আমার খুব পছন্দ।"
+        },
+        {
+          "jp": "まいしゅう いい しゃしんを ノートに はります。",
+          "furi": "まいしゅう いい しゃしんを ノートに はります。",
+          "en": "Every week I paste good photos in a notebook.",
+          "bn": "প্রতি সপ্তাহে ভালো ছবিগুলো খাতায় লাগাই।"
+        }
+      ],
+      "question": {
+        "q_en": "What does the speaker especially like photographing?",
+        "q_bn": "বক্তা বিশেষ করে কিসের ছবি তুলতে ভালোবাসেন?",
+        "options": [
+          {
+            "en": "Cars",
+            "bn": "গাড়ি"
+          },
+          {
+            "en": "Sunset skies",
+            "bn": "গোধূলির আকাশ"
+          },
+          {
+            "en": "Buildings",
+            "bn": "দালানকোঠা"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r20",
+      "num": 20,
+      "level": "N5",
+      "title_jp": "びょういんへ いきました",
+      "title_en": "Going to the Clinic",
+      "title_bn": "ক্লিনিকে যাওয়া",
+      "sentences": [
+        {
+          "jp": "きのう のどが いたくて ねつが ありました。",
+          "furi": "きのう のどが いたくて ねつが ありました。",
+          "en": "Yesterday my throat hurt and I had a fever.",
+          "bn": "গতকাল গলা ব্যথা ছিল আর জ্বরও ছিল।"
+        },
+        {
+          "jp": "びょういんで いしゃに みてもらいました。",
+          "furi": "びょういんで いしゃに みてもらいました。",
+          "en": "At the clinic, a doctor examined me.",
+          "bn": "ক্লিনিকে ডাক্তার দেখালাম।"
+        },
+        {
+          "jp": "くすりを のんで ゆっくり やすみました。",
+          "furi": "くすりを のんで ゆっくり やすみました。",
+          "en": "I took medicine and rested well.",
+          "bn": "ওষুধ খেয়ে ভালো করে বিশ্রাম নিলাম।"
+        }
+      ],
+      "question": {
+        "q_en": "What symptoms did the speaker have?",
+        "q_bn": "বক্তার কী উপসর্গ ছিল?",
+        "options": [
+          {
+            "en": "Stomachache",
+            "bn": "পেট ব্যথা"
+          },
+          {
+            "en": "Sore throat and fever",
+            "bn": "গলা ব্যথা ও জ্বর"
+          },
+          {
+            "en": "Toothache",
+            "bn": "দাঁত ব্যথা"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r21",
+      "num": 21,
+      "level": "N5",
+      "title_jp": "はるの さくら",
+      "title_en": "Spring Cherry Blossoms",
+      "title_bn": "বসন্তের সাকুরা",
+      "sentences": [
+        {
+          "jp": "四がつになると さくらが さきます。",
+          "furi": "しがつになると さくらが さきます。",
+          "en": "When April comes, cherry blossoms bloom.",
+          "bn": "এপ্রিল এলেই সাকুরা ফুল ফোটে।"
+        },
+        {
+          "jp": "かわの そばの みちが ピンクいろに なります。",
+          "furi": "かわの そばの みちが ピンクいろに なります。",
+          "en": "The path by the river turns pink.",
+          "bn": "নদীর ধারের পথটা গোলাপি হয়ে ওঠে।"
+        },
+        {
+          "jp": "ともだちと しゃしんを たくさん とりました。",
+          "furi": "ともだちと しゃしんを たくさん とりました。",
+          "en": "I took many photos with my friends.",
+          "bn": "বন্ধুদের সাথে অনেক ছবি তুললাম।"
+        }
+      ],
+      "question": {
+        "q_en": "When do the cherry blossoms bloom?",
+        "q_bn": "সাকুরা ফুল কখন ফোটে?",
+        "options": [
+          {
+            "en": "January",
+            "bn": "জানুয়ারিতে"
+          },
+          {
+            "en": "April",
+            "bn": "এপ্রিলে"
+          },
+          {
+            "en": "October",
+            "bn": "অক্টোবরে"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r22",
+      "num": 22,
+      "level": "N5",
+      "title_jp": "おちゃの じかん",
+      "title_en": "Tea Time",
+      "title_bn": "চায়ের সময়",
+      "sentences": [
+        {
+          "jp": "ごご 三じは おちゃの じかんです。",
+          "furi": "ごご さんじは おちゃの じかんです。",
+          "en": "3 PM is tea time.",
+          "bn": "বিকেল ৩টা হলো চায়ের সময়।"
+        },
+        {
+          "jp": "あたたかい こうちゃと ビスケットを よういします。",
+          "furi": "あたたかい こうちゃと ビスケットを よういします。",
+          "en": "I prepare hot black tea and biscuits.",
+          "bn": "গরম লাল চা আর বিস্কুট তৈরি করি।"
+        },
+        {
+          "jp": "すこし やすむと また がんばれます。",
+          "furi": "すこし やすむと また がんばれます。",
+          "en": "After a short rest, I can work hard again.",
+          "bn": "একটু বিশ্রাম নিলে আবার উদ্যমে কাজ করা যায়।"
+        }
+      ],
+      "question": {
+        "q_en": "What drink does the speaker prepare?",
+        "q_bn": "বক্তা কোন পানীয় তৈরি করেন?",
+        "options": [
+          {
+            "en": "Hot black tea",
+            "bn": "গরম লাল চা"
+          },
+          {
+            "en": "Orange juice",
+            "bn": "কমলার জুস"
+          },
+          {
+            "en": "Cold milk",
+            "bn": "ঠান্ডা দুধ"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r23",
+      "num": 23,
+      "level": "N5",
+      "title_jp": "あたらしい くつ",
+      "title_en": "New Shoes",
+      "title_bn": "নতুন জুতো",
+      "sentences": [
+        {
+          "jp": "デパートで しろい スニーカーを かいました。",
+          "furi": "デパートで しろい スニーカーを かいました。",
+          "en": "I bought white sneakers at the department store.",
+          "bn": "ডিপার্টমেন্ট স্টোর থেকে সাদা স্নিকার কিনলাম।"
+        },
+        {
+          "jp": "かるくて とても あるきやすいです。",
+          "furi": "かるくて とても あるきやすいです。",
+          "en": "They are light and very easy to walk in.",
+          "bn": "হালকা এবং হাঁটতে খুব আরামদায়ক।"
+        },
+        {
+          "jp": "あしたから まいにち はきます。",
+          "furi": "あしたから まいにち はきます。",
+          "en": "Starting tomorrow I will wear them every day.",
+          "bn": "আগামীকাল থেকে প্রতিদিন পরব।"
+        }
+      ],
+      "question": {
+        "q_en": "How are the new shoes described?",
+        "q_bn": "নতুন জুতোগুলো কেমন?",
+        "options": [
+          {
+            "en": "Heavy and tight",
+            "bn": "ভারী ও আঁটসাঁট"
+          },
+          {
+            "en": "Light and easy to walk in",
+            "bn": "হালকা ও হাঁটতে আরামদায়ক"
+          },
+          {
+            "en": "Expensive and black",
+            "bn": "দামি ও কালো"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r24",
+      "num": 24,
+      "level": "N5",
+      "title_jp": "よるの さんぽ",
+      "title_en": "Evening Walk",
+      "title_bn": "সন্ধ্যার হাঁটাহাঁটি",
+      "sentences": [
+        {
+          "jp": "ばんごはんの あとで すこし さんぽします。",
+          "furi": "ばんごはんの あとで すこし さんぽします。",
+          "en": "After dinner I go for a short walk.",
+          "bn": "রাতের খাবারের পর একটু হাঁটতে বের হই।"
+        },
+        {
+          "jp": "そらに ほしが きれいに みえます。",
+          "furi": "そらに ほしが きれいに みえます。",
+          "en": "Stars are clearly visible in the sky.",
+          "bn": "আকাশে তারাগুলো খুব সুন্দর দেখা যায়।"
+        },
+        {
+          "jp": "二十分 あるくと よく ねむれます。",
+          "furi": "にじゅっぷん あるくと よく ねむれます。",
+          "en": "Walking 20 minutes helps me sleep well.",
+          "bn": "২০ মিনিট হাঁটলে ভালো ঘুম হয়।"
+        }
+      ],
+      "question": {
+        "q_en": "How long does the speaker walk?",
+        "q_bn": "বক্তা কতক্ষণ হাঁটেন?",
+        "options": [
+          {
+            "en": "10 minutes",
+            "bn": "১০ মিনিট"
+          },
+          {
+            "en": "20 minutes",
+            "bn": "২০ মিনিট"
+          },
+          {
+            "en": "1 hour",
+            "bn": "১ ঘণ্টা"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r25",
+      "num": 25,
+      "level": "N5",
+      "title_jp": "らいげつの りょこう",
+      "title_en": "Next Month's Trip",
+      "title_bn": "আগামী মাসের ভ্রমণ",
+      "sentences": [
+        {
+          "jp": "らいげつ やまの まちへ りょこうします。",
+          "furi": "らいげつ やまの まちへ りょこうします。",
+          "en": "Next month I will travel to a mountain town.",
+          "bn": "আগামী মাসে একটি পাহাড়ি শহরে ঘুরতে যাব।"
+        },
+        {
+          "jp": "ホテルは もう よやくしました。",
+          "furi": "ホテルは もう よやくしました。",
+          "en": "I already booked the hotel.",
+          "bn": "হোটেল আগেই বুক করে ফেলেছি।"
+        },
+        {
+          "jp": "おいしい そばを たべるのが たのしみです。",
+          "furi": "おいしい そばを たべるのが たのしみです。",
+          "en": "I look forward to eating delicious soba.",
+          "bn": "সুস্বাদু সোবা খাওয়ার অপেক্ষায় আছি।"
+        }
+      ],
+      "question": {
+        "q_en": "What has the speaker already done?",
+        "q_bn": "বক্তা আগেই কী করে রেখেছেন?",
+        "options": [
+          {
+            "en": "Booked the hotel",
+            "bn": "হোটেল বুক করেছেন"
+          },
+          {
+            "en": "Bought a camera",
+            "bn": "ক্যামেরা কিনেছেন"
+          },
+          {
+            "en": "Packed clothes",
+            "bn": "কাপড় গুছিয়েছেন"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r26",
+      "num": 26,
+      "level": "N4",
+      "title_jp": "アルバイトの めんせつ",
+      "title_en": "Part-Time Job Interview",
+      "title_bn": "পার্ট-টাইম চাকরির ইন্টারভিউ",
+      "sentences": [
+        {
+          "jp": "きのう コンビニの アルバイトの めんせつを うけました。",
+          "furi": "きのう コンビニの アルバイトの めんせつを うけました。",
+          "en": "Yesterday I had a convenience store job interview.",
+          "bn": "গতকাল একটি কনভিনিয়েন্স স্টোরে পার্ট-টাইম চাকরির ইন্টারভিউ দিলাম।"
+        },
+        {
+          "jp": "てんちょうさんは やさしくて はなしやすかったです。",
+          "furi": "てんちょうさんは やさしくて はなしやすかったです。",
+          "en": "The manager was kind and easy to talk to.",
+          "bn": "ম্যানেজার খুব সদয় ছিলেন, কথা বলতে সহজ লাগল।"
+        },
+        {
+          "jp": "しゅうに 三回 はたらけることに なりました。",
+          "furi": "しゅうに さんかい はたらけることに なりました。",
+          "en": "It was decided I can work three times a week.",
+          "bn": "সপ্তাহে তিন দিন কাজ করার সুযোগ হলো।"
+        }
+      ],
+      "question": {
+        "q_en": "How many times a week will the speaker work?",
+        "q_bn": "বক্তা সপ্তাহে কয়দিন কাজ করবেন?",
+        "options": [
+          {
+            "en": "Twice",
+            "bn": "দুই দিন"
+          },
+          {
+            "en": "Three times",
+            "bn": "তিন দিন"
+          },
+          {
+            "en": "Five times",
+            "bn": "পাঁচ দিন"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r27",
+      "num": 27,
+      "level": "N4",
+      "title_jp": "ごみの ぶんべつ",
+      "title_en": "Sorting Trash",
+      "title_bn": "ময়লা আলাদা করার নিয়ম",
+      "sentences": [
+        {
+          "jp": "にほんでは ごみを こまかく わけなければ なりません。",
+          "furi": "にほんでは ごみを こまかく わけなければ なりません。",
+          "en": "In Japan, you must sort trash carefully.",
+          "bn": "জাপানে ময়লা খুব যত্ন করে আলাদা করতে হয়।"
+        },
+        {
+          "jp": "もえる ごみと プラスチックは ちがう ひに だします。",
+          "furi": "もえる ごみと プラスチックは ちがう ひに だします。",
+          "en": "Burnable trash and plastic are put out on different days.",
+          "bn": "পোড়ানো যায় এমন ময়লা আর প্লাস্টিক ভিন্ন দিনে ফেলতে হয়।"
+        },
+        {
+          "jp": "さいしょは たいへんでしたが いまは なれました。",
+          "furi": "さいしょは たいへんでしたが いまは なれました。",
+          "en": "It was tough at first, but now I am used to it.",
+          "bn": "শুরুতে কষ্ট হতো, এখন অভ্যস্ত হয়ে গেছি।"
+        }
+      ],
+      "question": {
+        "q_en": "What must be put out on different days?",
+        "q_bn": "কোনগুলো ভিন্ন দিনে ফেলতে হয়?",
+        "options": [
+          {
+            "en": "Burnable trash and plastic",
+            "bn": "পোড়ানো ময়লা ও প্লাস্টিক"
+          },
+          {
+            "en": "Shoes and clothes",
+            "bn": "জুতো ও কাপড়"
+          },
+          {
+            "en": "Books and pens",
+            "bn": "বই ও কলম"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r28",
+      "num": 28,
+      "level": "N4",
+      "title_jp": "ビリヤニを つくった ひ",
+      "title_en": "The Day I Cooked Biryani",
+      "title_bn": "যেদিন বিরিয়ানি রান্না করলাম",
+      "sentences": [
+        {
+          "jp": "しゅうまつに にほんじんの ともだちを いえに まねきました。",
+          "furi": "しゅうまつに にほんじんの ともだちを いえに まねきました。",
+          "en": "On the weekend I invited Japanese friends home.",
+          "bn": "সপ্তাহান্তে জাপানি বন্ধুদের বাসায় দাওয়াত দিলাম।"
+        },
+        {
+          "jp": "バングラデシュの ビリヤニを いっしょうけんめい つくりました。",
+          "furi": "バングラデシュの ビリヤニを いっしょうけんめい つくりました。",
+          "en": "I worked hard cooking Bangladeshi biryani.",
+          "bn": "অনেক যত্ন করে বাংলাদেশি বিরিয়ানি রান্না করলাম।"
+        },
+        {
+          "jp": "みんな「スパイスの かおりが すばらしい」と よろこんでくれました。",
+          "furi": "みんな「スパイスの かおりが すばらしい」と よろこんでくれました。",
+          "en": "Everyone praised the aroma of the spices happily.",
+          "bn": "সবাই মশলার ঘ্রাণের প্রশংসা করে খুব খুশি হলো।"
+        }
+      ],
+      "question": {
+        "q_en": "What did the friends praise?",
+        "q_bn": "বন্ধুরা কিসের প্রশংসা করল?",
+        "options": [
+          {
+            "en": "The spicy soup",
+            "bn": "ঝাল স্যুপের"
+          },
+          {
+            "en": "The aroma of the spices",
+            "bn": "মশলার ঘ্রাণের"
+          },
+          {
+            "en": "The sweet dessert",
+            "bn": "মিষ্টির"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r29",
+      "num": 29,
+      "level": "N4",
+      "title_jp": "じしんの そなえ",
+      "title_en": "Earthquake Preparedness",
+      "title_bn": "ভূমিকম্পের প্রস্তুতি",
+      "sentences": [
+        {
+          "jp": "にほんは じしんが おおいので じゅんびが たいせつです。",
+          "furi": "にほんは じしんが おおいので じゅんびが たいせつです。",
+          "en": "Because Japan has many earthquakes, preparation matters.",
+          "bn": "জাপানে ভূমিকম্প বেশি হয়, তাই প্রস্তুতি খুব জরুরি।"
+        },
+        {
+          "jp": "げんかんに みずと かいちゅうでんとうを おいてあります。",
+          "furi": "げんかんに みずと かいちゅうでんとうを おいてあります。",
+          "en": "Water and a flashlight are kept by the entrance.",
+          "bn": "প্রবেশপথে পানি আর টর্চলাইট রাখা আছে।"
+        },
+        {
+          "jp": "ひなんじょの ばしょも ちずで かくにんしました。",
+          "furi": "ひなんじょの ばしょも ちずで かくにんしました。",
+          "en": "I also checked the evacuation shelter on the map.",
+          "bn": "মানচিত্রে আশ্রয়কেন্দ্রের অবস্থানও দেখে রেখেছি।"
+        }
+      ],
+      "question": {
+        "q_en": "Where are the water and flashlight kept?",
+        "q_bn": "পানি ও টর্চলাইট কোথায় রাখা আছে?",
+        "options": [
+          {
+            "en": "In the bathroom",
+            "bn": "বাথরুমে"
+          },
+          {
+            "en": "By the entrance",
+            "bn": "প্রবেশপথে"
+          },
+          {
+            "en": "On the roof",
+            "bn": "ছাদে"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r30",
+      "num": 30,
+      "level": "N4",
+      "title_jp": "くつを ぬぐ マナー",
+      "title_en": "Taking Off Shoes",
+      "title_bn": "জুতো খোলার শিষ্টাচার",
+      "sentences": [
+        {
+          "jp": "にほんの いえに はいるとき げんかんで くつを ぬぎます。",
+          "furi": "にほんの いえに はいるとき げんかんで くつを ぬぎます。",
+          "en": "When entering a Japanese home, you remove shoes at the entry.",
+          "bn": "জাপানি বাড়িতে ঢোকার সময় প্রবেশপথে জুতো খুলতে হয়।"
+        },
+        {
+          "jp": "ぬいだ くつは そとに むけて そろえます。",
+          "furi": "ぬいだ くつは そとに むけて そろえます。",
+          "en": "You align the removed shoes facing outward.",
+          "bn": "খোলা জুতোগুলো বাইরের দিকে মুখ করে গুছিয়ে রাখতে হয়।"
+        },
+        {
+          "jp": "バングラデシュの しゅうかんと にていて おぼえやすいです。",
+          "furi": "バングラデシュの しゅうかんと にていて おぼえやすいです。",
+          "en": "It resembles Bangladeshi custom, so it is easy to remember.",
+          "bn": "এটি বাংলাদেশের অভ্যাসের মতোই, তাই মনে রাখা সহজ।"
+        }
+      ],
+      "question": {
+        "q_en": "Which way should removed shoes face?",
+        "q_bn": "খোলা জুতোগুলোর মুখ কোন দিকে রাখতে হয়?",
+        "options": [
+          {
+            "en": "Inward",
+            "bn": "ভেতরের দিকে"
+          },
+          {
+            "en": "Outward",
+            "bn": "বাইরের দিকে"
+          },
+          {
+            "en": "Sideways",
+            "bn": "পাশাপাশি"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r31",
+      "num": 31,
+      "level": "N4",
+      "title_jp": "アパートを さがす",
+      "title_en": "Apartment Hunting",
+      "title_bn": "বাসা খোঁজা",
+      "sentences": [
+        {
+          "jp": "らいげつ ひっこすので アパートを さがしています。",
+          "furi": "らいげつ ひっこすので アパートを さがしています。",
+          "en": "Since I am moving next month, I am apartment hunting.",
+          "bn": "আগামী মাসে বাসা বদলাব বলে অ্যাপার্টমেন্ট খুঁজছি।"
+        },
+        {
+          "jp": "えきから あるいて 十分いないの へやが いいです。",
+          "furi": "えきから あるいて じゅっぷんいないの へやが いいです。",
+          "en": "A room within a 10-minute walk from the station is ideal.",
+          "bn": "স্টেশন থেকে হেঁটে ১০ মিনিটের মধ্যে ঘর হলে ভালো হয়।"
+        },
+        {
+          "jp": "やちんが やすくて ひあたりが いい へやを みつけました。",
+          "furi": "やちんが やすくて ひあたりが いい へやを みつけました。",
+          "en": "I found a sunny room with affordable rent.",
+          "bn": "কম ভাড়ায় রোদেলা একটি ঘর পেয়ে গেছি।"
+        }
+      ],
+      "question": {
+        "q_en": "What walking distance did the speaker want?",
+        "q_bn": "স্টেশন থেকে হাঁটার দূরত্ব কত চাওয়া হয়েছিল?",
+        "options": [
+          {
+            "en": "Within 10 minutes",
+            "bn": "১০ মিনিটের মধ্যে"
+          },
+          {
+            "en": "30 minutes",
+            "bn": "৩০ মিনিট"
+          },
+          {
+            "en": "1 hour",
+            "bn": "১ ঘণ্টা"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r32",
+      "num": 32,
+      "level": "N4",
+      "title_jp": "たいふうの ひ",
+      "title_en": "Typhoon Day",
+      "title_bn": "ঘূর্ণিঝড়ের দিন",
+      "sentences": [
+        {
+          "jp": "きょうは たいふうが ちかづいて かぜが つよいです。",
+          "furi": "きょうは たいふうが ちかづいて かぜが つよいです。",
+          "en": "Today a typhoon is approaching and the wind is strong.",
+          "bn": "আজ ঘূর্ণিঝড় এগিয়ে আসছে, তাই বাতাস খুব প্রবল।"
+        },
+        {
+          "jp": "がっこうから「きょうは やすみです」と メールが きました。",
+          "furi": "がっこうから「きょうは やすみです」と メールが きました。",
+          "en": "An email from school said classes are canceled today.",
+          "bn": "স্কুল থেকে ইমেইল এসেছে যে আজ ছুটি।"
+        },
+        {
+          "jp": "まどを しめて いえで テストの べんきょうを します。",
+          "furi": "まどを しめて いえで テストの べんきょうを します。",
+          "en": "I will shut the windows and study for the test at home.",
+          "bn": "জানালা বন্ধ করে বাসায় পরীক্ষার পড়া পড়ব।"
+        }
+      ],
+      "question": {
+        "q_en": "How did the school notify the speaker?",
+        "q_bn": "স্কুল কীভাবে খবর জানাল?",
+        "options": [
+          {
+            "en": "By phone call",
+            "bn": "ফোন কলে"
+          },
+          {
+            "en": "By email",
+            "bn": "ইমেইলে"
+          },
+          {
+            "en": "By postcard",
+            "bn": "পোস্টকার্ডে"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r33",
+      "num": 33,
+      "level": "N4",
+      "title_jp": "じてんしゃの ルール",
+      "title_en": "Bicycle Rules",
+      "title_bn": "সাইকেল চালানোর নিয়ম",
+      "sentences": [
+        {
+          "jp": "えきまで じてんしゃで かようことに しました。",
+          "furi": "えきまで じてんしゃで かようことに しました。",
+          "en": "I decided to commute to the station by bicycle.",
+          "bn": "স্টেশন পর্যন্ত সাইকেলে যাতায়াত করার সিদ্ধান্ত নিলাম।"
+        },
+        {
+          "jp": "よるは かならず ライトを つけなければ なりません。",
+          "furi": "よるは かならず ライトを つけなければ なりません。",
+          "en": "At night you must always turn on the headlight.",
+          "bn": "রাতে অবশ্যই সাইকেলের লাইট জ্বালাতে হয়।"
+        },
+        {
+          "jp": "スマホを みながら うんてんするのは きけんです。",
+          "furi": "スマホを みながら うんてんするのは きけんです。",
+          "en": "Riding while looking at a smartphone is dangerous.",
+          "bn": "ফোন দেখতে দেখতে সাইকেল চালানো বিপজ্জনক।"
+        }
+      ],
+      "question": {
+        "q_en": "What is mandatory when cycling at night?",
+        "q_bn": "রাতে সাইকেল চালানোর সময় কী বাধ্যতামূলক?",
+        "options": [
+          {
+            "en": "Wearing a suit",
+            "bn": "স্যুট পরা"
+          },
+          {
+            "en": "Turning on the headlight",
+            "bn": "লাইট জ্বালানো"
+          },
+          {
+            "en": "Ringing the bell nonstop",
+            "bn": "অনবরত বেল বাজানো"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r34",
+      "num": 34,
+      "level": "N4",
+      "title_jp": "ぎんこうで こうざを つくる",
+      "title_en": "Opening a Bank Account",
+      "title_bn": "ব্যাংক অ্যাকাউন্ট খোলা",
+      "sentences": [
+        {
+          "jp": "アルバイトの きゅうりょうの ために ぎんこうへ いきました。",
+          "furi": "アルバイトの きゅうりょうの ために ぎんこうへ いきました。",
+          "en": "I went to the bank for my part-time job salary.",
+          "bn": "পার্ট-টাইম কাজের বেতনের জন্য ব্যাংকে গেলাম।"
+        },
+        {
+          "jp": "ざいりゅうカードと じゅうしょが わかる しょるいが ひつようでした。",
+          "furi": "ざいりゅうカードと じゅうしょが わかる しょるいが ひつようでした。",
+          "en": "A residence card and proof of address were required.",
+          "bn": "রেসিডেন্স কার্ড আর ঠিকানার প্রমাণপত্র প্রয়োজন হলো।"
+        },
+        {
+          "jp": "うけつけの ひとが ていねいに せつめいしてくれました。",
+          "furi": "うけつけの ひとが ていねいに せつめいしてくれました。",
+          "en": "The staff member explained everything politely.",
+          "bn": "ব্যাংকের কর্মী খুব ভদ্রভাবে সব বুঝিয়ে দিলেন।"
+        }
+      ],
+      "question": {
+        "q_en": "Why did the speaker open a bank account?",
+        "q_bn": "বক্তা কেন ব্যাংক অ্যাকাউন্ট খুললেন?",
+        "options": [
+          {
+            "en": "To buy a car",
+            "bn": "গাড়ি কিনতে"
+          },
+          {
+            "en": "For part-time job salary",
+            "bn": "পার্ট-টাইম কাজের বেতনের জন্য"
+          },
+          {
+            "en": "For a school club",
+            "bn": "স্কুল ক্লাবের জন্য"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r35",
+      "num": 35,
+      "level": "N4",
+      "title_jp": "きょうとへ いった おもいで",
+      "title_en": "Memories of Kyoto",
+      "title_bn": "কিয়োতো ভ্রমণের স্মৃতি",
+      "sentences": [
+        {
+          "jp": "あきの やすみに しんかんせんで きょうとへ いきました。",
+          "furi": "あきの やすみに しんかんせんで きょうとへ いきました。",
+          "en": "During autumn break I took the Shinkansen to Kyoto.",
+          "bn": "শরতের ছুটিতে শিনকানসেনে করে কিয়োতো গিয়েছিলাম।"
+        },
+        {
+          "jp": "おてらの にわの もみじが とても きれいでした。",
+          "furi": "おてらの にわの もみじが とても きれいでした。",
+          "en": "The autumn leaves in the temple garden were gorgeous.",
+          "bn": "মন্দিরের বাগানের লাল পাতাগুলো অপূর্ব ছিল।"
+        },
+        {
+          "jp": "まっちゃの アイスクリームも たべて まんぞくしました。",
+          "furi": "まっちゃの アイスクリームも たべて まんぞくしました。",
+          "en": "I also ate matcha ice cream and felt satisfied.",
+          "bn": "মাতচা আইসক্রিম খেয়ে মন ভরে গেল।"
+        }
+      ],
+      "question": {
+        "q_en": "How did the speaker travel to Kyoto?",
+        "q_bn": "বক্তা কীভাবে কিয়োতো গেলেন?",
+        "options": [
+          {
+            "en": "By Shinkansen",
+            "bn": "শিনকানসেনে"
+          },
+          {
+            "en": "By ship",
+            "bn": "জাহাজে"
+          },
+          {
+            "en": "By bicycle",
+            "bn": "সাইকেলে"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r36",
+      "num": 36,
+      "level": "N4",
+      "title_jp": "JLPTの じゅんび",
+      "title_en": "Preparing for JLPT",
+      "title_bn": "JLPT পরীক্ষার প্রস্তুতি",
+      "sentences": [
+        {
+          "jp": "十二月の JLPT N4を うける よていです。",
+          "furi": "じゅうにがつの JLPT N4を うける よていです。",
+          "en": "I plan to take JLPT N4 in December.",
+          "bn": "ডিসেম্বরে JLPT N4 পরীক্ষা দেওয়ার পরিকল্পনা আছে।"
+        },
+        {
+          "jp": "ちょうかいが にがてなので まいにち ニュースを きいています。",
+          "furi": "ちょうかいが にがてなので まいにち ニュースを きいています。",
+          "en": "Since listening is my weak point, I listen to news daily.",
+          "bn": "লিসেনিং দুর্বল বলে প্রতিদিন খবর শুনি।"
+        },
+        {
+          "jp": "ごうかくできるように コツコツ がんばります。",
+          "furi": "ごうかくできるように コツコツ がんばります。",
+          "en": "I will work steadily so I can pass.",
+          "bn": "পাস করার জন্য নিয়মিত চেষ্টা চালিয়ে যাব।"
+        }
+      ],
+      "question": {
+        "q_en": "Why does the speaker listen to news daily?",
+        "q_bn": "বক্তা কেন প্রতিদিন খবর শোনেন?",
+        "options": [
+          {
+            "en": "To improve listening",
+            "bn": "লিসেনিং ভালো করতে"
+          },
+          {
+            "en": "To learn cooking",
+            "bn": "রান্না শিখতে"
+          },
+          {
+            "en": "For weather only",
+            "bn": "শুধু আবহাওয়ার জন্য"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r37",
+      "num": 37,
+      "level": "N4",
+      "title_jp": "わすれものを さがす",
+      "title_en": "Finding a Lost Item",
+      "title_bn": "হারানো জিনিস খোঁজা",
+      "sentences": [
+        {
+          "jp": "でんしゃの なかに かさを わすれて しまいました。",
+          "furi": "でんしゃの なかに かさを わすれて しまいました。",
+          "en": "I accidentally left my umbrella on the train.",
+          "bn": "ট্রেনের ভেতর ভুল করে ছাতাটা ফেলে এসেছি।"
+        },
+        {
+          "jp": "えきいんさんに いろと かたちを つたえました。",
+          "furi": "えきいんさんに いろと かたちを つたえました。",
+          "en": "I told the station staff its color and shape.",
+          "bn": "স্টেশন কর্মীকে ছাতার রঙ আর গড়ন বললাম।"
+        },
+        {
+          "jp": "つぎの ひに みつかったと れんらくが あって あんしんしました。",
+          "furi": "つぎの ひに みつかったと れんらくが あって あんしんしました。",
+          "en": "Next day they contacted me that it was found, which relieved me.",
+          "bn": "পরদিন ছাতাটা পাওয়া গেছে শুনে নিশ্চিন্ত হলাম।"
+        }
+      ],
+      "question": {
+        "q_en": "What did the speaker leave on the train?",
+        "q_bn": "বক্তা ট্রেনে কী ফেলে এসেছিলেন?",
+        "options": [
+          {
+            "en": "A wallet",
+            "bn": "মানিব্যাগ"
+          },
+          {
+            "en": "An umbrella",
+            "bn": "ছাতা"
+          },
+          {
+            "en": "A backpack",
+            "bn": "ব্যাগ"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r38",
+      "num": 38,
+      "level": "N4",
+      "title_jp": "にほんの じどうはんばいき",
+      "title_en": "Japanese Vending Machines",
+      "title_bn": "জাপানের ভেন্ডিং মেশিন",
+      "sentences": [
+        {
+          "jp": "まちの どこにでも じどうはんばいきが あります。",
+          "furi": "まちの どこにでも じどうはんばいきが あります。",
+          "en": "There are vending machines everywhere in town.",
+          "bn": "শহরের প্রায় সব জায়গাতেই ভেন্ডিং মেশিন আছে।"
+        },
+        {
+          "jp": "ふゆには あたたかい コーンスープも かえます。",
+          "furi": "ふゆには あたたかい コーンスープも かえます。",
+          "en": "In winter you can even buy hot corn soup.",
+          "bn": "শীতকালে গরম কর্ন স্যুপও কেনা যায়।"
+        },
+        {
+          "jp": "ICカードで ピッと かえて とても べんりです。",
+          "furi": "ICカードで ピッと かえて とても べんりです。",
+          "en": "You can pay with a tap of an IC card, very convenient.",
+          "bn": "আইসি কার্ড ছুঁইয়েই কেনা যায়, দারুণ সুবিধাজনক।"
+        }
+      ],
+      "question": {
+        "q_en": "What warm item is mentioned for winter?",
+        "q_bn": "শীতকালের কোন গরম খাবারের কথা বলা হয়েছে?",
+        "options": [
+          {
+            "en": "Hot corn soup",
+            "bn": "গরম কর্ন স্যুপ"
+          },
+          {
+            "en": "Ramen",
+            "bn": "রামেন"
+          },
+          {
+            "en": "Fried rice",
+            "bn": "ফ্রাইড রাইস"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r39",
+      "num": 39,
+      "level": "N4",
+      "title_jp": "はじめての おんせん",
+      "title_en": "First Hot Spring",
+      "title_bn": "প্রথম অনসেন অভিজ্ঞতা",
+      "sentences": [
+        {
+          "jp": "ともだちと はこねの おんせんへ いきました。",
+          "furi": "ともだちと はこねの おんせんへ いきました。",
+          "en": "I went to a hot spring in Hakone with friends.",
+          "bn": "বন্ধুদের সাথে হাকোনের অনসেনে গিয়েছিলাম।"
+        },
+        {
+          "jp": "おゆに はいる まえに からだを きれいに あらいます。",
+          "furi": "おゆに はいる まえに からだを きれいに あらいます。",
+          "en": "Before entering the bath, you wash your body thoroughly.",
+          "bn": "গরম পানিতে নামার আগে শরীর ভালো করে ধুয়ে নিতে হয়।"
+        },
+        {
+          "jp": "やまを みながら はいる おふろは さいこうでした。",
+          "furi": "やまを みながら はいる おふろは さいこうでした。",
+          "en": "Bathing while viewing the mountains was the best.",
+          "bn": "পাহাড় দেখতে দেখতে গোসল করার অভিজ্ঞতা অসাধারণ ছিল।"
+        }
+      ],
+      "question": {
+        "q_en": "What do you do before entering the hot spring?",
+        "q_bn": "অনসেনে নামার আগে কী করতে হয়?",
+        "options": [
+          {
+            "en": "Drink cold tea",
+            "bn": "ঠান্ডা চা পান করা"
+          },
+          {
+            "en": "Wash your body",
+            "bn": "শরীর ধুয়ে নেওয়া"
+          },
+          {
+            "en": "Take a nap",
+            "bn": "ঘুমিয়ে নেওয়া"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r40",
+      "num": 40,
+      "level": "N4",
+      "title_jp": "スマホの でんち",
+      "title_en": "Phone Battery",
+      "title_bn": "ফোনের ব্যাটারি",
+      "sentences": [
+        {
+          "jp": "そとで ちずを みている うちに でんちが なくなりました。",
+          "furi": "そとで ちずを みている うちに でんちが なくなりました。",
+          "en": "While checking the map outside, my battery died.",
+          "bn": "বাইরে ম্যাপ দেখতে দেখতে ফোনের চার্জ শেষ হয়ে গেল।"
+        },
+        {
+          "jp": "みちが わからなくて ちかくの こうばんで ききました。",
+          "furi": "みちが わからなくて ちかくの こうばんで ききました。",
+          "en": "Not knowing the way, I asked at a nearby police box.",
+          "bn": "রাস্তা না চেনায় কাছের পুলিশ বক্সে (কোবান) জিজ্ঞাসা করলাম।"
+        },
+        {
+          "jp": "それからは モバイルバッテリーを もちあるいています。",
+          "furi": "それからは モバイルバッテリーを もちあるいています。",
+          "en": "Since then I always carry a power bank.",
+          "bn": "এরপর থেকে সবসময় পাওয়ার ব্যাংক সাথে রাখি।"
+        }
+      ],
+      "question": {
+        "q_en": "Where did the speaker ask for directions?",
+        "q_bn": "বক্তা কোথায় রাস্তা জিজ্ঞাসা করলেন?",
+        "options": [
+          {
+            "en": "At a police box",
+            "bn": "পুলিশ বক্সে"
+          },
+          {
+            "en": "At a hospital",
+            "bn": "হাসপাতালে"
+          },
+          {
+            "en": "At a bank",
+            "bn": "ব্যাংকে"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r41",
+      "num": 41,
+      "level": "N4",
+      "title_jp": "べんとうづくり",
+      "title_en": "Making Bento",
+      "title_bn": "বেন্তো তৈরি করা",
+      "sentences": [
+        {
+          "jp": "せつやくの ために まいにち べんとうを つくっています。",
+          "furi": "せつやくの ために まいにち べんとうを つくっています。",
+          "en": "To save money, I make a bento every day.",
+          "bn": "খরচ বাঁচাতে প্রতিদিন বেন্তো (টিফিন) বানাই।"
+        },
+        {
+          "jp": "まえの よるに おかずを じゅんびしておきます。",
+          "furi": "まえの よるに おかずを じゅんびしておきます。",
+          "en": "I prepare the side dishes the night before.",
+          "bn": "আগের রাতেই তরকারি তৈরি করে রাখি।"
+        },
+        {
+          "jp": "けんこうにも いいし りょうりも じょうずに なりました。",
+          "furi": "けんこうにも いいし りょうりも じょうずに なりました。",
+          "en": "It is healthy and my cooking has improved too.",
+          "bn": "এটা স্বাস্থ্যের জন্য ভালো, আবার রান্নার হাতও পেকেছে।"
+        }
+      ],
+      "question": {
+        "q_en": "When are the side dishes prepared?",
+        "q_bn": "তরকারি কখন তৈরি করে রাখা হয়?",
+        "options": [
+          {
+            "en": "The night before",
+            "bn": "আগের রাতে"
+          },
+          {
+            "en": "At noon",
+            "bn": "দুপুরে"
+          },
+          {
+            "en": "At the store",
+            "bn": "দোকানে"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r42",
+      "num": 42,
+      "level": "N4",
+      "title_jp": "にほんの あいさつ",
+      "title_en": "Japanese Greetings at Work",
+      "title_bn": "কর্মক্ষেত্রের অভিবাদন",
+      "sentences": [
+        {
+          "jp": "しごとが おわると「おつかれさまでした」と いいます。",
+          "furi": "しごとが おわると「おつかれさまでした」と いいます。",
+          "en": "When work ends, people say 'otsukaresama deshita'.",
+          "bn": "কাজ শেষে সবাই 'ওৎসুকারেসামা দেশিতা' বলে।"
+        },
+        {
+          "jp": "さいしょは ながくて いいにくかったです。",
+          "furi": "さいしょは ながくて いいにくかったです。",
+          "en": "At first it was long and hard to say.",
+          "bn": "শুরুতে শব্দটা লম্বা বলে উচ্চারণ করতে কষ্ট হতো।"
+        },
+        {
+          "jp": "でも まいにち つかうと しぜんに でるように なります。",
+          "furi": "でも まいにち つかうと しぜんに でるように なります。",
+          "en": "Using it daily makes it come out naturally.",
+          "bn": "প্রতিদিন বললে স্বাভাবিকভাবেই মুখ দিয়ে চলে আসে।"
+        }
+      ],
+      "question": {
+        "q_en": "When is 'otsukaresama deshita' used here?",
+        "q_bn": "এখানে 'ওৎসুকারেসামা দেশিতা' কখন বলা হয়?",
+        "options": [
+          {
+            "en": "Before sleeping",
+            "bn": "ঘুমানোর আগে"
+          },
+          {
+            "en": "When work finishes",
+            "bn": "কাজ শেষ হলে"
+          },
+          {
+            "en": "When ordering food",
+            "bn": "খাবার অর্ডার করতে"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r43",
+      "num": 43,
+      "level": "N4",
+      "title_jp": "はなびたいかい",
+      "title_en": "Fireworks Festival",
+      "title_bn": "আতশবাজি উৎসব",
+      "sentences": [
+        {
+          "jp": "八がつの よるに かわぞいで はなびたいかいが ありました。",
+          "furi": "はちがつの よるに かわぞいで はなびたいかいが ありました。",
+          "en": "On an August night there was a fireworks festival by the river.",
+          "bn": "আগস্টের এক রাতে নদীর পাড়ে আতশবাজি উৎসব ছিল।"
+        },
+        {
+          "jp": "ゆかたを きた ひとたちが たくさん いました。",
+          "furi": "ゆかたを きた ひとたちが たくさん いました。",
+          "en": "Many people were wearing yukata.",
+          "bn": "অনেক মানুষ ইউকাতা পরে এসেছিলেন।"
+        },
+        {
+          "jp": "おおきな おとと ひかりに かんどうしました。",
+          "furi": "おおきな おとと ひかりに かんどうしました。",
+          "en": "I was moved by the big booms and bright lights.",
+          "bn": "বড় শব্দ আর উজ্জ্বল আলো দেখে মুগ্ধ হয়ে গেলাম।"
+        }
+      ],
+      "question": {
+        "q_en": "Where was the fireworks festival held?",
+        "q_bn": "আতশবাজি উৎসব কোথায় হয়েছিল?",
+        "options": [
+          {
+            "en": "Inside a stadium",
+            "bn": "স্টেডিয়ামের ভেতরে"
+          },
+          {
+            "en": "By the river",
+            "bn": "নদীর পাড়ে"
+          },
+          {
+            "en": "On a mountain",
+            "bn": "পাহাড়ের চূড়ায়"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r44",
+      "num": 44,
+      "level": "N4",
+      "title_jp": "かぜを よぼうする",
+      "title_en": "Preventing a Cold",
+      "title_bn": "সর্দি-কাশি প্রতিরোধ",
+      "sentences": [
+        {
+          "jp": "ふゆは くうきが かんそうして かぜを ひきやすいです。",
+          "furi": "ふゆは くうきが かんそうして かぜを ひきやすいです。",
+          "en": "In winter the air is dry, making colds easy to catch.",
+          "bn": "শীতকালে বাতাস শুষ্ক থাকায় সহজেই ঠান্ডা লাগে।"
+        },
+        {
+          "jp": "いえに かえったら てあらいと うがいを します。",
+          "furi": "いえに かえったら てあらいと うがいを します。",
+          "en": "When I get home, I wash my hands and gargle.",
+          "bn": "বাসায় ফিরেই হাত ধুই আর গার্গল করি।"
+        },
+        {
+          "jp": "その おかげで ことしは げんきに すごしています。",
+          "furi": "その おかげで ことしは げんきに すごしています。",
+          "en": "Thanks to that, I have stayed healthy this year.",
+          "bn": "এর ফলে এ বছর সুস্থ আছি।"
+        }
+      ],
+      "question": {
+        "q_en": "What two habits does the speaker do at home?",
+        "q_bn": "বাসায় ফিরে বক্তা কোন দুটি অভ্যাস পালন করেন?",
+        "options": [
+          {
+            "en": "Handwashing and gargling",
+            "bn": "হাত ধোয়া ও গার্গল করা"
+          },
+          {
+            "en": "Running and swimming",
+            "bn": "দৌড়ানো ও সাঁতার কাটা"
+          },
+          {
+            "en": "Singing and dancing",
+            "bn": "গান ও নাচ"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r45",
+      "num": 45,
+      "level": "N4",
+      "title_jp": "オンライン じゅぎょう",
+      "title_en": "Online Classes",
+      "title_bn": "অনলাইন ক্লাস",
+      "sentences": [
+        {
+          "jp": "ゆきが ひどい ひは オンラインで じゅぎょうを うけます。",
+          "furi": "ゆきが ひどい ひは オンラインで じゅぎょうを うけます。",
+          "en": "On heavy snow days we take classes online.",
+          "bn": "ভারী তুষারপাতের দিনে আমরা অনলাইনে ক্লাস করি।"
+        },
+        {
+          "jp": "つうがくの じかんが なくなって たすかります。",
+          "furi": "つうがくの じかんが なくなって たすかります。",
+          "en": "Saving commute time is helpful.",
+          "bn": "যাতায়াতের সময় বেঁচে যাওয়ায় সুবিধা হয়।"
+        },
+        {
+          "jp": "でも ときどき ネットが おそくなるのが こまります。",
+          "furi": "でも ときどき ネットが おそくなるのが こまります。",
+          "en": "Still, slow internet sometimes causes trouble.",
+          "bn": "তবে মাঝে মাঝে ইন্টারনেট ধীর হয়ে গেলে অসুবিধা হয়।"
+        }
+      ],
+      "question": {
+        "q_en": "What problem happens sometimes during online class?",
+        "q_bn": "অনলাইন ক্লাসে মাঝে মাঝে কী সমস্যা হয়?",
+        "options": [
+          {
+            "en": "No electricity",
+            "bn": "বিদ্যুৎ থাকে না"
+          },
+          {
+            "en": "Slow internet",
+            "bn": "ইন্টারনেট ধীর হয়ে যায়"
+          },
+          {
+            "en": "Too much noise",
+            "bn": "অতিরিক্ত শব্দ"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r46",
+      "num": 46,
+      "level": "N4",
+      "title_jp": "フリーマーケット",
+      "title_en": "Flea Market",
+      "title_bn": "ফ্লি মার্কেট",
+      "sentences": [
+        {
+          "jp": "こうえんで ひらかれた フリーマーケットへ いきました。",
+          "furi": "こうえんで ひらかれた フリーマーケットへ いきました。",
+          "en": "I went to a flea market held at the park.",
+          "bn": "পার্কে বসা একটি ফ্লি মার্কেটে গিয়েছিলাম।"
+        },
+        {
+          "jp": "きれいな ちゃわんと ふるい まんがを やすく かいました。",
+          "furi": "きれいな ちゃわんと ふるい まんがを やすく かいました。",
+          "en": "I bought a nice rice bowl and old manga cheaply.",
+          "bn": "সুন্দর একটি বাটি আর পুরোনো মাঙ্গা কম দামে কিনলাম।"
+        },
+        {
+          "jp": "うっている ひととの かいわも たのしかったです。",
+          "furi": "うっている ひととの かいわも たのしかったです。",
+          "en": "Chatting with the sellers was fun too.",
+          "bn": "বিক্রেতাদের সাথে গল্প করাটাও খুব মজার ছিল।"
+        }
+      ],
+      "question": {
+        "q_en": "What did the speaker buy?",
+        "q_bn": "বক্তা কী কিনলেন?",
+        "options": [
+          {
+            "en": "A rice bowl and old manga",
+            "bn": "বাটি ও পুরোনো মাঙ্গা"
+          },
+          {
+            "en": "A bicycle",
+            "bn": "সাইকেল"
+          },
+          {
+            "en": "A winter coat",
+            "bn": "শীতের কোট"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "r47",
+      "num": 47,
+      "level": "N4",
+      "title_jp": "きっさてんの モーニング",
+      "title_en": "Cafe Morning Set",
+      "title_bn": "ক্যাফের মর্নিং সেট",
+      "sentences": [
+        {
+          "jp": "なごやの きっさてんでは モーニングが ゆうめいです。",
+          "furi": "なごやの きっさてんでは モーニングが ゆうめいです。",
+          "en": "Morning sets are famous at Nagoya coffee shops.",
+          "bn": "নাগোয়ার কফি শপগুলোতে মর্নিং সেট খুব বিখ্যাত।"
+        },
+        {
+          "jp": "コーヒーを たのむと トーストと ゆでたまごが つきます。",
+          "furi": "コーヒーを たのむと トーストと ゆでたまごが つきます。",
+          "en": "Ordering coffee includes toast and a boiled egg.",
+          "bn": "কফি অর্ডার করলে সাথে টোস্ট আর সেদ্ধ ডিম পাওয়া যায়।"
+        },
+        {
+          "jp": "やすくて おなかいっぱいに なるので すきです。",
+          "furi": "やすくて おなかいっぱいに なるので すきです。",
+          "en": "I like it because it is cheap and filling.",
+          "bn": "কম দামে পেট ভরে যায় বলে আমার খুব পছন্দ।"
+        }
+      ],
+      "question": {
+        "q_en": "Which city is mentioned for Morning sets?",
+        "q_bn": "মর্নিং সেটের জন্য কোন শহরের কথা বলা হয়েছে?",
+        "options": [
+          {
+            "en": "Sapporo",
+            "bn": "সাপ্পোরো"
+          },
+          {
+            "en": "Nagoya",
+            "bn": "নাগোয়া"
+          },
+          {
+            "en": "Fukuoka",
+            "bn": "ফুকুওকা"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r48",
+      "num": 48,
+      "level": "N4",
+      "title_jp": "ボランティア かつどう",
+      "title_en": "Volunteer Activity",
+      "title_bn": "স্বেচ্ছাসেবী কার্যক্রম",
+      "sentences": [
+        {
+          "jp": "まいつき 一かい まちの そうじボランティアに さんかします。",
+          "furi": "まいつき いっかい まちの そうじボランティアに さんかします。",
+          "en": "Once a month I join the town cleanup volunteer group.",
+          "bn": "মাসে একবার শহরের পরিচ্ছন্নতা স্বেচ্ছাসেবী দলে যোগ দিই।"
+        },
+        {
+          "jp": "ちいきの ひとと にほんごで はなす いい チャンスです。",
+          "furi": "ちいきの ひとと にほんごで はなす いい チャンスです。",
+          "en": "It is a great chance to speak Japanese with locals.",
+          "bn": "স্থানীয় মানুষদের সাথে জাপানি বলার চমৎকার সুযোগ হয়।"
+        },
+        {
+          "jp": "まちが きれいに なると きもちが いいです。",
+          "furi": "まちが きれいに なると きもちが いいです。",
+          "en": "Seeing the town clean feels wonderful.",
+          "bn": "শহরটা পরিষ্কার দেখলে মনটা ভালো হয়ে যায়।"
+        }
+      ],
+      "question": {
+        "q_en": "How often does the speaker volunteer?",
+        "q_bn": "বক্তা কতদিন পরপর স্বেচ্ছাসেবা করেন?",
+        "options": [
+          {
+            "en": "Every day",
+            "bn": "প্রতিদিন"
+          },
+          {
+            "en": "Once a month",
+            "bn": "মাসে একবার"
+          },
+          {
+            "en": "Once a year",
+            "bn": "বছরে একবার"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r49",
+      "num": 49,
+      "level": "N4",
+      "title_jp": "しょくどうの しょっけん",
+      "title_en": "Cafeteria Meal Ticket",
+      "title_bn": "ক্যাফেটেরিয়ার খাবার টিকিট",
+      "sentences": [
+        {
+          "jp": "だいがくの しょくどうでは まず けんばいきで チケットを かいます。",
+          "furi": "だいがくの しょくどうでは まず けんばいきで チケットを かいます。",
+          "en": "At the university cafeteria, you buy a ticket from a machine first.",
+          "bn": "বিশ্ববিদ্যালয়ের ক্যাফেটেরিয়ায় আগে মেশিন থেকে টিকিট কিনতে হয়।"
+        },
+        {
+          "jp": "その チケットを カウンターに わたすと すぐ りょうりが でます。",
+          "furi": "その チケットを カウンターに わたすと すぐ りょうりが でます。",
+          "en": "Hand the ticket to the counter and the meal comes out fast.",
+          "bn": "টিকিটটা কাউন্টারে দিলেই দ্রুত খাবার চলে আসে।"
+        },
+        {
+          "jp": "ひるやすみの みじかい じかんでも ゆっくり たべられます。",
+          "furi": "ひるやすみの みじかい じかんでも ゆっくり たべられます。",
+          "en": "Even during a short lunch break, you can eat calmly.",
+          "bn": "দুপুরের ছোট বিরতিতেও আরামে খাওয়া যায়।"
+        }
+      ],
+      "question": {
+        "q_en": "What is the first step at the cafeteria?",
+        "q_bn": "ক্যাফেটেরিয়ায় প্রথম কাজ কী?",
+        "options": [
+          {
+            "en": "Wash dishes",
+            "bn": "থালা ধোয়া"
+          },
+          {
+            "en": "Buy a ticket from a machine",
+            "bn": "মেশিন থেকে টিকিট কেনা"
+          },
+          {
+            "en": "Call a waiter",
+            "bn": "ওয়েটার ডাকা"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "r50",
+      "num": 50,
+      "level": "N4",
+      "title_jp": "これからの ゆめ",
+      "title_en": "My Dream Ahead",
+      "title_bn": "আগামীর স্বপ্ন",
+      "sentences": [
+        {
+          "jp": "にほんごが すこしずつ わかるように なって きました。",
+          "furi": "にほんごが すこしずつ わかるように なって きました。",
+          "en": "I have gradually become able to understand Japanese.",
+          "bn": "আমি একটু একটু করে জাপানি বুঝতে শিখেছি।"
+        },
+        {
+          "jp": "しょうらいは にほんと バングラデシュを つなぐ しごとが したいです。",
+          "furi": "しょうらいは にほんと バングラデシュを つなぐ しごとが したいです。",
+          "en": "In the future I want work connecting Japan and Bangladesh.",
+          "bn": "ভবিষ্যতে জাপান আর বাংলাদেশকে যুক্ত করে এমন কাজ করতে চাই।"
+        },
+        {
+          "jp": "そのために つぎは N3の べんきょうを はじめます。",
+          "furi": "そのために つぎは N3の べんきょうを はじめます。",
+          "en": "For that goal, I will start studying N3 next.",
+          "bn": "সেই লক্ষ্যে এবার N3 পড়া শুরু করব।"
+        }
+      ],
+      "question": {
+        "q_en": "What level will the speaker study next?",
+        "q_bn": "বক্তা এরপর কোন লেভেল পড়া শুরু করবেন?",
+        "options": [
+          {
+            "en": "N5",
+            "bn": "N5"
+          },
+          {
+            "en": "N3",
+            "bn": "N3"
+          },
+          {
+            "en": "N1",
+            "bn": "N1"
+          }
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

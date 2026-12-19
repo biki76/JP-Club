@@ -1,0 +1,72 @@
+{
+  "id": "b06",
+  "num": 6,
+  "level": "N4→N3",
+  "title_jp": "〜てしまう (完了・後悔)",
+  "title_en": "Completing or Regret",
+  "title_bn": "সম্পূর্ণ করা বা আফসোস",
+  "grammar_focus": {
+    "pattern": "〜てしまう",
+    "note_en": "Like Bengali '-এ ফেলা' (পড়ে ফেলা = よんでしまう, হারিয়ে ফেলা = なくしてしまう), it shows completion or regret.",
+    "note_bn": "বাংলার '-এ ফেলা' ক্রিয়ার মতোই (পড়ে ফেলা, ভুলে যাওয়া)—কাজ শেষ হওয়া বা অনাকাঙ্ক্ষিত ভুল বোঝায়।"
+  },
+  "sentences": [
+    {
+      "jp": "おもしろい 小説を 一日で よんでしまいました。",
+      "furi": "おもしろい しょうせつを いちにちで よんでしまいました。",
+      "en": "I finished reading the interesting novel in one day.",
+      "bn": "মজার উপন্যাসটি একদিনেই পড়ে ফেললাম।"
+    },
+    {
+      "jp": "でんしゃに かばんを わすれてしまいました。",
+      "furi": "でんしゃに かばんを わすれてしまいました。",
+      "en": "I accidentally left my bag on the train.",
+      "bn": "ভুল করে ট্রেনে ব্যাগটা ফেলে এসেছি।"
+    },
+    {
+      "jp": "しめきりまでに レポートを かいてしまおう。",
+      "furi": "しめきりまでに レポートを かいてしまおう。",
+      "en": "Let's finish writing the report by the deadline.",
+      "bn": "সময়ের আগেই রিপোর্টটা লিখে শেষ করে ফেলি।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "小説",
+      "furi": "しょうせつ",
+      "en": "novel",
+      "bn": "উপন্যাস"
+    },
+    {
+      "jp": "締切",
+      "furi": "しめきり",
+      "en": "deadline",
+      "bn": "শেষ সময়"
+    },
+    {
+      "jp": "後悔",
+      "furi": "こうかい",
+      "en": "regret",
+      "bn": "আফসোস"
+    }
+  ],
+  "question": {
+    "q_en": "How long did it take to finish the novel?",
+    "q_bn": "উপন্যাসটি পড়তে কতদিন লাগল?",
+    "options": [
+      {
+        "en": "One day",
+        "bn": "একদিন"
+      },
+      {
+        "en": "One week",
+        "bn": "এক সপ্তাহ"
+      },
+      {
+        "en": "One month",
+        "bn": "এক মাস"
+      }
+    ],
+    "answer": 0
+  }
+}

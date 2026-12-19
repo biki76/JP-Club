@@ -1,0 +1,72 @@
+{
+  "id": "b08",
+  "num": 8,
+  "level": "N4→N3",
+  "title_jp": "〜わけではない (部分否定)",
+  "title_en": "Not Necessarily",
+  "title_bn": "তার মানে এই নয় যে",
+  "grammar_focus": {
+    "pattern": "〜わけではない",
+    "note_en": "Softly denies an assumption ('it doesn't mean that...'), matching Bengali 'তার মানে এই নয় যে...'.",
+    "note_bn": "কোনো অনুমান নম্রভাবে খণ্ডন করে—বাংলার 'তার মানে এই নয় যে...' ভাবটি প্রকাশ করে।"
+  },
+  "sentences": [
+    {
+      "jp": "にほんごが ぜんぜん わからない わけでは ありません。",
+      "furi": "にほんごが ぜんぜん わからない わけでは ありません。",
+      "en": "It is not that I don't understand Japanese at all.",
+      "bn": "ব্যাপারটা এমন নয় যে আমি জাপানি একদমই বুঝি না।"
+    },
+    {
+      "jp": "たかい ものが いつも いい わけでは ない。",
+      "furi": "たかい ものが いつも いい わけでは ない。",
+      "en": "Expensive things are not always good.",
+      "bn": "দামি জিনিস মানেই সবসময় ভালো, এমন নয়।"
+    },
+    {
+      "jp": "いそがしくて れんらくできなかった だけで おこっている わけではない。",
+      "furi": "いそがしくて れんらくできなかった だけで おこっている わけではない。",
+      "en": "I was just busy and couldn't reply; it's not that I'm angry.",
+      "bn": "ব্যস্ত থাকায় যোগাযোগ করতে পারিনি, রাগ করেছি তা নয়।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "否定",
+      "furi": "ひてい",
+      "en": "negation",
+      "bn": "নেতিবাচকতা"
+    },
+    {
+      "jp": "連絡",
+      "furi": "れんらく",
+      "en": "contact",
+      "bn": "যোগাযোগ"
+    },
+    {
+      "jp": "理由",
+      "furi": "りゆう",
+      "en": "reason",
+      "bn": "কারণ"
+    }
+  ],
+  "question": {
+    "q_en": "Why couldn't the speaker contact the listener?",
+    "q_bn": "বক্তা কেন যোগাযোগ করতে পারেননি?",
+    "options": [
+      {
+        "en": "Was angry",
+        "bn": "রাগ করেছিলেন"
+      },
+      {
+        "en": "Was busy",
+        "bn": "ব্যস্ত ছিলেন"
+      },
+      {
+        "en": "Lost phone",
+        "bn": "ফোন হারিয়েছিলেন"
+      }
+    ],
+    "answer": 1
+  }
+}

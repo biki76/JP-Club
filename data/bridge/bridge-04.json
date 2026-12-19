@@ -1,0 +1,72 @@
+{
+  "id": "b04",
+  "num": 4,
+  "level": "N4→N3",
+  "title_jp": "〜てみる (試行)",
+  "title_en": "Trying Something Out",
+  "title_bn": "করে দেখা (পরীক্ষা)",
+  "grammar_focus": {
+    "pattern": "〜てみる",
+    "note_en": "Maps directly to Bengali compound verb '-এ দেখা' (খেয়ে দেখা = たべてみる, চেষ্টা করে দেখা = やってみる).",
+    "note_bn": "সরাসরি বাংলার '-এ দেখা' যৌগিক ক্রিয়ার মতো (খেয়ে দেখা = たべてみる, পরে দেখা = きてみる)।"
+  },
+  "sentences": [
+    {
+      "jp": "この じしょを つかってみたら とても べんりでした。",
+      "furi": "この じしょを つかってみたら とても べんりでした。",
+      "en": "When I tried using this dictionary, it was very handy.",
+      "bn": "এই অভিধানটি ব্যবহার করে দেখলাম, খুব কাজের।"
+    },
+    {
+      "jp": "あたらしい レシピで カレーを つくってみます。",
+      "furi": "あたらしい レシピで カレーを つくってみます。",
+      "en": "I will try making curry with a new recipe.",
+      "bn": "নতুন রেসিপিতে কারি রান্না করে দেখব।"
+    },
+    {
+      "jp": "わからなければ せんせいに きいてみてください。",
+      "furi": "わからなければ せんせいに きいてみてください。",
+      "en": "If you do not understand, please try asking the teacher.",
+      "bn": "না বুঝলে শিক্ষককে জিজ্ঞাসা করে দেখুন।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "辞書",
+      "furi": "じしょ",
+      "en": "dictionary",
+      "bn": "অভিধান"
+    },
+    {
+      "jp": "便利",
+      "furi": "べんり",
+      "en": "convenient",
+      "bn": "সুবিধাজনক"
+    },
+    {
+      "jp": "試す",
+      "furi": "ためす",
+      "en": "to test/try",
+      "bn": "পরীক্ষা করে দেখা"
+    }
+  ],
+  "question": {
+    "q_en": "What did the speaker find convenient?",
+    "q_bn": "বক্তার কাছে কোনটি সুবিধাজনক মনে হয়েছে?",
+    "options": [
+      {
+        "en": "A dictionary",
+        "bn": "একটি অভিধান"
+      },
+      {
+        "en": "A bicycle",
+        "bn": "একটি সাইকেল"
+      },
+      {
+        "en": "A train app",
+        "bn": "একটি ট্রেন অ্যাপ"
+      }
+    ],
+    "answer": 0
+  }
+}

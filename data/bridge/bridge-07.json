@@ -1,0 +1,72 @@
+{
+  "id": "b07",
+  "num": 7,
+  "level": "N4→N3",
+  "title_jp": "〜はずだ (確信)",
+  "title_en": "Expectation / Should Be",
+  "title_bn": "নিশ্চয়ই হওয়ার কথা",
+  "grammar_focus": {
+    "pattern": "〜はずだ",
+    "note_en": "Expresses logical expectation based on evidence—mirrors Bengali 'থাকার কথা / আসার কথা'.",
+    "note_bn": "যুক্তি বা প্রমাণের ভিত্তিতে প্রত্যাশা বোঝায়—বাংলার 'হওয়ার কথা / পৌঁছানোর কথা'-এর সাথে মিলে যায়।"
+  },
+  "sentences": [
+    {
+      "jp": "かれは もう えきに ついた はずです。",
+      "furi": "かれは もう えきに ついた はずです。",
+      "en": "He should have arrived at the station by now.",
+      "bn": "তার এতক্ষণে স্টেশনে পৌঁছে যাওয়ার কথা।"
+    },
+    {
+      "jp": "きのう ていしゅつしたので きょう けっかが でる はずだ。",
+      "furi": "きのう ていしゅつしたので きょう けっかが でる はずだ。",
+      "en": "Since I submitted yesterday, results should come out today.",
+      "bn": "গতকাল জমা দিয়েছি, তাই আজ ফলাফল বের হওয়ার কথা।"
+    },
+    {
+      "jp": "そんな かんたんな もんだいを まちがえる はずがない。",
+      "furi": "そんな かんたんな もんだいを まちがえる はずがない。",
+      "en": "There is no way they would miss such an easy question.",
+      "bn": "এত সহজ প্রশ্ন ভুল করার কথা নয়।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "提出",
+      "furi": "ていしゅつ",
+      "en": "submission",
+      "bn": "জমা দেওয়া"
+    },
+    {
+      "jp": "結果",
+      "furi": "けっか",
+      "en": "result",
+      "bn": "ফলাফল"
+    },
+    {
+      "jp": "確信",
+      "furi": "かくしん",
+      "en": "certainty",
+      "bn": "দৃঢ় বিশ্বাস"
+    }
+  ],
+  "question": {
+    "q_en": "When should the results come out?",
+    "q_bn": "কবে ফলাফল বের হওয়ার কথা?",
+    "options": [
+      {
+        "en": "Today",
+        "bn": "আজ"
+      },
+      {
+        "en": "Next week",
+        "bn": "আগামী সপ্তাহে"
+      },
+      {
+        "en": "Last month",
+        "bn": "গত মাসে"
+      }
+    ],
+    "answer": 0
+  }
+}

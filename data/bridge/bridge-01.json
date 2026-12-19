@@ -1,0 +1,72 @@
+{
+  "id": "b01",
+  "num": 1,
+  "level": "N4→N3",
+  "title_jp": "〜ようになる (変化)",
+  "title_en": "Becoming Able To (Change)",
+  "title_bn": "সক্ষম হয়ে ওঠা (পরিবর্তন)",
+  "grammar_focus": {
+    "pattern": "〜ようになる",
+    "note_en": "Expresses a gradual change in ability or habit. Like Bengali 'ধীরে ধীরে পারা শুরু করা', the verb stays at the end.",
+    "note_bn": "ধীরে ধীরে কোনো দক্ষতা বা অভ্যাস তৈরি হওয়া বোঝায়। বাংলার 'এখন পড়তে পারি / হয়ে উঠেছে'-এর মতো ক্রিয়া বাক্যের শেষে বসে।"
+  },
+  "sentences": [
+    {
+      "jp": "まいにち れんしゅうして かんじが よめるように なりました。",
+      "furi": "まいにち れんしゅうして かんじが よめるように なりました。",
+      "en": "By practicing daily, I became able to read kanji.",
+      "bn": "প্রতিদিন অনুশীলন করে আমি এখন কাঞ্জি পড়তে পারি।"
+    },
+    {
+      "jp": "さいきん コーヒーを のまないように しています。",
+      "furi": "さいきん コーヒーを のまないように しています。",
+      "en": "Lately I am trying not to drink coffee.",
+      "bn": "ইদানীং আমি কফি না খাওয়ার চেষ্টা করছি।"
+    },
+    {
+      "jp": "はやく ねるように なってから げんきに なりました。",
+      "furi": "はやく ねるように なってから げんきに なりました。",
+      "en": "Since starting to sleep early, I feel healthier.",
+      "bn": "তাড়াতাড়ি ঘুমানোর অভ্যাস করার পর থেকে সুস্থ বোধ করছি।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "変化",
+      "furi": "へんか",
+      "en": "change",
+      "bn": "পরিবর্তন"
+    },
+    {
+      "jp": "練習",
+      "furi": "れんしゅう",
+      "en": "practice",
+      "bn": "অনুশীলন"
+    },
+    {
+      "jp": "習慣",
+      "furi": "しゅうかん",
+      "en": "habit",
+      "bn": "অভ্যাস"
+    }
+  ],
+  "question": {
+    "q_en": "What happened after sleeping early?",
+    "q_bn": "তাড়াতাড়ি ঘুমানোর পর কী হলো?",
+    "options": [
+      {
+        "en": "Felt healthier",
+        "bn": "সুস্থ বোধ করলেন"
+      },
+      {
+        "en": "Drank more coffee",
+        "bn": "বেশি কফি খেলেন"
+      },
+      {
+        "en": "Forgot kanji",
+        "bn": "কাঞ্জি ভুলে গেলেন"
+      }
+    ],
+    "answer": 0
+  }
+}

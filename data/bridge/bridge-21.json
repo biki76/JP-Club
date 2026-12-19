@@ -1,0 +1,72 @@
+{
+  "id": "b21",
+  "num": 21,
+  "level": "N4→N3",
+  "title_jp": "〜かける (途中・寸前)",
+  "title_en": "Halfway / About To",
+  "title_bn": "শুরু করে থামা / প্রায়",
+  "grammar_focus": {
+    "pattern": "〜かける",
+    "note_en": "Verb stem + かける marks an interrupted action or something about to happen (বাংলার 'করতে গিয়ে থামা / প্রায় ...').",
+    "note_bn": "কাজ শুরু করে মাঝপথে থেমে যাওয়া অথবা কিছু ঘটার ঠিক আগমুহূর্ত বোঝায় (বাংলার 'পড়তে গিয়ে থামা / প্রায়')।"
+  },
+  "sentences": [
+    {
+      "jp": "よみかけの 本が つくえの うえに あります。",
+      "furi": "よみかけの ほんが つくえの うえに あります。",
+      "en": "A half-read book is on the desk.",
+      "bn": "অর্ধেক পড়া একটি বই টেবিলের ওপর আছে।"
+    },
+    {
+      "jp": "なにか いいかけて やめました。",
+      "furi": "なにか いいかけて やめました。",
+      "en": "They started to say something and stopped.",
+      "bn": "কিছু একটা বলতে গিয়েও থেমে গেল।"
+    },
+    {
+      "jp": "さっき でかけようと したとき でんわが かかってきた。",
+      "furi": "さっき でかけようと したとき でんわが かかってきた。",
+      "en": "Just as I was about to head out, a phone call came.",
+      "bn": "বেরোতে যাচ্ছিলাম ঠিক তখনই ফোন এল।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "途中",
+      "furi": "とちゅう",
+      "en": "halfway",
+      "bn": "মাঝপথে"
+    },
+    {
+      "jp": "寸前",
+      "furi": "すんぜん",
+      "en": "just before",
+      "bn": "ঠিক আগমুহূর্তে"
+    },
+    {
+      "jp": "電話",
+      "furi": "でんわ",
+      "en": "phone call",
+      "bn": "ফোন কল"
+    }
+  ],
+  "question": {
+    "q_en": "Where is the half-read book?",
+    "q_bn": "অর্ধেক পড়া বইটি কোথায় আছে?",
+    "options": [
+      {
+        "en": "In a backpack",
+        "bn": "ব্যাগের ভেতরে"
+      },
+      {
+        "en": "On the desk",
+        "bn": "টেবিলের ওপর"
+      },
+      {
+        "en": "At the library",
+        "bn": "লাইব্রেরিতে"
+      }
+    ],
+    "answer": 1
+  }
+}

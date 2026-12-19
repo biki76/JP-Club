@@ -1,0 +1,72 @@
+{
+  "id": "b11",
+  "num": 11,
+  "level": "N4→N3",
+  "title_jp": "〜うちに (期間)",
+  "title_en": "While Still / Before",
+  "title_bn": "থাকতেই / চলাকালীন",
+  "grammar_focus": {
+    "pattern": "〜うちに",
+    "note_en": "Do action B while state A still holds—just like Bengali 'থাকতেই' (গরম থাকতেই খাও = あたたかい うちに たべて).",
+    "note_bn": "কোনো অবস্থা শেষ হওয়ার আগেই কাজ করার অর্থে বাংলার 'থাকতেই' (গরম থাকতেই, সময় থাকতেই)-এর সমান।"
+  },
+  "sentences": [
+    {
+      "jp": "あたたかい うちに スープを のんでください。",
+      "furi": "あたたかい うちに スープを のんでください。",
+      "en": "Please drink the soup while it is still warm.",
+      "bn": "স্যুপটা গরম থাকতেই পান করুন।"
+    },
+    {
+      "jp": "あかるい うちに いえへ かえりましょう。",
+      "furi": "あかるい うちに いえへ かえりましょう。",
+      "en": "Let's return home while it is still light outside.",
+      "bn": "আলো থাকতেই বাসায় ফিরে যাই।"
+    },
+    {
+      "jp": "わすれない うちに メモを とっておきます。",
+      "furi": "わすれない うちに メモを とっておきます。",
+      "en": "I will take notes before I forget.",
+      "bn": "ভুলে যাওয়ার আগেই নোট করে রাখি।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "明るい",
+      "furi": "あかるい",
+      "en": "bright/light",
+      "bn": "আলোকিত"
+    },
+    {
+      "jp": "メモ",
+      "furi": "メモ",
+      "en": "note/memo",
+      "bn": "নোট"
+    },
+    {
+      "jp": "期間",
+      "furi": "きかん",
+      "en": "period/while",
+      "bn": "সময়কাল"
+    }
+  ],
+  "question": {
+    "q_en": "Why does the speaker take notes right away?",
+    "q_bn": "বক্তা কেন এখনই নোট করে রাখছেন?",
+    "options": [
+      {
+        "en": "Before forgetting",
+        "bn": "ভুলে যাওয়ার আগেই"
+      },
+      {
+        "en": "To lend to a friend",
+        "bn": "বন্ধুকে ধার দিতে"
+      },
+      {
+        "en": "For homework only",
+        "bn": "শুধু বাড়ির কাজের জন্য"
+      }
+    ],
+    "answer": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "b22",
+  "num": 22,
+  "level": "N4→N3",
+  "title_jp": "〜てほしい (願望)",
+  "title_en": "Wanting Someone To Do",
+  "title_bn": "কারো কাছে চাওয়া",
+  "grammar_focus": {
+    "pattern": "〜てほしい",
+    "note_en": "Expresses what you want another person to do—parallel to Bengali 'আমি চাই তুমি ... করো'.",
+    "note_bn": "অন্য কেউ কোনো কাজ করুক এমন চাওয়া বোঝায়—বাংলার 'আমি চাই আপনি ... করুন' কাঠামোর মতো।"
+  },
+  "sentences": [
+    {
+      "jp": "こまったときは いつでも そうだんして ほしいです。",
+      "furi": "こまったときは いつでも そうだんして ほしいです。",
+      "en": "Whenever you are in trouble, I want you to consult me.",
+      "bn": "সমস্যায় পড়লে যেকোনো সময় আমার সাথে পরামর্শ কোরো।"
+    },
+    {
+      "jp": "みんなに もっと ほんを よんで ほしいと おもいます。",
+      "furi": "みんなに もっと ほんを よんで ほしいと おもいます。",
+      "en": "I want everyone to read more books.",
+      "bn": "আমি চাই সবাই আরও বেশি বই পড়ুক।"
+    },
+    {
+      "jp": "むりを しないで ゆっくり やすんで ほしい。",
+      "furi": "むりを しないで ゆっくり やすんで ほしい。",
+      "en": "I want you not to overdo it and to rest well.",
+      "bn": "অতিরিক্ত চাপ না নিয়ে ভালো করে বিশ্রাম নিও।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "相談",
+      "furi": "そうだん",
+      "en": "consultation",
+      "bn": "পরামর্শ"
+    },
+    {
+      "jp": "無理",
+      "furi": "むり",
+      "en": "overdoing it",
+      "bn": "অতিরিক্ত চাপ"
+    },
+    {
+      "jp": "願望",
+      "furi": "がんぼう",
+      "en": "wish/desire",
+      "bn": "ইচ্ছা"
+    }
+  ],
+  "question": {
+    "q_en": "What does the speaker want when the listener is in trouble?",
+    "q_bn": "সমস্যায় পড়লে বক্তা কী চান?",
+    "options": [
+      {
+        "en": "To consult them anytime",
+        "bn": "যেকোনো সময় পরামর্শ করা"
+      },
+      {
+        "en": "To stay silent",
+        "bn": "চুপ থাকা"
+      },
+      {
+        "en": "To send a letter",
+        "bn": "চিঠি পাঠানো"
+      }
+    ],
+    "answer": 0
+  }
+}

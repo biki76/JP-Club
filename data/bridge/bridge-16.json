@@ -1,0 +1,72 @@
+{
+  "id": "b16",
+  "num": 16,
+  "level": "N4→N3",
+  "title_jp": "〜ために / 〜ように (目的)",
+  "title_en": "In Order To (Volitional vs State)",
+  "title_bn": "জন্য / যাতে করে",
+  "grammar_focus": {
+    "pattern": "〜ために / 〜ように",
+    "note_en": "Use ために for intentional actions (বাংলার 'করার জন্য') and ように for states/abilities you can't directly force (বাংলার 'যাতে ... হয়').",
+    "note_bn": "ইচ্ছাকৃত উদ্দেশ্যে ために ('করার জন্য') আর স্বতঃস্ফূর্ত ফলাফল বা দক্ষতার লক্ষ্যে ように ('যাতে পারি/হয়') ব্যবহৃত হয়।"
+  },
+  "sentences": [
+    {
+      "jp": "だいがくに はいる ために まいにち べんきょうします。",
+      "furi": "だいがくに はいる ために まいにち べんきょうします。",
+      "en": "I study daily in order to enter university.",
+      "bn": "বিশ্ববিদ্যালয়ে ভর্তির জন্য প্রতিদিন পড়ি।"
+    },
+    {
+      "jp": "うしろの ひとにも きこえる ように おおきな こえで はなした。",
+      "furi": "うしろの ひとにも きこえる ように おおきな こえで はなした。",
+      "en": "I spoke loudly so that people in the back could hear too.",
+      "bn": "পেছনের মানুষও যাতে শুনতে পায়, তাই জোরে কথা বললাম।"
+    },
+    {
+      "jp": "かぜを ひかない ように あたたかく して ねます。",
+      "furi": "かぜを ひかない ように あたたかく して ねます。",
+      "en": "I sleep warmly so as not to catch a cold.",
+      "bn": "ঠান্ডা যাতে না লাগে, তাই গরম কাপড় পরে ঘুমাই।"
+    }
+  ],
+  "vocab": [
+    {
+      "jp": "目的",
+      "furi": "もくてき",
+      "en": "purpose",
+      "bn": "উদ্দেশ্য"
+    },
+    {
+      "jp": "声",
+      "furi": "こえ",
+      "en": "voice",
+      "bn": "কণ্ঠস্বর"
+    },
+    {
+      "jp": "大学",
+      "furi": "だいがく",
+      "en": "university",
+      "bn": "বিশ্ববিদ্যালয়"
+    }
+  ],
+  "question": {
+    "q_en": "Why did the speaker speak loudly?",
+    "q_bn": "বক্তা কেন জোরে কথা বললেন?",
+    "options": [
+      {
+        "en": "So people in the back could hear",
+        "bn": "যাতে পেছনের মানুষও শুনতে পায়"
+      },
+      {
+        "en": "Because of anger",
+        "bn": "রাগের কারণে"
+      },
+      {
+        "en": "To test a mic",
+        "bn": "মাইক পরীক্ষা করতে"
+      }
+    ],
+    "answer": 0
+  }
+}

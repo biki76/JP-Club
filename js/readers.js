@@ -1,0 +1,406 @@
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'jpclub_readers_progress';
+  const PREFS_KEY = 'jpclub_prefs';
+
+  const state = {
+    tab: 'readers',
+    level: 'all',
+    readers: [],
+    bridgeIndex: [],
+    bridgeCache: {},
+    activeItem: null,
+    activeKind: null,
+    showTranslation: true,
+    progress: loadProgress()
+  };
+
+  const els = {
+    pill: document.getElementById('rd-progress-pill'),
+    tabs: Array.from(document.querySelectorAll('.rd-tab')),
+    filters: document.getElementById('rd-filters'),
+    chips: Array.from(document.querySelectorAll('.rd-chip')),
+    list: document.getElementById('rd-list'),
+    detail: document.getElementById('rd-detail')
+  };
+
+  function loadProgress() {
+    try {
+      const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return {
+        readReaders: Array.isArray(p.readReaders) ? p.readReaders : [],
+        doneBridge: Array.isArray(p.doneBridge) ? p.doneBridge : []
+      };
+    } catch (_) {
+      return { readReaders: [], doneBridge: [] };
+    }
+  }
+
+  function saveProgress() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+    updatePill();
+  }
+
+  function isBn() {
+    return (document.documentElement.lang ||
+      localStorage.getItem('jpclub_lang') ||
+      localStorage.getItem('ui_lang') || 'en').startsWith('bn');
+  }
+
+  function getRate() {
+    try {
+      const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+      return Number(p.audioRate) || 1.0;
+    } catch (_) {
+      return 1.0;
+    }
+  }
+
+  function speak(text) {
+    if (!text) return;
+    const rate = getRate();
+    if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') {
+      window.AudioEngine.speak(text);
+      return;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  function updatePill() {
+    const done = state.progress.readReaders.length + state.progress.doneBridge.length;
+    const total = (state.readers.length || 50) + (state.bridgeIndex.length || 24);
+    els.pill.textContent = done + ' / ' + total;
+  }
+
+  function isDone(kind, id) {
+    const arr = kind === 'bridge' ? state.progress.doneBridge : state.progress.readReaders;
+    return arr.indexOf(id) !== -1;
+  }
+
+  function toggleDone(kind, id) {
+    const arr = kind === 'bridge' ? state.progress.doneBridge : state.progress.readReaders;
+    const idx = arr.indexOf(id);
+    if (idx === -1) arr.push(id);
+    else arr.splice(idx, 1);
+    saveProgress();
+  }
+
+  function showList() {
+    state.activeItem = null;
+    state.activeKind = null;
+    els.detail.hidden = true;
+    els.list.hidden = false;
+    els.filters.hidden = state.tab !== 'readers';
+    renderList();
+  }
+
+  function renderList() {
+    const bn = isBn();
+    els.list.innerHTML = '';
+
+    const items = state.tab === 'readers'
+      ? state.readers.filter(function (r) { return state.level === 'all' || r.level === state.level; })
+      : state.bridgeIndex;
+
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'rd-empty';
+      empty.textContent = state.tab === 'bridge'
+        ? (bn ? 'ইন্টারমিডিয়েট ব্রিজ ডেটা (Part 2) এখনো লোড হয়নি।' : 'Intermediate Bridge lessons (Part 2) not added yet.')
+        : (bn ? 'কোনো রিডার পাওয়া যায়নি।' : 'No readers found.');
+      els.list.appendChild(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    items.forEach(function (item) {
+      const done = isDone(state.tab, item.id);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'rd-card' + (done ? ' is-done' : '');
+
+      const top = document.createElement('div');
+      top.className = 'rd-card-top';
+      const badge = document.createElement('span');
+      badge.className = 'rd-badge';
+      badge.textContent = (item.level || 'N4→N3') + ' · #' + item.num;
+      top.appendChild(badge);
+      if (done) {
+        const tag = document.createElement('span');
+        tag.className = 'rd-done-tag';
+        tag.textContent = bn ? '✓ সম্পন্ন' : '✓ Done';
+        top.appendChild(tag);
+      }
+
+      const jp = document.createElement('div');
+      jp.className = 'rd-card-jp';
+      jp.textContent = item.title_jp;
+
+      const sub = document.createElement('div');
+      sub.className = 'rd-card-sub';
+      sub.textContent = bn ? item.title_bn : item.title_en;
+
+      card.appendChild(top);
+      card.appendChild(jp);
+      card.appendChild(sub);
+
+      card.addEventListener('click', function () {
+        if (state.tab === 'readers') openDetail('readers', item);
+        else openBridgeLesson(item);
+      });
+      frag.appendChild(card);
+    });
+    els.list.appendChild(frag);
+  }
+
+  async function openBridgeLesson(meta) {
+    if (state.bridgeCache[meta.id]) {
+      openDetail('bridge', state.bridgeCache[meta.id]);
+      return;
+    }
+    try {
+      const r = await fetch('data/bridge/' + meta.file);
+      const full = await r.json();
+      state.bridgeCache[meta.id] = full;
+      openDetail('bridge', full);
+    } catch (_) {
+      showList();
+    }
+  }
+
+  function openDetail(kind, item) {
+    state.activeKind = kind;
+    state.activeItem = item;
+    els.list.hidden = true;
+    els.filters.hidden = true;
+    els.detail.hidden = false;
+    renderDetail();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderDetail() {
+    const item = state.activeItem;
+    const kind = state.activeKind;
+    if (!item) return;
+    const bn = isBn();
+    const done = isDone(kind, item.id);
+
+    els.detail.innerHTML = '';
+
+    const bar = document.createElement('div');
+    bar.className = 'rd-detail-bar';
+
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'rd-btn';
+    backBtn.textContent = bn ? '← তালিকায় ফিরুন' : '← Back to list';
+    backBtn.addEventListener('click', showList);
+
+    const actions = document.createElement('div');
+    actions.style.display = 'flex';
+    actions.style.gap = 'var(--s-2)';
+    actions.style.flexWrap = 'wrap';
+
+    const playAll = document.createElement('button');
+    playAll.type = 'button';
+    playAll.className = 'rd-btn rd-btn-primary';
+    playAll.textContent = bn ? '🔊 পুরোটা শুনুন' : '🔊 Play All';
+    playAll.addEventListener('click', function () {
+      const fullText = (item.sentences || []).map(function (s) { return s.jp; }).join(' ');
+      speak(fullText);
+    });
+
+    const trBtn = document.createElement('button');
+    trBtn.type = 'button';
+    trBtn.className = 'rd-btn';
+    trBtn.textContent = state.showTranslation
+      ? (bn ? 'অনুবাদ লুকান' : 'Hide Translation')
+      : (bn ? 'অনুবাদ দেখুন' : 'Show Translation');
+    trBtn.addEventListener('click', function () {
+      state.showTranslation = !state.showTranslation;
+      renderDetail();
+    });
+
+    const doneBtn = document.createElement('button');
+    doneBtn.type = 'button';
+    doneBtn.className = 'rd-btn' + (done ? ' rd-btn-done' : '');
+    doneBtn.textContent = done
+      ? (bn ? '✓ পড়া হয়েছে' : '✓ Completed')
+      : (bn ? 'সম্পন্ন চিহ্নিত করুন' : 'Mark Completed');
+    doneBtn.addEventListener('click', function () {
+      toggleDone(kind, item.id);
+      renderDetail();
+    });
+
+    actions.appendChild(playAll);
+    actions.appendChild(trBtn);
+    actions.appendChild(doneBtn);
+    bar.appendChild(backBtn);
+    bar.appendChild(actions);
+    els.detail.appendChild(bar);
+
+    const head = document.createElement('div');
+    const h2 = document.createElement('h2');
+    h2.className = 'rd-detail-title';
+    h2.textContent = item.title_jp;
+    const sub = document.createElement('p');
+    sub.className = 'rd-detail-sub';
+    sub.textContent = (item.level || 'N4→N3') + ' · #' + item.num + ' — ' + (bn ? item.title_bn : item.title_en);
+    head.appendChild(h2);
+    head.appendChild(sub);
+    els.detail.appendChild(head);
+
+    if (item.grammar_focus) {
+      const sov = document.createElement('div');
+      sov.className = 'rd-sov-box';
+      sov.textContent = (bn ? 'ব্যাকরণ ফোকাস (' + item.grammar_focus.pattern + '): ' + item.grammar_focus.note_bn : 'Grammar Focus (' + item.grammar_focus.pattern + '): ' + item.grammar_focus.note_en);
+      els.detail.appendChild(sov);
+    }
+
+    (item.sentences || []).forEach(function (s) {
+      const box = document.createElement('div');
+      box.className = 'rd-sentence';
+
+      const top = document.createElement('div');
+      top.className = 'rd-sentence-top';
+
+      const textWrap = document.createElement('div');
+      const jp = document.createElement('div');
+      jp.className = 'rd-jp';
+      jp.textContent = s.jp;
+      const furi = document.createElement('div');
+      furi.className = 'rd-furi furi';
+      furi.textContent = s.furi || '';
+      textWrap.appendChild(jp);
+      if (s.furi) textWrap.appendChild(furi);
+
+      const spk = document.createElement('button');
+      spk.type = 'button';
+      spk.className = 'rd-btn';
+      spk.setAttribute('aria-label', 'Listen');
+      spk.textContent = '🔊';
+      spk.addEventListener('click', function () { speak(s.jp); });
+
+      top.appendChild(textWrap);
+      top.appendChild(spk);
+      box.appendChild(top);
+
+      if (state.showTranslation) {
+        const tbn = document.createElement('div');
+        tbn.className = 'rd-tr-bn';
+        tbn.textContent = s.bn || '';
+        const ten = document.createElement('div');
+        ten.className = 'rd-tr-en';
+        ten.textContent = s.en || '';
+        box.appendChild(tbn);
+        box.appendChild(ten);
+      }
+      els.detail.appendChild(box);
+    });
+
+    if (Array.isArray(item.vocab) && item.vocab.length) {
+      const vWrap = document.createElement('div');
+      vWrap.className = 'rd-vocab-list';
+      item.vocab.forEach(function (v) {
+        const chip = document.createElement('span');
+        chip.className = 'rd-vocab-chip';
+        chip.textContent = v.jp + ' (' + v.furi + ') — ' + (bn ? v.bn : v.en);
+        vWrap.appendChild(chip);
+      });
+      els.detail.appendChild(vWrap);
+    }
+
+    if (item.question) {
+      const qBox = document.createElement('section');
+      qBox.className = 'rd-quiz';
+      const qh = document.createElement('h3');
+      qh.textContent = (bn ? 'বোধগম্যতা যাচাই: ' : 'Comprehension Check: ') + (bn ? item.question.q_bn : item.question.q_en);
+      qBox.appendChild(qh);
+
+      const opts = document.createElement('div');
+      opts.className = 'rd-opts';
+      let answered = false;
+
+      item.question.options.forEach(function (opt, idx) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rd-opt';
+        b.textContent = bn ? opt.bn : opt.en;
+        b.addEventListener('click', function () {
+          if (answered) return;
+          answered = true;
+          if (idx === item.question.answer) {
+            b.classList.add('is-right');
+            if (!isDone(kind, item.id)) {
+              toggleDone(kind, item.id);
+              doneBtn.className = 'rd-btn rd-btn-done';
+              doneBtn.textContent = bn ? '✓ পড়া হয়েছে' : '✓ Completed';
+            }
+          } else {
+            b.classList.add('is-wrong');
+            if (opts.children[item.question.answer]) {
+              opts.children[item.question.answer].classList.add('is-right');
+            }
+          }
+        });
+        opts.appendChild(b);
+      });
+
+      qBox.appendChild(opts);
+      els.detail.appendChild(qBox);
+    }
+  }
+
+  els.tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.tab = btn.dataset.tab;
+      els.tabs.forEach(function (b) {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      showList();
+    });
+  });
+
+  els.chips.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.level = btn.dataset.level;
+      els.chips.forEach(function (c) { c.classList.toggle('is-active', c === btn); });
+      renderList();
+    });
+  });
+
+  window.addEventListener('languageChanged', function () {
+    if (state.activeItem) renderDetail();
+    else renderList();
+  });
+
+  document.addEventListener('DOMContentLoaded', async function () {
+    try {
+      const r1 = await fetch('data/readers/graded-50.json');
+      if (r1.ok) {
+        const d1 = await r1.json();
+        state.readers = Array.isArray(d1.readers) ? d1.readers : [];
+      }
+    } catch (_) {}
+
+    try {
+      const r2 = await fetch('data/bridge/index.json');
+      if (r2.ok) {
+        const d2 = await r2.json();
+        state.bridgeIndex = Array.isArray(d2.lessons) ? d2.lessons : [];
+      }
+    } catch (_) {}
+
+    updatePill();
+    showList();
+  });
+})();
