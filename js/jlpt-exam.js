@@ -72,59 +72,27 @@
   function inferSceneFromQuestion(q) {
     const blob = ((q.prompt || '') + ' ' + (q.script || '') + ' ' + (q.options || []).join(' '));
     if (/ボールペン|えんぴつ|けしゴム|じしょ|ノート|テスト/.test(blob)) {
-      return {
-        kind: 'stationery',
-        en: 'Exam kit reference (pen, eraser, dictionary)',
-        bn: 'পরীক্ষার উপকরণ রেফারেন্স (কলম, ইরেজার, অভিধান)',
-        svg: '<rect x="18" y="16" width="58" height="44" rx="6"/><line x1="28" y1="28" x2="66" y2="28"/><line x1="28" y1="40" x2="58" y2="40"/><path d="M108 54l32-32 8 8-32 32-12 4z"/><rect x="176" y="24" width="46" height="28" rx="5"/><line x1="196" y1="24" x2="196" y2="52"/>'
-      };
+      return { img: 'assets/img/scenes/stationery.jpg', en: 'Exam kit reference', bn: 'পরীক্ষার উপকরণ রেফারেন্স' };
     }
     if (/スーパー|たまご|ぎゅうにゅう|パン|さとう|買/.test(blob)) {
-      return {
-        kind: 'grocery',
-        en: 'Shopping list reference',
-        bn: 'কেনাকাটার তালিকা রেফারেন্স',
-        svg: '<path d="M34 24h76l-8 36H42z"/><path d="M54 24v-6a18 18 0 0 1 36 0v6"/><circle cx="152" cy="42" r="14"/><rect x="184" y="22" width="30" height="38" rx="4"/>'
-      };
+      return { img: 'assets/img/scenes/grocery.jpg', en: 'Shopping list reference', bn: 'কেনাকাটার তালিকা রেফারেন্স' };
     }
-    if (/よやく|レストラン|四人|五人|テーブル/.test(blob)) {
-      return {
-        kind: 'restaurant',
-        en: 'Restaurant reservation reference',
-        bn: 'রেস্তোরাঁ বুকিং রেফারেন্স',
-        svg: '<rect x="34" y="34" width="84" height="14" rx="4"/><line x1="46" y1="48" x2="46" y2="62"/><line x1="106" y1="48" x2="106" y2="62"/><circle cx="164" cy="30" r="8"/><circle cx="192" cy="30" r="8"/><path d="M150 56c0-8 6-12 14-12s14 4 14 12M178 56c0-8 6-12 14-12s14 4 14 12"/>'
-      };
-    }
-    if (/パーティー|そうじ|いす|おさら|のみもの/.test(blob)) {
-      return {
-        kind: 'party',
-        en: 'Room & party preparation reference',
-        bn: 'কক্ষ ও পার্টি প্রস্তুতি রেফারেন্স',
-        svg: '<rect x="26" y="24" width="52" height="36" rx="6"/><line x1="36" y1="60" x2="36" y2="68"/><line x1="68" y1="60" x2="68" y2="68"/><circle cx="122" cy="42" r="18"/><path d="M168 22h28l-4 38h-20z"/>'
-      };
+    if (/よやく|レストラン|四人|五人|テーブル|パーティー/.test(blob)) {
+      return { img: 'assets/img/scenes/restaurant.jpg', en: 'Restaurant & seating reference', bn: 'রেস্তোরাঁ ও আসন রেফারেন্স' };
     }
     if (/かさ|傘/.test(blob)) {
-      return {
-        kind: 'umbrella',
-        en: 'Umbrella comparison reference',
-        bn: 'ছাতার তুলনা রেফারেন্স',
-        svg: '<path d="M36 42a24 24 0 0 1 48 0z"/><path d="M60 42v18a4 4 0 0 1-8 0"/><path d="M108 42a24 24 0 0 1 48 0z"/><path d="M132 42v18a4 4 0 0 1-8 0"/><path d="M180 42a20 20 0 0 1 40 0z"/><path d="M200 42v16a4 4 0 0 1-8 0"/>'
-      };
+      return { img: 'assets/img/scenes/umbrella.jpg', en: 'Umbrella comparison reference', bn: 'ছাতার তুলনা রেফারেন্স' };
     }
     if (/えき|駅|五時|六時|時|しんかんせん|切符/.test(blob)) {
-      return {
-        kind: 'schedule',
-        en: 'Time & station meetup reference',
-        bn: 'সময় ও স্টেশন সাক্ষাৎ রেফারেন্স',
-        svg: '<circle cx="62" cy="40" r="22"/><path d="M62 28v12l9 6"/><rect x="122" y="22" width="96" height="36" rx="8"/><line x1="138" y1="36" x2="202" y2="36"/><line x1="138" y1="46" x2="178" y2="46"/>'
-      };
+      return { img: 'assets/img/scenes/schedule.jpg', en: 'Station & schedule reference', bn: 'স্টেশন ও সময়সূচি রেফারেন্স' };
     }
-    return {
-      kind: 'dialogue',
-      en: 'Listening conversation scene',
-      bn: 'শ্রবণ কথোপকথন দৃশ্য',
-      svg: '<circle cx="64" cy="30" r="10"/><path d="M46 58c0-10 8-16 18-16s18 6 18 16"/><circle cx="176" cy="30" r="10"/><path d="M158 58c0-10 8-16 18-16s18 6 18 16"/><path d="M98 32h44M106 42h28"/>'
-    };
+    if (/病院|びょういん|くすり|薬|ねつ|熱/.test(blob)) {
+      return { img: 'assets/img/scenes/clinic.jpg', en: 'Clinic consultation reference', bn: 'ক্লিনিক পরামর্শ রেফারেন্স' };
+    }
+    if (/コンビニ|べんとう|弁当/.test(blob)) {
+      return { img: 'assets/img/scenes/store.jpg', en: 'Convenience store reference', bn: 'কনবিনি রেফারেন্স' };
+    }
+    return { img: 'assets/img/scenes/dialogue.jpg', en: 'Listening conversation scene', bn: 'শ্রবণ কথোপকথন দৃশ্য' };
   }
 
   function renderIllustration(q, bn) {
@@ -132,10 +100,15 @@
     const scene = inferSceneFromQuestion(q);
     const fig = document.createElement('figure');
     fig.className = 'ex-figure';
-    fig.innerHTML =
-      '<svg viewBox="0 0 240 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' +
-      (bn ? scene.bn : scene.en) + '">' + scene.svg + '</svg>' +
-      '<figcaption>' + (bn ? scene.bn : scene.en) + '</figcaption>';
+    const img = document.createElement('img');
+    img.className = 'ex-scene-img';
+    img.src = scene.img;
+    img.alt = bn ? scene.bn : scene.en;
+    img.loading = 'lazy';
+    const cap = document.createElement('figcaption');
+    cap.textContent = bn ? scene.bn : scene.en;
+    fig.appendChild(img);
+    fig.appendChild(cap);
     return fig;
   }
 

@@ -359,3 +359,14 @@
 .ex-figure svg {
   max-width: 18rem;
 }
+
+.ex-scene-img {
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--s-2);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: block;
+}

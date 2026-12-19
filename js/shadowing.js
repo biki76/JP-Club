@@ -140,25 +140,36 @@
 
   function buildSceneFigure(dlg, bn) {
     const tag = (dlg.tag_en || '').toLowerCase();
-    let iconPath = '<circle cx="48" cy="36" r="10"/><path d="M32 62c0-9 7-15 16-15s16 6 16 15"/><circle cx="112" cy="36" r="10"/><path d="M96 62c0-9 7-15 16-15s16 6 16 15"/><path d="M68 28h24M68 38h16"/>';
+    let imgSrc = 'assets/img/scenes/dialogue.jpg';
     if (tag.indexOf('clinic') !== -1 || tag.indexOf('care') !== -1 || tag.indexOf('leave') !== -1) {
-      iconPath = '<rect x="52" y="18" width="56" height="44" rx="8"/><path d="M80 28v24M68 40h24"/>';
-    } else if (tag.indexOf('store') !== -1 || tag.indexOf('hospitality') !== -1) {
-      iconPath = '<path d="M44 26h72l-6 34H50z"/><path d="M62 26v-6a18 18 0 0 1 36 0v6"/><line x1="60" y1="42" x2="100" y2="42"/>';
+      imgSrc = 'assets/img/scenes/clinic.jpg';
+    } else if (tag.indexOf('store') !== -1) {
+      imgSrc = 'assets/img/scenes/store.jpg';
+    } else if (tag.indexOf('hospitality') !== -1) {
+      imgSrc = 'assets/img/scenes/restaurant.jpg';
     } else if (tag.indexOf('direction') !== -1 || tag.indexOf('schedule') !== -1) {
-      iconPath = '<circle cx="60" cy="40" r="18"/><path d="M60 30v10l7 5"/><path d="M92 26h28v28H92z"/><path d="M98 40h16"/>';
-    } else if (tag.indexOf('phone') !== -1 || tag.indexOf('it') !== -1 || tag.indexOf('remote') !== -1) {
-      iconPath = '<rect x="44" y="20" width="72" height="40" rx="6"/><line x1="68" y1="66" x2="92" y2="66"/><path d="M60 36l10 8-10 8M78 52h18"/>';
+      imgSrc = 'assets/img/scenes/schedule.jpg';
     } else if (tag.indexOf('factory') !== -1 || tag.indexOf('manufacturing') !== -1) {
-      iconPath = '<path d="M40 60V34l22 10V34l22 10V24h36v36z"/><circle cx="102" cy="42" r="6"/>';
+      imgSrc = 'assets/img/scenes/factory.jpg';
+    } else if (tag.indexOf('ho-ren-so') !== -1 || tag.indexOf('phone') !== -1 || tag.indexOf('meeting') !== -1 || tag.indexOf('it') !== -1 || tag.indexOf('opinion') !== -1) {
+      imgSrc = 'assets/img/scenes/office.jpg';
     }
     const fig = document.createElement('figure');
     fig.className = 'sh-scene';
-    fig.innerHTML =
-      '<svg viewBox="0 0 160 80" width="160" height="80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' +
-      (bn ? dlg.tag_bn : dlg.tag_en) + '">' + iconPath + '</svg>' +
-      '<figcaption><strong>' + dlg.level + ' · ' + (bn ? dlg.tag_bn : dlg.tag_en) + '</strong><span>' +
-      (bn ? dlg.title_bn : dlg.title_en) + '</span></figcaption>';
+    const img = document.createElement('img');
+    img.className = 'sh-scene-img';
+    img.src = imgSrc;
+    img.alt = bn ? dlg.title_bn : dlg.title_en;
+    img.loading = 'lazy';
+    const cap = document.createElement('figcaption');
+    const strong = document.createElement('strong');
+    strong.textContent = dlg.level + ' · ' + (bn ? dlg.tag_bn : dlg.tag_en);
+    const span = document.createElement('span');
+    span.textContent = bn ? dlg.title_bn : dlg.title_en;
+    cap.appendChild(strong);
+    cap.appendChild(span);
+    fig.appendChild(img);
+    fig.appendChild(cap);
     return fig;
   }
 
