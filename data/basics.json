@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "categories": [
+    {
+      "id": "greetings",
+      "title_en": "Everyday Greetings (あいさつ)",
+      "title_bn": "দৈনন্দিন অভিবাদন (あいさつ)",
+      "items": [
+        { "ja": "おはようございます", "furigana": "おはようございます", "romaji": "Ohayou gozaimasu", "bn": "শুভ সকাল (ভদ্ররূপ)", "en": "Good morning (polite)", "audio": "", "note_en": "Use with teachers, colleagues, or elders; drop 'gozaimasu' with close friends.", "note_bn": "শিক্ষক, সহকর্মী বা বড়দের সাথে বলুন; বন্ধুদের সাথে শুধু 'ওহাইয়ো' যথেষ্ট।" },
+        { "ja": "こんにちは", "furigana": "こんにちは", "romaji": "Konnichiwa", "bn": "শুভ দুপুর / নমস্কার / হ্যালো", "en": "Hello / Good afternoon", "audio": "", "note_en": "Written with は (ha) but pronounced 'wa' as an old topic particle.", "note_bn": "বানানে は থাকলেও উচ্চারণ 'ওয়া' হয়।" },
+        { "ja": "こんばんは", "furigana": "こんばんは", "romaji": "Konbanwa", "bn": "শুভ সন্ধ্যা", "en": "Good evening", "audio": "", "note_en": "Used from sunset onward when greeting someone.", "note_bn": "সন্ধ্যার পর কারো সাথে দেখা হলে বলুন।" },
+        { "ja": "ありがとうございます", "furigana": "ありがとうございます", "romaji": "Arigatou gozaimasu", "bn": "অনেক ধন্যবাদ", "en": "Thank you very much", "audio": "", "note_en": "Polite standard register — equivalent to Bengali 'আপনি' politeness.", "note_bn": "ভদ্র ও প্রমিত রূপ — বাংলার 'আপনি' সম্বোধনের সমতুল্য।" },
+        { "ja": "すみません", "furigana": "すみません", "romaji": "Sumimasen", "bn": "দুঃখিত / শুনছেন (দৃষ্টি আকর্ষণ)", "en": "Excuse me / I'm sorry", "audio": "", "note_en": "Works for apologizing, calling staff, or saying thank you for trouble.", "note_bn": "ক্ষমা চাওয়া, কারো দৃষ্টি আকর্ষণ করা বা কষ্ট দেওয়ার জন্য কৃতজ্ঞতা জানাতে ব্যবহৃত হয়।" },
+        { "ja": "はじめまして", "furigana": "はじめまして", "romaji": "Hajimemashite", "bn": "প্রথম সাক্ষাতে আনন্দিত হলাম", "en": "Nice to meet you (first time)", "audio": "", "note_en": "Always opens a self-introduction, followed by your name + です.", "note_bn": "নিজের পরিচয়ের শুরুতে বলুন, এরপর নিজের নাম + です যোগ করুন।" },
+        { "ja": "よろしくおねがいします", "furigana": "よろしくおねがいします", "romaji": "Yoroshiku onegaishimasu", "bn": "আশা করি আমাদের সম্পর্ক ভালো হবে", "en": "Please treat me kindly", "audio": "", "note_en": "Closes a self-introduction or a polite request.", "note_bn": "পরিচয় পর্বের শেষে বা কোনো ভদ্র অনুরোধের শেষে ব্যবহৃত হয়।" },
+        { "ja": "さようなら", "furigana": "さようなら", "romaji": "Sayounara", "bn": "বিদায়", "en": "Goodbye", "audio": "", "note_en": "Feels formal or long-term; with classmates use またあした (see you tomorrow).", "note_bn": "আনুষ্ঠানিক বিদায়; বন্ধুদের সাথে 'মাতা আশিতা' (আগামীকাল দেখা হবে) বেশি স্বাভাবিক।" }
+      ]
+    },
+    {
+      "id": "survival",
+      "title_en": "Classroom & Survival Phrases",
+      "title_bn": "ক্লাসরুম ও প্রয়োজনীয় বাক্য",
+      "items": [
+        { "ja": "もういちどおねがいします", "furigana": "もういちどおねがいします", "romaji": "Mou ichido onegaishimasu", "bn": "দয়া করে আরেকবার বলুন", "en": "One more time, please", "audio": "", "note_en": "Essential in listening practice and live classes.", "note_bn": "ক্লাসে বা কথোপকথনে কিছু বুঝতে না পারলে ব্যবহার করুন।" },
+        { "ja": "ゆっくりはなしてください", "furigana": "ゆっくりはなしてください", "romaji": "Yukkuri hanashite kudasai", "bn": "দয়া করে ধীরে বলুন", "en": "Please speak slowly", "audio": "", "note_en": "SOV order matches Bengali directly: ধীরে (ゆっくり) বলুন (はなしてください).", "note_bn": "বাংলার মতোই শব্দক্রম: ধীরে (ゆっくり) + বলুন (はなしてください)।" },
+        { "ja": "わかりました", "furigana": "わかりました", "romaji": "Wakarimashita", "bn": "বুঝেছি", "en": "I understood", "audio": "", "note_en": "Past polite form of わかる; confirms comprehension right now.", "note_bn": "তৎক্ষণাৎ কোনো কথা বুঝতে পারলে অতীতকালের রূপ わかりました ব্যবহার হয়।" },
+        { "ja": "わかりません", "furigana": "わかりません", "romaji": "Wakarimasen", "bn": "বুঝতে পারছি না / জানি না", "en": "I don't understand", "audio": "", "note_en": "Polite negative (-ません) always comes at the end of the verb, just like Bengali '-না'.", "note_bn": "বাংলার 'না'-এর মতোই জাপানি নেতিবাচক অংশ (-ません) ক্রিয়ার শেষে বসে।" },
+        { "ja": "これはなんですか", "furigana": "これはなんですか", "romaji": "Kore wa nan desu ka", "bn": "এটি কী?", "en": "What is this?", "audio": "", "note_en": "Add か at the end of any polite statement to turn it into a question.", "note_bn": "যেকোনো ভদ্র বাক্যের শেষে か যোগ করলেই প্রশ্নবোধক বাক্য তৈরি হয়।" },
+        { "ja": "トイレはどこですか", "furigana": "トイレはどこですか", "romaji": "Toire wa doko desu ka", "bn": "টয়লেট কোথায়?", "en": "Where is the restroom?", "audio": "", "note_en": "Notice Katakana トイレ for a foreign loanword.", "note_bn": "বিদেশি শব্দ হওয়ায় 'টয়লেট' কাতাকানায় (トイレ) লেখা হয়েছে।" }
+      ]
+    },
+    {
+      "id": "numbers-days",
+      "title_en": "Numbers (0–10) & Days of the Week",
+      "title_bn": "সংখ্যা (০–১০) ও সপ্তাহের বার",
+      "items": [
+        { "ja": "ゼロ / れい", "furigana": "ゼロ / れい", "romaji": "zero / rei", "bn": "০ (শূন্য)", "en": "0 (zero)", "audio": "", "note_en": "ゼロ is common in phone numbers; れい in math and scores.", "note_bn": "ফোন নম্বরে ゼロ এবং গণিত বা স্কোরে れい বেশি ব্যবহৃত হয়।" },
+        { "ja": "いち・に・さん", "furigana": "いち・に・さん", "romaji": "ichi / ni / san", "bn": "১, ২, ৩", "en": "1, 2, 3", "audio": "", "note_en": "Core Sino-Japanese counting base.", "note_bn": "জাপানি গণনার মূল ভিত্তি।" },
+        { "ja": "よん・ご・ろく", "furigana": "よん・ご・ろく", "romaji": "yon / go / roku", "bn": "৪, ৫, ৬", "en": "4, 5, 6", "audio": "", "note_en": "4 is also し, but よん is preferred in everyday counting.", "note_bn": "৪-কে し-ও বলা হয়, তবে দৈনন্দিন গণনায় よん বেশি ব্যবহৃত।" },
+        { "ja": "なな・はち・きゅう・じゅう", "furigana": "なな・はち・きゅう・じゅう", "romaji": "nana / hachi / kyuu / juu", "bn": "৭, ৮, ৯, ১০", "en": "7, 8, 9, 10", "audio": "", "note_en": "7 can be しち; 9 can be く (especially in clock hours).", "note_bn": "সময়ের ক্ষেত্রে ৭-কে しち এবং ৯-কে く বলা হয়।" },
+        { "ja": "げつようび・かようび・すいようび", "furigana": "げつようび・かようび・すいようび", "romaji": "Getsuyoubi / Kayoubi / Suiyoubi", "bn": "সোমবার, মঙ্গলবার, বুধবার", "en": "Monday, Tuesday, Wednesday", "audio": "", "note_en": "Moon (月), Fire (火), Water (水) + ようび (day).", "note_bn": "চাঁদ (月), আগুন (火), পানি (水) + ようび (বার) — বাংলা বারের নামের সাথে চমৎকার মিল।" },
+        { "ja": "もくようび・きんようび・どようび・にちようび", "furigana": "もくようび・きんようび・どようび・にちようび", "romaji": "Mokuyoubi / Kinyoubi / Doyoubi / Nichiyoubi", "bn": "বৃহস্পতিবার, শুক্রবার, শনিবার, রবিবার", "en": "Thursday, Friday, Saturday, Sunday", "audio": "", "note_en": "Wood (木), Gold (金), Earth (土), Sun (日) + ようび.", "note_bn": "কাঠ (木), সোনা (金), মাটি (土), সূর্য (日) + ようび।" }
+      ]
+    },
+    {
+      "id": "starter-vocab",
+      "title_en": "Starter Vocabulary (Everyday Life)",
+      "title_bn": "প্রাথমিক শব্দভান্ডার (দৈনন্দিন জীবন)",
+      "items": [
+        { "ja": "わたし", "furigana": "わたし", "romaji": "watashi", "bn": "আমি", "en": "I / me (polite neutral)", "audio": "", "note_en": "Safe default pronoun for all adult learners.", "note_bn": "সব শিক্ষার্থীর জন্য নিরাপদ ও ভদ্র সর্বনাম।" },
+        { "ja": "せんせい", "furigana": "せんせい", "romaji": "sensei", "bn": "শিক্ষক / ডাক্তার", "en": "Teacher / instructor", "audio": "", "note_en": "Used for others, never for yourself when introducing your job (use きょうし).", "note_bn": "অন্যকে সম্বোধনে ব্যবহৃত হয়; নিজের পেশা বলতে きょうし বলুন।" },
+        { "ja": "がくせい", "furigana": "がくせい", "romaji": "gakusei", "bn": "ছাত্র / ছাত্রী", "en": "Student", "audio": "", "note_en": "Combine with わたしは がくせいです (I am a student).", "note_bn": "বাক্য: わたしは がくせいです (আমি একজন ছাত্র/ছাত্রী)।" },
+        { "ja": "みず", "furigana": "みず", "romaji": "mizu", "bn": "পানি (ঠান্ডা/সাধারণ)", "en": "Water (cold/room temp)", "audio": "", "note_en": "At restaurants, politely say おみずを ください.", "note_bn": "রেস্তোরাঁয় ভদ্রভাবে বলুন: おみずを ください (দয়া করে পানি দিন)।" },
+        { "ja": "ほん", "furigana": "ほん", "romaji": "hon", "bn": "বই", "en": "Book", "audio": "", "note_en": "Example: にほんごの ほん (Japanese book).", "note_bn": "উদাহরণ: にほんごの ほん (জাপানি ভাষার বই)।" },
+        { "ja": "でんしゃ", "furigana": "でんしゃ", "romaji": "densha", "bn": "ট্রেন", "en": "Train", "audio": "", "note_en": "Literally 'electric vehicle' — essential for commuting in Japan.", "note_bn": "আক্ষরিক অর্থ 'বৈদ্যুতিক গাড়ি' — জাপানে যাতায়াতের মূল মাধ্যম।" }
+      ]
+    }
+  ]
+}

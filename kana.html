@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kana & Pre-N5 Basics · JP-Club</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/tokens-extra.css">
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/a11y.css">
+<link rel="stylesheet" href="css/theme-v2.css">
+<link rel="stylesheet" href="css/typography-jp.css">
+<link rel="stylesheet" href="css/kana.css">
+<link rel="stylesheet" href="./css/slimo.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
+
+<header class="kn-header">
+  <div class="kn-header-left">
+    <a href="home.html" class="kn-back" data-en="← Home" data-bn="← হোম">← Home</a>
+    <h1 data-en="Kana & Pre-N5 Basics" data-bn="কানা ও প্রি-N5 বেসিকস">Kana & Pre-N5 Basics</h1>
+  </div>
+  <div class="kn-header-right">
+    <span id="kn-progress-pill" class="kn-pill" aria-live="polite">0 / 208</span>
+    <a href="credits.html" class="kn-credits-link" data-en="Credits" data-bn="লাইসেন্স">Credits</a>
+  </div>
+</header>
+
+<main id="main" class="kn-main">
+  <nav class="kn-tabs" role="tablist" aria-label="Pre-N5 sections">
+    <button type="button" class="kn-tab is-active" role="tab" aria-selected="true" data-tab="hiragana" data-en="Hiragana (ひらがな)" data-bn="হিরাগানা (ひらがな)">Hiragana (ひらがな)</button>
+    <button type="button" class="kn-tab" role="tab" aria-selected="false" data-tab="katakana" data-en="Katakana (カタカナ)" data-bn="কাতাকানা (カタカナ)">Katakana (カタカナ)</button>
+    <button type="button" class="kn-tab" role="tab" aria-selected="false" data-tab="basics" data-en="Basics & Greetings" data-bn="বেসিকস ও অভিবাদন">Basics & Greetings</button>
+  </nav>
+
+  <section id="kn-subfilters" class="kn-subfilters" aria-label="Kana groups">
+    <button type="button" class="kn-chip is-active" data-group="gojuon" data-en="Basic (46)" data-bn="মৌলিক (৪৬)">Basic (46)</button>
+    <button type="button" class="kn-chip" data-group="dakuten" data-en="Dakuten (25)" data-bn="দাকুতেন (২৫)">Dakuten (25)</button>
+    <button type="button" class="kn-chip" data-group="yoon" data-en="Combinations (33)" data-bn="যুক্তধ্বনি (৩৩)">Combinations (33)</button>
+  </section>
+
+  <section id="kn-content" class="kn-content" aria-live="polite"></section>
+</main>
+
+<div id="kn-modal" class="kn-modal" role="dialog" aria-modal="true" aria-labelledby="kn-modal-title" hidden>
+  <div class="kn-modal-backdrop" data-close="true"></div>
+  <div class="kn-modal-card">
+    <div class="kn-modal-top">
+      <h2 id="kn-modal-title" class="kn-modal-char"></h2>
+      <button type="button" class="kn-close" data-close="true" aria-label="Close">✕</button>
+    </div>
+    <div id="kn-stroke-box" class="kn-stroke-box" aria-label="Stroke order preview"></div>
+    <div class="kn-modal-meta">
+      <div><span class="kn-label" data-en="Romaji" data-bn="রোমাজি">Romaji</span><strong id="kn-modal-romaji"></strong></div>
+      <div><span class="kn-label" data-en="Bengali Sound" data-bn="বাংলা উচ্চারণ">Bengali Sound</span><strong id="kn-modal-bn"></strong></div>
+    </div>
+    <p id="kn-modal-tip" class="kn-tip"></p>
+    <div class="kn-modal-actions">
+      <button type="button" id="kn-play-normal" class="kn-btn kn-btn-primary" data-en="🔊 Listen (1.0×)" data-bn="🔊 শুনুন (১.০×)">🔊 Listen (1.0×)</button>
+      <button type="button" id="kn-play-slow" class="kn-btn" data-en="🐢 Slow (0.85×)" data-bn="🐢 ধীরে (০.৮৫×)">🐢 Slow (0.85×)</button>
+      <button type="button" id="kn-toggle-master" class="kn-btn kn-btn-success" data-en="Mark Mastered" data-bn="আয়ত্ত হয়েছে">Mark Mastered</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/cloud.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/kana.js" defer></script>
+<script src="js/microcopy.js" defer></script>
+<script src="./js/slimo.js" defer></script>
+</body>
+</html>

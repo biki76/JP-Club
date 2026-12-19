@@ -1,0 +1,1795 @@
+{
+  "version": "1.0.0",
+  "hiragana": {
+    "gojuon": [
+      {
+        "label_en": "A-row (Vowels)",
+        "label_bn": "আ-সারি (স্বরধ্বনি)",
+        "items": [
+          {
+            "ja": "あ",
+            "romaji": "a",
+            "bn": "আ",
+            "tip_en": "Pronounced 'a' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'আ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "い",
+            "romaji": "i",
+            "bn": "ই",
+            "tip_en": "Pronounced 'i' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ই' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "う",
+            "romaji": "u",
+            "bn": "উ",
+            "tip_en": "Keep lips relaxed and unrounded, softer than Bengali উ.",
+            "tip_bn": "ঠোঁট গোল না করে আলগা রেখে উচ্চারণ করুন, বাংলার 'উ'-এর চেয়ে নরম।"
+          },
+          {
+            "ja": "え",
+            "romaji": "e",
+            "bn": "এ",
+            "tip_en": "Pronounced 'e' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'এ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "お",
+            "romaji": "o",
+            "bn": "ও",
+            "tip_en": "Pronounced 'o' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "K-row",
+        "label_bn": "ক-সারি",
+        "items": [
+          {
+            "ja": "か",
+            "romaji": "ka",
+            "bn": "কা",
+            "tip_en": "Pronounced 'ka' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "き",
+            "romaji": "ki",
+            "bn": "কি",
+            "tip_en": "Pronounced 'ki' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "く",
+            "romaji": "ku",
+            "bn": "কু",
+            "tip_en": "Pronounced 'ku' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "け",
+            "romaji": "ke",
+            "bn": "কে",
+            "tip_en": "Pronounced 'ke' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "こ",
+            "romaji": "ko",
+            "bn": "কো",
+            "tip_en": "Pronounced 'ko' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "S-row",
+        "label_bn": "স-সারি",
+        "items": [
+          {
+            "ja": "さ",
+            "romaji": "sa",
+            "bn": "সা",
+            "tip_en": "Pronounced 'sa' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'সা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "し",
+            "romaji": "shi",
+            "bn": "শি",
+            "tip_en": "Softer 'shi' with tongue blade near palate (like Bengali শি).",
+            "tip_bn": "জিহ্বা তালুর কাছে রেখে নরম 'শি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "す",
+            "romaji": "su",
+            "bn": "সু",
+            "tip_en": "Pronounced 'su' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'সু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "せ",
+            "romaji": "se",
+            "bn": "সে",
+            "tip_en": "Pronounced 'se' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'সে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "そ",
+            "romaji": "so",
+            "bn": "সো",
+            "tip_en": "Pronounced 'so' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'সো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "T-row",
+        "label_bn": "ত-সারি",
+        "items": [
+          {
+            "ja": "た",
+            "romaji": "ta",
+            "bn": "তা",
+            "tip_en": "Pronounced 'ta' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'তা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ち",
+            "romaji": "chi",
+            "bn": "চি",
+            "tip_en": "Clear 'chi' (like Bengali চি).",
+            "tip_bn": "স্পষ্ট 'চি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "つ",
+            "romaji": "tsu",
+            "bn": "ৎসু",
+            "tip_en": "Crisp 'ts' burst followed by unrounded 'u' (like 'cats' + u).",
+            "tip_bn": "দ্রুত 'ৎস' ধ্বনির পর হালকা 'উ' যোগ করুন।"
+          },
+          {
+            "ja": "て",
+            "romaji": "te",
+            "bn": "তে",
+            "tip_en": "Pronounced 'te' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'তে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "と",
+            "romaji": "to",
+            "bn": "তো",
+            "tip_en": "Pronounced 'to' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'তো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "N-row",
+        "label_bn": "ন-সারি",
+        "items": [
+          {
+            "ja": "な",
+            "romaji": "na",
+            "bn": "না",
+            "tip_en": "Pronounced 'na' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'না' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "に",
+            "romaji": "ni",
+            "bn": "নি",
+            "tip_en": "Pronounced 'ni' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぬ",
+            "romaji": "nu",
+            "bn": "নু",
+            "tip_en": "Pronounced 'nu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ね",
+            "romaji": "ne",
+            "bn": "নে",
+            "tip_en": "Pronounced 'ne' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "の",
+            "romaji": "no",
+            "bn": "নো",
+            "tip_en": "Pronounced 'no' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "H-row",
+        "label_bn": "হ-সারি",
+        "items": [
+          {
+            "ja": "は",
+            "romaji": "ha",
+            "bn": "হা",
+            "tip_en": "Pronounced 'ha' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ひ",
+            "romaji": "hi",
+            "bn": "হি",
+            "tip_en": "Pronounced 'hi' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ふ",
+            "romaji": "fu",
+            "bn": "ফু",
+            "tip_en": "Soft breath through slightly parted lips — not hard English F or Bengali ফ.",
+            "tip_bn": "দুই ঠোঁটের ফাঁক দিয়ে হালকা বাতাস ছেড়ে উচ্চারণ করুন — শক্ত 'ফ' নয়।"
+          },
+          {
+            "ja": "へ",
+            "romaji": "he",
+            "bn": "হে",
+            "tip_en": "Pronounced 'he' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ほ",
+            "romaji": "ho",
+            "bn": "হো",
+            "tip_en": "Pronounced 'ho' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "M-row",
+        "label_bn": "ম-সারি",
+        "items": [
+          {
+            "ja": "ま",
+            "romaji": "ma",
+            "bn": "মা",
+            "tip_en": "Pronounced 'ma' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "み",
+            "romaji": "mi",
+            "bn": "মি",
+            "tip_en": "Pronounced 'mi' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "む",
+            "romaji": "mu",
+            "bn": "মু",
+            "tip_en": "Pronounced 'mu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "め",
+            "romaji": "me",
+            "bn": "মে",
+            "tip_en": "Pronounced 'me' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "も",
+            "romaji": "mo",
+            "bn": "মো",
+            "tip_en": "Pronounced 'mo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "Y-row",
+        "label_bn": "য়-সারি",
+        "items": [
+          {
+            "ja": "や",
+            "romaji": "ya",
+            "bn": "ইয়া",
+            "tip_en": "Pronounced 'ya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ইয়া' উচ্চারণ করুন।"
+          },
+          null,
+          {
+            "ja": "ゆ",
+            "romaji": "yu",
+            "bn": "ইউ",
+            "tip_en": "Pronounced 'yu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ইউ' উচ্চারণ করুন।"
+          },
+          null,
+          {
+            "ja": "よ",
+            "romaji": "yo",
+            "bn": "ইয়ো",
+            "tip_en": "Pronounced 'yo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ইয়ো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "R-row",
+        "label_bn": "র-সারি",
+        "items": [
+          {
+            "ja": "ら",
+            "romaji": "ra",
+            "bn": "রা",
+            "tip_en": "Single light tongue tap behind upper teeth — between Bengali র and ল.",
+            "tip_bn": "উপরের দাঁতের পেছনে জিহ্বার এক হালকা টোকায় বলুন — 'র' ও 'ল'-এর মাঝামাঝি।"
+          },
+          {
+            "ja": "り",
+            "romaji": "ri",
+            "bn": "রি",
+            "tip_en": "Pronounced 'ri' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "る",
+            "romaji": "ru",
+            "bn": "রু",
+            "tip_en": "Pronounced 'ru' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "れ",
+            "romaji": "re",
+            "bn": "রে",
+            "tip_en": "Pronounced 're' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ろ",
+            "romaji": "ro",
+            "bn": "রো",
+            "tip_en": "Pronounced 'ro' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "W-row & N",
+        "label_bn": "ওয়া-সারি ও ন",
+        "items": [
+          {
+            "ja": "わ",
+            "romaji": "wa",
+            "bn": "ওয়া",
+            "tip_en": "Pronounced 'wa' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ওয়া' উচ্চারণ করুন।"
+          },
+          null,
+          {
+            "ja": "を",
+            "romaji": "wo",
+            "bn": "ও",
+            "tip_en": "Pronounced 'o'; used almost exclusively as the direct-object particle (বাংলা '-কে').",
+            "tip_bn": "উচ্চারণ 'ও'; প্রায় সবসময় কর্মকারকের পার্টিকেল (বাংলার '-কে') হিসেবে ব্যবহৃত হয়।"
+          },
+          null,
+          {
+            "ja": "ん",
+            "romaji": "n",
+            "bn": "ন/ং",
+            "tip_en": "Full 1-beat nasal sound; shifts toward m before p/b/m.",
+            "tip_bn": "পূর্ণ এক মাত্রার অনুনাসিক ধ্বনি; p/b/m-এর আগে 'ম'-এর মতো শোনায়।"
+          }
+        ]
+      }
+    ],
+    "dakuten": [
+      {
+        "label_en": "G-row",
+        "label_bn": "গ-সারি",
+        "items": [
+          {
+            "ja": "が",
+            "romaji": "ga",
+            "bn": "গা",
+            "tip_en": "Pronounced 'ga' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぎ",
+            "romaji": "gi",
+            "bn": "গি",
+            "tip_en": "Pronounced 'gi' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぐ",
+            "romaji": "gu",
+            "bn": "গু",
+            "tip_en": "Pronounced 'gu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "げ",
+            "romaji": "ge",
+            "bn": "গে",
+            "tip_en": "Pronounced 'ge' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ご",
+            "romaji": "go",
+            "bn": "গো",
+            "tip_en": "Pronounced 'go' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "Z-row",
+        "label_bn": "জ-সারি",
+        "items": [
+          {
+            "ja": "ざ",
+            "romaji": "za",
+            "bn": "জা",
+            "tip_en": "Pronounced 'za' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "じ",
+            "romaji": "ji",
+            "bn": "জি",
+            "tip_en": "Pronounced 'ji' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ず",
+            "romaji": "zu",
+            "bn": "জু",
+            "tip_en": "Pronounced 'zu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぜ",
+            "romaji": "ze",
+            "bn": "জে",
+            "tip_en": "Pronounced 'ze' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぞ",
+            "romaji": "zo",
+            "bn": "জো",
+            "tip_en": "Pronounced 'zo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "D-row",
+        "label_bn": "দ-সারি",
+        "items": [
+          {
+            "ja": "だ",
+            "romaji": "da",
+            "bn": "দা",
+            "tip_en": "Pronounced 'da' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'দা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぢ",
+            "romaji": "ji",
+            "bn": "জি",
+            "tip_en": "Pronounced 'ji' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "づ",
+            "romaji": "zu",
+            "bn": "জু",
+            "tip_en": "Pronounced 'zu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "で",
+            "romaji": "de",
+            "bn": "দে",
+            "tip_en": "Pronounced 'de' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'দে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ど",
+            "romaji": "do",
+            "bn": "দো",
+            "tip_en": "Pronounced 'do' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'দো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "B-row",
+        "label_bn": "ব-সারি",
+        "items": [
+          {
+            "ja": "ば",
+            "romaji": "ba",
+            "bn": "বা",
+            "tip_en": "Pronounced 'ba' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "び",
+            "romaji": "bi",
+            "bn": "বি",
+            "tip_en": "Pronounced 'bi' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぶ",
+            "romaji": "bu",
+            "bn": "বু",
+            "tip_en": "Pronounced 'bu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "べ",
+            "romaji": "be",
+            "bn": "বে",
+            "tip_en": "Pronounced 'be' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぼ",
+            "romaji": "bo",
+            "bn": "বো",
+            "tip_en": "Pronounced 'bo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "P-row",
+        "label_bn": "প-সারি",
+        "items": [
+          {
+            "ja": "ぱ",
+            "romaji": "pa",
+            "bn": "পা",
+            "tip_en": "Pronounced 'pa' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぴ",
+            "romaji": "pi",
+            "bn": "পি",
+            "tip_en": "Pronounced 'pi' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぷ",
+            "romaji": "pu",
+            "bn": "পু",
+            "tip_en": "Pronounced 'pu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぺ",
+            "romaji": "pe",
+            "bn": "পে",
+            "tip_en": "Pronounced 'pe' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぽ",
+            "romaji": "po",
+            "bn": "পো",
+            "tip_en": "Pronounced 'po' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পো' উচ্চারণ করুন।"
+          }
+        ]
+      }
+    ],
+    "yoon": [
+      {
+        "label_en": "KY-row",
+        "label_bn": "ক্যা-সারি",
+        "items": [
+          {
+            "ja": "きゃ",
+            "romaji": "kya",
+            "bn": "ক্যা",
+            "tip_en": "Pronounced 'kya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ক্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "きゅ",
+            "romaji": "kyu",
+            "bn": "কিউ",
+            "tip_en": "Pronounced 'kyu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "きょ",
+            "romaji": "kyo",
+            "bn": "কিও",
+            "tip_en": "Pronounced 'kyo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "SH-row",
+        "label_bn": "শা-সারি",
+        "items": [
+          {
+            "ja": "しゃ",
+            "romaji": "sha",
+            "bn": "শা",
+            "tip_en": "Pronounced 'sha' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'শা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "しゅ",
+            "romaji": "shu",
+            "bn": "শু",
+            "tip_en": "Pronounced 'shu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'শু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "しょ",
+            "romaji": "sho",
+            "bn": "শো",
+            "tip_en": "Pronounced 'sho' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'শো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "CH-row",
+        "label_bn": "চা-সারি",
+        "items": [
+          {
+            "ja": "ちゃ",
+            "romaji": "cha",
+            "bn": "চা",
+            "tip_en": "Pronounced 'cha' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'চা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ちゅ",
+            "romaji": "chu",
+            "bn": "চু",
+            "tip_en": "Pronounced 'chu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'চু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ちょ",
+            "romaji": "cho",
+            "bn": "চো",
+            "tip_en": "Pronounced 'cho' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'চো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "NY-row",
+        "label_bn": "ন্যা-সারি",
+        "items": [
+          {
+            "ja": "にゃ",
+            "romaji": "nya",
+            "bn": "ন্যা",
+            "tip_en": "Pronounced 'nya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ন্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "にゅ",
+            "romaji": "nyu",
+            "bn": "নিউ",
+            "tip_en": "Pronounced 'nyu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "にょ",
+            "romaji": "nyo",
+            "bn": "নিও",
+            "tip_en": "Pronounced 'nyo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "HY-row",
+        "label_bn": "হ্যা-সারি",
+        "items": [
+          {
+            "ja": "ひゃ",
+            "romaji": "hya",
+            "bn": "হ্যা",
+            "tip_en": "Pronounced 'hya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হ্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ひゅ",
+            "romaji": "hyu",
+            "bn": "হিউ",
+            "tip_en": "Pronounced 'hyu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ひょ",
+            "romaji": "hyo",
+            "bn": "হিও",
+            "tip_en": "Pronounced 'hyo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "MY-row",
+        "label_bn": "ম্যা-সারি",
+        "items": [
+          {
+            "ja": "みゃ",
+            "romaji": "mya",
+            "bn": "ম্যা",
+            "tip_en": "Pronounced 'mya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ম্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "みゅ",
+            "romaji": "myu",
+            "bn": "মিউ",
+            "tip_en": "Pronounced 'myu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "みょ",
+            "romaji": "myo",
+            "bn": "মিও",
+            "tip_en": "Pronounced 'myo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "RY-row",
+        "label_bn": "র‍্যা-সারি",
+        "items": [
+          {
+            "ja": "りゃ",
+            "romaji": "rya",
+            "bn": "র‍্যা",
+            "tip_en": "Pronounced 'rya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'র‍্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "りゅ",
+            "romaji": "ryu",
+            "bn": "রিউ",
+            "tip_en": "Pronounced 'ryu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "りょ",
+            "romaji": "ryo",
+            "bn": "রিও",
+            "tip_en": "Pronounced 'ryo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "GY-row",
+        "label_bn": "গ্যা-সারি",
+        "items": [
+          {
+            "ja": "ぎゃ",
+            "romaji": "gya",
+            "bn": "গ্যা",
+            "tip_en": "Pronounced 'gya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গ্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぎゅ",
+            "romaji": "gyu",
+            "bn": "গিউ",
+            "tip_en": "Pronounced 'gyu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぎょ",
+            "romaji": "gyo",
+            "bn": "গিও",
+            "tip_en": "Pronounced 'gyo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "J-row",
+        "label_bn": "জা-সারি",
+        "items": [
+          {
+            "ja": "じゃ",
+            "romaji": "ja",
+            "bn": "জা",
+            "tip_en": "Pronounced 'ja' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "じゅ",
+            "romaji": "ju",
+            "bn": "জু",
+            "tip_en": "Pronounced 'ju' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "じょ",
+            "romaji": "jo",
+            "bn": "জো",
+            "tip_en": "Pronounced 'jo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "BY-row",
+        "label_bn": "ব্যা-সারি",
+        "items": [
+          {
+            "ja": "びゃ",
+            "romaji": "bya",
+            "bn": "ব্যা",
+            "tip_en": "Pronounced 'bya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ব্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "びゅ",
+            "romaji": "byu",
+            "bn": "বিউ",
+            "tip_en": "Pronounced 'byu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "びょ",
+            "romaji": "byo",
+            "bn": "বিও",
+            "tip_en": "Pronounced 'byo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "PY-row",
+        "label_bn": "প্যা-সারি",
+        "items": [
+          {
+            "ja": "ぴゃ",
+            "romaji": "pya",
+            "bn": "প্যা",
+            "tip_en": "Pronounced 'pya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'প্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぴゅ",
+            "romaji": "pyu",
+            "bn": "পিউ",
+            "tip_en": "Pronounced 'pyu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ぴょ",
+            "romaji": "pyo",
+            "bn": "পিও",
+            "tip_en": "Pronounced 'pyo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পিও' উচ্চারণ করুন।"
+          }
+        ]
+      }
+    ]
+  },
+  "katakana": {
+    "gojuon": [
+      {
+        "label_en": "A-row (Vowels)",
+        "label_bn": "আ-সারি (স্বরধ্বনি)",
+        "items": [
+          {
+            "ja": "ア",
+            "romaji": "a",
+            "bn": "আ",
+            "tip_en": "Pronounced 'a' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'আ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "イ",
+            "romaji": "i",
+            "bn": "ই",
+            "tip_en": "Pronounced 'i' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ই' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ウ",
+            "romaji": "u",
+            "bn": "উ",
+            "tip_en": "Keep lips relaxed and unrounded, softer than Bengali উ.",
+            "tip_bn": "ঠোঁট গোল না করে আলগা রেখে উচ্চারণ করুন, বাংলার 'উ'-এর চেয়ে নরম।"
+          },
+          {
+            "ja": "エ",
+            "romaji": "e",
+            "bn": "এ",
+            "tip_en": "Pronounced 'e' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'এ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "オ",
+            "romaji": "o",
+            "bn": "ও",
+            "tip_en": "Pronounced 'o' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "K-row",
+        "label_bn": "ক-সারি",
+        "items": [
+          {
+            "ja": "カ",
+            "romaji": "ka",
+            "bn": "কা",
+            "tip_en": "Pronounced 'ka' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "キ",
+            "romaji": "ki",
+            "bn": "কি",
+            "tip_en": "Pronounced 'ki' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ク",
+            "romaji": "ku",
+            "bn": "কু",
+            "tip_en": "Pronounced 'ku' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ケ",
+            "romaji": "ke",
+            "bn": "কে",
+            "tip_en": "Pronounced 'ke' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "コ",
+            "romaji": "ko",
+            "bn": "কো",
+            "tip_en": "Pronounced 'ko' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "S-row",
+        "label_bn": "স-সারি",
+        "items": [
+          {
+            "ja": "サ",
+            "romaji": "sa",
+            "bn": "সা",
+            "tip_en": "Pronounced 'sa' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'সা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "シ",
+            "romaji": "shi",
+            "bn": "শি",
+            "tip_en": "Softer 'shi' with tongue blade near palate (like Bengali শি).",
+            "tip_bn": "জিহ্বা তালুর কাছে রেখে নরম 'শি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ス",
+            "romaji": "su",
+            "bn": "সু",
+            "tip_en": "Pronounced 'su' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'সু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "セ",
+            "romaji": "se",
+            "bn": "সে",
+            "tip_en": "Pronounced 'se' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'সে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ソ",
+            "romaji": "so",
+            "bn": "সো",
+            "tip_en": "Pronounced 'so' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'সো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "T-row",
+        "label_bn": "ত-সারি",
+        "items": [
+          {
+            "ja": "タ",
+            "romaji": "ta",
+            "bn": "তা",
+            "tip_en": "Pronounced 'ta' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'তা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "チ",
+            "romaji": "chi",
+            "bn": "চি",
+            "tip_en": "Clear 'chi' (like Bengali চি).",
+            "tip_bn": "স্পষ্ট 'চি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ツ",
+            "romaji": "tsu",
+            "bn": "ৎসু",
+            "tip_en": "Crisp 'ts' burst followed by unrounded 'u' (like 'cats' + u).",
+            "tip_bn": "দ্রুত 'ৎস' ধ্বনির পর হালকা 'উ' যোগ করুন।"
+          },
+          {
+            "ja": "テ",
+            "romaji": "te",
+            "bn": "তে",
+            "tip_en": "Pronounced 'te' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'তে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ト",
+            "romaji": "to",
+            "bn": "তো",
+            "tip_en": "Pronounced 'to' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'তো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "N-row",
+        "label_bn": "ন-সারি",
+        "items": [
+          {
+            "ja": "ナ",
+            "romaji": "na",
+            "bn": "না",
+            "tip_en": "Pronounced 'na' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'না' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ニ",
+            "romaji": "ni",
+            "bn": "নি",
+            "tip_en": "Pronounced 'ni' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ヌ",
+            "romaji": "nu",
+            "bn": "নু",
+            "tip_en": "Pronounced 'nu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ネ",
+            "romaji": "ne",
+            "bn": "নে",
+            "tip_en": "Pronounced 'ne' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ノ",
+            "romaji": "no",
+            "bn": "নো",
+            "tip_en": "Pronounced 'no' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "H-row",
+        "label_bn": "হ-সারি",
+        "items": [
+          {
+            "ja": "ハ",
+            "romaji": "ha",
+            "bn": "হা",
+            "tip_en": "Pronounced 'ha' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ヒ",
+            "romaji": "hi",
+            "bn": "হি",
+            "tip_en": "Pronounced 'hi' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "フ",
+            "romaji": "fu",
+            "bn": "ফু",
+            "tip_en": "Soft breath through slightly parted lips — not hard English F or Bengali ফ.",
+            "tip_bn": "দুই ঠোঁটের ফাঁক দিয়ে হালকা বাতাস ছেড়ে উচ্চারণ করুন — শক্ত 'ফ' নয়।"
+          },
+          {
+            "ja": "ヘ",
+            "romaji": "he",
+            "bn": "হে",
+            "tip_en": "Pronounced 'he' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ホ",
+            "romaji": "ho",
+            "bn": "হো",
+            "tip_en": "Pronounced 'ho' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "M-row",
+        "label_bn": "ম-সারি",
+        "items": [
+          {
+            "ja": "マ",
+            "romaji": "ma",
+            "bn": "মা",
+            "tip_en": "Pronounced 'ma' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ミ",
+            "romaji": "mi",
+            "bn": "মি",
+            "tip_en": "Pronounced 'mi' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ム",
+            "romaji": "mu",
+            "bn": "মু",
+            "tip_en": "Pronounced 'mu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "メ",
+            "romaji": "me",
+            "bn": "মে",
+            "tip_en": "Pronounced 'me' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "モ",
+            "romaji": "mo",
+            "bn": "মো",
+            "tip_en": "Pronounced 'mo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "Y-row",
+        "label_bn": "য়-সারি",
+        "items": [
+          {
+            "ja": "ヤ",
+            "romaji": "ya",
+            "bn": "ইয়া",
+            "tip_en": "Pronounced 'ya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ইয়া' উচ্চারণ করুন।"
+          },
+          null,
+          {
+            "ja": "ユ",
+            "romaji": "yu",
+            "bn": "ইউ",
+            "tip_en": "Pronounced 'yu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ইউ' উচ্চারণ করুন।"
+          },
+          null,
+          {
+            "ja": "ヨ",
+            "romaji": "yo",
+            "bn": "ইয়ো",
+            "tip_en": "Pronounced 'yo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ইয়ো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "R-row",
+        "label_bn": "র-সারি",
+        "items": [
+          {
+            "ja": "ラ",
+            "romaji": "ra",
+            "bn": "রা",
+            "tip_en": "Single light tongue tap behind upper teeth — between Bengali র and ল.",
+            "tip_bn": "উপরের দাঁতের পেছনে জিহ্বার এক হালকা টোকায় বলুন — 'র' ও 'ল'-এর মাঝামাঝি।"
+          },
+          {
+            "ja": "リ",
+            "romaji": "ri",
+            "bn": "রি",
+            "tip_en": "Pronounced 'ri' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ル",
+            "romaji": "ru",
+            "bn": "রু",
+            "tip_en": "Pronounced 'ru' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "レ",
+            "romaji": "re",
+            "bn": "রে",
+            "tip_en": "Pronounced 're' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ロ",
+            "romaji": "ro",
+            "bn": "রো",
+            "tip_en": "Pronounced 'ro' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "W-row & N",
+        "label_bn": "ওয়া-সারি ও ন",
+        "items": [
+          {
+            "ja": "ワ",
+            "romaji": "wa",
+            "bn": "ওয়া",
+            "tip_en": "Pronounced 'wa' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ওয়া' উচ্চারণ করুন।"
+          },
+          null,
+          {
+            "ja": "ヲ",
+            "romaji": "wo",
+            "bn": "ও",
+            "tip_en": "Pronounced 'o'; used almost exclusively as the direct-object particle (বাংলা '-কে').",
+            "tip_bn": "উচ্চারণ 'ও'; প্রায় সবসময় কর্মকারকের পার্টিকেল (বাংলার '-কে') হিসেবে ব্যবহৃত হয়।"
+          },
+          null,
+          {
+            "ja": "ン",
+            "romaji": "n",
+            "bn": "ন/ং",
+            "tip_en": "Full 1-beat nasal sound; shifts toward m before p/b/m.",
+            "tip_bn": "পূর্ণ এক মাত্রার অনুনাসিক ধ্বনি; p/b/m-এর আগে 'ম'-এর মতো শোনায়।"
+          }
+        ]
+      }
+    ],
+    "dakuten": [
+      {
+        "label_en": "G-row",
+        "label_bn": "গ-সারি",
+        "items": [
+          {
+            "ja": "ガ",
+            "romaji": "ga",
+            "bn": "গা",
+            "tip_en": "Pronounced 'ga' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ギ",
+            "romaji": "gi",
+            "bn": "গি",
+            "tip_en": "Pronounced 'gi' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "グ",
+            "romaji": "gu",
+            "bn": "গু",
+            "tip_en": "Pronounced 'gu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ゲ",
+            "romaji": "ge",
+            "bn": "গে",
+            "tip_en": "Pronounced 'ge' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ゴ",
+            "romaji": "go",
+            "bn": "গো",
+            "tip_en": "Pronounced 'go' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "Z-row",
+        "label_bn": "জ-সারি",
+        "items": [
+          {
+            "ja": "ザ",
+            "romaji": "za",
+            "bn": "জা",
+            "tip_en": "Pronounced 'za' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ジ",
+            "romaji": "ji",
+            "bn": "জি",
+            "tip_en": "Pronounced 'ji' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ズ",
+            "romaji": "zu",
+            "bn": "জু",
+            "tip_en": "Pronounced 'zu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ゼ",
+            "romaji": "ze",
+            "bn": "জে",
+            "tip_en": "Pronounced 'ze' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ゾ",
+            "romaji": "zo",
+            "bn": "জো",
+            "tip_en": "Pronounced 'zo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "D-row",
+        "label_bn": "দ-সারি",
+        "items": [
+          {
+            "ja": "ダ",
+            "romaji": "da",
+            "bn": "দা",
+            "tip_en": "Pronounced 'da' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'দা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ヂ",
+            "romaji": "ji",
+            "bn": "জি",
+            "tip_en": "Pronounced 'ji' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ヅ",
+            "romaji": "zu",
+            "bn": "জু",
+            "tip_en": "Pronounced 'zu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "デ",
+            "romaji": "de",
+            "bn": "দে",
+            "tip_en": "Pronounced 'de' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'দে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ド",
+            "romaji": "do",
+            "bn": "দো",
+            "tip_en": "Pronounced 'do' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'দো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "B-row",
+        "label_bn": "ব-সারি",
+        "items": [
+          {
+            "ja": "バ",
+            "romaji": "ba",
+            "bn": "বা",
+            "tip_en": "Pronounced 'ba' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ビ",
+            "romaji": "bi",
+            "bn": "বি",
+            "tip_en": "Pronounced 'bi' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ブ",
+            "romaji": "bu",
+            "bn": "বু",
+            "tip_en": "Pronounced 'bu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ベ",
+            "romaji": "be",
+            "bn": "বে",
+            "tip_en": "Pronounced 'be' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ボ",
+            "romaji": "bo",
+            "bn": "বো",
+            "tip_en": "Pronounced 'bo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "P-row",
+        "label_bn": "প-সারি",
+        "items": [
+          {
+            "ja": "パ",
+            "romaji": "pa",
+            "bn": "পা",
+            "tip_en": "Pronounced 'pa' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ピ",
+            "romaji": "pi",
+            "bn": "পি",
+            "tip_en": "Pronounced 'pi' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পি' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "プ",
+            "romaji": "pu",
+            "bn": "পু",
+            "tip_en": "Pronounced 'pu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ペ",
+            "romaji": "pe",
+            "bn": "পে",
+            "tip_en": "Pronounced 'pe' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পে' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ポ",
+            "romaji": "po",
+            "bn": "পো",
+            "tip_en": "Pronounced 'po' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পো' উচ্চারণ করুন।"
+          }
+        ]
+      }
+    ],
+    "yoon": [
+      {
+        "label_en": "KY-row",
+        "label_bn": "ক্যা-সারি",
+        "items": [
+          {
+            "ja": "キャ",
+            "romaji": "kya",
+            "bn": "ক্যা",
+            "tip_en": "Pronounced 'kya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ক্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "キュ",
+            "romaji": "kyu",
+            "bn": "কিউ",
+            "tip_en": "Pronounced 'kyu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "キョ",
+            "romaji": "kyo",
+            "bn": "কিও",
+            "tip_en": "Pronounced 'kyo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'কিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "SH-row",
+        "label_bn": "শা-সারি",
+        "items": [
+          {
+            "ja": "シャ",
+            "romaji": "sha",
+            "bn": "শা",
+            "tip_en": "Pronounced 'sha' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'শা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "シュ",
+            "romaji": "shu",
+            "bn": "শু",
+            "tip_en": "Pronounced 'shu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'শু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ショ",
+            "romaji": "sho",
+            "bn": "শো",
+            "tip_en": "Pronounced 'sho' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'শো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "CH-row",
+        "label_bn": "চা-সারি",
+        "items": [
+          {
+            "ja": "チャ",
+            "romaji": "cha",
+            "bn": "চা",
+            "tip_en": "Pronounced 'cha' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'চা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "チュ",
+            "romaji": "chu",
+            "bn": "চু",
+            "tip_en": "Pronounced 'chu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'চু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "チョ",
+            "romaji": "cho",
+            "bn": "চো",
+            "tip_en": "Pronounced 'cho' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'চো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "NY-row",
+        "label_bn": "ন্যা-সারি",
+        "items": [
+          {
+            "ja": "ニャ",
+            "romaji": "nya",
+            "bn": "ন্যা",
+            "tip_en": "Pronounced 'nya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ন্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ニュ",
+            "romaji": "nyu",
+            "bn": "নিউ",
+            "tip_en": "Pronounced 'nyu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ニョ",
+            "romaji": "nyo",
+            "bn": "নিও",
+            "tip_en": "Pronounced 'nyo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'নিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "HY-row",
+        "label_bn": "হ্যা-সারি",
+        "items": [
+          {
+            "ja": "ヒャ",
+            "romaji": "hya",
+            "bn": "হ্যা",
+            "tip_en": "Pronounced 'hya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হ্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ヒュ",
+            "romaji": "hyu",
+            "bn": "হিউ",
+            "tip_en": "Pronounced 'hyu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ヒョ",
+            "romaji": "hyo",
+            "bn": "হিও",
+            "tip_en": "Pronounced 'hyo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'হিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "MY-row",
+        "label_bn": "ম্যা-সারি",
+        "items": [
+          {
+            "ja": "ミャ",
+            "romaji": "mya",
+            "bn": "ম্যা",
+            "tip_en": "Pronounced 'mya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ম্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ミュ",
+            "romaji": "myu",
+            "bn": "মিউ",
+            "tip_en": "Pronounced 'myu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ミョ",
+            "romaji": "myo",
+            "bn": "মিও",
+            "tip_en": "Pronounced 'myo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'মিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "RY-row",
+        "label_bn": "র‍্যা-সারি",
+        "items": [
+          {
+            "ja": "リャ",
+            "romaji": "rya",
+            "bn": "র‍্যা",
+            "tip_en": "Pronounced 'rya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'র‍্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "リュ",
+            "romaji": "ryu",
+            "bn": "রিউ",
+            "tip_en": "Pronounced 'ryu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "リョ",
+            "romaji": "ryo",
+            "bn": "রিও",
+            "tip_en": "Pronounced 'ryo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'রিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "GY-row",
+        "label_bn": "গ্যা-সারি",
+        "items": [
+          {
+            "ja": "ギャ",
+            "romaji": "gya",
+            "bn": "গ্যা",
+            "tip_en": "Pronounced 'gya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গ্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ギュ",
+            "romaji": "gyu",
+            "bn": "গিউ",
+            "tip_en": "Pronounced 'gyu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ギョ",
+            "romaji": "gyo",
+            "bn": "গিও",
+            "tip_en": "Pronounced 'gyo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'গিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "J-row",
+        "label_bn": "জা-সারি",
+        "items": [
+          {
+            "ja": "ジャ",
+            "romaji": "ja",
+            "bn": "জা",
+            "tip_en": "Pronounced 'ja' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ジュ",
+            "romaji": "ju",
+            "bn": "জু",
+            "tip_en": "Pronounced 'ju' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জু' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ジョ",
+            "romaji": "jo",
+            "bn": "জো",
+            "tip_en": "Pronounced 'jo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'জো' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "BY-row",
+        "label_bn": "ব্যা-সারি",
+        "items": [
+          {
+            "ja": "ビャ",
+            "romaji": "bya",
+            "bn": "ব্যা",
+            "tip_en": "Pronounced 'bya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'ব্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ビュ",
+            "romaji": "byu",
+            "bn": "বিউ",
+            "tip_en": "Pronounced 'byu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ビョ",
+            "romaji": "byo",
+            "bn": "বিও",
+            "tip_en": "Pronounced 'byo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'বিও' উচ্চারণ করুন।"
+          }
+        ]
+      },
+      {
+        "label_en": "PY-row",
+        "label_bn": "প্যা-সারি",
+        "items": [
+          {
+            "ja": "ピャ",
+            "romaji": "pya",
+            "bn": "প্যা",
+            "tip_en": "Pronounced 'pya' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'প্যা' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ピュ",
+            "romaji": "pyu",
+            "bn": "পিউ",
+            "tip_en": "Pronounced 'pyu' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পিউ' উচ্চারণ করুন।"
+          },
+          {
+            "ja": "ピョ",
+            "romaji": "pyo",
+            "bn": "পিও",
+            "tip_en": "Pronounced 'pyo' as a crisp single mora.",
+            "tip_bn": "এক মাত্রায় স্পষ্ট 'পিও' উচ্চারণ করুন।"
+          }
+        ]
+      }
+    ]
+  }
+}
