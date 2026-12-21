@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "schema": "jpclub-dict-v1",
-  "totalVocab": 1812,
-  "totalGrammar": 217,
+  "totalVocab": 5013,
+  "totalGrammar": 266,
   "lessons": [
     "minna-001",
     "minna-002",
@@ -58,47 +58,47 @@
   "shards": {
     "a": {
       "file": "shard-a.json",
-      "count": 317
+      "count": 462
     },
     "ka": {
       "file": "shard-ka.json",
-      "count": 329
+      "count": 609
     },
     "sa": {
       "file": "shard-sa.json",
-      "count": 273
+      "count": 540
     },
     "ta": {
       "file": "shard-ta.json",
-      "count": 235
+      "count": 432
     },
     "na": {
       "file": "shard-na.json",
-      "count": 93
+      "count": 149
     },
     "ha": {
       "file": "shard-ha.json",
-      "count": 208
+      "count": 365
     },
     "ma": {
       "file": "shard-ma.json",
-      "count": 115
+      "count": 188
     },
     "ya": {
       "file": "shard-ya.json",
-      "count": 73
+      "count": 112
     },
     "ra": {
       "file": "shard-ra.json",
-      "count": 43
+      "count": 56
     },
     "wa": {
       "file": "shard-wa.json",
-      "count": 23
+      "count": 33
     },
     "other": {
       "file": "shard-other.json",
-      "count": 103
+      "count": 2067
     }
   },
   "grammarFile": "grammar.json",

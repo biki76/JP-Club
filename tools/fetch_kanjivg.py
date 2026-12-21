@@ -16,6 +16,10 @@ SOURCES = [
     "data/kanji/radicals-60.json",
     "data/kanji/beginners-n5.json",
     "data/kanji-look/kanji-n5.json",
+    "data/kanji/n4.json",
+    "data/kanji/n3.json",
+    "data/kanji/n2.json",
+    "data/kanji/n1.json",
 ]
 
 
