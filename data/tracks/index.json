@@ -139,8 +139,8 @@
       "skill": "reading",
       "skill_en": "Reading",
       "skill_bn": "পাঠবোধ",
-      "title_en": "Intermediate Reading (Temabetsu)",
-      "title_bn": "ইন্টারমিডিয়েট পাঠ (টেমাবেৎসু)",
+      "title_en": "Intermediate Themed Reading",
+      "title_bn": "ইন্টারমিডিয়েট বিষয়ভিত্তিক পাঠ",
       "questionCount": 6,
       "file": "modules/n3-reading.json"
     },
@@ -165,61 +165,6 @@
       "title_bn": "উন্নত প্রবন্ধ যাচাই",
       "questionCount": 6,
       "file": "modules/n1-reading.json"
-    },
-    {
-      "id": "track-n5-mock",
-      "level": "N5",
-      "skill": "mock",
-      "skill_en": "Mock Test",
-      "skill_bn": "মক টেস্ট",
-      "title_en": "N5 Full Mock Test (Set 01)",
-      "title_bn": "N5 সম্পূর্ণ মক টেস্ট (সেট ০১)",
-      "questionCount": 12,
-      "file": "modules/n5-mock.json"
-    },
-    {
-      "id": "track-n4-mock",
-      "level": "N4",
-      "skill": "mock",
-      "skill_en": "Mock Test",
-      "skill_bn": "মক টেস্ট",
-      "title_en": "N4 Full Mock Test (Set 01)",
-      "title_bn": "N4 সম্পূর্ণ মক টেস্ট (সেট ০১)",
-      "questionCount": 15,
-      "file": "modules/n4-mock.json"
-    },
-    {
-      "id": "track-n3-mock",
-      "level": "N3",
-      "skill": "mock",
-      "skill_en": "Mock Test",
-      "skill_bn": "মক টেস্ট",
-      "title_en": "N3 Full Mock Test (Set 01)",
-      "title_bn": "N3 সম্পূর্ণ মক টেস্ট (সেট ০১)",
-      "questionCount": 9,
-      "file": "modules/n3-mock.json"
-    },
-    {
-      "id": "track-n2-mock",
-      "level": "N2",
-      "skill": "mock",
-      "skill_en": "Mock Test",
-      "skill_bn": "মক টেস্ট",
-      "title_en": "N2 Full Mock Test (Set 01)",
-      "title_bn": "N2 সম্পূর্ণ মক টেস্ট (সেট ০১)",
-      "questionCount": 4,
-      "file": "modules/n2-mock.json"
-    },
-    {
-      "id": "track-n1-mock",
-      "level": "N1",
-      "skill": "mock",
-      "skill_en": "Mock Test",
-      "skill_bn": "মক টেস্ট",
-      "title_en": "N1 Full Mock Test (Set 01)",
-      "title_bn": "N1 সম্পূর্ণ মক টেস্ট (সেট ০১)",
-      "questionCount": 5,
-      "file": "modules/n1-mock.json"
     }
   ]
 }

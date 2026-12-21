@@ -178,7 +178,7 @@ def build_reading_tracks(inter_readings, adv_readings):
          [{"title": "朝の挨拶", "text_jp": "毎朝六時に起きて、日本語を勉強します。", "text_bn": "প্রতিদিন সকাল ৬টায় উঠে জাপানি পড়ি।"}]),
         ("N4", "Everyday Notice Check", "দৈনন্দিন বিজ্ঞপ্তি যাচাই",
          [{"title": "電車の連絡", "text_jp": "雨のため、電車が十分おくれます。", "text_bn": "বৃষ্টির কারণে ট্রেন ১০ মিনিট দেরিতে চলছে।"}]),
-        ("N3", "Intermediate Reading (Temabetsu)", "ইন্টারমিডিয়েট পাঠ (টেমাবেৎসু)", inter_readings[:6]),
+        ("N3", "Intermediate Themed Reading", "ইন্টারমিডিয়েট বিষয়ভিত্তিক পাঠ", inter_readings[:6]),
         ("N2", "Upper-Intermediate Reading", "উচ্চ-ইন্টারমিডিয়েট পাঠ", adv_readings[:4] or inter_readings[:4]),
         ("N1", "Advanced Essay Check", "উন্নত প্রবন্ধ যাচাই", adv_readings[:6] or inter_readings[:6]),
     ]

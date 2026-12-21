@@ -1,7 +1,12 @@
 {
   "courseId": "kanji-look",
-  "source": "Kanji Look and Learn (ジャパンタイムズ出版) / kanamastery.com",
+  "source": "JP-Club N5 Kanji Reference (EDRDG KANJIDIC2 CC BY-SA 4.0 + Original BN/EN)",
   "levels": [
-    {"id":"kanji-look-n5","level":"N5","totalKanji":79,"file":"kanji-n5.json"}
+    {
+      "id": "kanji-look-n5",
+      "level": "N5",
+      "totalKanji": 79,
+      "file": "kanji-n5.json"
+    }
   ]
 }

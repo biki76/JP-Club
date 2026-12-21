@@ -36,6 +36,6 @@
 ---
 
 ## Post-H Backlog (Next Milestones)
-- [ ] **Legacy IP-Hygiene Rebrand:** Rebrand visible commercial titles/metadata in `mimikara.html`, `shinkanzen.html`, `temabetsu.html`, and `data/*/manifest.json` (including `data/kanji-look/manifest.json`) to original JP-Club track names.
+- [x] **Legacy IP-Hygiene Rebrand:** Rebrand visible commercial titles/metadata in `mimikara.html`, `shinkanzen.html`, `temabetsu.html`, and `data/*/manifest.json` (including `data/kanji-look/manifest.json`) to original JP-Club track names.
 - [ ] **Remaining Studio Exam Audio:** Batch-render N5 Sets 15–20 and N4 Sets 3–15 in Colab via `tools/generate_studio_audio.py`.
 - [ ] **Lesson & Dataset Depth:** Expand Minna N4 audio (`honsatsu-audio.json` 25/50), Intermediate/Advanced Kanji (512 / 1,978+), full JMdict shards, and optional per-lesson `culture.json` / `roleplay.json` / `test.json`.
