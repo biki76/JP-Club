@@ -71,9 +71,9 @@
     if (state.isPlayingAll) {
       btn.className = 'rd-btn rd-btn-stop';
       btn.setAttribute('aria-pressed', 'true');
-      btn.setAttribute('data-en', '⏹ Stop');
-      btn.setAttribute('data-bn', '⏹ থামান');
-      btn.textContent = bn ? '⏹ থামান' : '⏹ Stop';
+      btn.removeAttribute('data-en');
+      btn.removeAttribute('data-bn');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span data-en="Stop" data-bn="থামান">' + (bn ? 'থামান' : 'Stop') + '</span>';
     } else {
       btn.className = 'rd-btn rd-btn-primary';
       btn.setAttribute('aria-pressed', 'false');
@@ -381,9 +381,9 @@
 
       const badge = document.createElement('span');
       badge.className = 'rd-playing-badge';
-      badge.setAttribute('data-en', '🔊 Playing');
-      badge.setAttribute('data-bn', '🔊 চলছে');
-      badge.textContent = bn ? '🔊 চলছে' : '🔊 Playing';
+      badge.removeAttribute('data-en');
+      badge.removeAttribute('data-bn');
+      badge.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span data-en="Playing" data-bn="চলছে">' + (bn ? 'চলছে' : 'Playing') + '</span>';
       box.appendChild(badge);
 
       const top = document.createElement('div');
@@ -403,7 +403,7 @@
       spk.type = 'button';
       spk.className = 'rd-btn rd-spk-btn';
       spk.setAttribute('aria-label', bn ? 'শুনুন' : 'Listen');
-      spk.textContent = '🔊';
+      spk.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
       spk.addEventListener('click', function () { playSingleSentence(idx); });
 
       top.appendChild(textWrap);

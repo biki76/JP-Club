@@ -207,7 +207,7 @@
           (isBn ? 'পাঠের শব্দভান্ডারে সঠিক মিল পাওয়া যায়নি।' : 'No exact lesson match found.') +
         '</p>' +
         '<div class="il-actions">' +
-          '<button type="button" class="il-btn" data-il-speak="1">' + (isBn ? '🔊 শুনুন' : '🔊 Listen') + '</button>' +
+          '<button type="button" class="il-btn" data-il-speak="1">' + '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span data-en="Listen" data-bn="শুনুন">' + (isBn ? 'শুনুন' : 'Listen') + '</span>' + '</button>' +
           '<a class="il-open-dict" href="dictionary.html?q=' + encodeURIComponent(query) + '">' +
             (isBn ? 'অভিধানে খুঁজুন →' : 'Search in Dictionary →') +
           '</a>' +
@@ -241,7 +241,7 @@
         '<a class="il-lesson-link"></a>' +
       '</div>' +
       '<div class="il-actions">' +
-        '<button type="button" class="il-btn" data-il-speak="1">' + (isBn ? '🔊 শুনুন' : '🔊 Listen') + '</button>' +
+        '<button type="button" class="il-btn" data-il-speak="1">' + '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span data-en="Listen" data-bn="শুনুন">' + (isBn ? 'শুনুন' : 'Listen') + '</span>' + '</button>' +
         '<button type="button" class="il-btn' + (saved ? ' is-saved' : '') + '" data-il-save="1">' + saveText + '</button>' +
         '<a class="il-open-dict" href="dictionary.html?q=' + encodeURIComponent(entry.ja) + '">' +
           (isBn ? 'অভিধান →' : 'Dictionary →') +

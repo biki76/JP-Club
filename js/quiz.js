@@ -576,7 +576,7 @@
         'data-aria-label-en': 'Play audio',
         'data-aria-label-bn': 'অডিও চালান'
       });
-      playBtn.appendChild(txt('▶ Play audio', '▶ অডিও চালান'));
+      playBtn.appendChild((function(){var w=document.createElement('span');w.style.cssText='display:inline-flex;align-items:center;gap:6px';w.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';w.appendChild(txt('Play audio','অডিও চালান'));return w;})());
       playBtn.addEventListener('click', () => speakJa(q.audio.text, q.audio.url));
       card.appendChild(el('div', { class: 'quiz-listen' }, playBtn));
       // Try an auto-play after mount (may be blocked; the button is the fallback)
@@ -965,7 +965,7 @@
 
       if (q.type === 'listen' && q.audio) {
         const playBtn = el('button', { class: 'btn btn-soft quiz-listen__btn', type: 'button' },
-          txt('▶ Play audio', '▶ অডিও চালান')
+          (function(){var w=document.createElement('span');w.style.cssText='display:inline-flex;align-items:center;gap:6px';w.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';w.appendChild(txt('Play audio','অডিও চালান'));return w;})()
         );
         playBtn.addEventListener('click', () => speakJa(q.audio.text, q.audio.url));
         card.appendChild(el('div', { class: 'quiz-listen' }, playBtn));

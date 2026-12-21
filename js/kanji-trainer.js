@@ -113,7 +113,7 @@
           <div class="kt-sub">${r.ja}</div>
           <p class="kt-note">${lang === 'bn' ? 'উদাহরণ: ' : 'Examples: '}${r.examples}</p>
           <div class="kt-actions">
-            <button type="button" class="kt-btn" data-practice="${r.char}">${lang === 'bn' ? '✍️ লিখুন' : '✍️ Draw'}</button>
+            <button type="button" class="kt-btn" data-practice="${r.char}">${lang === 'bn' ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;flex-shrink:0" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>লিখুন' : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;flex-shrink:0" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Draw'}</button>
             <button type="button" class="kt-btn${done ? ' kt-btn-done' : ''}" data-master="${r.id}">${done ? (lang === 'bn' ? '✓ আয়ত্ত' : '✓ Done') : (lang === 'bn' ? 'আয়ত্ত' : 'Master')}</button>
           </div>
         </article>`;
@@ -142,8 +142,8 @@
           <p class="kt-note">${lang === 'bn' ? k.mnem_bn : k.mnem_en}</p>
           <p class="kt-note"><strong>${k.compounds}</strong></p>
           <div class="kt-actions">
-            <button type="button" class="kt-btn" data-speak="${k.char}">🔊</button>
-            <button type="button" class="kt-btn" data-practice="${k.char}">${lang === 'bn' ? '✍️ লিখুন' : '✍️ Draw'}</button>
+            <button type="button" class="kt-btn" data-speak="${k.char}" aria-label="Listen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+            <button type="button" class="kt-btn" data-practice="${k.char}">${lang === 'bn' ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;flex-shrink:0" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>লিখুন' : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;flex-shrink:0" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Draw'}</button>
             <button type="button" class="kt-btn${done ? ' kt-btn-done' : ''}" data-master="${k.id}">${done ? (lang === 'bn' ? '✓ আয়ত্ত' : '✓ Done') : (lang === 'bn' ? 'আয়ত্ত' : 'Master')}</button>
           </div>
         </article>`;
@@ -190,7 +190,7 @@
             <div class="kt-title">${state.canvasChar} ${match ? '— ' + (lang === 'bn' ? match.bn : match.en) : ''}</div>
             <div class="kt-sub" id="kt-stroke-counter">${lang === 'bn' ? 'স্ট্রোক' : 'Strokes'}: ${state.paths.length} / ${targetStrokes}</div>
           </div>
-          <button type="button" class="kt-btn" id="kt-canvas-speak">🔊</button>
+          <button type="button" class="kt-btn" id="kt-canvas-speak" aria-label="Listen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
         </div>
         <div class="kt-pad-stage">
           <div class="kt-pad-grid"></div>

@@ -149,7 +149,7 @@
       exHtml +
       '<div class="dc-card-foot">' +
         '<div class="dc-card-actions">' +
-          '<button type="button" class="dc-btn" data-speak="1">' + (isBn ? '🔊 শুনুন' : '🔊 Listen') + '</button>' +
+          '<button type="button" class="dc-btn" data-speak="1">' + '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span data-en="Listen" data-bn="শুনুন">' + (isBn ? 'শুনুন' : 'Listen') + '</span>' + '</button>' +
           '<button type="button" class="dc-btn' + (saved ? ' is-saved' : '') + '" data-save="1">' +
             (saved ? (isBn ? '★ সংরক্ষিত' : '★ Saved') : (isBn ? '☆ সংরক্ষণ' : '☆ Save')) +
           '</button>' +

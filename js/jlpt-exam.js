@@ -429,7 +429,7 @@
         const playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'ex-btn ex-btn-primary';
-        playBtn.textContent = bn ? '🔊 শ্রবণ অডিও শুনুন' : '🔊 Play Listening Audio';
+        playBtn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span data-en="Play Listening Audio" data-bn="শ্রবণ অডিও শুনুন">' + (bn ? 'শ্রবণ অডিও শুনুন' : 'Play Listening Audio') + '</span>';
         const linesBox = document.createElement('div');
         linesBox.className = 'ex-lines';
         const rawLines = Array.isArray(q.lines) && q.lines.length ? q.lines : [{ speaker: '', text: q.script }];
