@@ -3,7 +3,7 @@
 ## Completed Baseline (Phases 0–12 + Live Inventory)
 - Multi-page zero-build Vanilla JS PWA with local `css/tailwind.css` (0 CDN hits), self-hosted `fonts/`, `css/tokens.css`, `js/cloud.js` (`Storage.prototype.setItem` Supabase interceptor), `js/i18n.js` (`data-en`/`data-bn`), `js/srs.js`, `js/audio-engine.js`, `js/audio-bus.js`, `js/shell.js`, and `js/slimo.js`.
 - Verified clean on `main`: **0** Tailwind CDN links, **0** leftover `.bak` files, **0** emoji UI icons (uniform monochrome `currentColor` SVGs across drawer & audio controls).
-- Bundled offline assets: **285** KanjiVG stroke-order SVGs (`assets/kanji/`), **10** textbook line-art scene illustrations (`assets/img/scenes/`), **56** Speaking Lab studio MP3s (`assets/audio/shadowing/`), and **223** JLPT Exam studio MP3s (`assets/audio/exams/`).
+- Bundled offline assets: **2,137** KanjiVG stroke-order SVGs (`assets/kanji/`), **10** textbook line-art scene illustrations (`assets/img/scenes/`), **56** Speaking Lab studio MP3s (`assets/audio/shadowing/`), and **223** JLPT Exam studio MP3s (`assets/audio/exams/`).
 
 ---
 
@@ -38,4 +38,4 @@
 ## Post-H Backlog (Next Milestones)
 - [x] **Legacy IP-Hygiene Rebrand:** Rebrand visible commercial titles/metadata in `mimikara.html`, `shinkanzen.html`, `temabetsu.html`, and `data/*/manifest.json` (including `data/kanji-look/manifest.json`) to original JP-Club track names.
 - [ ] **Remaining Studio Exam Audio:** Batch-render N5 Sets 15–20 and N4 Sets 3–15 in Colab via `tools/generate_studio_audio.py`.
-- [ ] **Lesson & Dataset Depth:** Expand Minna N4 audio (`honsatsu-audio.json` 25/50), Intermediate/Advanced Kanji (512 / 1,978+), full JMdict shards, and optional per-lesson `culture.json` / `roleplay.json` / `test.json`.
+- [x] **Lesson & Dataset Depth:** Expand Minna N4 audio (`honsatsu-audio.json` 25/50), Intermediate/Advanced Kanji (512 / 1,978+), full JMdict shards, and optional per-lesson `culture.json` / `roleplay.json` / `test.json`.
