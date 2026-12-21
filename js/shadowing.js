@@ -28,12 +28,21 @@
     isRecording: false
   };
 
+  let renderSeq = 0;
+
   const els = {
-    pill: document.getElementById('sh-progress-pill'),
-    tabs: Array.from(document.querySelectorAll('.sh-tab')),
-    list: document.getElementById('sh-list'),
-    stage: document.getElementById('sh-stage')
+    pill: null,
+    tabs: [],
+    list: null,
+    stage: null
   };
+
+  function bindEls() {
+    els.pill = document.getElementById('sh-progress-pill');
+    els.tabs = Array.from(document.querySelectorAll('.sh-tab'));
+    els.list = document.getElementById('sh-list');
+    els.stage = document.getElementById('sh-stage');
+  }
 
   function loadCompleted() {
     try {
@@ -50,9 +59,12 @@
   }
 
   function isBn() {
-    return (document.documentElement.lang ||
+    const raw = (document.documentElement.getAttribute('data-lang') ||
+      document.documentElement.lang ||
       localStorage.getItem('jpclub_lang') ||
-      localStorage.getItem('ui_lang') || 'en').startsWith('bn');
+      localStorage.getItem('ui_lang') ||
+      'en').toLowerCase();
+    return raw.indexOf('bn') === 0;
   }
 
   function prefersReducedMotion() {
@@ -60,7 +72,13 @@
   }
 
   function updatePill() {
-    els.pill.textContent = state.completed.length + (isBn() ? 'টি সম্পন্ন' : ' Done');
+    if (!els.pill) return;
+    const count = state.completed.length;
+    const en = count + ' Done';
+    const bn = count + 'টি সম্পন্ন';
+    els.pill.setAttribute('data-en', en);
+    els.pill.setAttribute('data-bn', bn);
+    els.pill.textContent = isBn() ? bn : en;
   }
 
   function resetPlaybackUI() {
@@ -78,6 +96,7 @@
   }
 
   function syncLineHighlight(shouldScroll) {
+    if (!els.stage) return;
     const rows = els.stage.querySelectorAll('.sh-line');
     rows.forEach(function (row, idx) {
       const active = idx === state.playingIdx;
@@ -96,8 +115,8 @@
       const bn = isBn();
       playBtn.className = state.isPlayingAll ? 'sh-btn sh-btn-danger' : 'sh-btn sh-btn-primary';
       playBtn.innerHTML = state.isPlayingAll
-        ? SVG.stop + '<span>' + (bn ? 'থামান' : 'Stop') + '</span>'
-        : SVG.speaker + '<span>' + (bn ? 'সংলাপ শুনুন' : 'Play Dialogue') + '</span>';
+        ? SVG.stop + '<span data-en="Stop" data-bn="থামান">' + (bn ? 'থামান' : 'Stop') + '</span>'
+        : SVG.speaker + '<span data-en="Play Dialogue" data-bn="সংলাপ শুনুন">' + (bn ? 'সংলাপ শুনুন' : 'Play Dialogue') + '</span>';
     }
   }
 
@@ -108,12 +127,13 @@
       setTimeout(function () { if (bus.isCurrent(token)) onDone(); }, 2400);
       return;
     }
+    const cleanJa = String(line.ja || '').replace(/\s+/g, '');
     if (line.audio) {
       bus.playUrl(line.audio, state.speed, token, onDone, function () {
-        bus.speakTTS(line.ja, state.speed, token, onDone);
+        bus.speakTTS(cleanJa, state.speed, token, onDone);
       });
     } else {
-      bus.speakTTS(line.ja, state.speed, token, onDone);
+      bus.speakTTS(cleanJa, state.speed, token, onDone);
     }
   }
 
@@ -139,7 +159,7 @@
   }
 
   function buildSceneFigure(dlg, bn) {
-    const tag = (dlg.tag_en || '').toLowerCase();
+    const tag = String(dlg.tag_en || '').toLowerCase();
     let imgSrc = 'assets/img/scenes/dialogue.jpg';
     if (tag.indexOf('clinic') !== -1 || tag.indexOf('care') !== -1 || tag.indexOf('leave') !== -1) {
       imgSrc = 'assets/img/scenes/clinic.jpg';
@@ -159,13 +179,13 @@
     const img = document.createElement('img');
     img.className = 'sh-scene-img';
     img.src = imgSrc;
-    img.alt = bn ? dlg.title_bn : dlg.title_en;
+    img.alt = bn ? (dlg.title_bn || dlg.title_en || '') : (dlg.title_en || dlg.title_bn || '');
     img.loading = 'lazy';
     const cap = document.createElement('figcaption');
     const strong = document.createElement('strong');
-    strong.textContent = dlg.level + ' · ' + (bn ? dlg.tag_bn : dlg.tag_en);
+    strong.textContent = (dlg.level || '') + ' · ' + (bn ? (dlg.tag_bn || dlg.tag_en || '') : (dlg.tag_en || dlg.tag_bn || ''));
     const span = document.createElement('span');
-    span.textContent = bn ? dlg.title_bn : dlg.title_en;
+    span.textContent = bn ? (dlg.title_bn || dlg.title_en || '') : (dlg.title_en || dlg.title_bn || '');
     cap.appendChild(strong);
     cap.appendChild(span);
     fig.appendChild(img);
@@ -184,7 +204,7 @@
       state.isRecording = false;
       if (recBtn) {
         recBtn.className = 'sh-btn sh-btn-primary';
-        recBtn.innerHTML = SVG.mic + '<span>' + (bn ? 'রেকর্ড করুন' : 'Record Voice') + '</span>';
+        recBtn.innerHTML = SVG.mic + '<span data-en="Record Voice" data-bn="রেকর্ড করুন">' + (bn ? 'রেকর্ড করুন' : 'Record Voice') + '</span>';
       }
       return;
     }
@@ -214,7 +234,7 @@
       state.isRecording = true;
       if (recBtn) {
         recBtn.className = 'sh-btn sh-btn-danger';
-        recBtn.innerHTML = SVG.stop + '<span>' + (bn ? 'রেকর্ডিং থামান' : 'Stop Recording') + '</span>';
+        recBtn.innerHTML = SVG.stop + '<span data-en="Stop Recording" data-bn="রেকর্ডিং থামান">' + (bn ? 'রেকর্ডিং থামান' : 'Stop Recording') + '</span>';
       }
       if (statusEl) statusEl.textContent = bn ? 'রেকর্ডিং চলছে... জাপানি বাক্যটি বলুন।' : 'Recording... speak the Japanese lines now.';
     } catch (_) {
@@ -228,58 +248,122 @@
     window.JPClubAudioBus.playUrl(state.recordingUrl, 1.0, token, null, null);
   }
 
-  async function loadTrack(trackKey) {
-    if (state.cache[trackKey]) return state.cache[trackKey];
+  async function loadTrack(trackKey, forceReload) {
+    if (!forceReload && Array.isArray(state.cache[trackKey]) && state.cache[trackKey].length > 0) {
+      return { ok: true, items: state.cache[trackKey] };
+    }
     try {
-      const r = await fetch('data/shadowing/' + trackKey + '.json?v=' + Date.now());
-      if (!r.ok) return [];
+      const r = await fetch('./data/shadowing/' + encodeURIComponent(trackKey) + '.json', {
+        cache: forceReload ? 'reload' : 'default'
+      });
+      if (!r.ok) return { ok: false, items: [] };
       const d = await r.json();
-      state.cache[trackKey] = Array.isArray(d.dialogues) ? d.dialogues : [];
-      return state.cache[trackKey];
+      const items = Array.isArray(d && d.dialogues) ? d.dialogues : [];
+      if (items.length > 0) {
+        state.cache[trackKey] = items;
+      }
+      return { ok: true, items: items };
     } catch (_) {
-      return [];
+      return { ok: false, items: [] };
     }
   }
 
   function showList() {
     stopPlayback();
     state.activeDialog = null;
-    els.stage.hidden = true;
-    els.list.hidden = false;
-    renderList();
+    if (els.stage) els.stage.hidden = true;
+    if (els.list) els.list.hidden = false;
+    renderList(false);
   }
 
-  async function renderList() {
+  async function renderList(forceReload) {
+    if (!els.list) return;
+    const seq = ++renderSeq;
+    const trackKey = state.track;
     const bn = isBn();
+
+    els.list.hidden = false;
     els.list.innerHTML = '';
-    const items = await loadTrack(state.track);
-    if (!items.length) {
+
+    const loading = document.createElement('div');
+    loading.className = 'sh-card';
+    loading.setAttribute('data-en', 'Loading dialogues…');
+    loading.setAttribute('data-bn', 'সংলাপ লোড হচ্ছে…');
+    loading.textContent = bn ? 'সংলাপ লোড হচ্ছে…' : 'Loading dialogues…';
+    els.list.appendChild(loading);
+
+    const res = await loadTrack(trackKey, forceReload);
+    if (seq !== renderSeq || state.track !== trackKey || state.activeDialog) return;
+
+    els.list.innerHTML = '';
+
+    if (!res.items.length) {
       const empty = document.createElement('div');
       empty.className = 'sh-card';
-      empty.textContent = bn ? 'এই ট্র্যাকের সংলাপ পাওয়া যায়নি।' : 'No dialogues found for this track.';
+      const msg = document.createElement('div');
+      msg.className = 'sh-card-sub';
+      const msgEn = res.ok ? 'No dialogues found for this track.' : 'Could not load dialogues. Check your connection and retry.';
+      const msgBn = res.ok ? 'এই ট্র্যাকের সংলাপ পাওয়া যায়নি।' : 'সংলাপ লোড করা যায়নি। সংযোগ যাচাই করে আবার চেষ্টা করুন।';
+      msg.setAttribute('data-en', msgEn);
+      msg.setAttribute('data-bn', msgBn);
+      msg.textContent = bn ? msgBn : msgEn;
+      empty.appendChild(msg);
+
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'sh-btn sh-btn-primary';
+      retry.style.marginTop = '0.75rem';
+      retry.setAttribute('data-en', 'Retry');
+      retry.setAttribute('data-bn', 'আবার চেষ্টা করুন');
+      retry.textContent = bn ? 'আবার চেষ্টা করুন' : 'Retry';
+      retry.addEventListener('click', function () {
+        delete state.cache[trackKey];
+        renderList(true);
+      });
+      empty.appendChild(retry);
       els.list.appendChild(empty);
       return;
     }
 
-    items.forEach(function (dlg) {
+    res.items.forEach(function (dlg) {
+      if (!dlg || typeof dlg !== 'object') return;
       const done = state.completed.indexOf(dlg.id) !== -1;
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'sh-card' + (done ? ' is-done' : '');
-      card.innerHTML =
-        '<div class="sh-card-top">' +
-          '<span class="sh-badge">' + dlg.level + ' · ' + (bn ? dlg.tag_bn : dlg.tag_en) + '</span>' +
-          (done ? '<span class="sh-done-tag">' + SVG.check + '<span>' + (bn ? 'সম্পন্ন' : 'Done') + '</span></span>' : '') +
-        '</div>' +
-        '<div class="sh-card-jp"></div>' +
-        '<div class="sh-card-sub"></div>';
-      card.querySelector('.sh-card-jp').textContent = dlg.title_jp;
-      card.querySelector('.sh-card-sub').textContent = bn ? dlg.title_bn : dlg.title_en;
+
+      const top = document.createElement('div');
+      top.className = 'sh-card-top';
+
+      const badge = document.createElement('span');
+      badge.className = 'sh-badge';
+      badge.textContent = (dlg.level || '') + ' · ' + (bn ? (dlg.tag_bn || dlg.tag_en || '') : (dlg.tag_en || dlg.tag_bn || ''));
+      top.appendChild(badge);
+
+      if (done) {
+        const doneTag = document.createElement('span');
+        doneTag.className = 'sh-done-tag';
+        doneTag.innerHTML = SVG.check + '<span data-en="Done" data-bn="সম্পন্ন">' + (bn ? 'সম্পন্ন' : 'Done') + '</span>';
+        top.appendChild(doneTag);
+      }
+
+      const jp = document.createElement('div');
+      jp.className = 'sh-card-jp';
+      jp.textContent = dlg.title_jp || '';
+
+      const sub = document.createElement('div');
+      sub.className = 'sh-card-sub';
+      sub.textContent = bn ? (dlg.title_bn || dlg.title_en || '') : (dlg.title_en || dlg.title_bn || '');
+
+      card.appendChild(top);
+      card.appendChild(jp);
+      card.appendChild(sub);
+
       card.addEventListener('click', function () {
         state.activeDialog = dlg;
         state.roleMute = 'none';
-        els.list.hidden = true;
-        els.stage.hidden = false;
+        if (els.list) els.list.hidden = true;
+        if (els.stage) els.stage.hidden = false;
         renderStage();
       });
       els.list.appendChild(card);
@@ -288,7 +372,7 @@
 
   function renderStage() {
     const dlg = state.activeDialog;
-    if (!dlg) return;
+    if (!dlg || !els.stage) return;
     const bn = isBn();
     const done = state.completed.indexOf(dlg.id) !== -1;
     els.stage.innerHTML = '';
@@ -299,7 +383,7 @@
     const backBtn = document.createElement('button');
     backBtn.type = 'button';
     backBtn.className = 'sh-btn';
-    backBtn.innerHTML = SVG.back + '<span>' + (bn ? 'তালিকায় ফিরুন' : 'Back') + '</span>';
+    backBtn.innerHTML = SVG.back + '<span data-en="Back" data-bn="তালিকায় ফিরুন">' + (bn ? 'তালিকায় ফিরুন' : 'Back') + '</span>';
     backBtn.addEventListener('click', showList);
 
     const rightControls = document.createElement('div');
@@ -309,7 +393,7 @@
     playAll.id = 'sh-play-all';
     playAll.type = 'button';
     playAll.className = 'sh-btn sh-btn-primary';
-    playAll.innerHTML = SVG.speaker + '<span>' + (bn ? 'সংলাপ শুনুন' : 'Play Dialogue') + '</span>';
+    playAll.innerHTML = SVG.speaker + '<span data-en="Play Dialogue" data-bn="সংলাপ শুনুন">' + (bn ? 'সংলাপ শুনুন' : 'Play Dialogue') + '</span>';
     playAll.addEventListener('click', function () {
       if (state.isPlayingAll) stopPlayback();
       else playDialogue(0);
@@ -319,8 +403,8 @@
     doneBtn.type = 'button';
     doneBtn.className = 'sh-btn' + (done ? ' sh-btn-success' : '');
     doneBtn.innerHTML = done
-      ? SVG.check + '<span>' + (bn ? 'সম্পন্ন' : 'Completed') + '</span>'
-      : '<span>' + (bn ? 'সম্পন্ন চিহ্নিত করুন' : 'Mark Done') + '</span>';
+      ? SVG.check + '<span data-en="Completed" data-bn="সম্পন্ন">' + (bn ? 'সম্পন্ন' : 'Completed') + '</span>'
+      : '<span data-en="Mark Done" data-bn="সম্পন্ন চিহ্নিত করুন">' + (bn ? 'সম্পন্ন চিহ্নিত করুন' : 'Mark Done') + '</span>';
     doneBtn.addEventListener('click', function () {
       const idx = state.completed.indexOf(dlg.id);
       if (idx === -1) state.completed.push(dlg.id);
@@ -357,6 +441,8 @@
       const c = document.createElement('button');
       c.type = 'button';
       c.className = 'sh-chip' + (state.roleMute === rm.key ? ' is-active' : '');
+      c.setAttribute('data-en', rm.en);
+      c.setAttribute('data-bn', rm.bn);
       c.textContent = bn ? rm.bn : rm.en;
       c.addEventListener('click', function () { stopPlayback(); state.roleMute = rm.key; renderStage(); });
       modeBar.appendChild(c);
@@ -366,18 +452,19 @@
     const recBox = document.createElement('div');
     recBox.className = 'sh-recorder';
     recBox.innerHTML =
-      '<span id="sh-rec-status" class="sh-rec-status">' +
+      '<span id="sh-rec-status" class="sh-rec-status" data-en="Record locally on device to compare your pronunciation with the model." data-bn="অফলাইনে নিজের কণ্ঠ রেকর্ড করে মডেলের সাথে তুলনা করুন (ডিভাইসেই থাকে)।">' +
         (bn ? 'অফলাইনে নিজের কণ্ঠ রেকর্ড করে মডেলের সাথে তুলনা করুন (ডিভাইসেই থাকে)।' : 'Record locally on device to compare your pronunciation with the model.') +
       '</span>' +
       '<div class="sh-controls">' +
-        '<button type="button" id="sh-rec-btn" class="sh-btn sh-btn-primary">' + SVG.mic + '<span>' + (bn ? 'রেকর্ড করুন' : 'Record Voice') + '</span></button>' +
-        '<button type="button" id="sh-play-rec" class="sh-btn"' + (state.recordingUrl ? '' : ' hidden') + '>' + SVG.play + '<span>' + (bn ? 'নিজের কণ্ঠ শুনুন' : 'Play My Voice') + '</span></button>' +
+        '<button type="button" id="sh-rec-btn" class="sh-btn sh-btn-primary">' + SVG.mic + '<span data-en="Record Voice" data-bn="রেকর্ড করুন">' + (bn ? 'রেকর্ড করুন' : 'Record Voice') + '</span></button>' +
+        '<button type="button" id="sh-play-rec" class="sh-btn"' + (state.recordingUrl ? '' : ' hidden') + '>' + SVG.play + '<span data-en="Play My Voice" data-bn="নিজের কণ্ঠ শুনুন">' + (bn ? 'নিজের কণ্ঠ শুনুন' : 'Play My Voice') + '</span></button>' +
       '</div>';
     els.stage.appendChild(recBox);
     recBox.querySelector('#sh-rec-btn').addEventListener('click', toggleRecord);
     recBox.querySelector('#sh-play-rec').addEventListener('click', playRecording);
 
-    dlg.lines.forEach(function (ln, idx) {
+    const lines = Array.isArray(dlg.lines) ? dlg.lines : [];
+    lines.forEach(function (ln, idx) {
       const muted = state.roleMute !== 'none' && ln.role === state.roleMute;
       const box = document.createElement('div');
       box.className = 'sh-line' + (muted ? ' is-muted' : '');
@@ -386,7 +473,7 @@
       head.className = 'sh-line-head';
       const sp = document.createElement('span');
       sp.className = 'sh-speaker';
-      sp.textContent = (bn ? ln.speaker_bn : ln.speaker_en) + (muted ? (bn ? ' · আপনার পালা' : ' · Your Turn') : '');
+      sp.textContent = (bn ? (ln.speaker_bn || ln.speaker_en || '') : (ln.speaker_en || ln.speaker_bn || '')) + (muted ? (bn ? ' · আপনার পালা' : ' · Your Turn') : '');
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -406,19 +493,19 @@
 
       const jp = document.createElement('div');
       jp.className = 'sh-jp';
-      jp.textContent = ln.ja;
+      jp.textContent = ln.ja || '';
 
       const furi = document.createElement('div');
       furi.className = 'sh-furi furi';
-      furi.textContent = ln.furigana;
+      furi.textContent = ln.furigana || '';
 
       const tbn = document.createElement('div');
       tbn.className = 'sh-bn';
-      tbn.textContent = ln.bn;
+      tbn.textContent = ln.bn || '';
 
       const ten = document.createElement('div');
       ten.className = 'sh-en';
-      ten.textContent = ln.en;
+      ten.textContent = ln.en || '';
 
       box.appendChild(head);
       box.appendChild(jp);
@@ -431,37 +518,59 @@
     if (dlg.tip_en || dlg.tip_bn) {
       const note = document.createElement('div');
       note.className = 'sh-note';
-      note.textContent = bn ? dlg.tip_bn : dlg.tip_en;
+      note.textContent = bn ? (dlg.tip_bn || dlg.tip_en) : (dlg.tip_en || dlg.tip_bn);
       els.stage.appendChild(note);
     }
   }
 
-  els.tabs.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.track = btn.dataset.track;
-      els.tabs.forEach(function (b) {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
+  function init() {
+    bindEls();
+    els.tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.track = btn.dataset.track || 'elem';
+        els.tabs.forEach(function (b) {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        showList();
       });
-      showList();
     });
-  });
 
-  window.addEventListener('languageChanged', function () {
-    updatePill();
-    if (state.activeDialog) renderStage();
-    else renderList();
-  });
-
-  window.addEventListener('pagehide', stopPlayback);
-
-  document.addEventListener('DOMContentLoaded', function () {
     try {
       const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
       if (p.audioRate) state.speed = Number(p.audioRate) || 1.0;
     } catch (_) {}
+
     updatePill();
     showList();
+  }
+
+  window.addEventListener('languageChanged', function () {
+    updatePill();
+    if (state.activeDialog) renderStage();
+    else renderList(false);
   });
+
+  window.addEventListener('storage:updated', function () {
+    state.completed = loadCompleted();
+    updatePill();
+    if (state.activeDialog) renderStage();
+    else renderList(false);
+  });
+
+  window.addEventListener('sync:completed', function () {
+    state.completed = loadCompleted();
+    updatePill();
+    if (state.activeDialog) renderStage();
+    else renderList(false);
+  });
+
+  window.addEventListener('pagehide', stopPlayback);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
