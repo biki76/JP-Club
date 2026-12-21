@@ -1,0 +1,20 @@
+{
+  "id": "minna-027-roleplay",
+  "lesson": "minna-027",
+  "title_en": "Guided Role-Play · Lesson 27",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 27",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "泳ぐをつかって れんしゅうしましょう。",
+      "en": "Let's practice using 泳ぐ.",
+      "bn": "泳ぐ ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

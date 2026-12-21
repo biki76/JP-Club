@@ -1,0 +1,21 @@
+{
+  "id": "minna-032-test",
+  "lesson": "minna-032",
+  "title_en": "Lesson 32 Quick Check",
+  "title_bn": "পাঠ 32 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 32?",
+      "prompt_bn": "পাঠ 32-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "普通形 + でしょう（推量）",
+        "普通形 + かもしれません",
+        "普通形 + でしょう？（上昇調）",
+        "名詞／な形容詞 + でしょう（名詞＋でしょう／な形＋でしょう）"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 普通形 + でしょう（推量）"
+    }
+  ]
+}

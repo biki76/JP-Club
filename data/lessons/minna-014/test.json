@@ -1,0 +1,21 @@
+{
+  "id": "minna-014-test",
+  "lesson": "minna-014",
+  "title_en": "Lesson 14 Quick Check",
+  "title_bn": "পাঠ 14 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 14?",
+      "prompt_bn": "পাঠ 14-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜14-A",
+        "〜14-B",
+        "〜てください",
+        "〜ています"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜14-A"
+    }
+  ]
+}

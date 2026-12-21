@@ -1,0 +1,20 @@
+{
+  "id": "minna-011-roleplay",
+  "lesson": "minna-011",
+  "title_en": "Guided Role-Play · Lesson 11",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 11",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "［子どもが〜］いますをつかって れんしゅうしましょう。",
+      "en": "Let's practice using ［子どもが〜］います.",
+      "bn": "［子どもが〜］います ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

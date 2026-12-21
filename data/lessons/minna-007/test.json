@@ -1,0 +1,21 @@
+{
+  "id": "minna-007-test",
+  "lesson": "minna-007",
+  "title_en": "Lesson 7 Quick Check",
+  "title_bn": "পাঠ 7 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 7?",
+      "prompt_bn": "পাঠ 7-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "N で 〜ます",
+        "N に あげます / 貸します",
+        "N に / N から もらいます・借ります",
+        "もう 〜ました"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: N で 〜ます"
+    }
+  ]
+}

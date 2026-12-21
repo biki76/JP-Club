@@ -1,0 +1,21 @@
+{
+  "id": "minna-047-test",
+  "lesson": "minna-047",
+  "title_en": "Lesson 47 Quick Check",
+  "title_bn": "পাঠ 47 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 47?",
+      "prompt_bn": "পাঠ 47-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "普通形 + そうです（伝聞）",
+        "～に よると ～そうです",
+        "普通形 + ようです / みたいです",
+        "普通形 + らしいです"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 普通形 + そうです（伝聞）"
+    }
+  ]
+}

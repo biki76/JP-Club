@@ -1,0 +1,21 @@
+{
+  "id": "minna-010-test",
+  "lesson": "minna-010",
+  "title_en": "Lesson 10 Quick Check",
+  "title_bn": "পাঠ 10 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 10?",
+      "prompt_bn": "পাঠ 10-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "N が あります / います",
+        "N は 場所に あります / います",
+        "N の 上 / 下 / 前 / 後ろ / 中 / 外 / 隣 / 近く / 間",
+        "N や N (など)"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: N が あります / います"
+    }
+  ]
+}

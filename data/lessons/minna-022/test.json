@@ -1,0 +1,21 @@
+{
+  "id": "minna-022-test",
+  "lesson": "minna-022",
+  "title_en": "Lesson 22 Quick Check",
+  "title_bn": "পাঠ 22 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 22?",
+      "prompt_bn": "পাঠ 22-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜22-A",
+        "〜22-B",
+        "N は V ところです",
+        "〜のを 知っていますか"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜22-A"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "minna-043-test",
+  "lesson": "minna-043",
+  "title_en": "Lesson 43 Quick Check",
+  "title_bn": "পাঠ 43 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 43?",
+      "prompt_bn": "পাঠ 43-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "V-ます stem + そうです",
+        "イA(-い) + そうです / ナA + そうです",
+        "V-てきます（行って帰る）",
+        "V-てきます（移動・出現・変化）"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: V-ます stem + そうです"
+    }
+  ]
+}

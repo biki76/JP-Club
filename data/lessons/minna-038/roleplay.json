@@ -1,0 +1,20 @@
+{
+  "id": "minna-038-roleplay",
+  "lesson": "minna-038",
+  "title_en": "Guided Role-Play · Lesson 38",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 38",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "約束をつかって れんしゅうしましょう。",
+      "en": "Let's practice using 約束.",
+      "bn": "約束 ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

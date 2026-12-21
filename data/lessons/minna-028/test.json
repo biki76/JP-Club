@@ -1,0 +1,21 @@
+{
+  "id": "minna-028-test",
+  "lesson": "minna-028",
+  "title_en": "Lesson 28 Quick Check",
+  "title_bn": "পাঠ 28 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 28?",
+      "prompt_bn": "পাঠ 28-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "動詞ます形の語幹 + ながら、〜",
+        "動詞て形 + います（習慣・繰り返す行為）",
+        "動詞て形 + しまいます",
+        "動詞て形 + おきます"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 動詞ます形の語幹 + ながら、〜"
+    }
+  ]
+}

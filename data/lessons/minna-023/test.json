@@ -1,0 +1,21 @@
+{
+  "id": "minna-023-test",
+  "lesson": "minna-023",
+  "title_en": "Lesson 23 Quick Check",
+  "title_bn": "পাঠ 23 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 23?",
+      "prompt_bn": "পাঠ 23-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜23-A",
+        "〜23-B",
+        "N を 〜 (移動)",
+        "〜目 (順序)"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜23-A"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "minna-008-test",
+  "lesson": "minna-008",
+  "title_en": "Lesson 8 Quick Check",
+  "title_bn": "পাঠ 8 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 8?",
+      "prompt_bn": "পাঠ 8-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "い形容詞 / な形容詞 + です",
+        "〜くないです / 〜じゃないです",
+        "とても / あまり〜ません",
+        "N は どうですか"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: い形容詞 / な形容詞 + です"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "minna-016-test",
+  "lesson": "minna-016",
+  "title_en": "Lesson 16 Quick Check",
+  "title_bn": "পাঠ 16 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 16?",
+      "prompt_bn": "পাঠ 16-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜16-A",
+        "〜16-B",
+        "どうやって",
+        "い形容詞の て形 (~くて)"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜16-A"
+    }
+  ]
+}

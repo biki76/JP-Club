@@ -1,0 +1,21 @@
+{
+  "id": "minna-018-test",
+  "lesson": "minna-018",
+  "title_en": "Lesson 18 Quick Check",
+  "title_bn": "পাঠ 18 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 18?",
+      "prompt_bn": "পাঠ 18-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜18-A",
+        "〜18-B",
+        "趣味は 〜ことです",
+        "なかなか 〜ません"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜18-A"
+    }
+  ]
+}

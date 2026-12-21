@@ -1,0 +1,21 @@
+{
+  "id": "minna-044-test",
+  "lesson": "minna-044",
+  "title_en": "Lesson 44 Quick Check",
+  "title_bn": "পাঠ 44 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 44?",
+      "prompt_bn": "পাঠ 44-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "V-ます stem + すぎます",
+        "イA(-い) + すぎます / ナA + すぎます",
+        "V-ます stem + やすい",
+        "V-ます stem + にくい"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: V-ます stem + すぎます"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "minna-004-test",
+  "lesson": "minna-004",
+  "title_en": "Lesson 4 Quick Check",
+  "title_bn": "পাঠ 4 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 4?",
+      "prompt_bn": "পাঠ 4-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜時 / 〜分",
+        "〜から 〜まで",
+        "〜ます / 〜ません",
+        "〜ました / 〜ませんでした"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜時 / 〜分"
+    }
+  ]
+}

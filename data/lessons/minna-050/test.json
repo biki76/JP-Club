@@ -1,0 +1,21 @@
+{
+  "id": "minna-050-test",
+  "lesson": "minna-050",
+  "title_en": "Lesson 50 Quick Check",
+  "title_bn": "পাঠ 50 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 50?",
+      "prompt_bn": "পাঠ 50-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "お + V-ます stem + します",
+        "ご + N + します",
+        "V-ております",
+        "使役形 + て いただきます"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: お + V-ます stem + します"
+    }
+  ]
+}

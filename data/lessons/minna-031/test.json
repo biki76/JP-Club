@@ -1,0 +1,21 @@
+{
+  "id": "minna-031-test",
+  "lesson": "minna-031",
+  "title_en": "Lesson 31 Quick Check",
+  "title_bn": "পাঠ 31 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 31?",
+      "prompt_bn": "পাঠ 31-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "動詞の意向形（書こう・食べよう・しよう）",
+        "動詞辞書形／ない形 + つもりです",
+        "動詞辞書形 + 予定です",
+        "動詞辞書形／ない形 + ことにします"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 動詞の意向形（書こう・食べよう・しよう）"
+    }
+  ]
+}

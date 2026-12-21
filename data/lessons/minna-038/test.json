@@ -1,0 +1,21 @@
+{
+  "id": "minna-038-test",
+  "lesson": "minna-038",
+  "title_en": "Lesson 38 Quick Check",
+  "title_bn": "পাঠ 38 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 38?",
+      "prompt_bn": "পাঠ 38-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "V-る の は ～ です",
+        "V-る の が 好きです / 上手です",
+        "V-る の を 忘れました",
+        "～ の は ～ から です"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: V-る の は ～ です"
+    }
+  ]
+}

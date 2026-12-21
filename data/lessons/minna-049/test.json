@@ -1,0 +1,21 @@
+{
+  "id": "minna-049-test",
+  "lesson": "minna-049",
+  "title_en": "Lesson 49 Quick Check",
+  "title_bn": "পাঠ 49 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 49?",
+      "prompt_bn": "পাঠ 49-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "お + V-ます stem + になります",
+        "特殊な尊敬語（いらっしゃる・おっしゃる など）",
+        "V-(ら)れます（尊敬）",
+        "お + V-ます stem + ください"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: お + V-ます stem + になります"
+    }
+  ]
+}

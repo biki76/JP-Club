@@ -1,0 +1,21 @@
+{
+  "id": "minna-027-test",
+  "lesson": "minna-027",
+  "title_en": "Lesson 27 Quick Check",
+  "title_bn": "পাঠ 27 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 27?",
+      "prompt_bn": "পাঠ 27-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "動詞の可能形（書けます・食べられます）",
+        "動詞の辞書形 + ことが できます",
+        "名詞 + が 見えます／聞こえます",
+        "初めて + 動詞／名詞は 初めてです"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 動詞の可能形（書けます・食べられます）"
+    }
+  ]
+}

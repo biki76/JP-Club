@@ -1,0 +1,20 @@
+{
+  "id": "minna-020-roleplay",
+  "lesson": "minna-020",
+  "title_en": "Guided Role-Play · Lesson 20",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 20",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "［ビザが〜］要りますをつかって れんしゅうしましょう。",
+      "en": "Let's practice using ［ビザが〜］要ります.",
+      "bn": "［ビザが〜］要ります ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

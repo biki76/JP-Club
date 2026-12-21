@@ -1,0 +1,21 @@
+{
+  "id": "minna-042-test",
+  "lesson": "minna-042",
+  "title_en": "Lesson 42 Quick Check",
+  "title_bn": "পাঠ 42 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 42?",
+      "prompt_bn": "পাঠ 42-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "V-る / N の ために（目的）",
+        "V-る のに（用途）",
+        "V-た / N の ために（原因）",
+        "V-る / イA / ナA な / N な のに（逆接）"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: V-る / N の ために（目的）"
+    }
+  ]
+}

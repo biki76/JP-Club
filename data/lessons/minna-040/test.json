@@ -1,0 +1,21 @@
+{
+  "id": "minna-040-test",
+  "lesson": "minna-040",
+  "title_en": "Lesson 40 Quick Check",
+  "title_bn": "পাঠ 40 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 40?",
+      "prompt_bn": "পাঠ 40-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "V-る こと が できます",
+        "V-る 前に ～",
+        "疑问词 + か（どこか・だれか・なにか・いつか）",
+        "疑问词 + も + 否定"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: V-る こと が できます"
+    }
+  ]
+}

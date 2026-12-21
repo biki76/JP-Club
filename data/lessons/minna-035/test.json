@@ -1,0 +1,21 @@
+{
+  "id": "minna-035-test",
+  "lesson": "minna-035",
+  "title_en": "Lesson 35 Quick Check",
+  "title_bn": "পাঠ 35 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 35?",
+      "prompt_bn": "পাঠ 35-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "動詞た形／い形容詞かった／な形容詞だった／名詞だった + ら、〜",
+        "動詞た形 + らどうですか",
+        "動詞ば形（書けば・食べれば・すれば・来れば）",
+        "名詞 + なら、〜／普通形 + なら、〜"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 動詞た形／い形容詞かった／な形容詞だった／名詞だった + ら、〜"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "minna-036-test",
+  "lesson": "minna-036",
+  "title_en": "Lesson 36 Quick Check",
+  "title_bn": "পাঠ 36 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 36?",
+      "prompt_bn": "পাঠ 36-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "動詞辞書形／ない形 + ように、〜",
+        "動詞辞書形 + ために、〜 ／ 名詞 + の + ために、〜",
+        "動詞辞書形 + ように なります",
+        "動詞辞書形／ない形 + ように しています"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 動詞辞書形／ない形 + ように、〜"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "minna-001-roleplay",
+  "lesson": "minna-001",
+  "title_en": "Guided Role-Play · Lesson 1",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 1",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "わたしをつかって れんしゅうしましょう。",
+      "en": "Let's practice using わたし.",
+      "bn": "わたし ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

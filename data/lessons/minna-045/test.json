@@ -1,0 +1,21 @@
+{
+  "id": "minna-045-test",
+  "lesson": "minna-045",
+  "title_en": "Lesson 45 Quick Check",
+  "title_bn": "পাঠ 45 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 45?",
+      "prompt_bn": "পাঠ 45-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "V-る / V-た / イA / ナA な / N の 場合（は）",
+        "V-ても / イA-くても / ナA・N でも",
+        "疑问词 + ても",
+        "V-ます stem + ながら"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: V-る / V-た / イA / ナA な / N の 場合（は）"
+    }
+  ]
+}

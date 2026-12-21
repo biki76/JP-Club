@@ -1,0 +1,21 @@
+{
+  "id": "minna-026-test",
+  "lesson": "minna-026",
+  "title_en": "Lesson 26 Quick Check",
+  "title_bn": "পাঠ 26 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 26?",
+      "prompt_bn": "পাঠ 26-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "普通形 + んです／んですか",
+        "動詞ます形の語幹／い形容詞（い→）／な形容詞 + すぎます",
+        "動詞た形／動詞ない形 + ほうがいいです",
+        "動詞て形 + いただけませんか"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 普通形 + んです／んですか"
+    }
+  ]
+}

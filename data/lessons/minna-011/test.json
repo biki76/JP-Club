@@ -1,0 +1,21 @@
+{
+  "id": "minna-011-test",
+  "lesson": "minna-011",
+  "title_en": "Lesson 11 Quick Check",
+  "title_bn": "পাঠ 11 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 11?",
+      "prompt_bn": "পাঠ 11-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜11-A",
+        "〜11-B",
+        "どのくらい 〜ますか",
+        "数量 + ぐらい"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜11-A"
+    }
+  ]
+}

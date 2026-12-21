@@ -1,0 +1,21 @@
+{
+  "id": "minna-046-test",
+  "lesson": "minna-046",
+  "title_en": "Lesson 46 Quick Check",
+  "title_bn": "পাঠ 46 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 46?",
+      "prompt_bn": "পাঠ 46-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "V-る ところです",
+        "V-ている ところです",
+        "V-た ところです",
+        "V-た ばかりです"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: V-る ところです"
+    }
+  ]
+}

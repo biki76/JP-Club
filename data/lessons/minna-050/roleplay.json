@@ -1,0 +1,20 @@
+{
+  "id": "minna-050-roleplay",
+  "lesson": "minna-050",
+  "title_en": "Guided Role-Play · Lesson 50",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 50",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "世話をつかって れんしゅうしましょう。",
+      "en": "Let's practice using 世話.",
+      "bn": "世話 ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

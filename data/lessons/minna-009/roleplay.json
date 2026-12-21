@@ -1,0 +1,20 @@
+{
+  "id": "minna-009-roleplay",
+  "lesson": "minna-009",
+  "title_en": "Guided Role-Play · Lesson 9",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 9",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "［〜が］分かりますをつかって れんしゅうしましょう。",
+      "en": "Let's practice using ［〜が］分かります.",
+      "bn": "［〜が］分かります ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

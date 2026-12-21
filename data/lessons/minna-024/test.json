@@ -1,0 +1,21 @@
+{
+  "id": "minna-024-test",
+  "lesson": "minna-024",
+  "title_en": "Lesson 24 Quick Check",
+  "title_bn": "পাঠ 24 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 24?",
+      "prompt_bn": "পাঠ 24-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜24-A",
+        "〜24-B",
+        "〜てくれます",
+        "〜てくれませんか / 〜てもらいませんか"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜24-A"
+    }
+  ]
+}

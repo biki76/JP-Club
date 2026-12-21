@@ -1,0 +1,20 @@
+{
+  "id": "minna-045-roleplay",
+  "lesson": "minna-045",
+  "title_en": "Guided Role-Play · Lesson 45",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 45",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "季節をつかって れんしゅうしましょう。",
+      "en": "Let's practice using 季節.",
+      "bn": "季節 ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

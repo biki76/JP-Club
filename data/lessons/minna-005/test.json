@@ -1,0 +1,21 @@
+{
+  "id": "minna-005-test",
+  "lesson": "minna-005",
+  "title_en": "Lesson 5 Quick Check",
+  "title_bn": "পাঠ 5 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 5?",
+      "prompt_bn": "পাঠ 5-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "N へ 行きます",
+        "N で 行きます",
+        "N と 行きます",
+        "いつ"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: N へ 行きます"
+    }
+  ]
+}

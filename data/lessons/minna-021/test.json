@@ -1,0 +1,21 @@
+{
+  "id": "minna-021-test",
+  "lesson": "minna-021",
+  "title_en": "Lesson 21 Quick Check",
+  "title_bn": "পাঠ 21 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 21?",
+      "prompt_bn": "পাঠ 21-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜21-A",
+        "〜21-B",
+        "〜でしょう？",
+        "〜ないと……"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜21-A"
+    }
+  ]
+}

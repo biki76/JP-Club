@@ -1,0 +1,21 @@
+{
+  "id": "minna-019-test",
+  "lesson": "minna-019",
+  "title_en": "Lesson 19 Quick Check",
+  "title_bn": "পাঠ 19 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 19?",
+      "prompt_bn": "পাঠ 19-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜19-A",
+        "〜19-B",
+        "い形容詞 → 〜く なります / な形容詞・名詞 → 〜に なります",
+        "〜でしょう"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜19-A"
+    }
+  ]
+}

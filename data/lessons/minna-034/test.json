@@ -1,0 +1,21 @@
+{
+  "id": "minna-034-test",
+  "lesson": "minna-034",
+  "title_en": "Lesson 34 Quick Check",
+  "title_bn": "পাঠ 34 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 34?",
+      "prompt_bn": "পাঠ 34-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "動詞た形 + ばかりです",
+        "動詞辞書形 + ところです",
+        "動詞ている形 + ところです",
+        "動詞た形 + ところです"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 動詞た形 + ばかりです"
+    }
+  ]
+}

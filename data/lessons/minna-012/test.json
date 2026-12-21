@@ -1,0 +1,21 @@
+{
+  "id": "minna-012-test",
+  "lesson": "minna-012",
+  "title_en": "Lesson 12 Quick Check",
+  "title_bn": "পাঠ 12 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 12?",
+      "prompt_bn": "পাঠ 12-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜12-A",
+        "〜12-B",
+        "A は B より 〜です",
+        "N で 一番 〜"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜12-A"
+    }
+  ]
+}

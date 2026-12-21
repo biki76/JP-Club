@@ -1,0 +1,21 @@
+{
+  "id": "minna-029-test",
+  "lesson": "minna-029",
+  "title_en": "Lesson 29 Quick Check",
+  "title_bn": "পাঠ 29 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 29?",
+      "prompt_bn": "পাঠ 29-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "動詞て形 + います（結果の状態）",
+        "名詞 + が + 他動詞て形 + あります",
+        "動詞て形 + しまいます（もう／まだ）",
+        "自動詞て形 + います と 他動詞て形 + あります の対比"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 動詞て形 + います（結果の状態）"
+    }
+  ]
+}

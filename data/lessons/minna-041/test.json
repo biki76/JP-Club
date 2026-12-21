@@ -1,0 +1,21 @@
+{
+  "id": "minna-041-test",
+  "lesson": "minna-041",
+  "title_en": "Lesson 41 Quick Check",
+  "title_bn": "পাঠ 41 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 41?",
+      "prompt_bn": "পাঠ 41-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "V-て くださいませんか",
+        "V-て いただけませんか",
+        "V-て あげます / V-て くれます / V-て もらいます",
+        "N に あげます / N に もらいます / N が くれます"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: V-て くださいませんか"
+    }
+  ]
+}

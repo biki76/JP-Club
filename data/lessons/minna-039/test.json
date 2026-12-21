@@ -1,0 +1,21 @@
+{
+  "id": "minna-039-test",
+  "lesson": "minna-039",
+  "title_en": "Lesson 39 Quick Check",
+  "title_bn": "পাঠ 39 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 39?",
+      "prompt_bn": "পাঠ 39-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "V-て / イA-くて / ナA-で / N-で ～",
+        "～ ので ～",
+        "V-ない / イA-くない / ナA-で / N-で なくて ～",
+        "どうして ～ んですか"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: V-て / イA-くて / ナA-で / N-で ～"
+    }
+  ]
+}

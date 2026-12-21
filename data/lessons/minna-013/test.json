@@ -1,0 +1,21 @@
+{
+  "id": "minna-013-test",
+  "lesson": "minna-013",
+  "title_en": "Lesson 13 Quick Check",
+  "title_bn": "পাঠ 13 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 13?",
+      "prompt_bn": "পাঠ 13-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜13-A",
+        "〜13-B",
+        "〜たいです",
+        "N が 欲しいです"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜13-A"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "minna-002-test",
+  "lesson": "minna-002",
+  "title_en": "Lesson 2 Quick Check",
+  "title_bn": "পাঠ 2 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 2?",
+      "prompt_bn": "পাঠ 2-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "これ / それ / あれ",
+        "この N / その N / あの N",
+        "そうです / ちがいます",
+        "N の N"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: これ / それ / あれ"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "minna-030-test",
+  "lesson": "minna-030",
+  "title_en": "Lesson 30 Quick Check",
+  "title_bn": "পাঠ 30 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 30?",
+      "prompt_bn": "পাঠ 30-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "動詞て形 + おきます",
+        "動詞て形 + しまいます",
+        "名詞 + が + 他動詞て形 + あります",
+        "名詞 + までに"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 動詞て形 + おきます"
+    }
+  ]
+}

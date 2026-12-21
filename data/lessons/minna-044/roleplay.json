@@ -1,0 +1,20 @@
+{
+  "id": "minna-044-roleplay",
+  "lesson": "minna-044",
+  "title_en": "Guided Role-Play · Lesson 44",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 44",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "電気製品をつかって れんしゅうしましょう。",
+      "en": "Let's practice using 電気製品.",
+      "bn": "電気製品 ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

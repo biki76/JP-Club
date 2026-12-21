@@ -1,0 +1,21 @@
+{
+  "id": "minna-001-test",
+  "lesson": "minna-001",
+  "title_en": "Lesson 1 Quick Check",
+  "title_bn": "পাঠ 1 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 1?",
+      "prompt_bn": "পাঠ 1-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "N は N です",
+        "N は N じゃありません",
+        "N は N ですか",
+        "N も"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: N は N です"
+    }
+  ]
+}

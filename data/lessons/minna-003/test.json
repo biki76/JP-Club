@@ -1,0 +1,21 @@
+{
+  "id": "minna-003-test",
+  "lesson": "minna-003",
+  "title_en": "Lesson 3 Quick Check",
+  "title_bn": "পাঠ 3 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 3?",
+      "prompt_bn": "পাঠ 3-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "ここ / そこ / あそこ",
+        "N は どこですか",
+        "N を ください",
+        "N を お願いします"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: ここ / そこ / あそこ"
+    }
+  ]
+}

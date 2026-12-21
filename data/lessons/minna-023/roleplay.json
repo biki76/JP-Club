@@ -1,0 +1,20 @@
+{
+  "id": "minna-023-roleplay",
+  "lesson": "minna-023",
+  "title_en": "Guided Role-Play · Lesson 23",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 23",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "［先生に〜］聞きますをつかって れんしゅうしましょう。",
+      "en": "Let's practice using ［先生に〜］聞きます.",
+      "bn": "［先生に〜］聞きます ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

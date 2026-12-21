@@ -1,0 +1,21 @@
+{
+  "id": "minna-033-test",
+  "lesson": "minna-033",
+  "title_en": "Lesson 33 Quick Check",
+  "title_bn": "পাঠ 33 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 33?",
+      "prompt_bn": "পাঠ 33-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "動詞の命令形（書け・食べろ・しろ・来い）",
+        "動詞の辞書形 + な（禁止形）",
+        "動詞ます形の語幹 + なさい",
+        "動詞ない形 + ないでください"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 動詞の命令形（書け・食べろ・しろ・来い）"
+    }
+  ]
+}

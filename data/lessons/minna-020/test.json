@@ -1,0 +1,21 @@
+{
+  "id": "minna-020-test",
+  "lesson": "minna-020",
+  "title_en": "Lesson 20 Quick Check",
+  "title_bn": "পাঠ 20 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 20?",
+      "prompt_bn": "পাঠ 20-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜20-A",
+        "〜20-B",
+        "〜んですか",
+        "〜んですが、…"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜20-A"
+    }
+  ]
+}

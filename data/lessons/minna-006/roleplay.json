@@ -1,0 +1,20 @@
+{
+  "id": "minna-006-roleplay",
+  "lesson": "minna-006",
+  "title_en": "Guided Role-Play · Lesson 6",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 6",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "［〜を］食べますをつかって れんしゅうしましょう。",
+      "en": "Let's practice using ［〜を］食べます.",
+      "bn": "［〜を］食べます ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}

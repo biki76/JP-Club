@@ -1,0 +1,21 @@
+{
+  "id": "minna-017-test",
+  "lesson": "minna-017",
+  "title_en": "Lesson 17 Quick Check",
+  "title_bn": "পাঠ 17 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 17?",
+      "prompt_bn": "পাঠ 17-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "〜17-A",
+        "〜17-B",
+        "〜なくてもいいです",
+        "〜までに"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: 〜17-A"
+    }
+  ]
+}

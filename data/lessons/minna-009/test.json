@@ -1,0 +1,21 @@
+{
+  "id": "minna-009-test",
+  "lesson": "minna-009",
+  "title_en": "Lesson 9 Quick Check",
+  "title_bn": "পাঠ 9 যাচাই কুইজ",
+  "questions": [
+    {
+      "num": 1,
+      "prompt_en": "Which pattern or term belongs to Lesson 9?",
+      "prompt_bn": "পাঠ 9-এর সাথে কোন কাঠামো বা শব্দটি সম্পর্কিত?",
+      "options": [
+        "N が 好きです / 嫌いです",
+        "N が 上手です / 下手です",
+        "N が 分かります",
+        "〜から (理由)"
+      ],
+      "answer": 0,
+      "explanation_bn": "সঠিক উত্তর: N が 好きです / 嫌いです"
+    }
+  ]
+}

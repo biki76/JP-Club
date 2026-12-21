@@ -1,0 +1,20 @@
+{
+  "id": "minna-047-roleplay",
+  "lesson": "minna-047",
+  "title_en": "Guided Role-Play · Lesson 47",
+  "title_bn": "রোল-প্লে অনুশীলন · পাঠ 47",
+  "turns": [
+    {
+      "role": "A",
+      "ja": "噂をつかって れんしゅうしましょう。",
+      "en": "Let's practice using 噂.",
+      "bn": "噂 ব্যবহার করে অনুশীলন করি।"
+    },
+    {
+      "role": "B",
+      "ja": "はい、わかりました。",
+      "en": "Yes, understood.",
+      "bn": "হ্যাঁ, বুঝতে পেরেছি।"
+    }
+  ]
+}
