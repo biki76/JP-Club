@@ -1,0 +1,45 @@
+.jpclub-guarded {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.jpclub-guarded input,
+.jpclub-guarded textarea,
+.jpclub-guarded [contenteditable="true"],
+.jpclub-guarded .allow-select {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.jpclub-capture-blur .shell-main,
+.jpclub-capture-blur main {
+  filter: blur(18px);
+  transition: filter 0.12s ease;
+}
+
+.jpclub-guard-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--s-4, 1rem) + 4rem);
+  transform: translateX(-50%);
+  z-index: 99999;
+  max-width: min(92vw, 32rem);
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-sm, 0.875rem);
+  font-weight: 600;
+  box-shadow: 0 10px 30px var(--primary-glow);
+  pointer-events: none;
+}
+
+@media print {
+  body.jpclub-guarded {
+    display: none !important;
+  }
+}
