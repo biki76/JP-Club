@@ -1,5 +1,5 @@
-// bust 1797704996
-/* Service worker v134
+// bust 1797861258
+/* Service worker v135
  *  - Never caches *.supabase.co (per-user JWTs).
  *  - Precaches the app shell (pages, css, js, offline page) so the site works
  *    offline from the very first visit, under any base path (e.g. /JP-Club/).
@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const VERSION    = 'v134';
+const VERSION    = 'v135';
 const APP_CACHE  = `nihongo-${VERSION}-app`;
 const DATA_CACHE = `nihongo-${VERSION}-data`;
 const EXT_CACHE  = `nihongo-${VERSION}-ext`;
@@ -99,6 +99,44 @@ const PRECACHE = [
 
   // Data
   'data/lessons/index.json',
+  // Track A-H & Content Guard
+  'kanji-lab.html',
+  'kana.html',
+  'dictionary.html',
+  'readers.html',
+  'jlpt-exam.html',
+  'shadowing.html',
+  'offline-packs.html',
+  'credits.html',
+  'css/tokens-extra.css',
+  'css/theme-v2.css',
+  'css/typography-jp.css',
+  'css/kanji-trainer.css',
+  'css/reader-controls.css',
+  'css/inline-lookup.css',
+  'css/content-guard.css',
+  'css/shadowing.css',
+  'css/readers.css',
+  'css/jlpt-exam.css',
+  'css/offline-packs.css',
+  'css/slimo.css',
+  'js/kanji-trainer.js',
+  'js/reader-controls.js',
+  'js/inline-lookup.js',
+  'js/content-guard.js',
+  'js/audio-bus.js',
+  'js/shadowing.js',
+  'js/readers.js',
+  'js/jlpt-exam.js',
+  'js/dictionary.js',
+  'js/kana.js',
+  'js/offline-packs.js',
+  'js/credits.js',
+  'js/slimo.js',
+  'data/shadowing/elem.json',
+  'data/shadowing/inter.json',
+  'data/shadowing/business.json',
+  'data/shadowing/domains.json',
 ];
 
 self.addEventListener('install', (event) => {
