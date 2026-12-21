@@ -1,10 +1,10 @@
 /* ==========================================================
    Slimo mascot — tokens, layout, bubble, widget
-   Additive only. Scoped to .slimo-* / [data-slimo-anchor].
+   Placement: inline via .slimo-row (restored from original);
+   .slimo-widget--float is the fallback when no anchor.
    ========================================================== */
 
 :root {
-  /* Art palette (single source of truth) */
   --slimo-body:       #A66CF5;
   --slimo-body-dark:  #8A57C9;
   --slimo-hi:         #C9A4FF;
@@ -14,10 +14,9 @@
   --slimo-tongue:     #7A46C9;
   --slimo-mouth:      #2A1457;
 
-  /* Widget chrome */
-  --slimo-size:       140px;
-  --slimo-size-mobile:96px;
-  --slimo-z:          60;
+  --slimo-size:       124px;
+  --slimo-size-mobile:92px;
+  --slimo-z:          40;
   --slimo-ease:       cubic-bezier(.34,1.56,.64,1);
   --focus:            #A66CF5;
 }
@@ -37,144 +36,42 @@ html[data-theme="dark"] {
   --slimo-ground:    #2A2440;
 }
 
-/* ---------- widget shell ---------- */
+/* ---------- row: anchor + widget side-by-side ---------- */
+.slimo-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.slimo-row > :first-child { flex: 1 1 0; min-width: 0; }
+
+/* ---------- widget (inline, restored) ---------- */
 .slimo-widget {
-  position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: calc(64px + env(safe-area-inset-bottom) + 12px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
   width: var(--slimo-size);
-  height: var(--slimo-size);
   z-index: var(--slimo-z);
-  pointer-events: none;
   user-select: none;
   touch-action: manipulation;
-  will-change: transform;
-  transform: translateZ(0);
-  transition: opacity .25s ease;
 }
 .slimo-widget[hidden] { display: none; }
-.slimo-widget--above-nav {
-  bottom: calc(96px + env(safe-area-inset-bottom) + 16px);
+
+/* ---------- widget fallback (float, restored) ---------- */
+.slimo-widget--float {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  width: 120px;
 }
+
 @media (max-width: 640px) {
-  .slimo-widget {
-    width: var(--slimo-size-mobile);
-    height: var(--slimo-size-mobile);
-    bottom: calc(72px + env(safe-area-inset-bottom) + 10px);
-    right: max(12px, env(safe-area-inset-right));
-  }
-  .slimo-widget--above-nav {
-    bottom: calc(96px + env(safe-area-inset-bottom) + 12px);
-  }
-}
-
-/* ---------- button ---------- */
-.slimo-button {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  background: transparent;
-  cursor: grab;
-  pointer-events: auto;
-  -webkit-tap-highlight-color: transparent;
-  border-radius: 50%;
-  outline: none;
-}
-.slimo-button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: 50%;
-}
-.slimo-button:active { cursor: grabbing; }
-
-.slimo-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-/* ---------- SVG paint helpers ---------- */
-.slimo-body        { fill: var(--slimo-body); }
-.slimo-dark        { fill: var(--slimo-body-dark); }
-.slimo-hi          { fill: var(--slimo-hi); }
-.slimo-hi-strong   { fill: #fff; opacity: .85; }
-.slimo-eye         { fill: var(--slimo-eye); }
-.slimo-eye-hi      { fill: #fff; }
-.slimo-blush       { fill: var(--slimo-blush); opacity: .9; }
-.slimo-mouth       { fill: var(--slimo-mouth); }
-.slimo-tongue      { fill: var(--slimo-tongue); }
-.slimo-ground      { fill: var(--slimo-ground); opacity: .55; }
-.slimo-stroke      { fill: none; stroke: var(--slimo-eye); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
-.slimo-stroke-thin { fill: none; stroke: var(--slimo-eye); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.slimo-rim         { fill: none; stroke: #fff; stroke-opacity: .28; stroke-width: 4; }
-.slimo-text        { fill: var(--slimo-body); font: 800 44px "Inter", system-ui, sans-serif; }
-.slimo-confetti-1  { fill: #FF5FA2; }
-.slimo-confetti-2  { fill: #4ECDC4; }
-.slimo-confetti-3  { fill: #FFD84D; }
-.slimo-confetti-4  { fill: #A66CF5; }
-
-/* ---------- face visibility ---------- */
-.slimo-face { display: none; }
-.slimo-button[data-face="idle"]      .slimo-face--idle,
-.slimo-button[data-face="talk"]      .slimo-face--talk,
-.slimo-button[data-face="think"]     .slimo-face--think,
-.slimo-button[data-face="curious"]   .slimo-face--curious,
-.slimo-button[data-face="joy"]       .slimo-face--joy,
-.slimo-button[data-face="sad"]       .slimo-face--sad,
-.slimo-button[data-face="sleep"]     .slimo-face--sleep,
-.slimo-button[data-face="tired"]     .slimo-face--tired,
-.slimo-button[data-face="wink"]      .slimo-face--wink,
-.slimo-button[data-face="surprised"] .slimo-face--surprised,
-.slimo-button[data-face="love"]      .slimo-face--love,
-.slimo-button[data-face="proud"]     .slimo-face--proud,
-.slimo-button[data-face="celebrate"] .slimo-face--celebrate { display: inline; }
-
-/* ---------- antenna "?" ---------- */
-.slimo-q-mark { display: none; }
-.slimo-button[data-face="curious"] .slimo-q-mark       { display: inline; }
-.slimo-button[data-face="curious"] .slimo-antenna-blob { display: none; }
-
-/* ---------- Zzz ---------- */
-.slimo-zzz { display: none; }
-.slimo-button[data-face="sleep"] .slimo-zzz,
-.slimo-button[data-face="tired"] .slimo-zzz { display: inline; }
-
-/* ---------- blink ---------- */
-.slimo-blink .slimo-eye,
-.slimo-blink .slimo-eye-hi {
-  animation: slimo-blink .15s ease-in-out;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes slimo-blink {
-  0%, 100% { transform: scaleY(1); }
-  50%      { transform: scaleY(.05); }
-}
-
-/* ---------- talk mouth ---------- */
-.slimo-talking .slimo-mouth,
-.slimo-talking .slimo-mouth--talk {
-  animation: slimo-talk-mouth .24s ease-in-out infinite alternate;
-  transform-box: fill-box;
-  transform-origin: 50% 30%;
-}
-@keyframes slimo-talk-mouth {
-  from { transform: scaleY(.55); }
-  to   { transform: scaleY(1.15); }
-}
-
-/* ---------- Zzz float ---------- */
-.slimo-z { animation: slimo-z 2.6s ease-in-out infinite; opacity: 0; }
-.slimo-z2 { animation-delay: .8s; }
-.slimo-z3 { animation-delay: 1.6s; }
-@keyframes slimo-z {
-  0%   { transform: translate(0, 10px); opacity: 0; }
-  30%  { opacity: 1; }
-  100% { transform: translate(10px, -20px); opacity: 0; }
+  .slimo-row { gap: 0.5rem; }
+  .slimo-widget { width: var(--slimo-size-mobile); }
+  .slimo-widget--float { width: 92px; }
 }
 
 /* ---------- bubble ---------- */
@@ -197,7 +94,7 @@ html[data-theme="dark"] {
   opacity: 0;
   visibility: hidden;
   transition: opacity .22s ease, transform .22s var(--slimo-ease), visibility 0s linear .22s;
-  z-index: 1;
+  z-index: 2;
 }
 .slimo-bubble::after {
   content: "";
@@ -221,6 +118,101 @@ html[data-theme="dark"] {
 html[lang="bn"] .slimo-bubble__en { display: none; }
 html[lang="bn"] .slimo-bubble__bn { display: inline; }
 .slimo-bubble[data-open="false"] { pointer-events: none; }
+@media (max-width: 640px) {
+  .slimo-bubble { font-size: 0.7rem; padding: 6px 10px; max-width: 150px; }
+}
+
+/* ---------- button ---------- */
+.slimo-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 1rem;
+  outline: none;
+}
+.slimo-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 1rem;
+}
+.slimo-button:active { cursor: grabbing; }
+.slimo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ---------- SVG paint ---------- */
+.slimo-body        { fill: var(--slimo-body); }
+.slimo-dark        { fill: var(--slimo-body-dark); }
+.slimo-hi          { fill: var(--slimo-hi); }
+.slimo-hi-strong   { fill: #fff; opacity: .9; }
+.slimo-eye         { fill: var(--slimo-eye); }
+.slimo-eye-hi      { fill: #fff; }
+.slimo-blush       { fill: var(--slimo-blush); opacity: .9; }
+.slimo-mouth       { fill: var(--slimo-eye); }
+.slimo-tongue      { fill: var(--slimo-tongue); }
+.slimo-ground      { fill: var(--slimo-ground); opacity: .55; }
+.slimo-stroke      { fill: none; stroke: var(--slimo-eye); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.slimo-stroke-thin { fill: none; stroke: var(--slimo-eye); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.slimo-rim         { fill: none; stroke: #fff; stroke-opacity: .28; stroke-width: 4; }
+
+/* ---------- face visibility ---------- */
+.slimo-face { display: none; }
+.slimo-button[data-face="idle"]      .slimo-face--idle,
+.slimo-button[data-face="talk"]      .slimo-face--talk,
+.slimo-button[data-face="think"]     .slimo-face--think,
+.slimo-button[data-face="curious"]   .slimo-face--curious,
+.slimo-button[data-face="joy"]       .slimo-face--joy,
+.slimo-button[data-face="sad"]       .slimo-face--sad,
+.slimo-button[data-face="sleep"]     .slimo-face--sleep,
+.slimo-button[data-face="tired"]     .slimo-face--tired,
+.slimo-button[data-face="wink"]      .slimo-face--wink,
+.slimo-button[data-face="surprised"] .slimo-face--surprised,
+.slimo-button[data-face="love"]      .slimo-face--love,
+.slimo-button[data-face="proud"]     .slimo-face--proud,
+.slimo-button[data-face="celebrate"] .slimo-face--celebrate { display: inline; }
+
+/* ---------- curious: ? replaces blob ---------- */
+.slimo-q-mark { display: none; }
+.slimo-button[data-face="curious"] .slimo-q-mark       { display: inline; }
+.slimo-button[data-face="curious"] .slimo-antenna-blob { display: none; }
+
+/* ---------- Zzz ---------- */
+.slimo-zzz { display: none; }
+.slimo-button[data-face="sleep"] .slimo-zzz,
+.slimo-button[data-face="tired"] .slimo-zzz { display: inline; }
+
+/* ---------- talk mouth ---------- */
+.slimo-talking .slimo-mouth,
+.slimo-talking .slimo-mouth--talk {
+  animation: slimo-talk-mouth .24s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 30%;
+}
+@keyframes slimo-talk-mouth {
+  from { transform: scaleY(.55); }
+  to   { transform: scaleY(1.15); }
+}
+
+/* ---------- Zzz float ---------- */
+.slimo-z { animation: slimo-z 2.6s ease-in-out infinite; opacity: 0; }
+.slimo-z2 { animation-delay: .8s; }
+.slimo-z3 { animation-delay: 1.6s; }
+@keyframes slimo-z {
+  0%   { transform: translate(0, 10px); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: translate(10px, -20px); opacity: 0; }
+}
 
 /* ---------- mini menu ---------- */
 .slimo-menu {
@@ -238,7 +230,7 @@ html[lang="bn"] .slimo-bubble__bn { display: inline; }
   flex-direction: column;
   gap: 2px;
   pointer-events: auto;
-  z-index: 2;
+  z-index: 3;
 }
 .slimo-menu[data-open="true"] { display: flex; }
 .slimo-menu button {
