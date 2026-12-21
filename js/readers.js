@@ -77,9 +77,9 @@
     } else {
       btn.className = 'rd-btn rd-btn-primary';
       btn.setAttribute('aria-pressed', 'false');
-      btn.setAttribute('data-en', '🔊 Play All');
-      btn.setAttribute('data-bn', '🔊 পুরোটা শুনুন');
-      btn.textContent = bn ? '🔊 পুরোটা শুনুন' : '🔊 Play All';
+      btn.removeAttribute('data-en');
+      btn.removeAttribute('data-bn');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span data-en="Play All" data-bn="পুরোটা শুনুন">' + (bn ? 'পুরোটা শুনুন' : 'Play All') + '</span>';
     }
   }
 
