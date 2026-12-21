@@ -44,6 +44,13 @@
     var hgt = (610 - ANCHORS[ai].y) / 250;
     aS.push({ dx: new Spring(60 + hgt * 50, 8 + hgt * 4), dy: new Spring(60 + hgt * 50, 8 + hgt * 4) });
   }
+  var rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var reduceMotion = rm.matches;
+  try {
+    rm.addEventListener('change', function (e) { reduceMotion = e.matches; });
+  } catch (e) {
+    try { rm.addListener(function (e) { reduceMotion = e.matches; }); } catch (e2) {}
+  }
 
   function f(v) { return Math.round(v * 100) / 100; }
   function buildPath(pts) {
@@ -615,7 +622,6 @@
     while (w.nextNode()) {
       if (/today['’]s phrase|আজকের বাক্য/i.test(w.currentNode.nodeValue || '')) return w.currentNode.parentElement;
     }
-    return null;
   }
   function findAnchor() {
     var marked = document.querySelector('[data-slimo-anchor]');
@@ -628,8 +634,6 @@
       if (p === document.body || p.tagName === 'MAIN' || p.querySelector('h1')) break;
       el = p;
     }
-    if (el === label && label.parentElement && label.parentElement.tagName !== 'MAIN') el = label.parentElement;
-    return el;
   }
   function waitFor(find, found, timeoutMs, notFound) {
     var r = find();
@@ -638,8 +642,13 @@
       var x = find();
       if (x) { mo.disconnect(); found(x); }
     });
-    mo.observe(document.body, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); if (notFound) notFound(); }, timeoutMs);
+
+    installPageBehaviors();
+    installDarkModeWatch();
+    checkDayGreeting();
+
+    setState('idle', 0, 0);
+    start();
   }
   var mounted = false;
   function doMount(anchor) {
