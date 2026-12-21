@@ -1,104 +1,215 @@
 [
   {
     "character": "合",
-    "onyomi": ["ゴウ", "ガッ"],
-    "kunyomi": ["あ.う", "あ.わす"],
+    "onyomi": [
+      "ゴウ",
+      "ガッ"
+    ],
+    "kunyomi": [
+      "あ.う",
+      "あ.わす"
+    ],
     "meanings": {
-      "en": ["fit", "match", "combine"],
-      "bn": ["মেলা", "মিলিত হওয়া"]
+      "en": [
+        "fit",
+        "match",
+        "combine"
+      ],
+      "bn": [
+        "মেলা",
+        "মিলিত হওয়া"
+      ]
     },
-    "radicals": ["人", "口"],
+    "radicals": [
+      "人",
+      "口"
+    ],
     "strokes": 6,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "熱",
-    "onyomi": ["ネツ"],
-    "kunyomi": ["あつ.い"],
+    "onyomi": [
+      "ネツ"
+    ],
+    "kunyomi": [
+      "あつ.い"
+    ],
     "meanings": {
-      "en": ["heat", "fever"],
-      "bn": ["তাপ", "জ্বর"]
+      "en": [
+        "heat",
+        "fever"
+      ],
+      "bn": [
+        "তাপ",
+        "জ্বর"
+      ]
     },
-    "radicals": ["火", "丸", "灬"],
+    "radicals": [
+      "火",
+      "丸",
+      "灬"
+    ],
     "strokes": 15,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "薬",
-    "onyomi": ["ヤク"],
-    "kunyomi": ["くすり"],
+    "onyomi": [
+      "ヤク"
+    ],
+    "kunyomi": [
+      "くすり"
+    ],
     "meanings": {
-      "en": ["medicine", "drug"],
-      "bn": ["ওষুধ"]
+      "en": [
+        "medicine",
+        "drug"
+      ],
+      "bn": [
+        "ওষুধ"
+      ]
     },
-    "radicals": ["艹", "木", "白"],
+    "radicals": [
+      "艹",
+      "木",
+      "白"
+    ],
     "strokes": 16,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "病",
-    "onyomi": ["ビョウ"],
-    "kunyomi": ["や.む", "やまい"],
+    "onyomi": [
+      "ビョウ"
+    ],
+    "kunyomi": [
+      "や.む",
+      "やまい"
+    ],
     "meanings": {
-      "en": ["illness", "sickness"],
-      "bn": ["রোগ", "অসুস্থতা"]
+      "en": [
+        "illness",
+        "sickness"
+      ],
+      "bn": [
+        "রোগ",
+        "অসুস্থতা"
+      ]
     },
-    "radicals": ["疒", "丙"],
+    "radicals": [
+      "疒",
+      "丙"
+    ],
     "strokes": 10,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "医",
-    "onyomi": ["イ"],
-    "kunyomi": [],
+    "onyomi": [
+      "イ"
+    ],
+    "kunyomi": [
+      "い.やす",
+      "い.する",
+      "くすし"
+    ],
     "meanings": {
-      "en": ["medicine", "doctor"],
-      "bn": ["চিকিৎসা", "চিকিৎসক"]
+      "en": [
+        "medicine",
+        "doctor"
+      ],
+      "bn": [
+        "চিকিৎসা",
+        "চিকিৎসক"
+      ]
     },
-    "radicals": ["匚", "矢"],
+    "radicals": [
+      "匚",
+      "矢"
+    ],
     "strokes": 7,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "体",
-    "onyomi": ["タイ", "テイ"],
-    "kunyomi": ["からだ"],
+    "onyomi": [
+      "タイ",
+      "テイ"
+    ],
+    "kunyomi": [
+      "からだ"
+    ],
     "meanings": {
-      "en": ["body"],
-      "bn": ["শরীর"]
+      "en": [
+        "body"
+      ],
+      "bn": [
+        "শরীর"
+      ]
     },
-    "radicals": ["亻", "本"],
+    "radicals": [
+      "亻",
+      "本"
+    ],
     "strokes": 7,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "味",
-    "onyomi": ["ミ"],
-    "kunyomi": ["あじ", "あじ.わう"],
+    "onyomi": [
+      "ミ"
+    ],
+    "kunyomi": [
+      "あじ",
+      "あじ.わう"
+    ],
     "meanings": {
-      "en": ["taste", "flavor"],
-      "bn": ["স্বাদ"]
+      "en": [
+        "taste",
+        "flavor"
+      ],
+      "bn": [
+        "স্বাদ"
+      ]
     },
-    "radicals": ["口", "未"],
+    "radicals": [
+      "口",
+      "未"
+    ],
     "strokes": 8,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "運",
-    "onyomi": ["ウン"],
-    "kunyomi": ["はこ.ぶ"],
+    "onyomi": [
+      "ウン"
+    ],
+    "kunyomi": [
+      "はこ.ぶ"
+    ],
     "meanings": {
-      "en": ["carry", "move", "luck"],
-      "bn": ["বহন করা", "ভাগ্য"]
+      "en": [
+        "carry",
+        "move",
+        "luck"
+      ],
+      "bn": [
+        "বহন করা",
+        "ভাগ্য"
+      ]
     },
-    "radicals": ["辶", "軍"],
+    "radicals": [
+      "辶",
+      "軍"
+    ],
     "strokes": 12,
     "grade": 3,
     "jlpt": "N4"

@@ -1,14 +1,18 @@
 [
   {
     "character": "食",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ショク"
+    ],
+    "kunyomi": [
+      "た-べる"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "eat / food"
       ],
       "bn": [
-        "অর্থ"
+        "খাওয়া / খাবার"
       ]
     },
     "radicals": [],
@@ -18,14 +22,18 @@
   },
   {
     "character": "飲",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "イン"
+    ],
+    "kunyomi": [
+      "の-む"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "drink"
       ],
       "bn": [
-        "অর্থ"
+        "পান করা"
       ]
     },
     "radicals": [],
@@ -35,14 +43,18 @@
   },
   {
     "character": "読",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ドク"
+    ],
+    "kunyomi": [
+      "よ-む"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "read"
       ],
       "bn": [
-        "অর্থ"
+        "পড়া"
       ]
     },
     "radicals": [],
@@ -73,14 +85,18 @@
   },
   {
     "character": "聞",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ブン"
+    ],
+    "kunyomi": [
+      "き-く"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "listen / ask"
       ],
       "bn": [
-        "অর্থ"
+        "শোনা / জিজ্ঞাসা"
       ]
     },
     "radicals": [],
@@ -111,14 +127,18 @@
   },
   {
     "character": "買",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "バイ"
+    ],
+    "kunyomi": [
+      "か-う"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "buy"
       ],
       "bn": [
-        "অর্থ"
+        "কেনা"
       ]
     },
     "radicals": [],
@@ -128,14 +148,22 @@
   },
   {
     "character": "撮",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "さつ"
+    ],
+    "kunyomi": [
+      "と.る",
+      "つま.む",
+      "-ど.り"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Snapshot",
+        "Take Pictures"
       ],
       "bn": [
-        "অর্থ"
+        "Snapshot",
+        "নেওয়া"
       ]
     },
     "radicals": [],
@@ -145,14 +173,25 @@
   },
   {
     "character": "会",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "かい",
+      "え"
+    ],
+    "kunyomi": [
+      "あ.う",
+      "あ.わせる",
+      "あつ.まる"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Meeting",
+        "Meet",
+        "Party"
       ],
       "bn": [
-        "অর্থ"
+        "সভা",
+        "Meet",
+        "দল"
       ]
     },
     "radicals": [],

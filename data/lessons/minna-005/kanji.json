@@ -44,14 +44,24 @@
   },
   {
     "character": "帰",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "き"
+    ],
+    "kunyomi": [
+      "かえ.る",
+      "かえ.す",
+      "おく.る"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Homecoming",
+        "Arrive At",
+        "Lead To"
       ],
       "bn": [
-        "অর্থ"
+        "Homecoming",
+        "Arrive At",
+        "Lead To"
       ]
     },
     "radicals": [],
@@ -82,14 +92,16 @@
   },
   {
     "character": "校",
-    "onyomi": [],
+    "onyomi": [
+      "コウ"
+    ],
     "kunyomi": [],
     "meanings": {
       "en": [
-        "Meaning"
+        "school"
       ],
       "bn": [
-        "অর্থ"
+        "বিদ্যালয়"
       ]
     },
     "radicals": [],
@@ -99,14 +111,16 @@
   },
   {
     "character": "駅",
-    "onyomi": [],
+    "onyomi": [
+      "えき"
+    ],
     "kunyomi": [],
     "meanings": {
       "en": [
-        "Meaning"
+        "Station"
       ],
       "bn": [
-        "অর্থ"
+        "স্টেশন"
       ]
     },
     "radicals": [],
@@ -116,14 +130,24 @@
   },
   {
     "character": "飛",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ひ"
+    ],
+    "kunyomi": [
+      "と.ぶ",
+      "と.ばす",
+      "-と.ばす"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Fly",
+        "Skip (pages)",
+        "Scatter"
       ],
       "bn": [
-        "অর্থ"
+        "উড়া",
+        "Skip (pages)",
+        "Scatter"
       ]
     },
     "radicals": [],
@@ -133,14 +157,21 @@
   },
   {
     "character": "船",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "せん"
+    ],
+    "kunyomi": [
+      "ふね",
+      "ふな-"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Ship",
+        "Boat"
       ],
       "bn": [
-        "অর্থ"
+        "জাহাজ",
+        "নৌকা"
       ]
     },
     "radicals": [],
@@ -150,14 +181,18 @@
   },
   {
     "character": "車",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "シャ"
+    ],
+    "kunyomi": [
+      "くるま"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "car, vehicle"
       ],
       "bn": [
-        "অর্থ"
+        "গাড়ি, যানবাহন"
       ]
     },
     "radicals": [],
@@ -167,14 +202,21 @@
   },
   {
     "character": "自",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "じ",
+      "し"
+    ],
+    "kunyomi": [
+      "みずか.ら",
+      "おの.ずから",
+      "おの.ずと"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Oneself"
       ],
       "bn": [
-        "অর্থ"
+        "Oneself"
       ]
     },
     "radicals": [],
@@ -184,14 +226,24 @@
   },
   {
     "character": "転",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "てん"
+    ],
+    "kunyomi": [
+      "ころ.がる",
+      "ころ.げる",
+      "ころ.がす"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Revolve",
+        "Turn Around",
+        "Change"
       ],
       "bn": [
-        "অর্থ"
+        "Revolve",
+        "Turn Around",
+        "পরিবর্তন"
       ]
     },
     "radicals": [],

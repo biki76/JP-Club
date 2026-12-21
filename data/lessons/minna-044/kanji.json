@@ -1,130 +1,255 @@
 [
   {
     "character": "製",
-    "onyomi": ["セイ"],
+    "onyomi": [
+      "セイ"
+    ],
     "kunyomi": [],
     "meanings": {
-      "en": ["manufacture", "made"],
-      "bn": ["নির্মাণ", "প্রস্তুত"]
+      "en": [
+        "manufacture",
+        "made"
+      ],
+      "bn": [
+        "নির্মাণ",
+        "প্রস্তুত"
+      ]
     },
-    "radicals": ["制", "衣"],
+    "radicals": [
+      "制",
+      "衣"
+    ],
     "strokes": 14,
     "grade": 5,
     "jlpt": "N4"
   },
   {
     "character": "品",
-    "onyomi": ["ヒン"],
-    "kunyomi": ["しな"],
+    "onyomi": [
+      "ヒン"
+    ],
+    "kunyomi": [
+      "しな"
+    ],
     "meanings": {
-      "en": ["goods", "item", "quality"],
-      "bn": ["পণ্য", "মান"]
+      "en": [
+        "goods",
+        "item",
+        "quality"
+      ],
+      "bn": [
+        "পণ্য",
+        "মান"
+      ]
     },
-    "radicals": ["口"],
+    "radicals": [
+      "口"
+    ],
     "strokes": 9,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "操",
-    "onyomi": ["ソウ"],
-    "kunyomi": ["あやつ.る"],
+    "onyomi": [
+      "ソウ"
+    ],
+    "kunyomi": [
+      "あやつ.る"
+    ],
     "meanings": {
-      "en": ["operate", "manipulate"],
-      "bn": ["পরিচালনা করা", "চালানো"]
+      "en": [
+        "operate",
+        "manipulate"
+      ],
+      "bn": [
+        "পরিচালনা করা",
+        "চালানো"
+      ]
     },
-    "radicals": ["扌"],
+    "radicals": [
+      "扌"
+    ],
     "strokes": 16,
     "grade": 6,
     "jlpt": "N4"
   },
   {
     "character": "作",
-    "onyomi": ["サク", "サ"],
-    "kunyomi": ["つく.る"],
+    "onyomi": [
+      "サク",
+      "サ"
+    ],
+    "kunyomi": [
+      "つく.る"
+    ],
     "meanings": {
-      "en": ["make", "produce"],
-      "bn": ["তৈরি করা", "নির্মাণ"]
+      "en": [
+        "make",
+        "produce"
+      ],
+      "bn": [
+        "তৈরি করা",
+        "নির্মাণ"
+      ]
     },
-    "radicals": ["亻"],
+    "radicals": [
+      "亻"
+    ],
     "strokes": 7,
     "grade": 2,
     "jlpt": "N5"
   },
   {
     "character": "障",
-    "onyomi": ["ショウ"],
-    "kunyomi": ["さわ.る"],
+    "onyomi": [
+      "ショウ"
+    ],
+    "kunyomi": [
+      "さわ.る"
+    ],
     "meanings": {
-      "en": ["obstacle", "hinder"],
-      "bn": ["বাধা", "বাধা দেওয়া"]
+      "en": [
+        "obstacle",
+        "hinder"
+      ],
+      "bn": [
+        "বাধা",
+        "বাধা দেওয়া"
+      ]
     },
-    "radicals": ["阝"],
+    "radicals": [
+      "阝"
+    ],
     "strokes": 14,
     "grade": 6,
     "jlpt": "N4"
   },
   {
     "character": "修",
-    "onyomi": ["シュウ", "シュ"],
-    "kunyomi": ["おさ.める"],
+    "onyomi": [
+      "シュウ",
+      "シュ"
+    ],
+    "kunyomi": [
+      "おさ.める"
+    ],
     "meanings": {
-      "en": ["repair", "discipline"],
-      "bn": ["মেরামত", "শৃঙ্খলা"]
+      "en": [
+        "repair",
+        "discipline"
+      ],
+      "bn": [
+        "মেরামত",
+        "শৃঙ্খলা"
+      ]
     },
-    "radicals": ["亻"],
+    "radicals": [
+      "亻"
+    ],
     "strokes": 10,
     "grade": 5,
     "jlpt": "N4"
   },
   {
     "character": "便",
-    "onyomi": ["ベン", "ビン"],
-    "kunyomi": ["たよ.り"],
+    "onyomi": [
+      "ベン",
+      "ビン"
+    ],
+    "kunyomi": [
+      "たよ.り"
+    ],
     "meanings": {
-      "en": ["convenience", "mail"],
-      "bn": ["সুবিধা", "ডাক"]
+      "en": [
+        "convenience",
+        "mail"
+      ],
+      "bn": [
+        "সুবিধা",
+        "ডাক"
+      ]
     },
-    "radicals": ["亻"],
+    "radicals": [
+      "亻"
+    ],
     "strokes": 9,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "利",
-    "onyomi": ["リ"],
-    "kunyomi": ["き.く"],
+    "onyomi": [
+      "リ"
+    ],
+    "kunyomi": [
+      "き.く"
+    ],
     "meanings": {
-      "en": ["profit", "sharp"],
-      "bn": ["লাভ", "ধারালো"]
+      "en": [
+        "profit",
+        "sharp"
+      ],
+      "bn": [
+        "লাভ",
+        "ধারালো"
+      ]
     },
-    "radicals": ["禾", "刂"],
+    "radicals": [
+      "禾",
+      "刂"
+    ],
     "strokes": 7,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "簡",
-    "onyomi": ["カン"],
-    "kunyomi": [],
+    "onyomi": [
+      "カン"
+    ],
+    "kunyomi": [
+      "えら.ぶ",
+      "ふだ"
+    ],
     "meanings": {
-      "en": ["simple", "brief"],
-      "bn": ["সহজ", "সংক্ষিপ্ত"]
+      "en": [
+        "simple",
+        "brief"
+      ],
+      "bn": [
+        "সহজ",
+        "সংক্ষিপ্ত"
+      ]
     },
-    "radicals": ["竹"],
+    "radicals": [
+      "竹"
+    ],
     "strokes": 18,
     "grade": 6,
     "jlpt": "N4"
   },
   {
     "character": "単",
-    "onyomi": ["タン"],
-    "kunyomi": [],
+    "onyomi": [
+      "タン"
+    ],
+    "kunyomi": [
+      "ひとえ"
+    ],
     "meanings": {
-      "en": ["simple", "single"],
-      "bn": ["সরল", "একক"]
+      "en": [
+        "simple",
+        "single"
+      ],
+      "bn": [
+        "সরল",
+        "একক"
+      ]
     },
-    "radicals": ["十"],
+    "radicals": [
+      "十"
+    ],
     "strokes": 9,
     "grade": 4,
     "jlpt": "N4"

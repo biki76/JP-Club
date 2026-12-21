@@ -1,14 +1,20 @@
 [
   {
     "character": "服",
-    "onyomi": [],
+    "onyomi": [
+      "ふく"
+    ],
     "kunyomi": [],
     "meanings": {
       "en": [
-        "Meaning"
+        "Clothing",
+        "Admit",
+        "Obey"
       ],
       "bn": [
-        "অর্থ"
+        "Clothing",
+        "Admit",
+        "Obey"
       ]
     },
     "radicals": [],
@@ -18,14 +24,22 @@
   },
   {
     "character": "屋",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "おく"
+    ],
+    "kunyomi": [
+      "や"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Roof",
+        "House",
+        "Shop"
       ],
       "bn": [
-        "অর্থ"
+        "Roof",
+        "বাড়ি",
+        "দোকান"
       ]
     },
     "radicals": [],
@@ -35,14 +49,20 @@
   },
   {
     "character": "店",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "てん"
+    ],
+    "kunyomi": [
+      "みせ",
+      "たな"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Store",
+        "Shop"
       ],
       "bn": [
-        "অর্থ"
+        "দোকান"
       ]
     },
     "radicals": [],
@@ -52,14 +72,18 @@
   },
   {
     "character": "銀",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ぎん"
+    ],
+    "kunyomi": [
+      "しろがね"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Silver"
       ],
       "bn": [
-        "অর্থ"
+        "রুপা"
       ]
     },
     "radicals": [],
@@ -91,14 +115,23 @@
   },
   {
     "character": "病",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "びょう",
+      "へい"
+    ],
+    "kunyomi": [
+      "や.む",
+      "-や.み",
+      "やまい"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Ill",
+        "Sick"
       ],
       "bn": [
-        "অর্থ"
+        "Ill",
+        "অসুস্থ"
       ]
     },
     "radicals": [],
@@ -108,14 +141,20 @@
   },
   {
     "character": "院",
-    "onyomi": [],
+    "onyomi": [
+      "いん"
+    ],
     "kunyomi": [],
     "meanings": {
       "en": [
-        "Meaning"
+        "Inst.",
+        "Institution",
+        "Temple"
       ],
       "bn": [
-        "অর্থ"
+        "Inst.",
+        "Institution",
+        "Temple"
       ]
     },
     "radicals": [],
@@ -125,14 +164,24 @@
   },
   {
     "character": "図",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ず",
+      "と"
+    ],
+    "kunyomi": [
+      "え",
+      "はか.る"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Map",
+        "Drawing",
+        "Plan"
       ],
       "bn": [
-        "অর্থ"
+        "Map",
+        "Drawing",
+        "পরিকল্পনা"
       ]
     },
     "radicals": [],
@@ -142,14 +191,23 @@
   },
   {
     "character": "館",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "かん"
+    ],
+    "kunyomi": [
+      "やかた",
+      "たて"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Building",
+        "Mansion",
+        "Large Building"
       ],
       "bn": [
-        "অর্থ"
+        "Building",
+        "Mansion",
+        "বৃহৎ"
       ]
     },
     "radicals": [],
@@ -159,14 +217,23 @@
   },
   {
     "character": "公",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "こう",
+      "く"
+    ],
+    "kunyomi": [
+      "おおやけ"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Public",
+        "Prince",
+        "Official"
       ],
       "bn": [
-        "অর্থ"
+        "জনসাধারণ",
+        "Prince",
+        "Official"
       ]
     },
     "radicals": [],
@@ -176,14 +243,22 @@
   },
   {
     "character": "園",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "えん"
+    ],
+    "kunyomi": [
+      "その"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Park",
+        "Garden",
+        "Yard"
       ],
       "bn": [
-        "অর্থ"
+        "Park",
+        "Garden",
+        "Yard"
       ]
     },
     "radicals": [],

@@ -1,14 +1,23 @@
 [
   {
     "character": "私",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "し"
+    ],
+    "kunyomi": [
+      "わたくし",
+      "わたし"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Private",
+        "I",
+        "Me"
       ],
       "bn": [
-        "অর্থ"
+        "ব্যক্তিগত",
+        "I",
+        "Me"
       ]
     },
     "radicals": [],
@@ -149,14 +158,22 @@
   },
   {
     "character": "社",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "しゃ"
+    ],
+    "kunyomi": [
+      "やしろ"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Company",
+        "Firm",
+        "Office"
       ],
       "bn": [
-        "অর্থ"
+        "কোম্পানি",
+        "Firm",
+        "কার্যালয়"
       ]
     },
     "radicals": [],
@@ -166,14 +183,20 @@
   },
   {
     "character": "員",
-    "onyomi": [],
+    "onyomi": [
+      "いん"
+    ],
     "kunyomi": [],
     "meanings": {
       "en": [
-        "Meaning"
+        "Employee",
+        "Member",
+        "Number"
       ],
       "bn": [
-        "অর্থ"
+        "Employee",
+        "Member",
+        "সংখ্যা"
       ]
     },
     "radicals": [],
@@ -183,14 +206,22 @@
   },
   {
     "character": "医",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "い"
+    ],
+    "kunyomi": [
+      "い.やす",
+      "い.する",
+      "くすし"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Doctor",
+        "Medicine"
       ],
       "bn": [
-        "অর্থ"
+        "চিকিৎসক",
+        "চিকিৎসা"
       ]
     },
     "radicals": [],
@@ -200,14 +231,20 @@
   },
   {
     "character": "者",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "しゃ"
+    ],
+    "kunyomi": [
+      "もの"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Someone",
+        "Person"
       ],
       "bn": [
-        "অর্থ"
+        "Someone",
+        "ব্যক্তি"
       ]
     },
     "radicals": [],

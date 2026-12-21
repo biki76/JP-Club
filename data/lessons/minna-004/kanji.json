@@ -21,32 +21,25 @@
     "jlpt": "N5"
   },
   {
-    "character": "き",
-    "onyomi": [],
-    "kunyomi": [],
-    "meanings": {
-      "en": [
-        "Meaning"
-      ],
-      "bn": [
-        "অর্থ"
-      ]
-    },
-    "radicals": [],
-    "strokes": 4,
-    "grade": 5,
-    "jlpt": "N5"
-  },
-  {
     "character": "寝",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "しん"
+    ],
+    "kunyomi": [
+      "ね.る",
+      "ね.かす",
+      "い.ぬ"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Lie Down",
+        "Sleep",
+        "Rest"
       ],
       "bn": [
-        "অর্থ"
+        "Lie Down",
+        "ঘুমানো",
+        "বিশ্রাম"
       ]
     },
     "radicals": [],
@@ -55,32 +48,21 @@
     "jlpt": "N5"
   },
   {
-    "character": "ま",
-    "onyomi": [],
-    "kunyomi": [],
-    "meanings": {
-      "en": [
-        "Meaning"
-      ],
-      "bn": [
-        "অর্থ"
-      ]
-    },
-    "radicals": [],
-    "strokes": 3,
-    "grade": 5,
-    "jlpt": "N5"
-  },
-  {
     "character": "働",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "どう"
+    ],
+    "kunyomi": [
+      "はたら.く"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Work",
+        "(kokuji)"
       ],
       "bn": [
-        "অর্থ"
+        "কাজ",
+        "(kokuji)"
       ]
     },
     "radicals": [],
@@ -111,14 +93,22 @@
   },
   {
     "character": "勉",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "べん"
+    ],
+    "kunyomi": [
+      "つと.める"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Exertion",
+        "Endeavour",
+        "Encourage"
       ],
       "bn": [
-        "অর্থ"
+        "Exertion",
+        "Endeavour",
+        "Encourage"
       ]
     },
     "radicals": [],
@@ -128,14 +118,21 @@
   },
   {
     "character": "強",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "きょう",
+      "ごう"
+    ],
+    "kunyomi": [
+      "つよ.い",
+      "つよ.まる",
+      "つよ.める"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Strong"
       ],
       "bn": [
-        "অর্থ"
+        "শক্তিশালী"
       ]
     },
     "radicals": [],
@@ -145,35 +142,26 @@
   },
   {
     "character": "終",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "しゅう"
+    ],
+    "kunyomi": [
+      "お.わる",
+      "-お.わる",
+      "おわ.る"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "End",
+        "Finish"
       ],
       "bn": [
-        "অর্থ"
+        "শেষ",
+        "সমাপ্ত"
       ]
     },
     "radicals": [],
     "strokes": 11,
-    "grade": 5,
-    "jlpt": "N5"
-  },
-  {
-    "character": "わ",
-    "onyomi": [],
-    "kunyomi": [],
-    "meanings": {
-      "en": [
-        "Meaning"
-      ],
-      "bn": [
-        "অর্থ"
-      ]
-    },
-    "radicals": [],
-    "strokes": 2,
     "grade": 5,
     "jlpt": "N5"
   }

@@ -1,130 +1,271 @@
 [
   {
     "character": "天",
-    "onyomi": ["テン"],
-    "kunyomi": ["あま", "あめ"],
+    "onyomi": [
+      "テン"
+    ],
+    "kunyomi": [
+      "あま",
+      "あめ"
+    ],
     "meanings": {
-      "en": ["heaven", "sky"],
-      "bn": ["আকাশ", "স্বর্গ"]
+      "en": [
+        "heaven",
+        "sky"
+      ],
+      "bn": [
+        "আকাশ",
+        "স্বর্গ"
+      ]
     },
-    "radicals": ["大", "一"],
+    "radicals": [
+      "大",
+      "一"
+    ],
     "strokes": 4,
     "grade": 1,
     "jlpt": "N4"
   },
   {
     "character": "気",
-    "onyomi": ["キ", "ケ"],
-    "kunyomi": ["いき"],
+    "onyomi": [
+      "キ",
+      "ケ"
+    ],
+    "kunyomi": [
+      "いき"
+    ],
     "meanings": {
-      "en": ["spirit", "air", "mood"],
-      "bn": ["আত্মা", "বাতাস", "মেজাজ"]
+      "en": [
+        "spirit",
+        "air",
+        "mood"
+      ],
+      "bn": [
+        "আত্মা",
+        "বাতাস",
+        "মেজাজ"
+      ]
     },
-    "radicals": ["气", "乂"],
+    "radicals": [
+      "气",
+      "乂"
+    ],
     "strokes": 6,
     "grade": 1,
     "jlpt": "N5"
   },
   {
     "character": "晴",
-    "onyomi": ["セイ"],
-    "kunyomi": ["は.れる", "は.らす"],
+    "onyomi": [
+      "セイ"
+    ],
+    "kunyomi": [
+      "は.れる",
+      "は.らす"
+    ],
     "meanings": {
-      "en": ["clear weather", "sunny"],
-      "bn": ["পরিষ্কার", "রৌদ্রোজ্জ্বল"]
+      "en": [
+        "clear weather",
+        "sunny"
+      ],
+      "bn": [
+        "পরিষ্কার",
+        "রৌদ্রোজ্জ্বল"
+      ]
     },
-    "radicals": ["日", "青"],
+    "radicals": [
+      "日",
+      "青"
+    ],
     "strokes": 12,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "雪",
-    "onyomi": ["セツ"],
-    "kunyomi": ["ゆき"],
+    "onyomi": [
+      "セツ"
+    ],
+    "kunyomi": [
+      "ゆき"
+    ],
     "meanings": {
-      "en": ["snow"],
-      "bn": ["তুষার"]
+      "en": [
+        "snow"
+      ],
+      "bn": [
+        "তুষার"
+      ]
     },
-    "radicals": ["雨", "彐"],
+    "radicals": [
+      "雨",
+      "彐"
+    ],
     "strokes": 11,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "風",
-    "onyomi": ["フウ", "フ"],
-    "kunyomi": ["かぜ", "かざ"],
+    "onyomi": [
+      "フウ",
+      "フ"
+    ],
+    "kunyomi": [
+      "かぜ",
+      "かざ"
+    ],
     "meanings": {
-      "en": ["wind", "style"],
-      "bn": ["বাতাস", "ধরন"]
+      "en": [
+        "wind",
+        "style"
+      ],
+      "bn": [
+        "বাতাস",
+        "ধরন"
+      ]
     },
-    "radicals": ["几", "虫"],
+    "radicals": [
+      "几",
+      "虫"
+    ],
     "strokes": 9,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "季",
-    "onyomi": ["キ"],
+    "onyomi": [
+      "キ"
+    ],
     "kunyomi": [],
     "meanings": {
-      "en": ["season"],
-      "bn": ["ঋতু"]
+      "en": [
+        "season"
+      ],
+      "bn": [
+        "ঋতু"
+      ]
     },
-    "radicals": ["禾", "子"],
+    "radicals": [
+      "禾",
+      "子"
+    ],
     "strokes": 8,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "節",
-    "onyomi": ["セツ", "セチ"],
-    "kunyomi": ["ふし"],
+    "onyomi": [
+      "セツ",
+      "セチ"
+    ],
+    "kunyomi": [
+      "ふし"
+    ],
     "meanings": {
-      "en": ["season", "joint", "node"],
-      "bn": ["ঋতু", "গিঁট"]
+      "en": [
+        "season",
+        "joint",
+        "node"
+      ],
+      "bn": [
+        "ঋতু",
+        "গিঁট"
+      ]
     },
-    "radicals": ["竹", "即"],
+    "radicals": [
+      "竹",
+      "即"
+    ],
     "strokes": 13,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "台",
-    "onyomi": ["ダイ", "タイ"],
-    "kunyomi": [],
+    "onyomi": [
+      "ダイ",
+      "タイ"
+    ],
+    "kunyomi": [
+      "うてな",
+      "われ",
+      "つかさ"
+    ],
     "meanings": {
-      "en": ["stand", "platform", "counter for machines"],
-      "bn": ["মঞ্চ", "যন্ত্রের গণনা"]
+      "en": [
+        "stand",
+        "platform",
+        "counter for machines"
+      ],
+      "bn": [
+        "মঞ্চ",
+        "যন্ত্রের গণনা"
+      ]
     },
-    "radicals": ["厶", "口"],
+    "radicals": [
+      "厶",
+      "口"
+    ],
     "strokes": 5,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "然",
-    "onyomi": ["ゼン", "ネン"],
-    "kunyomi": [],
+    "onyomi": [
+      "ゼン",
+      "ネン"
+    ],
+    "kunyomi": [
+      "しか",
+      "しか.り",
+      "しか.し"
+    ],
     "meanings": {
-      "en": ["so", "thus", "nature"],
-      "bn": ["সেরূপ", "প্রকৃতি"]
+      "en": [
+        "so",
+        "thus",
+        "nature"
+      ],
+      "bn": [
+        "সেরূপ",
+        "প্রকৃতি"
+      ]
     },
-    "radicals": ["月", "犬", "灬"],
+    "radicals": [
+      "月",
+      "犬",
+      "灬"
+    ],
     "strokes": 12,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "多",
-    "onyomi": ["タ"],
-    "kunyomi": ["おお.い"],
+    "onyomi": [
+      "タ"
+    ],
+    "kunyomi": [
+      "おお.い"
+    ],
     "meanings": {
-      "en": ["many", "much"],
-      "bn": ["অনেক", "বহু"]
+      "en": [
+        "many",
+        "much"
+      ],
+      "bn": [
+        "অনেক",
+        "বহু"
+      ]
     },
-    "radicals": ["夕"],
+    "radicals": [
+      "夕"
+    ],
     "strokes": 6,
     "grade": 2,
     "jlpt": "N4"

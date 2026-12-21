@@ -1,14 +1,24 @@
 [
   {
     "character": "好",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "こう"
+    ],
+    "kunyomi": [
+      "この.む",
+      "す.く",
+      "よ.い"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Fond",
+        "Pleasing",
+        "Like Something"
       ],
       "bn": [
-        "অর্থ"
+        "Fond",
+        "Pleasing",
+        "Like Something"
       ]
     },
     "radicals": [],
@@ -18,14 +28,25 @@
   },
   {
     "character": "嫌",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "けん",
+      "げん"
+    ],
+    "kunyomi": [
+      "きら.う",
+      "きら.い",
+      "いや"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Dislike",
+        "Detest",
+        "Hate"
       ],
       "bn": [
-        "অর্থ"
+        "Dislike",
+        "Detest",
+        "ঘৃণা"
       ]
     },
     "radicals": [],
@@ -81,14 +102,23 @@
   },
   {
     "character": "早",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "そう",
+      "さっ"
+    ],
+    "kunyomi": [
+      "はや.い",
+      "はや",
+      "はや-"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Early",
+        "Fast"
       ],
       "bn": [
-        "অর্থ"
+        "আগে",
+        "দ্রুত"
       ]
     },
     "radicals": [],
@@ -98,14 +128,24 @@
   },
   {
     "character": "遅",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ち"
+    ],
+    "kunyomi": [
+      "おく.れる",
+      "おく.らす",
+      "おそ.い"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Slow",
+        "Late",
+        "Back"
       ],
       "bn": [
-        "অর্থ"
+        "ধীর",
+        "দেরি",
+        "Back"
       ]
     },
     "radicals": [],
@@ -115,14 +155,24 @@
   },
   {
     "character": "多",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "た"
+    ],
+    "kunyomi": [
+      "おお.い",
+      "まさ.に",
+      "まさ.る"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Many",
+        "Frequent",
+        "Much"
       ],
       "bn": [
-        "অর্থ"
+        "অনেক",
+        "Frequent",
+        "Much"
       ]
     },
     "radicals": [],
@@ -132,14 +182,21 @@
   },
   {
     "character": "少",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "しょう"
+    ],
+    "kunyomi": [
+      "すく.ない",
+      "すこ.し"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Few",
+        "Little"
       ],
       "bn": [
-        "অর্থ"
+        "অল্প",
+        "ক্ষুদ্র"
       ]
     },
     "radicals": [],

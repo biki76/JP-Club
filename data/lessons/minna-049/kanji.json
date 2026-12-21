@@ -1,130 +1,255 @@
 [
   {
     "character": "敬",
-    "onyomi": ["ケイ"],
-    "kunyomi": ["うやま.う"],
+    "onyomi": [
+      "ケイ"
+    ],
+    "kunyomi": [
+      "うやま.う"
+    ],
     "meanings": {
-      "en": ["respect", "revere"],
-      "bn": ["সম্মান", "শ্রদ্ধা"]
+      "en": [
+        "respect",
+        "revere"
+      ],
+      "bn": [
+        "সম্মান",
+        "শ্রদ্ধা"
+      ]
     },
-    "radicals": ["苟", "攵"],
+    "radicals": [
+      "苟",
+      "攵"
+    ],
     "strokes": 12,
     "grade": 6,
     "jlpt": "N4"
   },
   {
     "character": "語",
-    "onyomi": ["ゴ"],
-    "kunyomi": ["かた.る"],
+    "onyomi": [
+      "ゴ"
+    ],
+    "kunyomi": [
+      "かた.る"
+    ],
     "meanings": {
-      "en": ["language", "word"],
-      "bn": ["ভাষা", "শব্দ"]
+      "en": [
+        "language",
+        "word"
+      ],
+      "bn": [
+        "ভাষা",
+        "শব্দ"
+      ]
     },
-    "radicals": ["言", "五", "口"],
+    "radicals": [
+      "言",
+      "五",
+      "口"
+    ],
     "strokes": 14,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "客",
-    "onyomi": ["キャク", "カク"],
+    "onyomi": [
+      "キャク",
+      "カク"
+    ],
     "kunyomi": [],
     "meanings": {
-      "en": ["guest", "customer"],
-      "bn": ["অতিথি", "ক্রেতা"]
+      "en": [
+        "guest",
+        "customer"
+      ],
+      "bn": [
+        "অতিথি",
+        "ক্রেতা"
+      ]
     },
-    "radicals": ["宀", "各"],
+    "radicals": [
+      "宀",
+      "各"
+    ],
     "strokes": 9,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "様",
-    "onyomi": ["ヨウ"],
-    "kunyomi": ["さま"],
+    "onyomi": [
+      "ヨウ"
+    ],
+    "kunyomi": [
+      "さま"
+    ],
     "meanings": {
-      "en": ["manner", "Mr., Mrs."],
-      "bn": ["ধরন", "মহোদয়"]
+      "en": [
+        "manner",
+        "Mr., Mrs."
+      ],
+      "bn": [
+        "ধরন",
+        "মহোদয়"
+      ]
     },
-    "radicals": ["木", "羊", "水"],
+    "radicals": [
+      "木",
+      "羊",
+      "水"
+    ],
     "strokes": 14,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "先",
-    "onyomi": ["セン"],
-    "kunyomi": ["さき"],
+    "onyomi": [
+      "セン"
+    ],
+    "kunyomi": [
+      "さき"
+    ],
     "meanings": {
-      "en": ["ahead", "previous"],
-      "bn": ["সামনে", "পূর্ববর্তী"]
+      "en": [
+        "ahead",
+        "previous"
+      ],
+      "bn": [
+        "সামনে",
+        "পূর্ববর্তী"
+      ]
     },
-    "radicals": ["牛", "儿"],
+    "radicals": [
+      "牛",
+      "儿"
+    ],
     "strokes": 6,
     "grade": 1,
     "jlpt": "N5"
   },
   {
     "character": "課",
-    "onyomi": ["カ"],
+    "onyomi": [
+      "カ"
+    ],
     "kunyomi": [],
     "meanings": {
-      "en": ["section", "lesson"],
-      "bn": ["শাখা", "পাঠ"]
+      "en": [
+        "section",
+        "lesson"
+      ],
+      "bn": [
+        "শাখা",
+        "পাঠ"
+      ]
     },
-    "radicals": ["言", "果"],
+    "radicals": [
+      "言",
+      "果"
+    ],
     "strokes": 15,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "長",
-    "onyomi": ["チョウ"],
-    "kunyomi": ["なが.い"],
+    "onyomi": [
+      "チョウ"
+    ],
+    "kunyomi": [
+      "なが.い"
+    ],
     "meanings": {
-      "en": ["long", "chief"],
-      "bn": ["লম্বা", "প্রধান"]
+      "en": [
+        "long",
+        "chief"
+      ],
+      "bn": [
+        "লম্বা",
+        "প্রধান"
+      ]
     },
-    "radicals": ["長"],
+    "radicals": [
+      "長"
+    ],
     "strokes": 8,
     "grade": 2,
     "jlpt": "N5"
   },
   {
     "character": "宅",
-    "onyomi": ["タク"],
+    "onyomi": [
+      "タク"
+    ],
     "kunyomi": [],
     "meanings": {
-      "en": ["house", "home"],
-      "bn": ["বাড়ি", "আবাস"]
+      "en": [
+        "house",
+        "home"
+      ],
+      "bn": [
+        "বাড়ি",
+        "আবাস"
+      ]
     },
-    "radicals": ["宀", "乇"],
+    "radicals": [
+      "宀",
+      "乇"
+    ],
     "strokes": 6,
     "grade": 6,
     "jlpt": "N4"
   },
   {
     "character": "族",
-    "onyomi": ["ゾク"],
+    "onyomi": [
+      "ゾク"
+    ],
     "kunyomi": [],
     "meanings": {
-      "en": ["family", "tribe"],
-      "bn": ["পরিবার", "গোষ্ঠী"]
+      "en": [
+        "family",
+        "tribe"
+      ],
+      "bn": [
+        "পরিবার",
+        "গোষ্ঠী"
+      ]
     },
-    "radicals": ["方", "矢"],
+    "radicals": [
+      "方",
+      "矢"
+    ],
     "strokes": 10,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "名",
-    "onyomi": ["メイ", "ミョウ"],
-    "kunyomi": ["な"],
+    "onyomi": [
+      "メイ",
+      "ミョウ"
+    ],
+    "kunyomi": [
+      "な"
+    ],
     "meanings": {
-      "en": ["name", "famous"],
-      "bn": ["নাম", "বিখ্যাত"]
+      "en": [
+        "name",
+        "famous"
+      ],
+      "bn": [
+        "নাম",
+        "বিখ্যাত"
+      ]
     },
-    "radicals": ["夕", "口"],
+    "radicals": [
+      "夕",
+      "口"
+    ],
     "strokes": 6,
     "grade": 1,
     "jlpt": "N5"

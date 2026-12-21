@@ -1,14 +1,25 @@
 [
   {
     "character": "切",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "せつ",
+      "さい"
+    ],
+    "kunyomi": [
+      "き.る",
+      "-き.る",
+      "き.り"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Cut",
+        "Cutoff",
+        "Be Sharp"
       ],
       "bn": [
-        "অর্থ"
+        "কাটা",
+        "Cutoff",
+        "তীক্ষ্ণ"
       ]
     },
     "radicals": [],
@@ -18,14 +29,18 @@
   },
   {
     "character": "手",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "シュ"
+    ],
+    "kunyomi": [
+      "て"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "hand"
       ],
       "bn": [
-        "অর্থ"
+        "হাত"
       ]
     },
     "radicals": [],
@@ -35,14 +50,18 @@
   },
   {
     "character": "紙",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "し"
+    ],
+    "kunyomi": [
+      "かみ"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Paper"
       ],
       "bn": [
-        "অর্থ"
+        "কাগজ"
       ]
     },
     "radicals": [],
@@ -52,14 +71,20 @@
   },
   {
     "character": "送",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "そう"
+    ],
+    "kunyomi": [
+      "おく.る"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Escort",
+        "Send"
       ],
       "bn": [
-        "অর্থ"
+        "Escort",
+        "পাঠানো"
       ]
     },
     "radicals": [],
@@ -69,14 +94,20 @@
   },
   {
     "character": "貸",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "たい"
+    ],
+    "kunyomi": [
+      "か.す",
+      "か.し-",
+      "かし-"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Lend"
       ],
       "bn": [
-        "অর্থ"
+        "Lend"
       ]
     },
     "radicals": [],
@@ -86,14 +117,20 @@
   },
   {
     "character": "借",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "しゃく"
+    ],
+    "kunyomi": [
+      "か.りる"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Borrow",
+        "Rent"
       ],
       "bn": [
-        "অর্থ"
+        "Borrow",
+        "Rent"
       ]
     },
     "radicals": [],
@@ -103,14 +140,23 @@
   },
   {
     "character": "教",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "きょう"
+    ],
+    "kunyomi": [
+      "おし.える",
+      "おそ.わる"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Teach",
+        "Faith",
+        "Doctrine"
       ],
       "bn": [
-        "অর্থ"
+        "শেখানো",
+        "Faith",
+        "Doctrine"
       ]
     },
     "radicals": [],
@@ -120,14 +166,20 @@
   },
   {
     "character": "習",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "しゅう",
+      "じゅ"
+    ],
+    "kunyomi": [
+      "なら.う",
+      "なら.い"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Learn"
       ],
       "bn": [
-        "অর্থ"
+        "শেখা"
       ]
     },
     "radicals": [],
@@ -137,14 +189,24 @@
   },
   {
     "character": "覚",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "かく"
+    ],
+    "kunyomi": [
+      "おぼ.える",
+      "さ.ます",
+      "さ.める"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Memorize",
+        "Learn",
+        "Remember"
       ],
       "bn": [
-        "অর্থ"
+        "Memorize",
+        "শেখা",
+        "মনে রাখা"
       ]
     },
     "radicals": [],

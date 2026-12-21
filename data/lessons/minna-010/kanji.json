@@ -91,14 +91,19 @@
   },
   {
     "character": "右",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ウ",
+      "ユウ"
+    ],
+    "kunyomi": [
+      "みぎ"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "right"
       ],
       "bn": [
-        "অর্থ"
+        "ডান"
       ]
     },
     "radicals": [],
@@ -108,14 +113,18 @@
   },
   {
     "character": "左",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "サ"
+    ],
+    "kunyomi": [
+      "ひだり"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "left"
       ],
       "bn": [
-        "অর্থ"
+        "বাম"
       ]
     },
     "radicals": [],
@@ -170,14 +179,19 @@
   },
   {
     "character": "隣",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "りん"
+    ],
+    "kunyomi": [
+      "とな.る",
+      "となり"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Neighboring"
       ],
       "bn": [
-        "অর্থ"
+        "Neighboring"
       ]
     },
     "radicals": [],

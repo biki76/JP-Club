@@ -1,104 +1,218 @@
 [
   {
     "character": "経",
-    "onyomi": ["ケイ", "キョウ"],
-    "kunyomi": ["へ.る"],
+    "onyomi": [
+      "ケイ",
+      "キョウ"
+    ],
+    "kunyomi": [
+      "へ.る"
+    ],
     "meanings": {
-      "en": ["pass through", "experience"],
-      "bn": ["অতিক্রম করা", "অভিজ্ঞতা"]
+      "en": [
+        "pass through",
+        "experience"
+      ],
+      "bn": [
+        "অতিক্রম করা",
+        "অভিজ্ঞতা"
+      ]
     },
-    "radicals": ["糸", "圣"],
+    "radicals": [
+      "糸",
+      "圣"
+    ],
     "strokes": 11,
     "grade": 5,
     "jlpt": "N4"
   },
   {
     "character": "験",
-    "onyomi": ["ケン", "ゲン"],
-    "kunyomi": ["ため.す"],
+    "onyomi": [
+      "ケン",
+      "ゲン"
+    ],
+    "kunyomi": [
+      "ため.す"
+    ],
     "meanings": {
-      "en": ["test", "experience"],
-      "bn": ["পরীক্ষা", "অভিজ্ঞতা"]
+      "en": [
+        "test",
+        "experience"
+      ],
+      "bn": [
+        "পরীক্ষা",
+        "অভিজ্ঞতা"
+      ]
     },
-    "radicals": ["馬", "僉"],
+    "radicals": [
+      "馬",
+      "僉"
+    ],
     "strokes": 18,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "最",
-    "onyomi": ["サイ"],
-    "kunyomi": ["もっと.も"],
+    "onyomi": [
+      "サイ"
+    ],
+    "kunyomi": [
+      "もっと.も"
+    ],
     "meanings": {
-      "en": ["most", "extreme"],
-      "bn": ["সর্বাধিক", "অতি"]
+      "en": [
+        "most",
+        "extreme"
+      ],
+      "bn": [
+        "সর্বাধিক",
+        "অতি"
+      ]
     },
-    "radicals": ["曰", "取"],
+    "radicals": [
+      "曰",
+      "取"
+    ],
     "strokes": 12,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "近",
-    "onyomi": ["キン"],
-    "kunyomi": ["ちか.い"],
+    "onyomi": [
+      "キン"
+    ],
+    "kunyomi": [
+      "ちか.い"
+    ],
     "meanings": {
-      "en": ["near", "close"],
-      "bn": ["নিকট", "কাছে"]
+      "en": [
+        "near",
+        "close"
+      ],
+      "bn": [
+        "নিকট",
+        "কাছে"
+      ]
     },
-    "radicals": ["辶", "斤"],
+    "radicals": [
+      "辶",
+      "斤"
+    ],
     "strokes": 7,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "昔",
-    "onyomi": ["セキ", "シャク"],
-    "kunyomi": ["むかし"],
+    "onyomi": [
+      "セキ",
+      "シャク"
+    ],
+    "kunyomi": [
+      "むかし"
+    ],
     "meanings": {
-      "en": ["old times", "long ago"],
-      "bn": ["অতীত", "অনেক আগে"]
+      "en": [
+        "old times",
+        "long ago"
+      ],
+      "bn": [
+        "অতীত",
+        "অনেক আগে"
+      ]
     },
-    "radicals": ["日", "廿"],
+    "radicals": [
+      "日",
+      "廿"
+    ],
     "strokes": 8,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "度",
-    "onyomi": ["ド", "ト"],
-    "kunyomi": ["たび"],
+    "onyomi": [
+      "ド",
+      "ト"
+    ],
+    "kunyomi": [
+      "たび"
+    ],
     "meanings": {
-      "en": ["degree", "time", "occurrence"],
-      "bn": ["ডিগ্রি", "বার"]
+      "en": [
+        "degree",
+        "time",
+        "occurrence"
+      ],
+      "bn": [
+        "ডিগ্রি",
+        "বার"
+      ]
     },
-    "radicals": ["广", "廿", "又"],
+    "radicals": [
+      "广",
+      "廿",
+      "又"
+    ],
     "strokes": 9,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "発",
-    "onyomi": ["ハツ", "ホツ"],
-    "kunyomi": ["た.つ"],
+    "onyomi": [
+      "ハツ",
+      "ホツ"
+    ],
+    "kunyomi": [
+      "た.つ"
+    ],
     "meanings": {
-      "en": ["depart", "emit"],
-      "bn": ["যাত্রা করা", "নির্গত হওয়া"]
+      "en": [
+        "depart",
+        "emit"
+      ],
+      "bn": [
+        "যাত্রা করা",
+        "নির্গত হওয়া"
+      ]
     },
-    "radicals": ["癶", "弓", "殳"],
+    "radicals": [
+      "癶",
+      "弓",
+      "殳"
+    ],
     "strokes": 9,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "着",
-    "onyomi": ["チャク"],
-    "kunyomi": ["き.る", "つ.く", "つ.ける"],
+    "onyomi": [
+      "チャク"
+    ],
+    "kunyomi": [
+      "き.る",
+      "つ.く",
+      "つ.ける"
+    ],
     "meanings": {
-      "en": ["arrive", "wear"],
-      "bn": ["পৌঁছানো", "পরিধান করা"]
+      "en": [
+        "arrive",
+        "wear"
+      ],
+      "bn": [
+        "পৌঁছানো",
+        "পরিধান করা"
+      ]
     },
-    "radicals": ["羊", "目"],
+    "radicals": [
+      "羊",
+      "目"
+    ],
     "strokes": 12,
     "grade": 3,
     "jlpt": "N4"

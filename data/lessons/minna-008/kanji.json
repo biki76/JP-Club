@@ -65,14 +65,24 @@
   },
   {
     "character": "安",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "あん"
+    ],
+    "kunyomi": [
+      "やす.い",
+      "やす.まる",
+      "やす"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Relax",
+        "Cheap",
+        "Low"
       ],
       "bn": [
-        "অর্থ"
+        "Relax",
+        "Cheap",
+        "নিচু"
       ]
     },
     "radicals": [],
@@ -82,14 +92,18 @@
   },
   {
     "character": "新",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "シン"
+    ],
+    "kunyomi": [
+      "あたら-しい"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "new"
       ],
       "bn": [
-        "অর্থ"
+        "নতুন"
       ]
     },
     "radicals": [],
@@ -99,14 +113,18 @@
   },
   {
     "character": "古",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "コ"
+    ],
+    "kunyomi": [
+      "ふる-い"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "old"
       ],
       "bn": [
-        "অর্থ"
+        "পুরোনো"
       ]
     },
     "radicals": [],
@@ -116,14 +134,22 @@
   },
   {
     "character": "暑",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "しょ"
+    ],
+    "kunyomi": [
+      "あつ.い"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Sultry",
+        "Hot",
+        "Summer Heat"
       ],
       "bn": [
-        "অর্থ"
+        "Sultry",
+        "গরম",
+        "গ্রীষ্ম / তাপ"
       ]
     },
     "radicals": [],
@@ -133,14 +159,18 @@
   },
   {
     "character": "寒",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "かん"
+    ],
+    "kunyomi": [
+      "さむ.い"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Cold"
       ],
       "bn": [
-        "অর্থ"
+        "ঠান্ডা"
       ]
     },
     "radicals": [],
@@ -150,14 +180,22 @@
   },
   {
     "character": "熱",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ねつ"
+    ],
+    "kunyomi": [
+      "あつ.い"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Heat",
+        "Temperature",
+        "Fever"
       ],
       "bn": [
-        "অর্থ"
+        "তাপ",
+        "Temperature",
+        "Fever"
       ]
     },
     "radicals": [],
@@ -167,14 +205,24 @@
   },
   {
     "character": "冷",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "れい"
+    ],
+    "kunyomi": [
+      "つめ.たい",
+      "ひ.える",
+      "ひ.や"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Cool",
+        "Cold (beer, Person)",
+        "Chill"
       ],
       "bn": [
-        "অর্থ"
+        "শীতল",
+        "ঠান্ডা / ব্যক্তি",
+        "Chill"
       ]
     },
     "radicals": [],

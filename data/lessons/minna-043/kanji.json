@@ -1,130 +1,257 @@
 [
   {
     "character": "珍",
-    "onyomi": ["チン"],
-    "kunyomi": ["めずら.しい"],
+    "onyomi": [
+      "チン"
+    ],
+    "kunyomi": [
+      "めずら.しい"
+    ],
     "meanings": {
-      "en": ["rare", "unusual"],
-      "bn": ["বিরল", "অসাধারণ"]
+      "en": [
+        "rare",
+        "unusual"
+      ],
+      "bn": [
+        "বিরল",
+        "অসাধারণ"
+      ]
     },
-    "radicals": ["王"],
+    "radicals": [
+      "王"
+    ],
     "strokes": 9,
     "grade": 8,
     "jlpt": "N4"
   },
   {
     "character": "景",
-    "onyomi": ["ケイ"],
+    "onyomi": [
+      "ケイ"
+    ],
     "kunyomi": [],
     "meanings": {
-      "en": ["scenery", "view"],
-      "bn": ["দৃশ্য", "দেখা"]
+      "en": [
+        "scenery",
+        "view"
+      ],
+      "bn": [
+        "দৃশ্য",
+        "দেখা"
+      ]
     },
-    "radicals": ["日"],
+    "radicals": [
+      "日"
+    ],
     "strokes": 12,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "様",
-    "onyomi": ["ヨウ"],
-    "kunyomi": ["さま"],
+    "onyomi": [
+      "ヨウ"
+    ],
+    "kunyomi": [
+      "さま"
+    ],
     "meanings": {
-      "en": ["manner", "appearance"],
-      "bn": ["ধরন", "অবস্থা"]
+      "en": [
+        "manner",
+        "appearance"
+      ],
+      "bn": [
+        "ধরন",
+        "অবস্থা"
+      ]
     },
-    "radicals": ["木"],
+    "radicals": [
+      "木"
+    ],
     "strokes": 14,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "色",
-    "onyomi": ["ショク", "シキ"],
-    "kunyomi": ["いろ"],
+    "onyomi": [
+      "ショク",
+      "シキ"
+    ],
+    "kunyomi": [
+      "いろ"
+    ],
     "meanings": {
-      "en": ["color"],
-      "bn": ["রং"]
+      "en": [
+        "color"
+      ],
+      "bn": [
+        "রং"
+      ]
     },
-    "radicals": ["色"],
+    "radicals": [
+      "色"
+    ],
     "strokes": 6,
     "grade": 2,
     "jlpt": "N5"
   },
   {
     "character": "弱",
-    "onyomi": ["ジャク"],
-    "kunyomi": ["よわ.い", "よわ.まる", "よわ.める"],
+    "onyomi": [
+      "ジャク"
+    ],
+    "kunyomi": [
+      "よわ.い",
+      "よわ.まる",
+      "よわ.める"
+    ],
     "meanings": {
-      "en": ["weak"],
-      "bn": ["দুর্বল"]
+      "en": [
+        "weak"
+      ],
+      "bn": [
+        "দুর্বল"
+      ]
     },
-    "radicals": ["弓"],
+    "radicals": [
+      "弓"
+    ],
     "strokes": 10,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "強",
-    "onyomi": ["キョウ", "ゴウ"],
-    "kunyomi": ["つよ.い", "つよ.まる", "つよ.める"],
+    "onyomi": [
+      "キョウ",
+      "ゴウ"
+    ],
+    "kunyomi": [
+      "つよ.い",
+      "つよ.まる",
+      "つよ.める"
+    ],
     "meanings": {
-      "en": ["strong", "powerful"],
-      "bn": ["শক্তিশালী", "বলবান"]
+      "en": [
+        "strong",
+        "powerful"
+      ],
+      "bn": [
+        "শক্তিশালী",
+        "বলবান"
+      ]
     },
-    "radicals": ["弓"],
+    "radicals": [
+      "弓"
+    ],
     "strokes": 11,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "落",
-    "onyomi": ["ラク"],
-    "kunyomi": ["お.ちる", "お.とす"],
+    "onyomi": [
+      "ラク"
+    ],
+    "kunyomi": [
+      "お.ちる",
+      "お.とす"
+    ],
     "meanings": {
-      "en": ["fall", "drop"],
-      "bn": ["পড়া", "ফেলা"]
+      "en": [
+        "fall",
+        "drop"
+      ],
+      "bn": [
+        "পড়া",
+        "ফেলা"
+      ]
     },
-    "radicals": ["艹"],
+    "radicals": [
+      "艹"
+    ],
     "strokes": 12,
     "grade": 3,
     "jlpt": "N4"
   },
   {
     "character": "折",
-    "onyomi": ["セツ"],
-    "kunyomi": ["お.る", "お.れる", "お.り"],
+    "onyomi": [
+      "セツ"
+    ],
+    "kunyomi": [
+      "お.る",
+      "お.れる",
+      "お.り"
+    ],
     "meanings": {
-      "en": ["fold", "break"],
-      "bn": ["ভাঁজ করা", "ভাঙা"]
+      "en": [
+        "fold",
+        "break"
+      ],
+      "bn": [
+        "ভাঁজ করা",
+        "ভাঙা"
+      ]
     },
-    "radicals": ["扌"],
+    "radicals": [
+      "扌"
+    ],
     "strokes": 7,
     "grade": 4,
     "jlpt": "N4"
   },
   {
     "character": "太",
-    "onyomi": ["タイ", "タ"],
-    "kunyomi": ["ふと.い", "ふと.る"],
+    "onyomi": [
+      "タイ",
+      "タ"
+    ],
+    "kunyomi": [
+      "ふと.い",
+      "ふと.る"
+    ],
     "meanings": {
-      "en": ["fat", "thick"],
-      "bn": ["মোটা", "স্থূল"]
+      "en": [
+        "fat",
+        "thick"
+      ],
+      "bn": [
+        "মোটা",
+        "স্থূল"
+      ]
     },
-    "radicals": ["大"],
+    "radicals": [
+      "大"
+    ],
     "strokes": 4,
     "grade": 2,
     "jlpt": "N4"
   },
   {
     "character": "空",
-    "onyomi": ["クウ"],
-    "kunyomi": ["そら", "あ.く", "から"],
+    "onyomi": [
+      "クウ"
+    ],
+    "kunyomi": [
+      "そら",
+      "あ.く",
+      "から"
+    ],
     "meanings": {
-      "en": ["sky", "empty"],
-      "bn": ["আকাশ", "খালি"]
+      "en": [
+        "sky",
+        "empty"
+      ],
+      "bn": [
+        "আকাশ",
+        "খালি"
+      ]
     },
-    "radicals": ["穴"],
+    "radicals": [
+      "穴"
+    ],
     "strokes": 8,
     "grade": 1,
     "jlpt": "N5"

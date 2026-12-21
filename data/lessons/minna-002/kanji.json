@@ -22,14 +22,23 @@
   },
   {
     "character": "辞",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "じ"
+    ],
+    "kunyomi": [
+      "や.める",
+      "いな.む"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Resign",
+        "Word",
+        "Term"
       ],
       "bn": [
-        "অর্থ"
+        "Resign",
+        "শব্দ",
+        "Term"
       ]
     },
     "radicals": [],
@@ -60,14 +69,20 @@
   },
   {
     "character": "雑",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ざつ",
+      "ぞう"
+    ],
+    "kunyomi": [
+      "まじ.える",
+      "まじ.る"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Miscellaneous"
       ],
       "bn": [
-        "অর্থ"
+        "Miscellaneous"
       ]
     },
     "radicals": [],
@@ -77,14 +92,18 @@
   },
   {
     "character": "誌",
-    "onyomi": [],
+    "onyomi": [
+      "し"
+    ],
     "kunyomi": [],
     "meanings": {
       "en": [
-        "Meaning"
+        "Document",
+        "Records"
       ],
       "bn": [
-        "অর্থ"
+        "Document",
+        "Records"
       ]
     },
     "radicals": [],
@@ -94,14 +113,18 @@
   },
   {
     "character": "新",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "シン"
+    ],
+    "kunyomi": [
+      "あたら-しい"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "new"
       ],
       "bn": [
-        "অর্থ"
+        "নতুন"
       ]
     },
     "radicals": [],
@@ -111,14 +134,18 @@
   },
   {
     "character": "聞",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ブン"
+    ],
+    "kunyomi": [
+      "き-く"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "listen / ask"
       ],
       "bn": [
-        "অর্থ"
+        "শোনা / জিজ্ঞাসা"
       ]
     },
     "radicals": [],
@@ -128,14 +155,18 @@
   },
   {
     "character": "手",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "シュ"
+    ],
+    "kunyomi": [
+      "て"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "hand"
       ],
       "bn": [
-        "অর্থ"
+        "হাত"
       ]
     },
     "radicals": [],
@@ -145,14 +176,22 @@
   },
   {
     "character": "帳",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ちょう"
+    ],
+    "kunyomi": [
+      "とばり"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Notebook",
+        "Account Book",
+        "Album"
       ],
       "bn": [
-        "অর্থ"
+        "Notebook",
+        "হিসাব / বই",
+        "Album"
       ]
     },
     "radicals": [],
@@ -162,14 +201,18 @@
   },
   {
     "character": "鉛",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "えん"
+    ],
+    "kunyomi": [
+      "なまり"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Lead"
       ],
       "bn": [
-        "অর্থ"
+        "Lead"
       ]
     },
     "radicals": [],
@@ -179,14 +222,22 @@
   },
   {
     "character": "筆",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "ひつ"
+    ],
+    "kunyomi": [
+      "ふで"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Writing Brush",
+        "Writing",
+        "Painting Brush"
       ],
       "bn": [
-        "অর্থ"
+        "লেখা",
+        "Painting Brush",
+        "Handwriting"
       ]
     },
     "radicals": [],
@@ -196,35 +247,27 @@
   },
   {
     "character": "消",
-    "onyomi": [],
-    "kunyomi": [],
+    "onyomi": [
+      "しょう"
+    ],
+    "kunyomi": [
+      "き.える",
+      "け.す"
+    ],
     "meanings": {
       "en": [
-        "Meaning"
+        "Extinguish",
+        "Blow Out",
+        "Turn Off"
       ],
       "bn": [
-        "অর্থ"
+        "Extinguish",
+        "Blow Out",
+        "Turn Off"
       ]
     },
     "radicals": [],
     "strokes": 10,
-    "grade": 5,
-    "jlpt": "N5"
-  },
-  {
-    "character": "ゴ",
-    "onyomi": [],
-    "kunyomi": [],
-    "meanings": {
-      "en": [
-        "Meaning"
-      ],
-      "bn": [
-        "অর্থ"
-      ]
-    },
-    "radicals": [],
-    "strokes": 4,
     "grade": 5,
     "jlpt": "N5"
   }
