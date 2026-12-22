@@ -12,7 +12,14 @@
     { c: 'hi', b: 'HI', n: 'हिन्दी', html: 'hi' },
     { c: 'ur', b: 'UR', n: 'اردو', html: 'ur' }
   ];
-  function byCode(c) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].c === c) return LANGS[i]; return LANGS[0]; }
+  var EN_OVERRIDES = {
+    'Japanese for Bengali speakers': 'Bilingual Japanese · JLPT N5–N3'
+  };
+
+  function byCode(c) {
+    for (var i = 0; i < LANGS.length; i++) if (LANGS[i].c === c) return LANGS[i];
+    return LANGS[0];
+  }
   function current() {
     var l = localStorage.getItem('nihongo_ui_lang');
     if (l && byCode(l).c === l) return l;
@@ -88,7 +95,6 @@
       i.addEventListener('click', function () { if (x.c === cur) closeMenu(true); else setLang(x.c); });
       menu.appendChild(i);
     });
-    // hide the old EN | বাং pill and take its place
     var old = null;
     header.querySelectorAll('button').forEach(function (b) {
       if (!old && b.textContent.trim() === 'বাং' && b.parentNode) old = b.parentNode;
@@ -110,6 +116,11 @@
   /* ---------- boot ---------- */
   function load() {
     if (cur === 'bn') { translate(); return Promise.resolve(); }
+    if (cur === 'en') {
+      Object.keys(EN_OVERRIDES).forEach(function (k) { dict[norm(k)] = EN_OVERRIDES[k]; });
+      translate();
+      return Promise.resolve();
+    }
     return fetch('content/i18n/' + cur + '.json').then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (j) { var s = (j && j.strings) || {}; Object.keys(s).forEach(function (k) { dict[norm(k)] = s[k]; }); })
       .catch(function () {});

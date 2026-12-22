@@ -70,8 +70,17 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function isBnLang() {
+    try {
+      var ui = localStorage.getItem('nihongo_ui_lang');
+      if (ui === 'bn') return true;
+      if (ui && ui !== 'bn') return false;
+      return localStorage.getItem('nihongo_lang') === 'bn';
+    } catch (e) { return false; }
+  }
   function txt(o) {
-    return '<span data-en="' + esc(o.en) + '" data-bn="' + esc(o.bn) + '">' + esc(o.en) + '</span>';
+    var val = isBnLang() ? (o.bn || o.en) : o.en;
+    return '<span data-en="' + esc(o.en) + '" data-bn="' + esc(o.bn) + '">' + esc(val) + '</span>';
   }
   function currentPage() {
     var p = location.pathname.split('/').pop() || 'home.html';
