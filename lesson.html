@@ -163,10 +163,20 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const slug = n => 'minna-' + String(n).padStart(3, '0');
     const lang = () => {
-      try { return localStorage.getItem('nihongo_lang') === 'bn' ? 'bn' : 'en'; }
-      catch (e) { return 'en'; }
+      try {
+        const raw = (document.documentElement.getAttribute('data-lang') ||
+          document.documentElement.lang ||
+          localStorage.getItem('jpclub_lang') ||
+          localStorage.getItem('nihongo_lang') ||
+          localStorage.getItem('ui_lang') || 'en').toLowerCase();
+        return raw.indexOf('bn') === 0 ? 'bn' : 'en';
+      } catch (e) { return 'en'; }
     };
+    const asList = v => Array.isArray(v) ? v : (v ? [v] : []);
+
     let state = { n: 1, data: {}, tab: 'vocabulary', slug: null };
+    window.state = state;
+
     const TABS = [
       { id: 'vocabulary', en: 'Vocabulary', bn: 'শব্দভাণ্ডার' },
       { id: 'grammar',    en: 'Grammar',    bn: 'ব্যাকরণ' },
@@ -178,15 +188,26 @@
 
     function numFromURL() {
       const p = new URLSearchParams(location.search);
-      const v = p.get('lesson') || p.get('id') || '1';
+      const v = p.get('lesson') || p.get('slug') || p.get('id') || '1';
       const n = parseInt(String(v).replace(/\D/g, ''), 10);
       return (n >= 1 && n <= 50) ? n : 1;
     }
 
-    async function fetchJSON(url) {
-      const r = await fetch(url, { cache: 'no-cache' });
-      if (!r.ok) throw new Error(url);
-      return r.json();
+    function tabFromHash() {
+      const h = (location.hash || '').replace(/^#/, '').toLowerCase();
+      return TABS.some(t => t.id === h) ? h : null;
+    }
+
+    async function fetchJSON(url, timeoutMs) {
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 12000) : null;
+      try {
+        const r = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+        if (!r.ok) throw new Error(url + ' (' + r.status + ')');
+        return await r.json();
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
     }
 
     const jpMain = v => (v && v.kanji && v.furigana)
@@ -211,11 +232,11 @@
         'intro': { en: 'Introduction', bn: 'ভূমিকা' },
         'review': { en: 'Review', bn: 'পুনরালোচনা' }
       };
-      const t = map[type] || { en: type, bn: type };
+      const t = map[type] || { en: type || '', bn: type || '' };
       return bilingual(t.en, t.bn);
     }
 
-        const HS_PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const HS_PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
     const HS_PAUSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
     function hsFmt(s) {
       if (!isFinite(s)) return '0:00';
@@ -254,6 +275,9 @@
     };
     window.playLessonAudio = function(url, btn) {
       if (!url) return;
+      if (window.JPClubAudioBus && typeof window.JPClubAudioBus.stopAll === 'function') {
+        window.JPClubAudioBus.stopAll();
+      }
       const cur = window._currentLessonAudio;
       if (cur && cur._url === url) {
         if (btn) cur._btn = btn;
@@ -280,9 +304,10 @@
 
     function renderHead(m) {
       const t = (m && m.title) ? m.title : null;
+      const sub = (m && m.subtitle) ? m.subtitle : null;
       $('#lv-kicker').innerHTML = bilingual('Lesson ' + state.n, 'পাঠ ' + state.n);
-      $('#lv-title').innerHTML = bilingual(t && t.en, t && t.bn);
-      $('#lv-subtitle').textContent = (m && m.subtitle) ? (m.subtitle[lang()] || m.subtitle.en || '') : '';
+      $('#lv-title').innerHTML = bilingual((t && t.en) || ('Lesson ' + state.n), (t && t.bn) || ('পাঠ ' + state.n));
+      $('#lv-subtitle').innerHTML = sub ? bilingual(sub.en || '', sub.bn || sub.en || '') : '';
       const b = [];
       if (m && m.jlpt) b.push(`<span class="badge badge--primary">${esc(m.jlpt)}</span>`);
       if (m && m.durationMin) b.push(`<span class="badge">${bilingual(m.durationMin + ' min', m.durationMin + ' মিনিট')}</span>`);
@@ -292,10 +317,21 @@
       $('#lv-badges').innerHTML = b.join('');
     }
 
+    function hasSectionContent(tabId) {
+      if (tabId === 'listening') {
+        const hasTracks = Boolean(state.data.honsatsuAudio && Array.isArray(state.data.honsatsuAudio.tracks) && state.data.honsatsuAudio.tracks.length);
+        return (state.data.listening || []).length > 0 || hasTracks;
+      }
+      return (state.data[tabId] || []).length > 0;
+    }
+
     function renderTabs() {
       const el = $('#lv-tabs');
-      el.innerHTML = TABS.filter(t => (state.data[t.id] || []).length).map(t => {
-        const n = (state.data[t.id] || []).length;
+      el.innerHTML = TABS.filter(t => hasSectionContent(t.id)).map(t => {
+        const baseCount = (state.data[t.id] || []).length;
+        const n = (t.id === 'listening' && baseCount === 0 && state.data.honsatsuAudio && Array.isArray(state.data.honsatsuAudio.tracks))
+          ? state.data.honsatsuAudio.tracks.length
+          : baseCount;
         const active = state.tab === t.id;
         return `<button class="tab" role="tab" data-tab="${t.id}" aria-selected="${active}" tabindex="${active ? '0' : '-1'}">
           ${bilingual(t.en + ' (' + n + ')', t.bn + ' (' + n + ')')}
@@ -303,7 +339,9 @@
       }).join('');
       el.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
         state.tab = b.getAttribute('data-tab');
-        if (window.Store) window.Store.setLessonSection(state.slug, { tab: state.tab });
+        if (window.Store && typeof window.Store.setLessonSection === 'function') {
+          window.Store.setLessonSection(state.slug, { tab: state.tab });
+        }
         renderTabs(); renderPanel();
       }));
     }
@@ -315,7 +353,7 @@
            ${v.romaji ? `<p class="lv-romaji">${esc(v.romaji)}</p>` : ''}
            <p class="lv-meaning">${bilingual(v.english_meaning, v.bengali_meaning)}</p>
            ${audioTag(v.audio_url)}
-           ${(v.tags || []).length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${v.tags.map(t => `<span class="badge badge--outline">${esc(t)}</span>`).join('')}</div>` : ''}
+           ${asList(v.tags).length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${asList(v.tags).map(t => `<span class="badge badge--outline">${esc(t)}</span>`).join('')}</div>` : ''}
          </article>`).join('') + '</div>';
     }
 
@@ -324,7 +362,7 @@
         `<article class="lv-item">
            <p class="lv-grammar-pattern">${esc(g.pattern || '')}</p>
            <p class="lv-meaning">${bilingual(g.meaning_en, g.meaning_bn)}</p>
-           ${(g.examples || []).length ? `<ul class="lv-examples">${g.examples.map(ex =>
+           ${asList(g.examples).length ? `<ul class="lv-examples">${asList(g.examples).map(ex =>
              `<li>
                 <p class="lv-jp" style="font-size:1rem">${esc(ex.jp || '')}</p>
                 ${ex.furigana ? `<p class="lv-reading">${esc(ex.furigana)}</p>` : ''}
@@ -337,15 +375,19 @@
 
     function renderKanji(list) {
       return '<div class="lv-kanji-grid">' + list.map(k => {
-        const m = k.meanings || {};
+        const m = (k && k.meanings && typeof k.meanings === 'object') ? k.meanings : {};
+        const on = asList(k && k.onyomi).join(' · ') || '—';
+        const kun = asList(k && k.kunyomi).join(' · ') || '—';
+        const en = asList(m.en).join(', ');
+        const bn = asList(m.bn).join(', ');
         return `<article class="lv-item lv-kanji">
-           <p class="lv-kanji-char" lang="ja">${esc(k.character || '')}</p>
-           <p class="lv-romaji">${bilingual('On: ' + (k.onyomi || []).join(' · '), 'অন: ' + (k.onyomi || []).join(' · '))}</p>
-           <p class="lv-romaji">${bilingual('Kun: ' + (k.kunyomi || []).join(' · '), 'কুন: ' + (k.kunyomi || []).join(' · '))}</p>
-           <p class="lv-meaning">${bilingual((m.en || []).join(', '), (m.bn || []).join(', '))}</p>
+           <p class="lv-kanji-char" lang="ja">${esc((k && k.character) || '')}</p>
+           <p class="lv-romaji">${bilingual('On: ' + on, 'অন: ' + on)}</p>
+           <p class="lv-romaji">${bilingual('Kun: ' + kun, 'কুন: ' + kun)}</p>
+           <p class="lv-meaning">${bilingual(en, bn)}</p>
            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">
-             ${k.strokes ? `<span class="badge badge--outline">${bilingual(k.strokes + ' strokes', k.strokes + ' স্ট্রোক')}</span>` : ''}
-             ${k.jlpt ? `<span class="badge badge--primary">${esc(k.jlpt)}</span>` : ''}
+             ${k && k.strokes ? `<span class="badge badge--outline">${bilingual(k.strokes + ' strokes', k.strokes + ' স্ট্রোক')}</span>` : ''}
+             ${k && k.jlpt ? `<span class="badge badge--primary">${esc(k.jlpt)}</span>` : ''}
            </div>
          </article>`;
       }).join('') + '</div>';
@@ -353,9 +395,9 @@
 
     function renderReading(list) {
       return '<div class="lv-list">' + list.map((r, i) => {
-        const title = r.title || {};
-        const passage = Array.isArray(r.passage) ? r.passage
-                      : (Array.isArray(r.lines) ? r.lines : []);
+        const title = (r && r.title) || {};
+        const passage = Array.isArray(r && r.passage) ? r.passage
+                      : (Array.isArray(r && r.lines) ? r.lines : []);
         return `<article class="lv-item">
           <p class="lv-grammar-pattern">${bilingual(title.en || ('Reading ' + (i + 1)), title.bn || ('পাঠ ' + (i + 1)))}</p>
           ${passage.map(line => `
@@ -370,7 +412,7 @@
       }).join('') + '</div>';
     }
 
-        function renderHonsatsu(h) {
+    function renderHonsatsu(h) {
       if (!h || !Array.isArray(h.tracks) || !h.tracks.length) return '';
       const groups = { intro: [], lesson: [], review: [] };
       h.tracks.slice().sort((a, b) => (a.trackNo || 0) - (b.trackNo || 0)).forEach(t => {
@@ -406,11 +448,10 @@
 
     function renderListening(list) {
       const honsatsuHtml = renderHonsatsu(state.data.honsatsuAudio);
-
       const listHtml = '<div class="lv-list">' + list.map((l, i) => {
-        const title = l.title || {};
-        const transcript = Array.isArray(l.transcript) ? l.transcript
-                         : (Array.isArray(l.lines) ? l.lines : []);
+        const title = (l && l.title) || {};
+        const transcript = Array.isArray(l && l.transcript) ? l.transcript
+                         : (Array.isArray(l && l.lines) ? l.lines : []);
         return `<article class="lv-item">
           <p class="lv-grammar-pattern">${bilingual(title.en || ('Listening ' + (i + 1)), title.bn || ('শ্রবণ ' + (i + 1)))}</p>
           ${audioTag(l.audio_url)}
@@ -422,15 +463,14 @@
             </div>`).join('')}
         </article>`;
       }).join('') + '</div>';
-
       return honsatsuHtml + listHtml;
     }
 
     function renderPractice(list) {
       return '<div class="lv-list">' + list.map((q, qi) => {
-        const prompt = q.prompt || {};
-        const stem = q.stem || {};
-        const options = Array.isArray(q.options) ? q.options : [];
+        const prompt = (q && q.prompt) || {};
+        const stem = (q && q.stem) || {};
+        const options = Array.isArray(q && q.options) ? q.options : [];
         const ci = (typeof q.correctIndex === 'number') ? q.correctIndex : -1;
         return `<article class="lv-item" data-q="${qi}">
           <p class="lv-grammar-pattern">${bilingual(prompt.en || ('Question ' + (qi + 1)), prompt.bn || ('প্রশ্ন ' + (qi + 1)))}</p>
@@ -460,7 +500,7 @@
             btn.style.color = ok ? 'var(--success)' : 'var(--danger)';
             if (fb) {
               fb.hidden = false;
-              fb.textContent = ok ? '✓ Correct' : '✗ Not correct';
+              fb.innerHTML = ok ? bilingual('✓ Correct', '✓ সঠিক') : bilingual('✗ Not correct', '✗ সঠিক নয়');
               fb.style.color = ok ? 'var(--success)' : 'var(--danger)';
             }
           });
@@ -471,7 +511,7 @@
     function renderPanel() {
       const list = state.data[state.tab] || [];
       const el = $('#lv-panel');
-      if (!list.length && state.tab !== 'listening') {
+      if (!hasSectionContent(state.tab)) {
         el.innerHTML = `<p class="lv-empty">${bilingual('No content in this section yet.', 'এই অংশে এখনো কন্টেন্ট নেই।')}</p>`;
         return;
       }
@@ -498,50 +538,86 @@
       state.n = numFromURL();
       state.slug = slug(state.n);
       state.data = {};
-      $('#lv-panel').innerHTML = '<p class="lv-empty">Loading...</p>';
+      $('#lv-kicker').innerHTML = bilingual('Lesson ' + state.n, 'পাঠ ' + state.n);
+      $('#lv-title').innerHTML = bilingual('Lesson ' + state.n, 'পাঠ ' + state.n);
+      $('#lv-panel').innerHTML = `<p class="lv-empty">${bilingual('Loading lesson…', 'পাঠ লোড হচ্ছে…')}</p>`;
+      renderNav({ lessonNumber: state.n });
+
+      const base = './data/lessons/' + state.slug + '/';
+      const files = ['vocabulary', 'grammar', 'kanji', 'reading', 'listening', 'practice'];
+
       try {
-        let m = null;
-        try { m = await fetchJSON('data/lessons/' + state.slug + '/manifest.json'); }
-        catch (e) { m = {}; }
+        const [manifestRes, ...sectionResults] = await Promise.all([
+          fetchJSON(base + 'manifest.json').catch(() => ({})),
+          ...files.map(f => fetchJSON(base + f + '.json').catch(() => []))
+        ]);
+
+        const m = (manifestRes && typeof manifestRes === 'object') ? manifestRes : {};
         state.data.manifest = m;
-        
-        for (const f of ['vocabulary', 'grammar', 'kanji', 'reading', 'listening', 'practice']) {
-          try { state.data[f] = await fetchJSON('data/lessons/' + state.slug + '/' + f + '.json'); }
-          catch (e) { state.data[f] = []; }
-        }
-        
-        // Fetch honsatsu audio if specified in manifest
+        files.forEach((f, idx) => {
+          state.data[f] = Array.isArray(sectionResults[idx]) ? sectionResults[idx] : [];
+        });
+
         if (m && m.dataFiles && m.dataFiles.honsatsuAudio) {
-          try {
-            state.data.honsatsuAudio = await fetchJSON('data/lessons/' + state.slug + '/' + m.dataFiles.honsatsuAudio);
-          } catch (e) {
-            state.data.honsatsuAudio = null;
-          }
+          state.data.honsatsuAudio = await fetchJSON(base + m.dataFiles.honsatsuAudio).catch(() => null);
         } else {
           state.data.honsatsuAudio = null;
         }
 
-        const saved = window.Store && window.Store.getLessonSection(state.slug);
-        if (saved && saved.tab && (state.data[saved.tab] || []).length) {
+        const totalLoaded = files.reduce((acc, f) => acc + (state.data[f] || []).length, 0) +
+          (state.data.honsatsuAudio && Array.isArray(state.data.honsatsuAudio.tracks) ? state.data.honsatsuAudio.tracks.length : 0);
+
+        if (totalLoaded === 0) {
+          renderHead(m);
+          $('#lv-tabs').innerHTML = '';
+          $('#lv-panel').innerHTML =
+            `<div class="lv-empty"><p>${bilingual('Could not load this lesson. Check your connection and try again.', 'এই পাঠটি লোড করা যায়নি। সংযোগ যাচাই করে আবার চেষ্টা করুন।')}</p>` +
+            `<button type="button" id="lv-retry-btn" class="btn btn--primary" style="margin-top:var(--s-3)">${bilingual('Retry', 'আবার চেষ্টা করুন')}</button></div>`;
+          const retryBtn = $('#lv-retry-btn');
+          if (retryBtn) retryBtn.addEventListener('click', boot);
+          return;
+        }
+
+        const hashTab = tabFromHash();
+        const saved = window.Store && typeof window.Store.getLessonSection === 'function'
+          ? window.Store.getLessonSection(state.slug)
+          : null;
+
+        if (hashTab && hasSectionContent(hashTab)) {
+          state.tab = hashTab;
+        } else if (saved && saved.tab && hasSectionContent(saved.tab)) {
           state.tab = saved.tab;
-        } else if (!(state.data[state.tab] || []).length) {
-          const first = TABS.find(t => (state.data[t.id] || []).length);
+        } else if (!hasSectionContent(state.tab)) {
+          const first = TABS.find(t => hasSectionContent(t.id));
           if (first) state.tab = first.id;
         }
-        
+
         renderHead(state.data.manifest);
         renderTabs();
         renderPanel();
         renderNav(state.data.manifest);
-        
+
         if (window.I18n && typeof window.I18n.apply === 'function') {
           try { window.I18n.apply(window.I18n.get ? window.I18n.get() : undefined); } catch (e) {}
         }
       } catch (err) {
         console.error('[lesson-view]', err);
-        $('#lv-panel').innerHTML = `<p class="lv-empty">${bilingual('This lesson is not available yet.', 'এই পাঠটি এখনো আসেনি।')}</p>`;
+        $('#lv-panel').innerHTML =
+          `<div class="lv-empty"><p>${bilingual('This lesson could not be loaded right now.', 'এই পাঠটি এখন লোড করা যায়নি।')}</p>` +
+          `<button type="button" id="lv-retry-btn" class="btn btn--primary" style="margin-top:var(--s-3)">${bilingual('Retry', 'আবার চেষ্টা করুন')}</button></div>`;
+        const retryBtn = $('#lv-retry-btn');
+        if (retryBtn) retryBtn.addEventListener('click', boot);
       }
     }
+
+    window.addEventListener('languageChanged', () => {
+      if (state.data && state.data.manifest) {
+        renderHead(state.data.manifest);
+        renderTabs();
+        renderPanel();
+        renderNav(state.data.manifest);
+      }
+    });
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
     else boot();

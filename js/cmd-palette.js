@@ -52,7 +52,7 @@
     lessons.filter(function (l) {
       return ((l.title || '') + ' ' + (l.title_bn || '') + ' ' + (l.slug || '')).toLowerCase().indexOf(q) > -1;
     }).slice(0, 8).forEach(function (l) {
-      list.appendChild(row(l.title || l.slug, l.title_bn || l.slug, 'lesson.html?slug=' + encodeURIComponent(l.slug)));
+      list.appendChild(row(l.title || l.slug, l.title_bn || l.slug, 'lesson.html?lesson=' + encodeURIComponent(l.slug)));
     });
     if (!list.children.length) list.appendChild(row('No matches', 'কিছু মেলেনি', ''));
   }
