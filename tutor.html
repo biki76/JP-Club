@@ -1,18 +1,39 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>JP Club - Tutor</title>
+  <title>AI Voice Tutor | JP-Club</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nihongo_theme'); if (t) document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('jpclub_lang') || localStorage.getItem('nihongo_lang');
+        if (l) document.documentElement.setAttribute('lang', l === 'bn' ? 'bn' : 'en');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/tutor.css">
-    <link rel="stylesheet" href="./css/slimo.css">
-<link rel="stylesheet" href="css/content-guard.css">
+  <link rel="stylesheet" href="css/pwa.css">
+  <link rel="stylesheet" href="./css/slimo.css">
+  <link rel="stylesheet" href="css/content-guard.css">
 </head>
 <body>
   <div id="tutor-root" class="tutor-root" data-state="idle">
     <header class="tutor-header">
-      <h1 class="tutor-title">JP Club</h1>
-      <span id="tutor-status" class="tutor-status" data-state="idle" aria-live="polite">Idle</span>
+      <a class="tutor-back" href="home.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span data-en="Home" data-bn="হোম">Home</span>
+      </a>
+      <h1 class="tutor-title">JP-Club</h1>
+      <span id="tutor-status" class="tutor-status" data-state="idle" aria-live="polite" data-en="Idle" data-bn="প্রস্তুত">Idle</span>
     </header>
 
     <div id="tutor-avatar" class="tutor-avatar" data-state="idle" aria-hidden="true">
@@ -27,21 +48,29 @@
 
     <footer class="control-bar">
       <div class="settings-row" aria-label="Voice settings">
-        <label class="voice-label" for="voice-select">Voice</label>
+        <label class="voice-label" for="voice-select" data-en="Voice" data-bn="কণ্ঠ">Voice</label>
         <select id="voice-select" class="voice-select" aria-label="Voice"></select>
-        <label class="speed-label" for="speed-input">Speed</label>
+        <label class="speed-label" for="speed-input" data-en="Speed" data-bn="গতি">Speed</label>
         <input id="speed-input" class="speed-input" type="range" min="0.5" max="2" step="0.1" value="1" aria-label="Speech speed">
         <span id="voice-notice" class="voice-notice" role="status"></span>
       </div>
-      <button id="mic-btn" class="mic-btn" type="button" aria-label="Speak">
-        <span class="mic-icon" aria-hidden="true">●</span>
+      <button id="mic-btn" class="mic-btn" type="button" data-aria-label-en="Speak" data-aria-label-bn="কথা বলুন" aria-label="Speak">
+        <svg class="mic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+          <path d="M5 10a7 7 0 0 0 14 0"></path>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+        </svg>
         <span class="mic-ring" aria-hidden="true"></span>
       </button>
     </footer>
   </div>
 
+  <script src="js/theme.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/pwa.js" defer></script>
   <script src="js/tutor-voice.js"></script>
-    <script src="./js/slimo.js" defer></script>
-<script src="js/content-guard.js" defer></script>
+  <script src="./js/slimo.js" defer></script>
+  <script src="js/content-guard.js" defer></script>
 </body>
 </html>
