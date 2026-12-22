@@ -4,15 +4,54 @@
 
   if (!('serviceWorker' in navigator)) return;
 
+  var SNOOZE_KEY = 'jpclub_pwa_snooze_until';
+  var SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
   var deferredPrompt = null, registration = null;
   var installBanner = null, updateBanner = null;
   var dismissed = { install: false, update: false };
 
+  function ensureStylesheet() {
+    if (document.querySelector('link[href*="css/pwa.css"]')) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'css/pwa.css';
+    (document.head || document.documentElement).appendChild(link);
+  }
+
+  function isBn() {
+    try {
+      var raw = (document.documentElement.getAttribute('data-lang') ||
+        document.documentElement.lang ||
+        localStorage.getItem('jpclub_lang') ||
+        localStorage.getItem('nihongo_lang') ||
+        localStorage.getItem('ui_lang') || 'en').toLowerCase();
+      return raw.indexOf('bn') === 0;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isSnoozed() {
+    try {
+      var until = Number(localStorage.getItem(SNOOZE_KEY) || 0);
+      return Number.isFinite(until) && until > Date.now();
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function snoozeInstall() {
+    try {
+      localStorage.setItem(SNOOZE_KEY, String(Date.now() + SNOOZE_MS));
+    } catch (e) {}
+  }
+
   function txt(en, bn) {
-    return '<span data-en="' + en + '" data-bn="' + bn + '">' + en + '</span>';
+    return '<span data-en="' + en + '" data-bn="' + bn + '">' + (isBn() ? bn : en) + '</span>';
   }
 
   function container() {
+    ensureStylesheet();
     var el = document.getElementById('pwa-banners');
     if (el) return el;
     el = document.createElement('div');
@@ -29,7 +68,7 @@
     el.setAttribute('aria-labelledby', 'pwa-install-title');
     el.innerHTML =
       '<div class="pwa-banner__icon" aria-hidden="true">' +
-        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
           '<rect x="5" y="2" width="14" height="20" rx="2"/>' +
           '<line x1="12" y1="18" x2="12" y2="18"/>' +
         '</svg>' +
@@ -56,7 +95,7 @@
     el.setAttribute('aria-live', 'polite');
     el.innerHTML =
       '<div class="pwa-banner__icon" aria-hidden="true">' +
-        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
           '<path d="M21 12a9 9 0 1 1-3-6.7"/>' +
           '<polyline points="21 3 21 9 15 9"/>' +
         '</svg>' +
@@ -73,11 +112,12 @@
   }
 
   function mountInstall() {
-    if (dismissed.install || installBanner) return;
+    if (dismissed.install || installBanner || isSnoozed()) return;
     installBanner = buildInstall();
     container().appendChild(installBanner);
     installBanner.querySelector('[data-pwa-dismiss]').addEventListener('click', function () {
       dismissed.install = true;
+      snoozeInstall();
       unmount(installBanner);
     });
     installBanner.querySelector('[data-pwa-install]').addEventListener('click', async function () {
