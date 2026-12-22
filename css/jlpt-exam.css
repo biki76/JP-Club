@@ -370,3 +370,26 @@
   background: var(--surface);
   display: block;
 }
+
+.ex-lines[hidden] {
+  display: none;
+}
+.ex-listening-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.ex-script-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.ex-script-toggle:hover,
+.ex-script-toggle[aria-expanded="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+}

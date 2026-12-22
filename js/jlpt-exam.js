@@ -328,7 +328,7 @@
       exam._isTrack = false;
       state.activeExam = exam;
       state.activeSection = 'all';
-      state.answers = {};
+      state.answers = {}; state.revealedScripts = {};
       els.lobby.hidden = true;
       els.levelBar.hidden = true;
       els.result.hidden = true;
@@ -348,7 +348,7 @@
       tr._isTrack = true;
       state.activeExam = tr;
       state.activeSection = 'all';
-      state.answers = {};
+      state.answers = {}; state.revealedScripts = {};
       els.lobby.hidden = true;
       els.levelBar.hidden = true;
       els.result.hidden = true;
@@ -426,12 +426,34 @@
       card.appendChild(head);
 
       if (q.section === 'listening' && q.script) {
+        state.revealedScripts = state.revealedScripts || {};
+        const isShown = Boolean(state.revealedScripts[q.num]);
+
+        const controlsRow = document.createElement('div');
+        controlsRow.className = 'ex-listening-controls';
+
         const playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'ex-btn ex-btn-primary';
-        playBtn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span data-en="Play Listening Audio" data-bn="শ্রবণ অডিও শুনুন">' + (bn ? 'শ্রবণ অডিও শুনুন' : 'Play Listening Audio') + '</span>';
+        playBtn.innerHTML = EX_SVG.speaker + '<span data-en="Play Listening Audio" data-bn="শ্রবণ অডিও শুনুন">' + (bn ? 'শ্রবণ অডিও শুনুন' : 'Play Listening Audio') + '</span>';
+
+        const scriptBtn = document.createElement('button');
+        scriptBtn.type = 'button';
+        scriptBtn.className = 'ex-btn ex-script-toggle';
+        const syncScriptBtn = function (open) {
+          const curBn = isBn();
+          const enTxt = open ? 'Hide Script' : 'Show Script';
+          const bnTxt = open ? 'স্ক্রিপ্ট লুকান' : 'স্ক্রিপ্ট দেখুন';
+          scriptBtn.setAttribute('aria-expanded', String(open));
+          scriptBtn.innerHTML =
+            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>' +
+            '<span data-en="' + enTxt + '" data-bn="' + bnTxt + '">' + (curBn ? bnTxt : enTxt) + '</span>';
+        };
+        syncScriptBtn(isShown);
+
         const linesBox = document.createElement('div');
         linesBox.className = 'ex-lines';
+        linesBox.hidden = !isShown;
         const rawLines = Array.isArray(q.lines) && q.lines.length ? q.lines : [{ speaker: '', text: q.script }];
         rawLines.forEach(function (ln) {
           const d = document.createElement('div');
@@ -439,8 +461,19 @@
           d.textContent = (ln.speaker ? ln.speaker + '：' : '') + ln.text;
           linesBox.appendChild(d);
         });
-        playBtn.addEventListener('click', function () { speakRoleLines(q, linesBox, playBtn, bn); });
-        card.appendChild(playBtn);
+
+        playBtn.addEventListener('click', function () { speakRoleLines(q, linesBox, playBtn, isBn()); });
+        scriptBtn.addEventListener('click', function () {
+          const nextOpen = !Boolean(state.revealedScripts[q.num]);
+          state.revealedScripts[q.num] = nextOpen;
+          linesBox.hidden = !nextOpen;
+          syncScriptBtn(nextOpen);
+        });
+
+        controlsRow.appendChild(playBtn);
+        controlsRow.appendChild(scriptBtn);
+        card.appendChild(controlsRow);
+
         const fig = renderIllustration(q, bn);
         if (fig) card.appendChild(fig);
         card.appendChild(linesBox);
