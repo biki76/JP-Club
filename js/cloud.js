@@ -333,6 +333,41 @@
   }
 
   /* ---- chip ---- */
+  function escChip(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function safeHttpUrl(val) {
+    if (!val) return '';
+    var url = typeof val === 'string'
+      ? val.trim()
+      : (val && val.data && typeof val.data.url === 'string' ? val.data.url.trim() : '');
+    return /^https?:\/\//i.test(url) ? url : '';
+  }
+
+  function resolveAvatarUrl(u) {
+    if (!u) return '';
+    var meta = u.user_metadata || {};
+    var direct = safeHttpUrl(meta.avatar_url) || safeHttpUrl(meta.picture) || safeHttpUrl(meta.photo_url);
+    if (direct) return direct;
+
+    var ids = Array.isArray(u.identities) ? u.identities : [];
+    for (var i = 0; i < ids.length; i++) {
+      var idData = (ids[i] && ids[i].identity_data) || {};
+      var found = safeHttpUrl(idData.avatar_url) || safeHttpUrl(idData.picture) || safeHttpUrl(idData.photo_url);
+      if (found) return found;
+      if (ids[i] && ids[i].provider === 'facebook') {
+        var fbId = idData.provider_id || idData.sub || ids[i].id || '';
+        if (/^\d+$/.test(String(fbId))) {
+          return 'https://graph.facebook.com/' + fbId + '/picture?type=square&width=96&height=96';
+        }
+      }
+    }
+    return '';
+  }
+
   function updateChip() {
     var chip = document.getElementById('cloud-chip');
     if (!chip) return;
@@ -341,25 +376,54 @@
         + txt('Sign in to sync', 'সিঙ্ক করতে সাইন ইন করুন') + '</a>';
       return;
     }
-    var initial = (user.email || '?').charAt(0).toUpperCase();
+
+    var meta = user.user_metadata || {};
+    var label = meta.full_name || meta.name || user.email || 'Account';
+    var initial = String(label).trim().charAt(0).toUpperCase() || '?';
+    var avatarUrl = resolveAvatarUrl(user);
+    var avatarInner = avatarUrl
+      ? '<img class="cloud-chip__avatar-img" src="' + escChip(avatarUrl) + '" alt="" referrerpolicy="no-referrer" decoding="async" />'
+        + '<span class="cloud-chip__initial" hidden>' + escChip(initial) + '</span>'
+      : '<span class="cloud-chip__initial">' + escChip(initial) + '</span>';
+
     chip.innerHTML =
-      '<button class="cloud-chip__btn cloud-chip__btn--user" type="button" aria-haspopup="menu" aria-expanded="false">'
-      + '<span class="cloud-chip__avatar" aria-hidden="true">' + initial + '</span>'
-      + '<span class="cloud-chip__email">' + (user.email || '') + '</span></button>'
+      '<button class="cloud-chip__btn cloud-chip__btn--user" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="' + escChip(label) + '">'
+      + '<span class="cloud-chip__avatar" aria-hidden="true">' + avatarInner + '</span>'
+      + '<span class="cloud-chip__email">' + escChip(label) + '</span></button>'
       + '<div class="cloud-chip__menu" role="menu" hidden>'
       + '<button type="button" role="menuitem" data-cloud-sync>' + txt('Sync now', 'এখনই সিঙ্ক করুন') + '</button>'
       + '<button type="button" role="menuitem" data-cloud-signout>' + txt('Sign out', 'সাইন আউট') + '</button>'
       + '</div>';
 
+    var img = chip.querySelector('.cloud-chip__avatar-img');
+    var fallback = chip.querySelector('.cloud-chip__initial');
+    if (img && fallback) {
+      img.addEventListener('error', function () {
+        img.hidden = true;
+        fallback.hidden = false;
+      });
+    }
+
     var btn = chip.querySelector('.cloud-chip__btn--user');
     var menu = chip.querySelector('.cloud-chip__menu');
-    btn.addEventListener('click', function () {
+    function closeMenu() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
       var open = menu.hidden;
       menu.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
     });
-    chip.querySelector('[data-cloud-sync]').addEventListener('click', function () { menu.hidden = true; pull(); });
-    chip.querySelector('[data-cloud-signout]').addEventListener('click', function () { menu.hidden = true; signOut(); });
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && !chip.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+    });
+    chip.querySelector('[data-cloud-sync]').addEventListener('click', function () { closeMenu(); pull(); });
+    chip.querySelector('[data-cloud-signout]').addEventListener('click', function () { closeMenu(); signOut(); });
   }
 
   function injectChip(tries) {

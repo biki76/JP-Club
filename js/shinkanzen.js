@@ -21,7 +21,7 @@
           <div class="book book--link" style="text-decoration:none; cursor:default;">
             <div class="book__body">
               <h3 class="book__title">${title}</h3>
-              <p class="book__desc">${track.count} items</p>
+              <p class="book__desc">${track.count} ${track.count === 1 ? 'item' : 'items'}</p>
               <div class="book__levels"><span class="badge badge--primary">N3</span></div>
             </div>
           </div>

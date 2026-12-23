@@ -1,4 +1,4 @@
-/* Phase 2B — Account chip in shell header (token-only, 44px touch targets, 360px icon collapse, RTL safe) */
+/* Phase 3C — Account chip in shell header (token-only, 44px touch targets, OAuth avatar image, RTL safe) */
 
 .cloud-chip {
   position: relative;
@@ -43,17 +43,31 @@
 }
 
 .cloud-chip__avatar {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--r-full);
   background: var(--primary);
   color: var(--on-primary);
   font-size: var(--fs-xs);
   font-weight: 700;
+  overflow: hidden;
+}
+
+.cloud-chip__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cloud-chip__avatar-img[hidden],
+.cloud-chip__initial[hidden] {
+  display: none;
 }
 
 .cloud-chip__email {
@@ -112,6 +126,10 @@
     padding: 0;
     width: var(--touch-min);
     height: var(--touch-min);
+  }
+  .cloud-chip__btn:has(.cloud-chip__avatar) .cloud-chip__avatar {
+    width: 32px;
+    height: 32px;
   }
 }
 
