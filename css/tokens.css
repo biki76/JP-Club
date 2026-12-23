@@ -229,6 +229,28 @@ html[data-theme="dark"] {
   }
 }
 
+
+/* --- AI Tutor Dark Live Stage Tokens (Phase 4) --- */
+:root {
+  --tutor-bg: #0A0B0D;
+  --tutor-surface: #181A1F;
+  --tutor-surface-2: #242830;
+  --tutor-border: rgba(255, 255, 255, 0.12);
+  --tutor-ink: #F8FAFC;
+  --tutor-ink-muted: #A1A8B3;
+  --tutor-cyan: #22D3EE;
+  --tutor-cyan-deep: #0E7490;
+  --tutor-cyan-glow: rgba(34, 211, 238, 0.44);
+  --tutor-cyan-soft: rgba(34, 211, 238, 0.16);
+  --tutor-orb-top: #4B7285;
+  --tutor-orb-mid: #2889A1;
+  --tutor-orb-bot: #17A2B8;
+  --tutor-listen: #34D399;
+  --tutor-think: #FBBF24;
+  --tutor-danger: #F87171;
+  --tutor-scrim: rgba(0, 0, 0, 0.72);
+}
+
 /* --- Global Typography & Script Alignment --- */
 html[lang="en"] { font-family: var(--font-en); line-height: var(--lh-en); }
 html[lang="bn"] { font-family: var(--font-bn); line-height: var(--lh-bn); }

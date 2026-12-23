@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>AI Voice Tutor | JP-Club</title>
+  <title>Moon · AI Voice Tutor | JP-Club</title>
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('nihongo_theme'); if (t) document.documentElement.setAttribute('data-theme', t);
-        var l = localStorage.getItem('jpclub_lang') || localStorage.getItem('nihongo_lang');
-        if (l) document.documentElement.setAttribute('lang', l === 'bn' ? 'bn' : 'en');
+        var l = localStorage.getItem('nihongo_ui_lang') || localStorage.getItem('nihongo_lang') || localStorage.getItem('jpclub_lang');
+        if (l) {
+          document.documentElement.setAttribute('lang', l === 'bn' ? 'bn' : 'en');
+          document.documentElement.setAttribute('data-ui-lang', l);
+          if (l === 'ur') document.documentElement.setAttribute('dir', 'rtl');
+        }
       } catch (e) {}
     })();
   </script>
@@ -19,58 +22,172 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/tutor.css">
   <link rel="stylesheet" href="css/pwa.css">
-  <link rel="stylesheet" href="./css/slimo.css">
-  <link rel="stylesheet" href="css/content-guard.css">
 </head>
-<body>
+<body class="tutor-page">
   <div id="tutor-root" class="tutor-root" data-state="idle">
-    <header class="tutor-header">
-      <a class="tutor-back" href="home.html">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
+    <!-- Top centered status + timer + clickable scenario/level subtitle -->
+    <header class="tutor-top">
+      <div class="tutor-status-row" aria-live="polite">
+        <span class="tutor-dot" aria-hidden="true"></span>
+        <span id="tutor-status" class="tutor-status" data-state="idle" data-en="Ready" data-bn="প্রস্তুত">Ready</span>
+        <time id="tutor-timer" class="tutor-timer tabular-nums">00:00</time>
+      </div>
+      <button id="tutor-context-btn" class="tutor-subtitle-btn" type="button" aria-haspopup="dialog" aria-controls="tutor-sheet">
+        <span id="tutor-subtitle">Moon · Part-time interview</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
         </svg>
-        <span data-en="Home" data-bn="হোম">Home</span>
-      </a>
-      <h1 class="tutor-title">JP-Club</h1>
-      <span id="tutor-status" class="tutor-status" data-state="idle" aria-live="polite" data-en="Idle" data-bn="প্রস্তুত">Idle</span>
+      </button>
     </header>
 
-    <div id="tutor-avatar" class="tutor-avatar" data-state="idle" aria-hidden="true">
-      <div class="avatar-ring"></div>
-      <div class="avatar-face">ム</div>
-      <div class="avatar-waveform"><span></span><span></span><span></span></div>
-    </div>
+    <!-- Main calm typography stage (exact visual parity with dark-mode reference) -->
+    <main class="tutor-stage" aria-live="polite">
+      <div id="moon-jp" class="moon-jp" dir="ltr" lang="ja"></div>
+      <button id="moon-tr" class="moon-tr" type="button" aria-pressed="true" title="Tap to toggle translation"></button>
+      <p id="coach-note" class="coach-note" hidden></p>
+      <p id="user-echo" class="user-echo" dir="ltr" hidden></p>
+      <p id="tutor-notice" class="tutor-notice" role="status" hidden></p>
+    </main>
 
-    <section id="conversation" class="conversation" aria-label="Conversation" aria-live="polite"></section>
+    <!-- Slide-up keyboard & quick-reply drawer (hidden until keyboard button is tapped) -->
+    <section id="kbd-drawer" class="kbd-drawer" aria-label="Type a reply" hidden>
+      <div id="candidates" class="candidates" aria-label="Suggested replies"></div>
+      <form id="kbd-form" class="kbd-form">
+        <input id="kbd-input" class="kbd-input" type="text" autocomplete="off" enterkeyhint="send"
+               data-placeholder-en="Reply in Japanese, romaji, or English/Bengali…"
+               data-placeholder-bn="জাপানি, রোমাজি বা বাংলায় উত্তর লিখুন…"
+               placeholder="Reply in Japanese, romaji, or English/Bengali…" />
+        <button id="kbd-send" class="kbd-send" type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </form>
+    </section>
 
-    <section id="candidates" class="candidates" aria-label="Answer choices"></section>
-
-    <footer class="control-bar">
-      <div class="settings-row" aria-label="Voice settings">
-        <label class="voice-label" for="voice-select" data-en="Voice" data-bn="কণ্ঠ">Voice</label>
-        <select id="voice-select" class="voice-select" aria-label="Voice"></select>
-        <label class="speed-label" for="speed-input" data-en="Speed" data-bn="গতি">Speed</label>
-        <input id="speed-input" class="speed-input" type="range" min="0.5" max="2" step="0.1" value="1" aria-label="Speech speed">
-        <span id="voice-notice" class="voice-notice" role="status"></span>
-      </div>
-      <button id="mic-btn" class="mic-btn" type="button" data-aria-label-en="Speak" data-aria-label-bn="কথা বলুন" aria-label="Speak">
-        <svg class="mic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-          <path d="M5 10a7 7 0 0 0 14 0"></path>
-          <line x1="12" y1="17" x2="12" y2="21"></line>
-          <line x1="8" y1="21" x2="16" y2="21"></line>
-        </svg>
-        <span class="mic-ring" aria-hidden="true"></span>
+    <!-- Bottom floating interrupt pill + exact 5-control dock -->
+    <footer class="tutor-bottom">
+      <button id="interrupt-pill" class="interrupt-pill" type="button" data-en="Tap to speak" data-bn="কথা বলতে ট্যাপ করুন">
+        Tap to speak
       </button>
+
+      <div class="tutor-dock" role="toolbar" aria-label="Voice tutor controls">
+        <button id="btn-kbd" class="dock-btn" type="button" aria-expanded="false" aria-controls="kbd-drawer"
+                data-aria-label-en="Type reply" data-aria-label-bn="লিখে উত্তর দিন" aria-label="Type reply">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+            <line x1="6" y1="9" x2="6.01" y2="9"/>
+            <line x1="10" y1="9" x2="10.01" y2="9"/>
+            <line x1="14" y1="9" x2="14.01" y2="9"/>
+            <line x1="18" y1="9" x2="18.01" y2="9"/>
+            <line x1="6" y1="13" x2="6.01" y2="13"/>
+            <line x1="18" y1="13" x2="18.01" y2="13"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+        </button>
+
+        <button id="btn-replay" class="dock-btn" type="button"
+                data-aria-label-en="Replay last line" data-aria-label-bn="আবার শুনুন" aria-label="Replay last line">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <polyline points="3 3 3 8 8 8"/>
+          </svg>
+        </button>
+
+        <button id="btn-orb" class="dock-orb" type="button"
+                data-aria-label-en="Speak or interrupt Moon" data-aria-label-bn="কথা বলুন বা থামান" aria-label="Speak or interrupt Moon">
+          <span class="dock-orb__glow" aria-hidden="true"></span>
+          <span class="dock-orb__core" aria-hidden="true"></span>
+        </button>
+
+        <button id="btn-mic" class="dock-btn" type="button" aria-pressed="true"
+                data-aria-label-en="Toggle microphone" data-aria-label-bn="মাইক্রোফোন চালু/বন্ধ" aria-label="Toggle microphone">
+          <svg class="ico-mic-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="12" rx="3"/>
+            <path d="M5 10a7 7 0 0 0 14 0"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+          </svg>
+          <svg class="ico-mic-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <line x1="2" y1="2" x2="22" y2="22"/>
+            <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/>
+            <path d="M9 9v3a3 3 0 0 0 5.12 2.12"/>
+            <path d="M5 10a7 7 0 0 0 12.1 4.78"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+          </svg>
+        </button>
+
+        <button id="btn-close" class="dock-btn" type="button"
+                data-aria-label-en="End session and go home" data-aria-label-bn="শেষ করে হোমে যান" aria-label="End session and go home">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </footer>
+
+    <!-- Settings Bottom Sheet (JLPT Level, Mode, Scenario, Voice, Speed, Auto-listen) -->
+    <div id="tutor-scrim" class="tutor-scrim" hidden></div>
+    <aside id="tutor-sheet" class="tutor-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="sheet-title" data-en="Session Settings" data-bn="সেশন সেটিংস">Session Settings</h2>
+        <button id="sheet-close" class="sheet-close" type="button" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-group">
+        <span class="sheet-label" data-en="JLPT Level" data-bn="JLPT স্তর">JLPT Level</span>
+        <div id="level-pills" class="sheet-pills" role="radiogroup" aria-label="JLPT Level"></div>
+      </div>
+
+      <div class="sheet-group">
+        <span class="sheet-label" data-en="Tutor Mode" data-bn="টিউটর মোড">Tutor Mode</span>
+        <div id="mode-pills" class="sheet-pills" role="radiogroup" aria-label="Tutor Mode"></div>
+      </div>
+
+      <div class="sheet-group">
+        <label class="sheet-label" for="topic-select" data-en="Scenario" data-bn="পরিস্থিতি">Scenario</label>
+        <select id="topic-select" class="sheet-select"></select>
+      </div>
+
+      <div class="sheet-group">
+        <label class="sheet-label" for="voice-select" data-en="Japanese Voice" data-bn="জাপানি কণ্ঠ">Japanese Voice</label>
+        <select id="voice-select" class="sheet-select"></select>
+      </div>
+
+      <div class="sheet-group">
+        <div class="sheet-row">
+          <label class="sheet-label" for="speed-input" data-en="Speech Speed" data-bn="কথার গতি">Speech Speed</label>
+          <span id="speed-value" class="sheet-val tabular-nums">1.0×</span>
+        </div>
+        <input id="speed-input" class="sheet-range" type="range" min="0.7" max="1.3" step="0.05" value="1.0" />
+      </div>
+
+      <div class="sheet-group sheet-row">
+        <span class="sheet-label" data-en="Auto-listen after Moon speaks" data-bn="মুনের কথার পর স্বয়ংক্রিয়ভাবে শুনুন">Auto-listen after Moon speaks</span>
+        <input id="handsfree-toggle" class="sheet-check" type="checkbox" checked />
+      </div>
+
+      <button id="btn-reset-chat" class="sheet-reset" type="button" data-en="Start New Conversation" data-bn="নতুন কথোপকথন শুরু করুন">
+        Start New Conversation
+      </button>
+    </aside>
   </div>
 
-  <script src="js/theme.js" defer></script>
-  <script src="js/i18n.js" defer></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/audio-bus.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/progress-speaking.js" defer></script>
+  <script src="js/tutor-data.js" defer></script>
+  <script src="js/tutor-voice.js" defer></script>
   <script src="js/pwa.js" defer></script>
-  <script src="js/tutor-voice.js"></script>
-  <script src="./js/slimo.js" defer></script>
-  <script src="js/content-guard.js" defer></script>
 </body>
 </html>

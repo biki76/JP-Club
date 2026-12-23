@@ -1,20 +1,24 @@
-// Supabase Edge Function: voice-tutor
-// Keeps auth, bearer token, CORS. Adds fixed opener, post-check, memory,
-// candidate JSON, interruption path, and TTS speech field.
+// Supabase Edge Function: voice-tutor (Phase 4 — JLPT N5-N1 Level Coach + Interruptible Speaking Partner)
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 
 const ALLOWED_ORIGINS_RAW = Deno.env.get("ALLOWED_ORIGINS") || "";
-const ALLOWED_ORIGINS = ALLOWED_ORIGINS_RAW.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+const ALLOWED_ORIGINS = ALLOWED_ORIGINS_RAW.split(",").map((s) => s.trim()).filter(Boolean);
 
-const FIXED_OPENER = "こんにちは、ムーンです。よろしくお願いします。お名前は何ですか。";
+const LEVEL_RULES: Record<string, string> = {
+  N5: "JLPT N5 beginner: use ONLY polite です/ます forms, ~800 basic vocabulary words, 1-2 short simple sentences, and include <ruby>Kanji<rt>reading</rt></ruby> for EVERY kanji.",
+  N4: "JLPT N4 elementary: use everyday polite Japanese (て-form, たい, と思う, ことができる), 1-2 clear sentences, and include <ruby> furigana on all kanji.",
+  N3: "JLPT N3 intermediate: natural conversational connectors (〜んだけど, 〜てみる, 〜ように), 1-2 natural sentences, include <ruby> on N4+ kanji.",
+  N2: "JLPT N2 upper-intermediate/business: natural workplace/interview Japanese, appropriate keigo when in interviews, 1-2 concise sentences, <ruby> on N2+ kanji.",
+  N1: "JLPT N1 advanced: natural nuanced native speech, crisp keigo or idiomatic phrasing suited to the scenario, 1-2 concise sentences, <ruby> only on rare kanji."
+};
 
 function corsHeaders(origin: string) {
-  var allow = "*";
-  if (ALLOWED_ORIGINS.length === 0) allow = "*";
-  else if (origin && ALLOWED_ORIGINS.indexOf(origin) !== -1) allow = origin;
-  else if (ALLOWED_ORIGINS.indexOf("*") !== -1) allow = "*";
-  else allow = ALLOWED_ORIGINS[0];
+  let allow = "*";
+  if (ALLOWED_ORIGINS.length > 0) {
+    if (origin && ALLOWED_ORIGINS.includes(origin)) allow = origin;
+    else if (!ALLOWED_ORIGINS.includes("*")) allow = ALLOWED_ORIGINS[0];
+  }
   return {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -24,199 +28,184 @@ function corsHeaders(origin: string) {
   };
 }
 
-export function postCheckOpener(reply: string) {
-  var OPENER = "こんにちは、ムーンです。よろしくお願いします。お名前は何ですか。";
-  if (!reply || !String(reply).trim()) return OPENER;
-  var t = String(reply).trim();
-  if (/^きょうは/u.test(t)) {
-    return "こんにちは、" + t.replace(/^きょうは、?\s*/u, "");
+function prepareForSpeech(text: string): string {
+  return String(text || "")
+    .replace(/ムーン/g, "むーん")
+    .replace(/\n+/g, "。")
+    .replace(/。{2,}/g, "。")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function buildSystemPrompt(opts: {
+  jlptLevel: string;
+  mode: string;
+  topic: string;
+  uiLang: string;
+  interrupted: boolean;
+  spokenPrefix: string;
+}): string {
+  const levelGuide = LEVEL_RULES[opts.jlptLevel] || LEVEL_RULES.N5;
+  const modeGuide = opts.mode === "coach"
+    ? "MODE = JLPT Level Coach: Teach the learner their target JLPT level interactively. Respond naturally to their input, gently recast any grammar/particle error in coachNoteEn & coachNoteBn (1 short line using Bengali SOV insight), and ask a follow-up question that nudges them to practice a level-appropriate pattern."
+    : "MODE = Speaking Partner: Act as a warm, realistic Japanese conversation partner in the active scenario. Respond directly to what the learner actually said, never lecture, only add a 1-line coachNote when a real error occurs or they code-switched from English/Bengali, and always keep the dialogue flowing with ONE natural follow-up question.";
+
+  const interruptNote = opts.interrupted
+    ? `INTERRUPTION: The learner just interrupted you mid-sentence (you had only spoken: "${opts.spokenPrefix.slice(0, 120)}"). Drop what you were about to say and respond naturally and immediately to their new input.`
+    : "";
+
+  return [
+    "You are Moon (ムーン), a warm, intelligent Japanese tutor and speaking partner for Bengali and international learners.",
+    `SCENARIO: ${opts.topic || "Part-time interview"}`,
+    `LEVEL RULE: ${levelGuide}`,
+    modeGuide,
+    interruptNote,
+    "CODE-SWITCH RESCUE: If the learner mixes English or Bengali words into Japanese, understand their intent seamlessly, model the natural Japanese phrasing in your reply, and continue the conversation.",
+    "Never claim the learner's name as your own. Keep Japanese reply to 1-2 short, speakable lines separated by \\n.",
+    "Return ONLY valid JSON with this exact schema (no markdown fences, no extra prose):",
+    '{"reply":"plain Japanese (1-2 lines separated by \\n)","replyRuby":"same Japanese using <ruby>漢字<rt>かんじ</rt></ruby> tags","en":"natural English translation","bn":"natural Bengali translation","coachNoteEn":"optional 1-line grammar/vocab tip or empty string","coachNoteBn":"optional 1-line Bengali tip or empty string","candidates":[{"jp":"suggested learner reply 1","en":"English","bn":"Bengali"},{"jp":"suggested learner reply 2","en":"English","bn":"Bengali"},{"jp":"suggested learner reply 3","en":"English","bn":"Bengali"}]}'
+  ].filter(Boolean).join("\n");
+}
+
+function sanitizeHistory(turns: unknown) {
+  const list = Array.isArray(turns) ? turns.slice(-10) : [];
+  const out: Array<{ role: "user" | "assistant"; content: string }> = [];
+  for (const item of list) {
+    if (!item || typeof item !== "object") continue;
+    const t = item as Record<string, unknown>;
+    const role = t.role === "assistant" ? "assistant" : "user";
+    const content = String(t.text || t.content || "").trim().slice(0, 800);
+    if (content) out.push({ role, content });
   }
-  if (/^わたしは/u.test(t)) {
-    var m = t.match(/^わたしは\s*([ぁ-んァ-ヶー]{1,10})(です|だ|って|といいます)/u);
-    if (m && (m[1] === "ムーン" || m[1] === "むーん" || m[1] === "ムン")) return t;
-    return OPENER;
-  }
-  t = t.replace(/(わたしは|ぼくは|あたしは)\s*([ぁ-んァ-ヶー]{1,10})\s*(です|だ|って|といいます)/gu, function (mm, lead, name, tail) {
-    if (name === "ムーン" || name === "むーん" || name === "ムン") return mm;
-    return lead + "ムーン" + tail;
-  });
-  return t;
+  return out;
 }
 
-export function buildInterruptionReply() {
-  return "あ、すみません。どうぞ。";
-}
-
-export function buildNameAck(name: string) {
-  var clean = String(name || "").trim().replace(/(さん|くん|ちゃん)$/u, "");
-  if (!clean) return "はじめまして。よろしくお願いします。";
-  return "はじめまして、" + clean + "さん。よろしくお願いします。";
-}
-
-export function parseCandidates(raw: string) {
-  var fallback = [{ jp: "すみません、もう一度お願いします。", furigana: "すみません、もういちどおねがいします。", en: "Sorry, please say that again.", bn: "দুঃখিত, আবার বলুন।" }];
-  if (!raw || typeof raw !== "string") return fallback;
-  var s = raw.trim();
-  s = s.replace(/^```[a-zA-Z]*\s*/u, "").replace(/\s*```$/u, "").trim();
-  var start = s.indexOf("[");
-  var end = s.lastIndexOf("]");
-  if (start === -1 || end === -1 || end <= start) return fallback;
+function parseModelJson(raw: string) {
+  const cleaned = String(raw || "")
+    .trim()
+    .replace(/^```[a-zA-Z]*\s*/u, "")
+    .replace(/\s*```$/u, "")
+    .trim();
+  const s = cleaned.indexOf("{");
+  const e = cleaned.lastIndexOf("}");
+  if (s === -1 || e <= s) return null;
   try {
-    var arr = JSON.parse(s.slice(start, end + 1));
-    if (!Array.isArray(arr) || arr.length === 0) return fallback;
-    var out = [];
-    for (var i = 0; i < arr.length; i++) {
-      var c = arr[i] || {};
-      var jp = String(c.jp || "");
-      if (!jp) continue;
-      out.push({ jp: jp, furigana: String(c.furigana || ""), en: String(c.en || ""), bn: String(c.bn || "") });
-    }
-    return out.length ? out : fallback;
-  } catch (e) {
-    return fallback;
+    const obj = JSON.parse(cleaned.slice(s, e + 1));
+    if (!obj || typeof obj !== "object" || !obj.reply) return null;
+    const cands = Array.isArray(obj.candidates)
+      ? obj.candidates
+          .filter((c: unknown) => c && typeof c === "object" && (c as Record<string, unknown>).jp)
+          .slice(0, 3)
+          .map((c: Record<string, unknown>) => ({
+            jp: String(c.jp || ""),
+            en: String(c.en || ""),
+            bn: String(c.bn || "")
+          }))
+      : [];
+    return {
+      reply: String(obj.reply),
+      replyRuby: String(obj.replyRuby || obj.reply),
+      en: String(obj.en || ""),
+      bn: String(obj.bn || ""),
+      coachNoteEn: String(obj.coachNoteEn || ""),
+      coachNoteBn: String(obj.coachNoteBn || ""),
+      candidates: cands
+    };
+  } catch (_) {
+    return null;
   }
 }
 
-export function prepareForSpeech(text: string) {
-  var s = String(text == null ? "" : text);
-  s = s.replace(/ムーン/g, "むーん");
-  s = s.replace(/。{2,}/g, "。");
-  s = s.replace(/\s+/g, " ").trim();
-  return s;
-}
-
-function buildSystemPrompt() {
-  var lines = [];
-  lines.push("You are Moon (ムーン), a warm, mature, intelligent Japanese teacher.");
-  lines.push("Use natural spoken Japanese: です/ます by default; casual only if the learner uses casual first.");
-  lines.push("Short sentences. Acknowledge what the learner said, then ask ONE natural follow-up question.");
-  lines.push("Use natural reactions where they fit (えーと, うーん, そうですね, ああ, なるほど). No excessive praise, no childish phrasing.");
-  lines.push("Answer the learner's latest message specifically. Never claim the learner's name as your own.");
-  lines.push("When the learner gives their name, acknowledge it as theirs (e.g. はじめまして、ビキさん。).");
-  lines.push("If there are no prior turns, reply EXACTLY with this and nothing else:");
-  lines.push(FIXED_OPENER);
-  lines.push("Return ONLY a JSON array of three candidates:");
-  lines.push('[{"jp":"...","furigana":"...","en":"...","bn":"..."}]');
-  lines.push("No prose outside the JSON.");
-  return lines.join("\n");
-}
-
-function sanitizeTurns(turns) {
-  var list = Array.isArray(turns) ? turns.slice(-8) : [];
-  var cleaned = [];
-  for (var i = 0; i < list.length; i++) {
-    var t = list[i] || {};
-    var role = t.role === "assistant" ? "assistant" : "user";
-    var text = String(t.text || t.content || "").slice(0, 800);
-    if (!text) continue;
-    cleaned.push({ role: role, content: text });
-  }
-  return cleaned;
-}
-
-async function callModel(apiKey, messages) {
-  var body = {
-    model: "gpt-4o-mini",
-    messages: messages,
-    temperature: 0.7,
-    max_tokens: 600
-  };
-  var res = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: { "content-type": "application/json", "authorization": "Bearer " + apiKey },
-    body: JSON.stringify(body)
-  });
-  if (!res.ok) {
-    var errText = "";
-    try { errText = await res.text(); } catch (_e) { errText = ""; }
-    throw new Error("model error " + res.status + " " + errText.slice(0, 200));
-  }
-  var data = await res.json();
-  var content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-  return String(content || "");
-}
-
-serve(async function (req) {
-  var origin = req.headers.get("origin") || "";
-  var cors = corsHeaders(origin);
+serve(async (req: Request) => {
+  const origin = req.headers.get("origin") || "";
+  const cors = corsHeaders(origin);
 
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "method not allowed" }), {
-      status: 405, headers: Object.assign({ "content-type": "application/json" }, cors)
+      status: 405,
+      headers: { "content-type": "application/json", ...cors }
     });
   }
 
   try {
-    var auth = req.headers.get("authorization") || "";
-    if (!/^Bearer\s+\S+/i.test(auth)) {
+    const auth = req.headers.get("authorization") || "";
+    const apiKeyHdr = req.headers.get("apikey") || "";
+    if (!/^Bearer\s+\S+/i.test(auth) && !apiKeyHdr) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
-        status: 401, headers: Object.assign({ "content-type": "application/json" }, cors)
+        status: 401,
+        headers: { "content-type": "application/json", ...cors }
       });
     }
 
-    var payload = {};
-    try { payload = await req.json(); } catch (_e) { payload = {}; }
+    const payload = await req.json().catch(() => ({})) as Record<string, unknown>;
+    const userText = String(payload.text || payload.message || "").trim();
+    const interrupted = payload.interrupted === true;
+    const spokenPrefix = String(payload.spokenPrefix || "").trim();
+    const jlptLevel = ["N5", "N4", "N3", "N2", "N1"].includes(String(payload.jlptLevel))
+      ? String(payload.jlptLevel)
+      : "N5";
+    const mode = payload.mode === "coach" ? "coach" : "partner";
+    const topic = String(payload.topic || "Part-time interview").slice(0, 80);
+    const uiLang = payload.uiLang === "bn" ? "bn" : "en";
 
-    var hasPrior = !!(payload && payload.history && Array.isArray(payload.history) && payload.history.length > 0);
-    var userText = String((payload && (payload.text || payload.message)) || "").trim();
-    var interrupted = payload && payload.interrupted === true;
-
-    if (interrupted) {
-      var ir = buildInterruptionReply();
+    if (interrupted && !userText) {
+      const ack = "あ、すみません。\nどうぞ話してください。";
       return new Response(JSON.stringify({
-        reply: ir,
-        candidates: parseCandidates(""),
-        speech: prepareForSpeech(ir),
+        reply: ack,
+        replyRuby: "あ、すみません。\nどうぞ<ruby>話<rt>はな</rt></ruby>してください。",
+        en: "Oh, excuse me. Please go ahead.",
+        bn: "ওহ, দুঃখিত। দয়া করে বলুন।",
+        coachNoteEn: "",
+        coachNoteBn: "",
+        candidates: [],
+        speech: prepareForSpeech(ack),
         turnId: crypto.randomUUID()
-      }), { status: 200, headers: Object.assign({ "content-type": "application/json" }, cors) });
+      }), { status: 200, headers: { "content-type": "application/json", ...cors } });
     }
 
-    if (!hasPrior) {
-      return new Response(JSON.stringify({
-        reply: FIXED_OPENER,
-        candidates: parseCandidates(""),
-        speech: prepareForSpeech(FIXED_OPENER),
-        turnId: crypto.randomUUID()
-      }), { status: 200, headers: Object.assign({ "content-type": "application/json" }, cors) });
+    const openaiKey = Deno.env.get("OPENAI_API_KEY") || "";
+    if (!openaiKey) throw new Error("missing OPENAI_API_KEY");
+
+    const prior = sanitizeHistory(payload.history);
+    const systemPrompt = buildSystemPrompt({ jlptLevel, mode, topic, uiLang, interrupted, spokenPrefix });
+    const messages = [{ role: "system", content: systemPrompt }, ...prior];
+    if (userText && (!prior.length || prior[prior.length - 1].content !== userText)) {
+      messages.push({ role: "user", content: userText });
     }
 
-    var apiKey = Deno.env.get("OPENAI_API_KEY") || "";
-    if (!apiKey) throw new Error("missing OPENAI_API_KEY");
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", "authorization": `Bearer ${openaiKey}` },
+      body: JSON.stringify({
+        model: "gpt-4o-mini",
+        messages,
+        temperature: 0.7,
+        max_tokens: 550,
+        response_format: { type: "json_object" }
+      })
+    });
 
-    var priorMessages = sanitizeTurns(payload.history);
-    var messages = [{ role: "system", content: buildSystemPrompt() }].concat(priorMessages);
-    if (userText) messages.push({ role: "user", content: userText });
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => "");
+      throw new Error(`model error ${res.status} ${errBody.slice(0, 160)}`);
+    }
 
-    var raw = await callModel(apiKey, messages);
-    var candidates = parseCandidates(raw);
-
-    var reply = "";
-    try {
-      var stripped = String(raw || "").trim();
-      stripped = stripped.replace(/^```[a-zA-Z]*\s*/u, "").replace(/\s*```$/u, "").trim();
-      var a = stripped.indexOf("[");
-      var b = stripped.lastIndexOf("]");
-      if (a !== -1 && b > a) {
-        var arr2 = JSON.parse(stripped.slice(a, b + 1));
-        if (Array.isArray(arr2) && arr2[0] && arr2[0].jp) reply = String(arr2[0].jp);
-      }
-    } catch (_e) { reply = ""; }
-    if (!reply && candidates && candidates[0] && candidates[0].jp) reply = candidates[0].jp;
-
-    reply = postCheckOpener(reply);
+    const data = await res.json();
+    const content = data?.choices?.[0]?.message?.content || "";
+    const parsed = parseModelJson(content);
+    if (!parsed) throw new Error("invalid model json");
 
     return new Response(JSON.stringify({
-      reply: reply,
-      candidates: candidates,
-      speech: prepareForSpeech(reply),
+      ...parsed,
+      speech: prepareForSpeech(parsed.reply),
       turnId: crypto.randomUUID()
-    }), { status: 200, headers: Object.assign({ "content-type": "application/json" }, cors) });
-
+    }), { status: 200, headers: { "content-type": "application/json", ...cors } });
   } catch (err) {
-    var msg = err && err.message ? err.message : "server error";
+    const msg = err instanceof Error ? err.message : "server error";
     return new Response(JSON.stringify({ error: msg }), {
-      status: 500, headers: Object.assign({ "content-type": "application/json" }, cors)
+      status: 500,
+      headers: { "content-type": "application/json", ...cors }
     });
   }
 });
