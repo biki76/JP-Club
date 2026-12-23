@@ -398,3 +398,25 @@ html[dir="rtl"] .shell-drawer[data-open="true"] {
     transition: none;
   }
 }
+
+/* Track A-H unified shell clearance */
+body:has([data-shell-bottomnav]) .kn-main,
+body:has([data-shell-bottomnav]) .kt-main,
+body:has([data-shell-bottomnav]) .rd-main,
+body:has([data-shell-bottomnav]) .ex-main,
+body:has([data-shell-bottomnav]) .sh-main,
+body:has([data-shell-bottomnav]) .op-main,
+body:has([data-shell-bottomnav]) .cr-main,
+body:has([data-shell-bottomnav]) .dc-main {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+body:has([data-shell-header]) .kn-back,
+body:has([data-shell-header]) .kt-back,
+body:has([data-shell-header]) .rd-back,
+body:has([data-shell-header]) .ex-back,
+body:has([data-shell-header]) .sh-back,
+body:has([data-shell-header]) .op-back,
+body:has([data-shell-header]) .cr-back {
+  display: none;
+}

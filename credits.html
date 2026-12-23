@@ -13,9 +13,14 @@
 <link rel="stylesheet" href="css/credits.css">
 <link rel="stylesheet" href="./css/slimo.css">
 <link rel="stylesheet" href="css/content-guard.css">
+<script>(function(){try{var t=localStorage.getItem('nihongo_theme');if(t)document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('nihongo_ui_lang')||localStorage.getItem('nihongo_lang');if(l)document.documentElement.setAttribute('lang',l==='bn'?'bn':'en');}catch(e){}})();</script>
+<link rel="stylesheet" href="css/cloud.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/ui-lang.css">
 </head>
 <body>
 <a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
+<header data-shell-header></header>
 <header class="cr-header">
   <a href="home.html" class="cr-back" data-en="← Home" data-bn="← হোম">← Home</a>
   <h1 data-en="Credits & Open Licenses" data-bn="কৃতজ্ঞতা ও উন্মুক্ত লাইসেন্স">Credits & Open Licenses</h1>
@@ -29,5 +34,13 @@
 <script src="js/microcopy.js" defer></script>
 <script src="./js/slimo.js" defer></script>
 <script src="js/content-guard.js" defer></script>
+<aside class="shell-drawer" data-shell-drawer data-open="false"></aside>
+<nav class="shell-bottomnav" data-shell-bottomnav></nav>
+<script src="js/nav-force.js" defer></script>
+<script src="js/shell.js" defer></script>
+<script src="js/theme.js" defer></script>
+<script src="js/ui-lang.js" defer></script>
+<script src="js/study-btn.js" defer></script>
+<script src="js/cloud.js" defer></script>
 </body>
 </html>
