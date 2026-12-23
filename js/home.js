@@ -103,7 +103,7 @@
   var BOOKS = [
     {
       key: 'minna-beginner', icon: 'book',
-      title: { en: 'Minna Beginner', bn: 'মিন্না বিগিনার' },
+      title: { en: 'Foundations I', bn: 'ফাউন্ডেশন ১' },
       subtitle: { en: 'Lessons 1–25', bn: 'পাঠ ১–২৫' },
       desc: { en: 'The core N5 → N4 course. Vocabulary, grammar, reading, listening.',
               bn: 'মূল N5 → N4 কোর্স। শব্দভাণ্ডার, ব্যাকরণ, পড়া, শোনা।' },
@@ -111,7 +111,7 @@
     },
     {
       key: 'minna-intermediate', icon: 'book',
-      title: { en: 'Minna Intermediate', bn: 'মিন্না ইন্টারমিডিয়েট' },
+      title: { en: 'Foundations II', bn: 'ফাউন্ডেশন ২' },
       subtitle: { en: 'Lessons 26–50', bn: 'পাঠ ২৬–৫০' },
       desc: { en: 'Continuing N4 → N3. Keigo, conditionals, longer passages.',
               bn: 'N4 → N3 চলমান। কেইগো, শর্তসাপেক্ষ, দীর্ঘ অনুচ্ছেদ।' },
@@ -119,24 +119,23 @@
     },
     {
       key: 'temabetsu', icon: 'book',
-      title: { en: 'Temabetsu', bn: 'তেমাবেতসু' },
+      title: { en: 'Graded Readers & Essays', bn: 'গ্রেডেড রিডার ও রচনা' },
       subtitle: { en: 'Themed readings', bn: 'বিষয়ভিত্তিক পড়া' },
-      desc: { en: 'Short bilingual essays with grammar notes.',
-              bn: 'ব্যাকরণ নোটসহ সংক্ষিপ্ত দ্বিভাষিক রচনা।' },
-      levels: ['N4', 'N3'], soon: true, href: 'temabetsu.html'
+      desc: { en: 'Bilingual graded stories and bridge essays with audio and quizzes.',
+              bn: 'অডিও ও কুইজসহ দ্বিভাষিক গ্রেডেড গল্প এবং ব্রিজ রচনা।' },
+      levels: ['N5', 'N4', 'N3'], href: 'readers.html'
     },
     {
       key: 'mimikara', icon: 'practice',
-      title: { en: 'Mimikara Oboeru', bn: 'মিমিকারা ওবোয়ারু' },
+      title: { en: 'Core Vocabulary Mastery', bn: 'মূল শব্দভাণ্ডার আয়ত্ত' },
       subtitle: { en: 'Vocabulary by theme', bn: 'বিষয়ভিত্তিক শব্দভাণ্ডার' },
-      desc: { en: 'Grouped vocabulary for memory efficiency.',
-              bn: 'স্মৃতি-দক্ষতার জন্য দলবদ্ধ শব্দভাণ্ডার।' },
-      levels: ['N3'], href: 'mimikara.html',
+      desc: { en: 'Grouped vocabulary for faster retention and exam recall.',
+              bn: 'দ্রুত মনে রাখা ও পরীক্ষার প্রস্তুতির জন্য দলবদ্ধ শব্দভাণ্ডার।' },
       levels: ['N3'], href: 'mimikara.html'
     },
     {
       key: 'shinkanzen', icon: 'book',
-      title: { en: 'Shin Kanzen Master', bn: 'শিন কানজেন মাস্টার' },
+      title: { en: 'JLPT Grammar & Skills', bn: 'JLPT ব্যাকরণ ও দক্ষতা' },
       subtitle: { en: 'Grammar · Reading · Listening', bn: 'ব্যাকরণ · পড়া · শোনা' },
       desc: { en: 'JLPT-focused skill drills for N3 and beyond.',
               bn: 'N3 এবং তার পরের জন্য JLPT-কেন্দ্রিক দক্ষতা অনুশীলন।' },
@@ -144,11 +143,11 @@
     },
     {
       key: 'kanji', icon: 'kanji',
-      title: { en: 'Kanji Look and Learn', bn: 'কাঞ্জি লুক অ্যান্ড লার্ন' },
+      title: { en: 'Kanji Stroke & Mastery', bn: 'কাঞ্জি স্ট্রোক ও অনুশীলন' },
       subtitle: { en: 'Stroke order & examples', bn: 'স্ট্রোক অর্ডার ও উদাহরণ' },
       desc: { en: 'Every kanji with stroke animation, readings, and example words.',
               bn: 'স্ট্রোক অ্যানিমেশন, পাঠ এবং উদাহরণ শব্দসহ প্রতিটি কাঞ্জি।' },
-      levels: ['N5', 'N4', 'N3'], href: 'kanji.html'
+      levels: ['N5', 'N4', 'N3', 'N2', 'N1'], href: 'kanji.html'
     }
   ];
 
@@ -184,8 +183,8 @@
     { level: 'N5', state: 'ready', href: 'lesson.html?lesson=minna-001' },
     { level: 'N4', state: 'ready', href: 'lesson.html?lesson=minna-026' },
     { level: 'N3', state: 'ready', href: 'lesson.html?lesson=minna-050' },
-    { level: 'N2', state: 'soon', href: null },
-    { level: 'N1', state: 'soon', href: null }
+    { level: 'N2', state: 'ready', href: 'jlpt-exam.html?level=N2' },
+    { level: 'N1', state: 'ready', href: 'jlpt-exam.html?level=N1' }
   ];
 
   function renderJLPT(host) {

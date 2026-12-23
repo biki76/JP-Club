@@ -2,17 +2,31 @@
   {
     "id": "minna-001-l001",
     "title": {
-      "en": "Listening",
-      "bn": "শ্রবণ"
+      "en": "Listening · First Meeting",
+      "bn": "শ্রবণ · প্রথম পরিচয়"
     },
     "audio_url": "",
     "transcript": [
       {
-        "jp": "わたし は 何 ですか。",
-        "furigana": "わたし は なん ですか。",
-        "romaji": "watashi wa nan desu ka.",
-        "en": "What is I?",
-        "bn": "I কী?"
+        "jp": "はじめまして。わたしは ラフィです。バングラデシュから きました。",
+        "furigana": "はじめまして。わたしは ラフィです。バングラデシュから きました。",
+        "romaji": "Hajimemashite. Watashi wa Rafi desu. Banguradeshu kara kimashita.",
+        "en": "Nice to meet you. I am Rafi. I came from Bangladesh.",
+        "bn": "পরিচিত হয়ে ভালো লাগল। আমি রাফি। আমি বাংলাদেশ থেকে এসেছি।"
+      },
+      {
+        "jp": "はじめまして。田中です。お仕事は 何ですか。",
+        "furigana": "はじめまして。たなかです。おしごとは なんですか。",
+        "romaji": "Hajimemashite. Tanaka desu. Oshigoto wa nan desu ka.",
+        "en": "Nice to meet you. I am Tanaka. What is your occupation?",
+        "bn": "পরিচিত হয়ে ভালো লাগল। আমি তানাকা। আপনার পেশা কী?"
+      },
+      {
+        "jp": "学生です。日本語を 勉強しています。どうぞ よろしく お願いします。",
+        "furigana": "がくせいです。にほんごを べんきょうしています。どうぞ よろしく おねがいします。",
+        "romaji": "Gakusei desu. Nihongo o benkyou shite imasu. Douzo yoroshiku onegaishimasu.",
+        "en": "I am a student. I am studying Japanese. Pleased to meet you.",
+        "bn": "আমি একজন ছাত্র। আমি জাপানি ভাষা শিখছি। আপনার সাথে পরিচিত হয়ে খুশি হলাম।"
       }
     ],
     "questions": [
@@ -20,57 +34,57 @@
         "id": "minna-001-l001-q1",
         "type": "multiple-choice",
         "prompt": {
-          "en": "What is the question asking about?",
-          "bn": "প্রশ্নটি কী সম্পর্কে জিজ্ঞাসা করছে?"
+          "en": "Where did Rafi come from?",
+          "bn": "রাফি কোথা থেকে এসেছেন?"
         },
         "options": [
-          "What 'watashi' is",
-          "Where 'watashi' is",
-          "When 'watashi' is",
-          "Who likes 'watashi'"
+          "Bangladesh (バングラデシュ)",
+          "India (インド)",
+          "Japan (日本)",
+          "Thailand (タイ)"
         ],
         "correctIndex": 0,
         "explanation": {
-          "en": "The transcript is 「わたし は 何 ですか。」 — it asks what 'watashi' is.",
-          "bn": "প্রশ্নটি হলো 「わたし は 何 ですか。」 — এটি জিজ্ঞাসা করে 'わたし' কী।"
+          "en": "Rafi says 「バングラデシュから きました」 — 'I came from Bangladesh.'",
+          "bn": "রাফি বলেছেন 「バングラデシュから きました」 — অর্থাৎ 'আমি বাংলাদেশ থেকে এসেছি।'"
         }
       },
       {
         "id": "minna-001-l001-q2",
         "type": "multiple-choice",
         "prompt": {
-          "en": "Which word is the question asking about?",
-          "bn": "প্রশ্নটি কোন শব্দ সম্পর্কে জিজ্ঞাসা করছে?"
+          "en": "What is Rafi's occupation?",
+          "bn": "রাফির পেশা কী?"
         },
         "options": [
-          "わたし",
-          "これ",
-          "です",
-          "か"
+          "Teacher (先生)",
+          "Student (学生)",
+          "Doctor (医者)",
+          "Company employee (会社員)"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": {
-          "en": "The word before 「は」 is 「わたし」, and that is what is asked about.",
-          "bn": "「は」 এর আগের শব্দটি 「わたし」, এবং সেই সম্পর্কেই জিজ্ঞাসা করা হচ্ছে।"
+          "en": "When Tanaka asks 「お仕事は 何ですか」, Rafi replies 「学生です」 (I am a student).",
+          "bn": "তানাকা 「お仕事は 何ですか」 জিজ্ঞাসা করলে রাফি উত্তর দেন 「学生です」 (আমি একজন ছাত্র)।"
         }
       },
       {
         "id": "minna-001-l001-q3",
         "type": "multiple-choice",
         "prompt": {
-          "en": "What kind of question word is used?",
-          "bn": "কোন ধরনের প্রশ্নবোধক শব্দ ব্যবহৃত হয়েছে?"
+          "en": "What does 「お仕事は 何ですか」 ask politely?",
+          "bn": "「お仕事は 何ですか」 ভদ্রভাবে কী জিজ্ঞাসা করে?"
         },
         "options": [
-          "'Where'",
-          "'When'",
-          "'What'",
-          "'How much'"
+          "Where do you live?",
+          "How old are you?",
+          "What is your job / occupation?",
+          "What time is it?"
         ],
         "correctIndex": 2,
         "explanation": {
-          "en": "「何」 means 'what'.",
-          "bn": "「何」 অর্থ 'কী'।"
+          "en": "「お仕事」 means 'your work/occupation' (polite 「お」 + 「仕事」) and 「何ですか」 means 'what is it?'.",
+          "bn": "「お仕事」 অর্থ ভদ্রভাবে 'আপনার কাজ/পেশা' এবং 「何ですか」 অর্থ 'কী?'।"
         }
       }
     ]
