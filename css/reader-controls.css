@@ -1,3 +1,5 @@
+/* Phase 2A — Reader Controls (44px touch targets, zero bottom-left content occlusion, token-only) */
+
 html.jp-hide-furigana rt,
 html.jp-hide-furigana .furigana,
 html.jp-hide-furigana .furi,
@@ -7,19 +9,33 @@ html.jp-hide-furigana .kn-phrase-furi {
 
 body.has-rc-bar main,
 body.has-rc-bar .shell-main {
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
 }
 
+/* Docked cleanly in top-end corner below sticky header so bottom quiz/reader choices are never blocked */
 .rc-bar {
   position: fixed;
-  left: var(--s-3, 0.75rem);
-  bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px));
-  z-index: 45;
+  top: calc(var(--header-h, 56px) + var(--s-2));
+  inset-inline-end: var(--s-3);
+  bottom: auto;
+  left: auto;
+  z-index: var(--z-popover);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-2, 0.5rem);
+  align-items: flex-end;
+  gap: var(--s-2);
   pointer-events: none;
+}
+
+/* Inline docked mode when mounted inside a page toolbar */
+.rc-bar.is-docked {
+  position: relative;
+  top: auto;
+  inset-inline-end: auto;
+  z-index: var(--z-sticky);
+  flex-direction: row;
+  align-items: center;
+  pointer-events: auto;
 }
 
 .rc-toggle,
@@ -32,24 +48,24 @@ body.has-rc-bar .shell-main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--touch-min);
+  height: var(--touch-min);
   padding: 0;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  border: 1px solid var(--border-strong);
   background: var(--surface-glass);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: var(--ink);
   cursor: pointer;
-  box-shadow: 0 4px 14px var(--primary-glow);
-  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.12s ease;
+  box-shadow: var(--shadow-md);
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), transform 120ms var(--ease);
 }
 
 .rc-toggle[aria-expanded="true"] {
   border-color: var(--primary);
   background: var(--surface);
-  color: var(--primary);
+  color: var(--primary-ink);
 }
 
 .rc-toggle:focus-visible,
@@ -60,14 +76,14 @@ body.has-rc-bar .shell-main {
 
 .rc-dot {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 7px;
+  right: 7px;
   width: 7px;
   height: 7px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: var(--primary);
   opacity: 0;
-  transition: opacity 0.12s ease;
+  transition: opacity 140ms var(--ease);
 }
 
 .rc-toggle.has-custom .rc-dot {
@@ -77,14 +93,12 @@ body.has-rc-bar .shell-main {
 .rc-panel {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px;
-  background: var(--surface-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 8px 24px var(--primary-glow);
+  gap: var(--s-2);
+  padding: var(--s-2);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
 }
 
 .rc-panel[hidden] {
@@ -95,11 +109,11 @@ body.has-rc-bar .shell-main {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 6px;
-  min-height: 36px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+  gap: var(--s-2);
+  min-height: var(--touch-min);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-full);
+  border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--ink);
   font-family: inherit;
@@ -107,13 +121,13 @@ body.has-rc-bar .shell-main {
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.12s ease, background-color 0.12s ease;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
 }
 
 .rc-btn[aria-pressed="true"] {
   border-color: var(--primary);
   background: var(--primary-glow);
-  color: var(--primary);
+  color: var(--primary-ink);
 }
 
 .rc-sr-only {

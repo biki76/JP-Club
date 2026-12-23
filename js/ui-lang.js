@@ -3,16 +3,16 @@
   'use strict';
 
   var LANGS = [
-    { c: 'en',  b: 'EN',  n: 'English',                            html: 'en' },
-    { c: 'bn',  b: 'BN',  n: '\u09AC\u09BE\u0982\u09B2\u09BE',     html: 'bn' },
-    { c: 'vi',  b: 'VI',  n: 'Ti\u1EBFng Vi\u1EC7t',               html: 'vi' },
-    { c: 'zh',  b: 'ZH',  n: '\u4E2D\u6587',                       html: 'zh-Hans' },
-    { c: 'id',  b: 'ID',  n: 'Bahasa Indonesia',                   html: 'id' },
-    { c: 'ko',  b: 'KO',  n: '\uD55C\uAD6D\uC5B4',                 html: 'ko' },
-    { c: 'fil', b: 'FIL', n: 'Filipino',                           html: 'fil' },
+    { c: 'en',  b: 'EN',  n: 'English',                              html: 'en' },
+    { c: 'bn',  b: 'BN',  n: '\u09AC\u09BE\u0982\u09B2\u09BE',       html: 'bn' },
+    { c: 'vi',  b: 'VI',  n: 'Ti\u1EBFng Vi\u1EC7t',                 html: 'vi' },
+    { c: 'zh',  b: 'ZH',  n: '\u4E2D\u6587',                         html: 'zh-Hans' },
+    { c: 'id',  b: 'ID',  n: 'Bahasa Indonesia',                     html: 'id' },
+    { c: 'ko',  b: 'KO',  n: '\uD55C\uAD6D\uC5B4',                   html: 'ko' },
+    { c: 'fil', b: 'FIL', n: 'Filipino',                             html: 'fil' },
     { c: 'ne',  b: 'NE',  n: '\u0928\u0947\u092A\u093E\u0932\u0940', html: 'ne' },
     { c: 'hi',  b: 'HI',  n: '\u0939\u093F\u0928\u094D\u0926\u0940', html: 'hi' },
-    { c: 'ur',  b: 'UR',  n: '\u0627\u0631\u062F\u0648',           html: 'ur' }
+    { c: 'ur',  b: 'UR',  n: '\u0627\u0631\u062F\u0648',             html: 'ur' }
   ];
 
   var EN_OVERRIDES = {
@@ -40,10 +40,17 @@
       '<polyline points="20 6 9 17 4 12"/>' +
     '</svg>';
 
+  var ICON_CLOSE =
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<line x1="18" y1="6" x2="6" y2="18"/>' +
+      '<line x1="6" y1="6" x2="18" y2="18"/>' +
+    '</svg>';
+
   var dictCache = Object.create(null);
   var cur = current();
   var dict = Object.create(null);
   var menu = null;
+  var scrim = null;
   var btn = null;
   var isApplying = false;
 
@@ -216,6 +223,7 @@
   function closeMenu(focus) {
     if (!menu) return;
     menu.hidden = true;
+    if (scrim) scrim.hidden = true;
     if (btn) {
       btn.setAttribute('aria-expanded', 'false');
       if (focus) btn.focus();
@@ -224,14 +232,24 @@
 
   function openMenu() {
     if (!menu || !btn) return;
+    var isMobile = window.innerWidth < 600;
     menu.hidden = false;
+    if (scrim) scrim.hidden = !isMobile;
     btn.setAttribute('aria-expanded', 'true');
-    var r = btn.getBoundingClientRect();
-    var w = Math.min(280, window.innerWidth - 16);
-    menu.style.width = w + 'px';
-    menu.style.top = Math.round(r.bottom + 8) + 'px';
-    var left = cur === 'ur' ? r.right - w : r.left;
-    menu.style.left = Math.max(8, Math.min(left, window.innerWidth - w - 8)) + 'px';
+
+    if (!isMobile) {
+      var r = btn.getBoundingClientRect();
+      var w = Math.min(280, window.innerWidth - 16);
+      menu.style.width = w + 'px';
+      menu.style.top = Math.round(r.bottom + 8) + 'px';
+      var left = cur === 'ur' ? r.right - w : r.left;
+      menu.style.left = Math.max(8, Math.min(left, window.innerWidth - w - 8)) + 'px';
+    } else {
+      menu.style.width = '';
+      menu.style.top = '';
+      menu.style.left = '';
+    }
+
     var sel = menu.querySelector('[aria-checked="true"]');
     if (sel) sel.focus();
   }
@@ -253,11 +271,35 @@
       '<span class="ul-code">' + L.b + '</span>' +
       '<span class="ul-caret" aria-hidden="true">' + ICON_CHEVRON + '</span>';
 
+    scrim = document.createElement('div');
+    scrim.className = 'ul-scrim';
+    scrim.hidden = true;
+    scrim.addEventListener('click', function () {
+      closeMenu(true);
+    });
+
     menu = document.createElement('div');
     menu.className = 'ul-menu';
     menu.hidden = true;
     menu.setAttribute('role', 'menu');
     menu.setAttribute('aria-label', 'Language');
+
+    var handle = document.createElement('div');
+    handle.className = 'ul-sheet-handle';
+    handle.setAttribute('aria-hidden', 'true');
+    menu.appendChild(handle);
+
+    var head = document.createElement('div');
+    head.className = 'ul-sheet-head';
+    head.innerHTML =
+      '<h2 class="ul-sheet-title" data-en="Language" data-bn="\u09AD\u09BE\u09B7\u09BE">' +
+        (cur === 'bn' ? '\u09AD\u09BE\u09B7\u09BE' : 'Language') +
+      '</h2>' +
+      '<button type="button" class="ul-sheet-close" aria-label="Close language menu">' + ICON_CLOSE + '</button>';
+    head.querySelector('.ul-sheet-close').addEventListener('click', function () {
+      closeMenu(true);
+    });
+    menu.appendChild(head);
 
     LANGS.forEach(function (x) {
       var item = document.createElement('button');
@@ -289,6 +331,7 @@
       header.appendChild(btn);
     }
 
+    document.body.appendChild(scrim);
     document.body.appendChild(menu);
 
     btn.addEventListener('click', function () {
