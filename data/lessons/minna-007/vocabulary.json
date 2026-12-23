@@ -9,7 +9,7 @@
       "vocabulary",
       "lesson-7"
     ],
-    "kanji": "［〜を］切ります"
+    "kanji": "〜を切ります"
   },
   {
     "id": "minna-007-v002",
@@ -21,11 +21,11 @@
       "vocabulary",
       "lesson-7"
     ],
-    "kanji": "［〜を］送ります"
+    "kanji": "〜を送ります"
   },
   {
     "id": "minna-007-v003",
-    "furigana": "［〜を］あげます",
+    "furigana": "〜をあげます",
     "romaji": "",
     "english_meaning": "give",
     "bengali_meaning": "দেওয়া / দিই",
@@ -36,7 +36,7 @@
   },
   {
     "id": "minna-007-v004",
-    "furigana": "［〜を］もらいます",
+    "furigana": "〜をもらいます",
     "romaji": "",
     "english_meaning": "receive",
     "bengali_meaning": "পাওয়া / গ্রহণ করা",
@@ -55,7 +55,7 @@
       "vocabulary",
       "lesson-7"
     ],
-    "kanji": "［〜を］貸します"
+    "kanji": "〜を貸します"
   },
   {
     "id": "minna-007-v006",
@@ -67,7 +67,7 @@
       "vocabulary",
       "lesson-7"
     ],
-    "kanji": "［〜を］借ります"
+    "kanji": "〜を借ります"
   },
   {
     "id": "minna-007-v007",
@@ -79,7 +79,7 @@
       "vocabulary",
       "lesson-7"
     ],
-    "kanji": "［〜を］教えます"
+    "kanji": "〜を教えます"
   },
   {
     "id": "minna-007-v008",
@@ -91,7 +91,7 @@
       "vocabulary",
       "lesson-7"
     ],
-    "kanji": "［〜を］習います"
+    "kanji": "〜を習います"
   },
   {
     "id": "minna-007-v009",
@@ -103,7 +103,7 @@
       "vocabulary",
       "lesson-7"
     ],
-    "kanji": "［電話を〜］かけます"
+    "kanji": "電話を〜かけます"
   },
   {
     "id": "minna-007-v010",
@@ -440,7 +440,7 @@
   },
   {
     "id": "minna-007-v039",
-    "furigana": "［〜、］すてきですね",
+    "furigana": "〜、すてきですね",
     "romaji": "",
     "english_meaning": "what a nice []!",
     "bengali_meaning": "কী চমৎকার []!",
@@ -486,7 +486,7 @@
   },
   {
     "id": "minna-007-v043",
-    "furigana": "［〜は］いかがですか",
+    "furigana": "〜はいかがですか",
     "romaji": "",
     "english_meaning": "won't you have []?",
     "bengali_meaning": "[] নেবেন কি?",
@@ -508,7 +508,7 @@
   },
   {
     "id": "minna-007-v045",
-    "furigana": "ごちそうさま［でした］",
+    "furigana": "ごちそうさまでした",
     "romaji": "",
     "english_meaning": "that was delicious",
     "bengali_meaning": "খাবারের পরের কৃতজ্ঞতা",

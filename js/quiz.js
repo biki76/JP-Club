@@ -710,6 +710,125 @@
   }
 
   // ---------------- Grading ----------------
+
+  // ---------------- Japanese Reading Normalizer (Kana + Hepburn/Wapuro Romaji) ----------------
+  const ROMAJI_3 = {
+    kya:'きゃ', kyu:'きゅ', kyo:'きょ', sha:'しゃ', shu:'しゅ', sho:'しょ',
+    sya:'しゃ', syu:'しゅ', syo:'しょ', cha:'ちゃ', chu:'ちゅ', cho:'ちょ',
+    tya:'ちゃ', tyu:'ちゅ', tyo:'ちょ', cya:'ちゃ', cyu:'ちゅ', cyo:'ちょ',
+    nya:'にゃ', nyu:'にゅ', nyo:'にょ', hya:'ひゃ', hyu:'ひゅ', hyo:'ひょ',
+    mya:'みゃ', myu:'みゅ', myo:'みょ', rya:'りゃ', ryu:'りゅ', ryo:'りょ',
+    gya:'ぎゃ', gyu:'ぎゅ', gyo:'ぎょ', bya:'びゃ', byu:'びゅ', byo:'びょ',
+    pya:'ぴゃ', pyu:'ぴゅ', pyo:'ぴょ', jya:'じゃ', jyu:'じゅ', jyo:'じょ',
+    zya:'じゃ', zyu:'じゅ', zyo:'じょ', dya:'ぢゃ', dyu:'ぢゅ', dyo:'ぢょ',
+    shi:'し', chi:'ち', tsu:'つ', dzu:'づ', xtu:'っ', ltu:'っ',
+    xya:'ゃ', xyu:'ゅ', xyo:'ょ', lya:'ゃ', lyu:'ゅ', lyo:'ょ'
+  };
+  const ROMAJI_2 = {
+    ka:'か', ki:'き', ku:'く', ke:'け', ko:'こ',
+    sa:'さ', si:'し', su:'す', se:'せ', so:'そ',
+    ta:'た', ti:'ち', tu:'つ', te:'て', to:'と',
+    na:'な', ni:'に', nu:'ぬ', ne:'ね', no:'の',
+    ha:'は', hi:'ひ', hu:'ふ', fu:'ふ', he:'へ', ho:'ほ',
+    ma:'ま', mi:'み', mu:'む', me:'め', mo:'も',
+    ya:'や', yu:'ゆ', yo:'よ',
+    ra:'ら', ri:'り', ru:'る', re:'れ', ro:'ろ',
+    wa:'わ', wi:'ゐ', we:'ゑ', wo:'を',
+    ga:'が', gi:'ぎ', gu:'ぐ', ge:'げ', go:'ご',
+    za:'ざ', zi:'じ', ji:'じ', zu:'ず', ze:'ぜ', zo:'ぞ',
+    da:'だ', di:'ぢ', du:'づ', de:'で', do:'ど',
+    ba:'ば', bi:'び', bu:'ぶ', be:'べ', bo:'ぼ',
+    pa:'ぱ', pi:'ぴ', pu:'ぷ', pe:'ぺ', po:'ぽ',
+    ja:'じゃ', ju:'じゅ', jo:'じょ', je:'じぇ',
+    fa:'ふぁ', fi:'ふぃ', fe:'ふぇ', fo:'ふぉ',
+    va:'ゔぁ', vi:'ゔぃ', vu:'ゔ', ve:'ゔぇ', vo:'ゔぉ',
+    xa:'ぁ', xi:'ぃ', xu:'ぅ', xe:'ぇ', xo:'ぉ',
+    la:'ぁ', li:'ぃ', lu:'ぅ', le:'ぇ', lo:'ぉ',
+    nn:'ん'
+  };
+  const ROMAJI_1 = { a:'あ', i:'い', u:'う', e:'え', o:'お' };
+
+  function kataToHiraQuiz(str) {
+    return String(str || '').replace(/[\u30a1-\u30f6]/g, ch =>
+      String.fromCharCode(ch.charCodeAt(0) - 0x60)
+    );
+  }
+
+  function cleanReadingBase(str) {
+    return kataToHiraQuiz(
+      String(str || '')
+        .normalize('NFKC')
+        .toLowerCase()
+        .replace(/[\s\u3000・.。、,!?！？()（）\[\]「」『』\-ー]/g, '')
+    );
+  }
+
+  function romajiToHiragana(raw) {
+    let s = String(raw || '').normalize('NFKC').toLowerCase().trim();
+    s = s
+      .replace(/[āâ]/g, 'aa')
+      .replace(/[īî]/g, 'ii')
+      .replace(/[ūû]/g, 'uu')
+      .replace(/[ēê]/g, 'ee')
+      .replace(/[ōô]/g, 'ou')
+      .replace(/n['’\-]/g, 'ん')
+      .replace(/[\s\u3000・.。、,!?！？()（）\[\]「」『』\-]/g, '');
+
+    let out = '';
+    let i = 0;
+    while (i < s.length) {
+      if (s.slice(i, i + 4) === 'xtsu' || s.slice(i, i + 4) === 'ltsu') {
+        out += 'っ'; i += 4; continue;
+      }
+      if (s.slice(i, i + 3) === 'tch') {
+        out += 'っ'; i += 1; continue;
+      }
+      const c0 = s[i];
+      const c1 = s[i + 1] || '';
+      if (c0 === c1 && 'bcdfghjklmpqrstvwxyz'.includes(c0)) {
+        out += 'っ'; i += 1; continue;
+      }
+      if (c0 === 'm' && 'bmp'.includes(c1)) {
+        out += 'ん'; i += 1; continue;
+      }
+      const s3 = s.slice(i, i + 3);
+      if (ROMAJI_3[s3]) { out += ROMAJI_3[s3]; i += 3; continue; }
+      const s2 = s.slice(i, i + 2);
+      if (ROMAJI_2[s2]) { out += ROMAJI_2[s2]; i += 2; continue; }
+      if (c0 === 'n' && !'aiueoy'.includes(c1)) {
+        out += 'ん'; i += 1; continue;
+      }
+      if (ROMAJI_1[c0]) { out += ROMAJI_1[c0]; i += 1; continue; }
+      out += c0;
+      i += 1;
+    }
+    return kataToHiraQuiz(out);
+  }
+
+  function expandReadingForms(raw) {
+    const str = String(raw || '').trim();
+    if (!str) return [];
+    const forms = new Set();
+    forms.add(normalize(str));
+    forms.add(cleanReadingBase(str));
+    forms.add(romajiToHiragana(str));
+    if (/[ōô]/i.test(str)) {
+      forms.add(romajiToHiragana(str.replace(/[ōô]/gi, 'oo')));
+    }
+    forms.delete('');
+    return Array.from(forms);
+  }
+
+  function matchesJapaneseReading(given, acceptList) {
+    const givenForms = expandReadingForms(given);
+    if (!givenForms.length || !Array.isArray(acceptList)) return false;
+    const accepted = new Set();
+    for (const item of acceptList) {
+      for (const f of expandReadingForms(item)) accepted.add(f);
+    }
+    return givenForms.some(f => accepted.has(f));
+  }
+
   function gradeCurrent(given, timedOut, meta) {
     const q = state.questions[state.current];
     const ans = state.answers[state.current];
@@ -731,8 +850,7 @@
       correct = Number(given) === q.correctIndex;
       earned = correct ? 1 : 0;
     } else if (q.type === 'fib') {
-      const g = normalize(given);
-      correct = !!g && q.answer.accept.includes(g);
+      correct = matchesJapaneseReading(given, q.answer.accept);
       earned = correct ? 1 : 0;
     } else if (q.type === 'match') {
       const ratio = meta?.ratio ?? (state.currentMatchRatio || 0);

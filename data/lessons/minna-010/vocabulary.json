@@ -1,7 +1,7 @@
 [
   {
     "id": "minna-010-v001",
-    "furigana": "［〜が］あります",
+    "furigana": "〜があります",
     "romaji": "",
     "english_meaning": "exist, be (inanimate)",
     "bengali_meaning": "থাকা / আছে (জড়বস্তু)",
@@ -12,7 +12,7 @@
   },
   {
     "id": "minna-010-v002",
-    "furigana": "［〜が］います",
+    "furigana": "〜がいます",
     "romaji": "",
     "english_meaning": "exist, be (animate)",
     "bengali_meaning": "থাকা / আছে (প্রাণী)",
@@ -23,8 +23,8 @@
   },
   {
     "id": "minna-010-v003",
-    "furigana": "いろいろ［な］",
-    "romaji": "iroiro [na]",
+    "furigana": "いろいろな",
+    "romaji": "iroiro na",
     "english_meaning": "various",
     "bengali_meaning": "বিভিন্ন / নানান",
     "tags": [
@@ -493,7 +493,7 @@
   },
   {
     "id": "minna-010-v043",
-    "furigana": "〜や〜［など］",
+    "furigana": "〜や〜など",
     "romaji": "",
     "english_meaning": ", , and so on",
     "bengali_meaning": ", ~ ইত্যাদি",
@@ -504,7 +504,7 @@
   },
   {
     "id": "minna-010-v044",
-    "furigana": "［どうも］すみません",
+    "furigana": "どうもすみません",
     "romaji": "",
     "english_meaning": "thank you",
     "bengali_meaning": "ধন্যবাদ",

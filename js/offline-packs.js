@@ -1,4 +1,4 @@
-/* Track H: Cache API Offline Pack Manager (localStorage metadata -> cloud.js) */
+/* Phase 3C: Cache API Offline Pack Manager (pre-download sizes, disabled Clear All at 0, localStorage -> cloud.js) */
 (function () {
   'use strict';
 
@@ -42,10 +42,11 @@
   const PACKS = [
     {
       id: 'core-kana-kanji',
+      estBytes: 1800000,
       title_en: 'Pre-N5 Kana & Kanji Lab',
-      title_bn: 'প্রি-N5 কানা ও কাঞ্জি ল্যাব',
+      title_bn: '\u09AA\u09CD\u09B0\u09BF-N5 \u0995\u09BE\u09A8\u09BE \u0993 \u0995\u09BE\u099E\u09CD\u099C\u09BF \u09B2\u09CD\u09AF\u09BE\u09AC',
       desc_en: 'Hiragana, Katakana, survival phrases, 60 radicals, 80 N5 Kanji, and KanjiVG stroke SVGs.',
-      desc_bn: 'হিরাগানা, কাতাকানা, দৈনন্দিন বাক্য, ৬০টি র‍্যাডিক্যাল, ৮০টি N5 কাঞ্জি ও স্ট্রোক SVG।',
+      desc_bn: '\u09B9\u09BF\u09B0\u09BE\u0997\u09BE\u09A8\u09BE, \u0995\u09BE\u09A4\u09BE\u0995\u09BE\u09A8\u09BE, \u09A6\u09C8\u09A8\u09A8\u09CD\u09A6\u09BF\u09A8 \u09AC\u09BE\u0995\u09CD\u09AF, \u09EC\u09E6\u099F\u09BF \u09B0\u200D\u09CD\u09AF\u09BE\u09A1\u09BF\u0995\u09CD\u09AF\u09BE\u09B2, \u09EE\u09E6\u099F\u09BF N5 \u0995\u09BE\u099E\u09CD\u099C\u09BF \u0993 \u09B8\u09CD\u099F\u09CD\u09B0\u09CB\u0995 SVG\u0964',
       resolveUrls: async function () {
         const urls = new Set([
           'kana.html', 'css/kana.css', 'js/kana.js',
@@ -66,10 +67,11 @@
     },
     {
       id: 'speaking-lab',
+      estBytes: 8500000,
       title_en: 'Speaking Lab & Studio Audio',
-      title_bn: 'স্পিকিং ল্যাব ও স্টুডিও অডিও',
+      title_bn: '\u09B8\u09CD\u09AA\u09BF\u0995\u09BF\u0982 \u09B2\u09CD\u09AF\u09BE\u09AC \u0993 \u09B8\u09CD\u099F\u09C1\u09A1\u09BF\u0993 \u0985\u09A1\u09BF\u0993',
       desc_en: 'Elementary, Intermediate, Business, and SSW/IT/Care dialogues with all multi-speaker MP3s and textbook scenes.',
-      desc_bn: 'প্রাথমিক, মধ্যম, বিজনেস ও SSW/IT/কেয়ার সংলাপ, সব স্টুডিও MP3 ও পাঠ্যবইয়ের চিত্র।',
+      desc_bn: '\u09AA\u09CD\u09B0\u09BE\u09A5\u09AE\u09BF\u0995, \u09AE\u09A7\u09CD\u09AF\u09AE, \u09AC\u09BF\u099C\u09A8\u09C7\u09B8 \u0993 SSW/IT/\u0995\u09C7\u09AF\u09BC\u09BE\u09B0 \u09B8\u0982\u09B2\u09BE\u09AA, \u09B8\u09AC \u09B8\u09CD\u099F\u09C1\u09A1\u09BF\u0993 MP3 \u0993 \u09AA\u09BE\u09A0\u09CD\u09AF\u09AC\u0987\u09AF\u09BC\u09C7\u09B0 \u099A\u09BF\u09A4\u09CD\u09B0\u0964',
       resolveUrls: async function () {
         const tracks = ['elem', 'inter', 'business', 'domains'];
         const urls = new Set([
@@ -92,10 +94,11 @@
     },
     {
       id: 'jlpt-n5-mocks',
+      estBytes: 6200000,
       title_en: 'JLPT N5 Mock Exams & Audio',
-      title_bn: 'JLPT N5 মক পরীক্ষা ও অডিও',
+      title_bn: 'JLPT N5 \u09AE\u0995 \u09AA\u09B0\u09C0\u0995\u09CD\u09B7\u09BE \u0993 \u0985\u09A1\u09BF\u0993',
       desc_en: 'All 20 N5 mock sets, listening transcripts, studio MP3 tracks, and textbook illustrations.',
-      desc_bn: '২০টি N5 মক সেট, শ্রবণ স্ক্রিপ্ট, স্টুডিও MP3 এবং পাঠ্যবইয়ের রেফারেন্স চিত্র।',
+      desc_bn: '\u09E8\u09E6\u099F\u09BF N5 \u09AE\u0995 \u09B8\u09C7\u099F, \u09B6\u09CD\u09B0\u09AC\u09A3 \u09B8\u09CD\u0995\u09CD\u09B0\u09BF\u09AA\u09CD\u099F, \u09B8\u09CD\u099F\u09C1\u09A1\u09BF\u0993 MP3 \u098F\u09AC\u0982 \u09AA\u09BE\u09A0\u09CD\u09AF\u09AC\u0987\u09AF\u09BC\u09C7\u09B0 \u09B0\u09C7\u09AB\u09BE\u09B0\u09C7\u09A8\u09CD\u09B8 \u099A\u09BF\u09A4\u09CD\u09B0\u0964',
       resolveUrls: async function () {
         const urls = new Set([
           'jlpt-exam.html', 'css/jlpt-exam.css', 'js/jlpt-exam.js', 'js/audio-bus.js',
@@ -122,10 +125,11 @@
     },
     {
       id: 'jlpt-n4-mocks',
+      estBytes: 4800000,
       title_en: 'JLPT N4 Mock Exams & Audio',
-      title_bn: 'JLPT N4 মক পরীক্ষা ও অডিও',
+      title_bn: 'JLPT N4 \u09AE\u0995 \u09AA\u09B0\u09C0\u0995\u09CD\u09B7\u09BE \u0993 \u0985\u09A1\u09BF\u0993',
       desc_en: 'All 15 N4 mock sets, listening transcripts, studio MP3 tracks, and textbook illustrations.',
-      desc_bn: '১৫টি N4 মক সেট, শ্রবণ স্ক্রিপ্ট, স্টুডিও MP3 এবং পাঠ্যবইয়ের রেফারেন্স চিত্র।',
+      desc_bn: '\u09E7\u09EB\u099F\u09BF N4 \u09AE\u0995 \u09B8\u09C7\u099F, \u09B6\u09CD\u09B0\u09AC\u09A3 \u09B8\u09CD\u0995\u09CD\u09B0\u09BF\u09AA\u09CD\u099F, \u09B8\u09CD\u099F\u09C1\u09A1\u09BF\u0993 MP3 \u098F\u09AC\u0982 \u09AA\u09BE\u09A0\u09CD\u09AF\u09AC\u0987\u09AF\u09BC\u09C7\u09B0 \u09B0\u09C7\u09AB\u09BE\u09B0\u09C7\u09A8\u09CD\u09B8 \u099A\u09BF\u09A4\u09CD\u09B0\u0964',
       resolveUrls: async function () {
         const urls = new Set([
           'jlpt-exam.html', 'css/jlpt-exam.css', 'js/jlpt-exam.js', 'js/audio-bus.js',
@@ -152,10 +156,11 @@
     },
     {
       id: 'readers-dict',
+      estBytes: 2400000,
       title_en: 'Graded Readers & Dictionary',
-      title_bn: 'গ্রেডেড রিডার্স ও অভিধান',
-      desc_en: 'Offline dictionary shards, inline double-click lookup, and N5–N3 graded stories.',
-      desc_bn: 'অফলাইন অভিধান শার্ড, ইনলাইন লুকআপ এবং N5–N3 গ্রেডেড গল্পসমূহ।',
+      title_bn: '\u0997\u09CD\u09B0\u09C7\u09A1\u09C7\u09A1 \u09B0\u09BF\u09A1\u09BE\u09B0\u09CD\u09B8 \u0993 \u0985\u09AD\u09BF\u09A7\u09BE\u09A8',
+      desc_en: 'Offline dictionary shards, inline tap lookup, and N5–N3 graded stories.',
+      desc_bn: '\u0985\u09AB\u09B2\u09BE\u0987\u09A8 \u0985\u09AD\u09BF\u09A7\u09BE\u09A8 \u09B6\u09BE\u09B0\u09CD\u09A1, \u0987\u09A8\u09B2\u09BE\u0987\u09A8 \u09B2\u09C1\u0995\u0986\u09AA \u098F\u09AC\u0982 N5\u2013N3 \u0997\u09CD\u09B0\u09C7\u09A1\u09C7\u09A1 \u0997\u09B2\u09CD\u09AA\u09B8\u09AE\u09C2\u09B9\u0964',
       resolveUrls: async function () {
         const urls = new Set([
           'dictionary.html', 'css/dictionary.css', 'js/dictionary.js',
@@ -187,9 +192,15 @@
   };
 
   function isBn() {
-    return (document.documentElement.lang ||
-      localStorage.getItem('jpclub_lang') ||
-      localStorage.getItem('ui_lang') || 'en').startsWith('bn');
+    let ui = '';
+    try {
+      ui = localStorage.getItem('nihongo_ui_lang') ||
+        localStorage.getItem('nihongo_lang') ||
+        localStorage.getItem('jpclub_lang') ||
+        localStorage.getItem('ui_lang') || '';
+    } catch (_) {}
+    const raw = (ui || document.documentElement.lang || 'en').toLowerCase();
+    return raw.indexOf('bn') === 0;
   }
 
   function loadMeta() {
@@ -205,8 +216,29 @@
     localStorage.setItem(META_KEY, JSON.stringify(state.meta));
   }
 
+  function formatSize(bytes) {
+    const b = Number(bytes) || 0;
+    if (b < 1024 * 1024) return Math.max(1, Math.round(b / 1024)) + ' KB';
+    return (b / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
   function formatMB(bytes) {
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    return ((Number(bytes) || 0) / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function cachedPackCount() {
+    return Object.keys(state.meta).filter(function (id) {
+      return state.meta[id] && state.meta[id].files > 0;
+    }).length;
+  }
+
+  function syncClearAllButton() {
+    const btn = document.getElementById('op-clear-all');
+    if (!btn) return;
+    const anyBusy = Object.keys(state.busy).length > 0;
+    const count = cachedPackCount();
+    btn.disabled = anyBusy || count === 0;
+    btn.setAttribute('aria-disabled', String(btn.disabled));
   }
 
   function updateNetworkPill() {
@@ -215,7 +247,9 @@
     const online = navigator.onLine;
     const bn = isBn();
     pill.classList.toggle('is-offline', !online);
-    pill.textContent = online ? (bn ? 'অনলাইন' : 'Online') : (bn ? 'অফলাইন' : 'Offline');
+    pill.textContent = online
+      ? (bn ? '\u0985\u09A8\u09B2\u09BE\u0987\u09A8' : 'Online')
+      : (bn ? '\u0985\u09AB\u09B2\u09BE\u0987\u09A8' : 'Offline');
   }
 
   async function refreshStorageEstimate() {
@@ -224,7 +258,7 @@
     const fillEl = document.getElementById('op-storage-fill');
     const bn = isBn();
     if (!navigator.storage || !navigator.storage.estimate) {
-      if (metaEl) metaEl.textContent = bn ? 'স্টোরেজ তথ্য এই ব্রাউজারে উপলব্ধ নয়।' : 'Storage estimate unavailable in this browser.';
+      if (metaEl) metaEl.textContent = bn ? '\u09B8\u09CD\u099F\u09CB\u09B0\u09C7\u099C \u09A4\u09A5\u09CD\u09AF \u098F\u0987 \u09AC\u09CD\u09B0\u09BE\u0989\u099C\u09BE\u09B0\u09C7 \u0989\u09AA\u09B2\u09AC\u09CD\u09A7 \u09A8\u09AF\u09BC\u0964' : 'Storage estimate unavailable in this browser.';
       return;
     }
     try {
@@ -234,7 +268,7 @@
       const pct = Math.min(100, Math.round((usage / quota) * 100));
       if (metaEl) {
         metaEl.textContent = bn
-          ? 'ব্যবহৃত: ' + formatMB(usage) + ' / ' + formatMB(quota) + ' (' + pct + '%)'
+          ? '\u09AC\u09CD\u09AF\u09AC\u09B9\u09C3\u09A4: ' + formatMB(usage) + ' / ' + formatMB(quota) + ' (' + pct + '%)'
           : 'Used: ' + formatMB(usage) + ' of ' + formatMB(quota) + ' (' + pct + '%)';
       }
       if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
@@ -268,6 +302,7 @@
 
       const cache = await caches.open(CACHE_PREFIX + pack.id);
       let cachedCount = 0;
+      let cachedBytes = 0;
       const BATCH = 6;
 
       for (let i = 0; i < urls.length; i += BATCH) {
@@ -276,8 +311,17 @@
           try {
             const res = await fetch(url, { cache: 'no-cache' });
             if (res && res.ok) {
+              const cl = Number(res.headers.get('content-length')) || 0;
               await cache.put(url, res.clone());
               cachedCount += 1;
+              if (cl > 0) {
+                cachedBytes += cl;
+              } else {
+                try {
+                  const blob = await res.blob();
+                  cachedBytes += blob.size || 0;
+                } catch (_) {}
+              }
             }
           } catch (_) {}
         }));
@@ -288,6 +332,7 @@
       state.meta[pack.id] = {
         files: cachedCount,
         total: urls.length,
+        bytes: cachedBytes || pack.estBytes,
         updatedAt: Date.now()
       };
       saveMeta();
@@ -308,7 +353,15 @@
   }
 
   async function clearAllPacks() {
-    if (!('caches' in window)) return;
+    if (!('caches' in window) || cachedPackCount() === 0) return;
+    const bn = isBn();
+    const ok = window.confirm(
+      bn
+        ? '\u09B8\u09AC \u0985\u09AB\u09B2\u09BE\u0987\u09A8 \u09AA\u09CD\u09AF\u09BE\u0995 \u09AE\u09C1\u099B\u09C7 \u09AB\u09C7\u09B2\u09AC\u09C7\u09A8? \u0986\u09AA\u09A8\u09BE\u09B0 \u09B6\u09C7\u0996\u09BE\u09B0 \u0985\u0997\u09CD\u09B0\u0997\u09A4\u09BF \u09A8\u09BF\u09B0\u09BE\u09AA\u09A6 \u09A5\u09BE\u0995\u09AC\u09C7\u0964'
+        : 'Remove all downloaded offline packs? Your study progress stays safe.'
+    );
+    if (!ok) return;
+
     const names = await caches.keys();
     await Promise.all(
       names.filter(function (n) { return n.startsWith(CACHE_PREFIX); })
@@ -327,7 +380,7 @@
     const fill = document.getElementById('op-fill-' + packId);
     const status = document.getElementById('op-status-' + packId);
     if (fill) fill.style.width = pct + '%';
-    if (status) status.textContent = (isBn() ? 'ক্যাশ হচ্ছে: ' : 'Caching: ') + b.done + ' / ' + b.total;
+    if (status) status.textContent = (isBn() ? '\u0995\u09CD\u09AF\u09BE\u09B6 \u09B9\u099A\u09CD\u099B\u09C7: ' : 'Caching: ') + b.done + ' / ' + b.total;
   }
 
   function renderPacks() {
@@ -353,8 +406,8 @@
       const badge = document.createElement('span');
       badge.className = 'op-badge' + (ready ? ' is-ready' : '');
       badge.innerHTML = ready
-        ? SVG.check + '<span>' + (bn ? 'অফলাইনে প্রস্তুত' : 'Saved Offline') + '</span>'
-        : '<span>' + (bn ? 'ডাউনলোড হয়নি' : 'Not Saved') + '</span>';
+        ? SVG.check + '<span>' + (bn ? '\u0985\u09AB\u09B2\u09BE\u0987\u09A8\u09C7 \u09AA\u09CD\u09B0\u09B8\u09CD\u09A4\u09C1\u09A4' : 'Saved Offline') + '</span>'
+        : '<span>' + (bn ? '\u09A1\u09BE\u0989\u09A8\u09B2\u09CB\u09A1 \u09B9\u09AF\u09BC\u09A8\u09BF' : 'Not Saved') + '</span>';
 
       top.appendChild(h3);
       top.appendChild(badge);
@@ -367,13 +420,17 @@
       status.id = 'op-status-' + pack.id;
       status.className = 'op-muted';
       if (busy) {
-        status.textContent = (bn ? 'ক্যাশ হচ্ছে: ' : 'Caching: ') + busy.done + ' / ' + busy.total;
+        status.textContent = (bn ? '\u0995\u09CD\u09AF\u09BE\u09B6 \u09B9\u099A\u09CD\u099B\u09C7: ' : 'Caching: ') + busy.done + ' / ' + busy.total;
       } else if (ready) {
+        const sizeTxt = formatSize(info.bytes || pack.estBytes);
         status.textContent = bn
-          ? info.files + 'টি ফাইল অফলাইনে সংরক্ষিত'
-          : info.files + ' files cached offline';
+          ? info.files + '\u099F\u09BF \u09AB\u09BE\u0987\u09B2 \u00B7 ' + sizeTxt
+          : info.files + ' files cached \u00B7 ' + sizeTxt;
       } else {
-        status.textContent = bn ? 'ইন্টারনেট ছাড়া পড়ার জন্য ডাউনলোড করুন' : 'Download for full offline study';
+        const estTxt = '~' + formatSize(pack.estBytes);
+        status.textContent = bn
+          ? '\u0986\u09A8\u09C1\u09AE\u09BE\u09A8\u09BF\u0995 ' + estTxt + ' \u00B7 \u0987\u09A8\u09CD\u099F\u09BE\u09B0\u09A8\u09C7\u099F \u099B\u09BE\u09A1\u09BC\u09BE \u09AA\u09A1\u09BC\u09BE\u09B0 \u099C\u09A8\u09CD\u09AF \u09A1\u09BE\u0989\u09A8\u09B2\u09CB\u09A1 \u0995\u09B0\u09C1\u09A8'
+          : 'Est. ' + estTxt + ' \u00B7 Download for full offline study';
       }
 
       const track = document.createElement('div');
@@ -392,8 +449,8 @@
       dlBtn.className = 'op-btn op-btn-primary';
       dlBtn.disabled = Boolean(busy) || !('caches' in window);
       dlBtn.innerHTML = ready
-        ? SVG.refresh + '<span>' + (bn ? 'আপডেট করুন' : 'Update Pack') + '</span>'
-        : SVG.download + '<span>' + (bn ? 'ডাউনলোড করুন' : 'Download Pack') + '</span>';
+        ? SVG.refresh + '<span>' + (bn ? '\u0986\u09AA\u09A1\u09C7\u099F \u0995\u09B0\u09C1\u09A8' : 'Update Pack') + '</span>'
+        : SVG.download + '<span>' + (bn ? '\u09A1\u09BE\u0989\u09A8\u09B2\u09CB\u09A1 \u0995\u09B0\u09C1\u09A8' : 'Download Pack') + '</span>';
       dlBtn.addEventListener('click', function () { downloadPack(pack); });
       actions.appendChild(dlBtn);
 
@@ -402,7 +459,7 @@
         rmBtn.type = 'button';
         rmBtn.className = 'op-btn op-btn-danger';
         rmBtn.disabled = Boolean(busy);
-        rmBtn.innerHTML = SVG.trash + '<span>' + (bn ? 'মুছুন' : 'Remove') + '</span>';
+        rmBtn.innerHTML = SVG.trash + '<span>' + (bn ? '\u09AE\u09C1\u099B\u09C1\u09A8' : 'Remove') + '</span>';
         rmBtn.addEventListener('click', function () { removePack(pack.id); });
         actions.appendChild(rmBtn);
       }
@@ -414,6 +471,8 @@
       card.appendChild(actions);
       root.appendChild(card);
     });
+
+    syncClearAllButton();
   }
 
   async function init() {
@@ -427,16 +486,23 @@
 
     window.addEventListener('online', updateNetworkPill);
     window.addEventListener('offline', updateNetworkPill);
-    window.addEventListener('languageChanged', function () {
+
+    function onLangChange() {
       updateNetworkPill();
       renderPacks();
       refreshStorageEstimate();
-    });
+    }
+    window.addEventListener('languageChanged', onLangChange);
+    document.addEventListener('ui:langchange', onLangChange);
     window.addEventListener('storage:updated', function () {
       state.meta = loadMeta();
       renderPacks();
     });
   }
 
-  document.addEventListener('DOMContentLoaded', init);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();

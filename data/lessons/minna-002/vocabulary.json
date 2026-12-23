@@ -356,15 +356,15 @@
   },
   {
     "id": "minna-002-v032",
-    "furigana": "［お］みやげ",
-    "romaji": "[o] miyage",
+    "furigana": "おみやげ",
+    "romaji": "o miyage",
     "english_meaning": "souvenir, present",
     "bengali_meaning": "উপহার / স্মারক",
     "tags": [
       "vocabulary",
       "lesson-2"
     ],
-    "kanji": "［お］土産"
+    "kanji": "お土産"
   },
   {
     "id": "minna-002-v033",
@@ -460,7 +460,7 @@
   },
   {
     "id": "minna-002-v041",
-    "furigana": "［どうも］ありがとう［ございます］",
+    "furigana": "どうもありがとうございます",
     "romaji": "",
     "english_meaning": "thank you [very much]",
     "bengali_meaning": "[অনেক] ধন্যবাদ",
@@ -517,7 +517,7 @@
   },
   {
     "id": "minna-002-v046",
-    "furigana": "こちらこそ［どうぞ］よろしく［おねがいします］",
+    "furigana": "こちらこそどうぞよろしくおねがいします",
     "romaji": "",
     "english_meaning": "pleased to meet you, too",
     "bengali_meaning": "আমারও পরিচিত হয়ে ভালো লাগল",
@@ -525,6 +525,6 @@
       "vocabulary",
       "lesson-2"
     ],
-    "kanji": "こちらこそ［どうぞ］よろしく［お願いします］"
+    "kanji": "こちらこそどうぞよろしくお願いします"
   }
 ]

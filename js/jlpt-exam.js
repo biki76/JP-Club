@@ -70,29 +70,45 @@
   };
 
   function inferSceneFromQuestion(q) {
-    const blob = ((q.prompt || '') + ' ' + (q.script || '') + ' ' + (q.options || []).join(' '));
-    if (/ボールペン|えんぴつ|けしゴム|じしょ|ノート|テスト/.test(blob)) {
-      return { img: 'assets/img/scenes/stationery.jpg', en: 'Exam kit reference', bn: 'পরীক্ষার উপকরণ রেফারেন্স' };
+    const prompt = String(q.prompt || '');
+    const blob = (prompt + ' ' + (q.script || '') + ' ' + (q.options || []).join(' '));
+
+    function matchRules(text) {
+      if (/ごみ|ゴミ|もえる|燃える|プラスチック|分別|しげん/.test(text)) {
+        return { img: 'assets/img/scenes/dialogue.jpg', en: 'Household rules & sorting reference', bn: 'বাসার নিয়ম ও ময়লা আলাদা করার রেফারেন্স' };
+      }
+      if (/えき|駅|待ち合わせ|あいますか|会いますか|しんかんせん|切符|でんしゃ|電車/.test(text)) {
+        return { img: 'assets/img/scenes/schedule.jpg', en: 'Station & schedule reference', bn: 'স্টেশন ও সময়সূচি রেফারেন্স' };
+      }
+      if (/ボールペン|えんぴつ|けしゴム|じしょ|ノート|テスト/.test(text)) {
+        return { img: 'assets/img/scenes/stationery.jpg', en: 'Exam kit reference', bn: 'পরীক্ষার উপকরণ রেফারেন্স' };
+      }
+      if (/スーパー|たまご|ぎゅうにゅう|パン|さとう|買/.test(text)) {
+        return { img: 'assets/img/scenes/grocery.jpg', en: 'Shopping list reference', bn: 'কেনাকাটার তালিকা রেফারেন্স' };
+      }
+      if (/よやく|レストラン|テーブル|パーティー|ちゅうもん|注文/.test(text)) {
+        return { img: 'assets/img/scenes/restaurant.jpg', en: 'Restaurant & seating reference', bn: 'রেস্তোরাঁ ও আসন রেফারেন্স' };
+      }
+      if (/かさ|傘/.test(text)) {
+        return { img: 'assets/img/scenes/umbrella.jpg', en: 'Umbrella comparison reference', bn: 'ছাতার তুলনা রেফারেন্স' };
+      }
+      if (/病院|びょういん|くすり|薬|ねつ|熱/.test(text)) {
+        return { img: 'assets/img/scenes/clinic.jpg', en: 'Clinic consultation reference', bn: 'ক্লিনিক পরামর্শ রেফারেন্স' };
+      }
+      if (/コンビニ|べんとう|弁当/.test(text)) {
+        return { img: 'assets/img/scenes/store.jpg', en: 'Convenience store reference', bn: 'কনবিনি রেফারেন্স' };
+      }
+      if (/五時|六時|七時|八時|九時|なんじ|何時/.test(text)) {
+        return { img: 'assets/img/scenes/schedule.jpg', en: 'Time & schedule reference', bn: 'সময় ও সময়সূচি রেফারেন্স' };
+      }
+      return null;
     }
-    if (/スーパー|たまご|ぎゅうにゅう|パン|さとう|買/.test(blob)) {
-      return { img: 'assets/img/scenes/grocery.jpg', en: 'Shopping list reference', bn: 'কেনাকাটার তালিকা রেফারেন্স' };
-    }
-    if (/よやく|レストラン|四人|五人|テーブル|パーティー/.test(blob)) {
-      return { img: 'assets/img/scenes/restaurant.jpg', en: 'Restaurant & seating reference', bn: 'রেস্তোরাঁ ও আসন রেফারেন্স' };
-    }
-    if (/かさ|傘/.test(blob)) {
-      return { img: 'assets/img/scenes/umbrella.jpg', en: 'Umbrella comparison reference', bn: 'ছাতার তুলনা রেফারেন্স' };
-    }
-    if (/えき|駅|五時|六時|時|しんかんせん|切符/.test(blob)) {
-      return { img: 'assets/img/scenes/schedule.jpg', en: 'Station & schedule reference', bn: 'স্টেশন ও সময়সূচি রেফারেন্স' };
-    }
-    if (/病院|びょういん|くすり|薬|ねつ|熱/.test(blob)) {
-      return { img: 'assets/img/scenes/clinic.jpg', en: 'Clinic consultation reference', bn: 'ক্লিনিক পরামর্শ রেফারেন্স' };
-    }
-    if (/コンビニ|べんとう|弁当/.test(blob)) {
-      return { img: 'assets/img/scenes/store.jpg', en: 'Convenience store reference', bn: 'কনবিনি রেফারেন্স' };
-    }
-    return { img: 'assets/img/scenes/dialogue.jpg', en: 'Listening conversation scene', bn: 'শ্রবণ কথোপকথন দৃশ্য' };
+
+    return matchRules(prompt) || matchRules(blob) || {
+      img: 'assets/img/scenes/dialogue.jpg',
+      en: 'Listening conversation scene',
+      bn: 'শ্রবণ কথোপকথন দৃশ্য'
+    };
   }
 
   function renderIllustration(q, bn) {
@@ -152,13 +168,19 @@
       if (!line.text && !line.audio) return next();
       if (line.audio) {
         bus.playUrl(line.audio, baseRate, token, next, function () {
-          bus.speakTTS(line.text || '', baseRate, token, next);
+          bus.speakTTS(stripSpeakerPrefix(line.text || ''), baseRate, token, next);
         });
       } else {
-        bus.speakTTS(line.text || '', baseRate, token, next);
+        bus.speakTTS(stripSpeakerPrefix(line.text || ''), baseRate, token, next);
       }
     }
     next();
+  }
+
+  function stripSpeakerPrefix(txt) {
+    return String(txt || '')
+      .replace(/^\s*(?:[\(（][^\)）]{1,8}[\)）]\s*)?[^:\uFF1A\n]{1,10}[:\uFF1A]\s*/u, '')
+      .trim();
   }
 
   function speak(text) {

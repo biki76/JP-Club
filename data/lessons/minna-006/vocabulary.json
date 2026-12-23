@@ -9,7 +9,7 @@
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［〜を］食べます"
+    "kanji": "〜を食べます"
   },
   {
     "id": "minna-006-v002",
@@ -21,7 +21,7 @@
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［〜を］飲みます"
+    "kanji": "〜を飲みます"
   },
   {
     "id": "minna-006-v003",
@@ -33,7 +33,7 @@
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［たばこを〜］吸います"
+    "kanji": "たばこを〜吸います"
   },
   {
     "id": "minna-006-v004",
@@ -45,7 +45,7 @@
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［〜を］見ます"
+    "kanji": "〜を見ます"
   },
   {
     "id": "minna-006-v005",
@@ -57,7 +57,7 @@
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［〜を］聞きます"
+    "kanji": "〜を聞きます"
   },
   {
     "id": "minna-006-v006",
@@ -69,7 +69,7 @@
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［〜を］読みます"
+    "kanji": "〜を読みます"
   },
   {
     "id": "minna-006-v007",
@@ -81,7 +81,7 @@
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［〜を］書きます"
+    "kanji": "〜を書きます"
   },
   {
     "id": "minna-006-v008",
@@ -93,7 +93,7 @@
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［〜を］買います"
+    "kanji": "〜を買います"
   },
   {
     "id": "minna-006-v009",
@@ -105,7 +105,7 @@
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［写真を〜］撮ります"
+    "kanji": "写真を〜撮ります"
   },
   {
     "id": "minna-006-v010",
@@ -128,7 +128,7 @@
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［友達に〜］会います"
+    "kanji": "友達に〜会います"
   },
   {
     "id": "minna-006-v012",
@@ -332,15 +332,15 @@
   },
   {
     "id": "minna-006-v029",
-    "furigana": "［お］さけ",
-    "romaji": "[o] sake",
+    "furigana": "おさけ",
+    "romaji": "o sake",
     "english_meaning": "alcohol, Japanese sake",
     "bengali_meaning": "মদ / জাপানি সাকে",
     "tags": [
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［お］酒"
+    "kanji": "お酒"
   },
   {
     "id": "minna-006-v030",
@@ -459,15 +459,15 @@
   },
   {
     "id": "minna-006-v040",
-    "furigana": "［お］はなみ",
-    "romaji": "[o] hanami",
+    "furigana": "おはなみ",
+    "romaji": "o hanami",
     "english_meaning": "cherry-blossom viewing",
     "bengali_meaning": "চেরি ফুল দেখা উৎসব",
     "tags": [
       "vocabulary",
       "lesson-6"
     ],
-    "kanji": "［お］花見"
+    "kanji": "お花見"
   },
   {
     "id": "minna-006-v041",
@@ -586,7 +586,7 @@
   },
   {
     "id": "minna-006-v051",
-    "furigana": "じゃ、また［あした］",
+    "furigana": "じゃ、またあした",
     "romaji": "",
     "english_meaning": "see you [tomorrow]",
     "bengali_meaning": "তাহলে [কাল] দেখা হবে",

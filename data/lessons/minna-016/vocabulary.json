@@ -9,7 +9,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［電車に〜］乗ります"
+    "kanji": "電車に〜乗ります"
   },
   {
     "id": "minna-016-v002",
@@ -21,7 +21,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［電車を〜］降ります"
+    "kanji": "電車を〜降ります"
   },
   {
     "id": "minna-016-v003",
@@ -45,7 +45,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［シャワーを〜］浴びます"
+    "kanji": "シャワーを〜浴びます"
   },
   {
     "id": "minna-016-v005",
@@ -57,7 +57,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［〜を］入れます"
+    "kanji": "〜を入れます"
   },
   {
     "id": "minna-016-v006",
@@ -69,7 +69,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［〜を］出します"
+    "kanji": "〜を出します"
   },
   {
     "id": "minna-016-v007",
@@ -81,7 +81,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［お金を〜］下ろします"
+    "kanji": "お金を〜下ろします"
   },
   {
     "id": "minna-016-v008",
@@ -93,7 +93,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［大学に〜］入ります"
+    "kanji": "大学に〜入ります"
   },
   {
     "id": "minna-016-v009",
@@ -105,7 +105,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［大学を〜］出ます"
+    "kanji": "大学を〜出ます"
   },
   {
     "id": "minna-016-v010",
@@ -117,7 +117,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［〜を］押します"
+    "kanji": "〜を押します"
   },
   {
     "id": "minna-016-v011",
@@ -129,7 +129,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［〜を］飲みます"
+    "kanji": "〜を飲みます"
   },
   {
     "id": "minna-016-v012",
@@ -141,7 +141,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［〜を］始めます"
+    "kanji": "〜を始めます"
   },
   {
     "id": "minna-016-v013",
@@ -153,7 +153,7 @@
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［〜を］見学します"
+    "kanji": "〜を見学します"
   },
   {
     "id": "minna-016-v014",
@@ -418,15 +418,15 @@
   },
   {
     "id": "minna-016-v036",
-    "furigana": "［お］てら",
-    "romaji": "[o] tera",
+    "furigana": "おてら",
+    "romaji": "o tera",
     "english_meaning": "Buddhist temple",
     "bengali_meaning": "বৌদ্ধ মন্দির",
     "tags": [
       "vocabulary",
       "lesson-16"
     ],
-    "kanji": "［お］寺"
+    "kanji": "お寺"
   },
   {
     "id": "minna-016-v037",
@@ -498,7 +498,7 @@
   },
   {
     "id": "minna-016-v043",
-    "furigana": "［いいえ、］まだまだです",
+    "furigana": "いいえ、まだまだです",
     "romaji": "",
     "english_meaning": "still long way to go",
     "bengali_meaning": "[না,] এখনো অনেক বাকি",

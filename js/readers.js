@@ -392,12 +392,20 @@
       const textWrap = document.createElement('div');
       const jp = document.createElement('div');
       jp.className = 'rd-jp';
+      jp.setAttribute('dir', 'ltr');
+      jp.setAttribute('lang', 'ja');
       jp.textContent = s.jp;
-      const furi = document.createElement('div');
-      furi.className = 'rd-furi furi';
-      furi.textContent = s.furi || '';
       textWrap.appendChild(jp);
-      if (s.furi) textWrap.appendChild(furi);
+      const normJp = String(s.jp || '').replace(/\s+/g, '');
+      const normFuri = String(s.furi || '').replace(/\s+/g, '');
+      if (normFuri && normFuri !== normJp) {
+        const furi = document.createElement('div');
+        furi.className = 'rd-furi furi';
+        furi.setAttribute('dir', 'ltr');
+        furi.setAttribute('lang', 'ja');
+        furi.textContent = s.furi;
+        textWrap.appendChild(furi);
+      }
 
       const spk = document.createElement('button');
       spk.type = 'button';
