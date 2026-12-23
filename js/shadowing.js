@@ -3,6 +3,8 @@
 
   const STORAGE_KEY = 'jpclub_shadowing_progress';
   const PREFS_KEY = 'jpclub_prefs';
+  const SPEAK_LOG_KEY = 'nihongo_speak_log';
+  const SPEAK_META_KEY = 'nihongo_speak_meta';
 
   const SVG = {
     speaker: '<svg class="sh-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
@@ -25,7 +27,9 @@
     recorder: null,
     chunks: [],
     recordingUrl: null,
-    isRecording: false
+    isRecording: false,
+    playStartMs: 0,
+    recStartMs: 0
   };
 
   let renderSeq = 0;
@@ -58,12 +62,64 @@
     updatePill();
   }
 
+  function dayStr(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  function logSpeakingSeconds(seconds) {
+    const delta = Math.min(600, Math.max(0, Math.round(Number(seconds) || 0)));
+    if (delta <= 0) return;
+
+    if (window.JPClubSpeakingLog && typeof window.JPClubSpeakingLog.addSeconds === 'function') {
+      window.JPClubSpeakingLog.addSeconds(delta);
+      return;
+    }
+
+    try {
+      const lg = JSON.parse(localStorage.getItem(SPEAK_LOG_KEY) || '{}') || {};
+      const meta = JSON.parse(localStorage.getItem(SPEAK_META_KEY) || '{}') || {};
+      const now = new Date();
+      const today = dayStr(now);
+      const yDate = new Date(now.getTime());
+      yDate.setDate(yDate.getDate() - 1);
+      const yesterday = dayStr(yDate);
+
+      lg[today] = (Number(lg[today]) || 0) + delta;
+      if (meta.streakLastDay !== today) {
+        meta.streakCurrent = meta.streakLastDay === yesterday ? (Number(meta.streakCurrent) || 0) + 1 : 1;
+        meta.streakLastDay = today;
+        meta.streakLongest = Math.max(Number(meta.streakLongest) || 0, meta.streakCurrent);
+      }
+
+      localStorage.setItem(SPEAK_LOG_KEY, JSON.stringify(lg));
+      localStorage.setItem(SPEAK_META_KEY, JSON.stringify(meta));
+    } catch (_) {}
+  }
+
+  function flushPlayTimer(minSec) {
+    if (!state.playStartMs) return;
+    const elapsed = Math.round((Date.now() - state.playStartMs) / 1000);
+    state.playStartMs = 0;
+    const sec = Math.max(minSec || 0, elapsed);
+    if (sec > 0) logSpeakingSeconds(sec);
+  }
+
+  function flushRecTimer() {
+    if (!state.recStartMs) return;
+    const elapsed = Math.max(1, Math.round((Date.now() - state.recStartMs) / 1000));
+    state.recStartMs = 0;
+    logSpeakingSeconds(elapsed);
+  }
+
   function isBn() {
-    const raw = (document.documentElement.getAttribute('data-lang') ||
-      document.documentElement.lang ||
-      localStorage.getItem('jpclub_lang') ||
-      localStorage.getItem('ui_lang') ||
-      'en').toLowerCase();
+    let ui = '';
+    try {
+      ui = localStorage.getItem('nihongo_ui_lang') ||
+        localStorage.getItem('nihongo_lang') ||
+        localStorage.getItem('jpclub_lang') ||
+        localStorage.getItem('ui_lang') || '';
+    } catch (_) {}
+    const raw = (ui || document.documentElement.getAttribute('data-lang') || document.documentElement.lang || 'en').toLowerCase();
     return raw.indexOf('bn') === 0;
   }
 
@@ -75,19 +131,21 @@
     if (!els.pill) return;
     const count = state.completed.length;
     const en = count + ' Done';
-    const bn = count + 'টি সম্পন্ন';
+    const bn = count + '\u099F\u09BF \u09B8\u09AE\u09CD\u09AA\u09A8\u09CD\u09A8';
     els.pill.setAttribute('data-en', en);
     els.pill.setAttribute('data-bn', bn);
     els.pill.textContent = isBn() ? bn : en;
   }
 
   function resetPlaybackUI() {
+    flushPlayTimer(state.playingIdx >= 0 ? 2 : 0);
     state.playingIdx = -1;
     state.isPlayingAll = false;
     syncLineHighlight(false);
   }
 
   function stopPlayback() {
+    flushPlayTimer(0);
     if (window.JPClubAudioBus) window.JPClubAudioBus.stopAll();
     else if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (_) {}
@@ -115,8 +173,8 @@
       const bn = isBn();
       playBtn.className = state.isPlayingAll ? 'sh-btn sh-btn-danger' : 'sh-btn sh-btn-primary';
       playBtn.innerHTML = state.isPlayingAll
-        ? SVG.stop + '<span data-en="Stop" data-bn="থামান">' + (bn ? 'থামান' : 'Stop') + '</span>'
-        : SVG.speaker + '<span data-en="Play Dialogue" data-bn="সংলাপ শুনুন">' + (bn ? 'সংলাপ শুনুন' : 'Play Dialogue') + '</span>';
+        ? SVG.stop + '<span data-en="Stop" data-bn="\u09A5\u09BE\u09AE\u09BE\u09A8">' + (bn ? '\u09A5\u09BE\u09AE\u09BE\u09A8' : 'Stop') + '</span>'
+        : SVG.speaker + '<span data-en="Play Dialogue" data-bn="\u09B8\u0982\u09B2\u09BE\u09AA \u09B6\u09C1\u09A8\u09C1\u09A8">' + (bn ? '\u09B8\u0982\u09B2\u09BE\u09AA \u09B6\u09C1\u09A8\u09C1\u09A8' : 'Play Dialogue') + '</span>';
     }
   }
 
@@ -142,6 +200,7 @@
     if (!dlg || !Array.isArray(dlg.lines) || !window.JPClubAudioBus) return;
     const token = window.JPClubAudioBus.claim(resetPlaybackUI);
     state.isPlayingAll = true;
+    state.playStartMs = Date.now();
 
     function step(idx) {
       if (!window.JPClubAudioBus.isCurrent(token)) return;
@@ -183,7 +242,7 @@
     img.loading = 'lazy';
     const cap = document.createElement('figcaption');
     const strong = document.createElement('strong');
-    strong.textContent = (dlg.level || '') + ' · ' + (bn ? (dlg.tag_bn || dlg.tag_en || '') : (dlg.tag_en || dlg.tag_bn || ''));
+    strong.textContent = (dlg.level || '') + ' \u00B7 ' + (bn ? (dlg.tag_bn || dlg.tag_en || '') : (dlg.tag_en || dlg.tag_bn || ''));
     const span = document.createElement('span');
     span.textContent = bn ? (dlg.title_bn || dlg.title_en || '') : (dlg.title_en || dlg.title_bn || '');
     cap.appendChild(strong);
@@ -204,7 +263,7 @@
       state.isRecording = false;
       if (recBtn) {
         recBtn.className = 'sh-btn sh-btn-primary';
-        recBtn.innerHTML = SVG.mic + '<span data-en="Record Voice" data-bn="রেকর্ড করুন">' + (bn ? 'রেকর্ড করুন' : 'Record Voice') + '</span>';
+        recBtn.innerHTML = SVG.mic + '<span data-en="Record Voice" data-bn="\u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u0995\u09B0\u09C1\u09A8">' + (bn ? '\u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u0995\u09B0\u09C1\u09A8' : 'Record Voice') + '</span>';
       }
       return;
     }
@@ -212,7 +271,7 @@
     stopPlayback();
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (statusEl) statusEl.textContent = bn ? 'এই ব্রাউজারে মাইক্রোফোন রেকর্ডিং সমর্থিত নয়।' : 'Microphone recording not supported in this browser.';
+      if (statusEl) statusEl.textContent = bn ? '\u098F\u0987 \u09AC\u09CD\u09B0\u09BE\u0989\u099C\u09BE\u09B0\u09C7 \u09AE\u09BE\u0987\u0995\u09CD\u09B0\u09CB\u09AB\u09CB\u09A8 \u09B0\u09C7\u0995\u09B0\u09CD\u09A1\u09BF\u0982 \u09B8\u09AE\u09B0\u09CD\u09A5\u09BF\u09A4 \u09A8\u09AF\u09BC\u0964' : 'Microphone recording not supported in this browser.';
       return;
     }
 
@@ -223,22 +282,25 @@
       state.recorder = mr;
       mr.ondataavailable = function (e) { if (e.data && e.data.size > 0) state.chunks.push(e.data); };
       mr.onstop = function () {
+        flushRecTimer();
         stream.getTracks().forEach(function (t) { t.stop(); });
         if (state.recordingUrl) URL.revokeObjectURL(state.recordingUrl);
         const blob = new Blob(state.chunks, { type: mr.mimeType || 'audio/webm' });
         state.recordingUrl = URL.createObjectURL(blob);
         if (playRecBtn) playRecBtn.hidden = false;
-        if (statusEl) statusEl.textContent = bn ? 'রেকর্ডিং প্রস্তুত — নিজের উচ্চারণ শুনে তুলনা করুন।' : 'Recording ready — play back to compare with model.';
+        if (statusEl) statusEl.textContent = bn ? '\u09B0\u09C7\u0995\u09B0\u09CD\u09A1\u09BF\u0982 \u09AA\u09CD\u09B0\u09B8\u09CD\u09A4\u09C1\u09A4 \u2014 \u09A8\u09BF\u099C\u09C7\u09B0 \u0989\u099A\u09CD\u099A\u09BE\u09B0\u09A3 \u09B6\u09C1\u09A8\u09C7 \u09A4\u09C1\u09B2\u09A8\u09BE \u0995\u09B0\u09C1\u09A8\u0964' : 'Recording ready — play back to compare with model.';
       };
+      state.recStartMs = Date.now();
       mr.start();
       state.isRecording = true;
       if (recBtn) {
         recBtn.className = 'sh-btn sh-btn-danger';
-        recBtn.innerHTML = SVG.stop + '<span data-en="Stop Recording" data-bn="রেকর্ডিং থামান">' + (bn ? 'রেকর্ডিং থামান' : 'Stop Recording') + '</span>';
+        recBtn.innerHTML = SVG.stop + '<span data-en="Stop Recording" data-bn="\u09B0\u09C7\u0995\u09B0\u09CD\u09A1\u09BF\u0982 \u09A5\u09BE\u09AE\u09BE\u09A8">' + (bn ? '\u09B0\u09C7\u0995\u09B0\u09CD\u09A1\u09BF\u0982 \u09A5\u09BE\u09AE\u09BE\u09A8' : 'Stop Recording') + '</span>';
       }
-      if (statusEl) statusEl.textContent = bn ? 'রেকর্ডিং চলছে... জাপানি বাক্যটি বলুন।' : 'Recording... speak the Japanese lines now.';
+      if (statusEl) statusEl.textContent = bn ? '\u09B0\u09C7\u0995\u09B0\u09CD\u09A1\u09BF\u0982 \u099A\u09B2\u099B\u09C7... \u099C\u09BE\u09AA\u09BE\u09A8\u09BF \u09AC\u09BE\u0995\u09CD\u09AF\u099F\u09BF \u09AC\u09B2\u09C1\u09A8\u0964' : 'Recording... speak the Japanese lines now.';
     } catch (_) {
-      if (statusEl) statusEl.textContent = bn ? 'মাইক্রোফোন অনুমতি দেওয়া হয়নি।' : 'Microphone permission denied.';
+      state.recStartMs = 0;
+      if (statusEl) statusEl.textContent = bn ? '\u09AE\u09BE\u0987\u0995\u09CD\u09B0\u09CB\u09AB\u09CB\u09A8 \u0985\u09A8\u09C1\u09AE\u09A4\u09BF \u09A6\u09C7\u0993\u09AF\u09BC\u09BE \u09B9\u09AF\u09BC\u09A8\u09BF\u0964' : 'Microphone permission denied.';
     }
   }
 
@@ -287,9 +349,9 @@
 
     const loading = document.createElement('div');
     loading.className = 'sh-card';
-    loading.setAttribute('data-en', 'Loading dialogues…');
-    loading.setAttribute('data-bn', 'সংলাপ লোড হচ্ছে…');
-    loading.textContent = bn ? 'সংলাপ লোড হচ্ছে…' : 'Loading dialogues…';
+    loading.setAttribute('data-en', 'Loading dialogues\u2026');
+    loading.setAttribute('data-bn', '\u09B8\u0982\u09B2\u09BE\u09AA \u09B2\u09CB\u09A1 \u09B9\u099A\u09CD\u099B\u09C7\u2026');
+    loading.textContent = bn ? '\u09B8\u0982\u09B2\u09BE\u09AA \u09B2\u09CB\u09A1 \u09B9\u099A\u09CD\u099B\u09C7\u2026' : 'Loading dialogues\u2026';
     els.list.appendChild(loading);
 
     const res = await loadTrack(trackKey, forceReload);
@@ -303,7 +365,7 @@
       const msg = document.createElement('div');
       msg.className = 'sh-card-sub';
       const msgEn = res.ok ? 'No dialogues found for this track.' : 'Could not load dialogues. Check your connection and retry.';
-      const msgBn = res.ok ? 'এই ট্র্যাকের সংলাপ পাওয়া যায়নি।' : 'সংলাপ লোড করা যায়নি। সংযোগ যাচাই করে আবার চেষ্টা করুন।';
+      const msgBn = res.ok ? '\u098F\u0987 \u099F\u09CD\u09B0\u09CD\u09AF\u09BE\u0995\u09C7\u09B0 \u09B8\u0982\u09B2\u09BE\u09AA \u09AA\u09BE\u0993\u09AF\u09BC\u09BE \u09AF\u09BE\u09AF\u09BC\u09A8\u09BF\u0964' : '\u09B8\u0982\u09B2\u09BE\u09AA \u09B2\u09CB\u09A1 \u0995\u09B0\u09BE \u09AF\u09BE\u09AF\u09BC\u09A8\u09BF\u0964 \u09B8\u0982\u09AF\u09CB\u0997 \u09AF\u09BE\u099A\u09BE\u0987 \u0995\u09B0\u09C7 \u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8\u0964';
       msg.setAttribute('data-en', msgEn);
       msg.setAttribute('data-bn', msgBn);
       msg.textContent = bn ? msgBn : msgEn;
@@ -314,8 +376,8 @@
       retry.className = 'sh-btn sh-btn-primary';
       retry.style.marginTop = '0.75rem';
       retry.setAttribute('data-en', 'Retry');
-      retry.setAttribute('data-bn', 'আবার চেষ্টা করুন');
-      retry.textContent = bn ? 'আবার চেষ্টা করুন' : 'Retry';
+      retry.setAttribute('data-bn', '\u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8');
+      retry.textContent = bn ? '\u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8' : 'Retry';
       retry.addEventListener('click', function () {
         delete state.cache[trackKey];
         renderList(true);
@@ -337,18 +399,20 @@
 
       const badge = document.createElement('span');
       badge.className = 'sh-badge';
-      badge.textContent = (dlg.level || '') + ' · ' + (bn ? (dlg.tag_bn || dlg.tag_en || '') : (dlg.tag_en || dlg.tag_bn || ''));
+      badge.textContent = (dlg.level || '') + ' \u00B7 ' + (bn ? (dlg.tag_bn || dlg.tag_en || '') : (dlg.tag_en || dlg.tag_bn || ''));
       top.appendChild(badge);
 
       if (done) {
         const doneTag = document.createElement('span');
         doneTag.className = 'sh-done-tag';
-        doneTag.innerHTML = SVG.check + '<span data-en="Done" data-bn="সম্পন্ন">' + (bn ? 'সম্পন্ন' : 'Done') + '</span>';
+        doneTag.innerHTML = SVG.check + '<span data-en="Done" data-bn="\u09B8\u09AE\u09CD\u09AA\u09A8\u09CD\u09A8">' + (bn ? '\u09B8\u09AE\u09CD\u09AA\u09A8\u09CD\u09A8' : 'Done') + '</span>';
         top.appendChild(doneTag);
       }
 
       const jp = document.createElement('div');
       jp.className = 'sh-card-jp';
+      jp.setAttribute('dir', 'ltr');
+      jp.setAttribute('lang', 'ja');
       jp.textContent = dlg.title_jp || '';
 
       const sub = document.createElement('div');
@@ -383,7 +447,7 @@
     const backBtn = document.createElement('button');
     backBtn.type = 'button';
     backBtn.className = 'sh-btn';
-    backBtn.innerHTML = SVG.back + '<span data-en="Back" data-bn="তালিকায় ফিরুন">' + (bn ? 'তালিকায় ফিরুন' : 'Back') + '</span>';
+    backBtn.innerHTML = SVG.back + '<span data-en="Back" data-bn="\u09A4\u09BE\u09B2\u09BF\u0995\u09BE\u09AF\u09BC \u09AB\u09BF\u09B0\u09C1\u09A8">' + (bn ? '\u09A4\u09BE\u09B2\u09BF\u0995\u09BE\u09AF\u09BC \u09AB\u09BF\u09B0\u09C1\u09A8' : 'Back') + '</span>';
     backBtn.addEventListener('click', showList);
 
     const rightControls = document.createElement('div');
@@ -393,7 +457,7 @@
     playAll.id = 'sh-play-all';
     playAll.type = 'button';
     playAll.className = 'sh-btn sh-btn-primary';
-    playAll.innerHTML = SVG.speaker + '<span data-en="Play Dialogue" data-bn="সংলাপ শুনুন">' + (bn ? 'সংলাপ শুনুন' : 'Play Dialogue') + '</span>';
+    playAll.innerHTML = SVG.speaker + '<span data-en="Play Dialogue" data-bn="\u09B8\u0982\u09B2\u09BE\u09AA \u09B6\u09C1\u09A8\u09C1\u09A8">' + (bn ? '\u09B8\u0982\u09B2\u09BE\u09AA \u09B6\u09C1\u09A8\u09C1\u09A8' : 'Play Dialogue') + '</span>';
     playAll.addEventListener('click', function () {
       if (state.isPlayingAll) stopPlayback();
       else playDialogue(0);
@@ -403,8 +467,8 @@
     doneBtn.type = 'button';
     doneBtn.className = 'sh-btn' + (done ? ' sh-btn-success' : '');
     doneBtn.innerHTML = done
-      ? SVG.check + '<span data-en="Completed" data-bn="সম্পন্ন">' + (bn ? 'সম্পন্ন' : 'Completed') + '</span>'
-      : '<span data-en="Mark Done" data-bn="সম্পন্ন চিহ্নিত করুন">' + (bn ? 'সম্পন্ন চিহ্নিত করুন' : 'Mark Done') + '</span>';
+      ? SVG.check + '<span data-en="Completed" data-bn="\u09B8\u09AE\u09CD\u09AA\u09A8\u09CD\u09A8">' + (bn ? '\u09B8\u09AE\u09CD\u09AA\u09A8\u09CD\u09A8' : 'Completed') + '</span>'
+      : '<span data-en="Mark Done" data-bn="\u09B8\u09AE\u09CD\u09AA\u09A8\u09CD\u09A8 \u099A\u09BF\u09B9\u09CD\u09A8\u09BF\u09A4 \u0995\u09B0\u09C1\u09A8">' + (bn ? '\u09B8\u09AE\u09CD\u09AA\u09A8\u09CD\u09A8 \u099A\u09BF\u09B9\u09CD\u09A8\u09BF\u09A4 \u0995\u09B0\u09C1\u09A8' : 'Mark Done') + '</span>';
     doneBtn.addEventListener('click', function () {
       const idx = state.completed.indexOf(dlg.id);
       if (idx === -1) state.completed.push(dlg.id);
@@ -428,15 +492,15 @@
       const c = document.createElement('button');
       c.type = 'button';
       c.className = 'sh-chip' + (state.speed === spd ? ' is-active' : '');
-      c.textContent = spd + '×';
+      c.textContent = spd + '\u00D7';
       c.addEventListener('click', function () { state.speed = spd; renderStage(); });
       modeBar.appendChild(c);
     });
 
     [
-      { key: 'none', en: 'Both Speakers', bn: 'উভয় বক্তা' },
-      { key: 'A', en: 'You = Role A', bn: 'আপনি = ভূমিকা A' },
-      { key: 'B', en: 'You = Role B', bn: 'আপনি = ভূমিকা B' }
+      { key: 'none', en: 'Both Speakers', bn: '\u0989\u09AD\u09AF\u09BC \u09AC\u0995\u09CD\u09A4\u09BE' },
+      { key: 'A', en: 'You = Role A', bn: '\u0986\u09AA\u09A8\u09BF = \u09AD\u09C2\u09AE\u09BF\u0995\u09BE A' },
+      { key: 'B', en: 'You = Role B', bn: '\u0986\u09AA\u09A8\u09BF = \u09AD\u09C2\u09AE\u09BF\u0995\u09BE B' }
     ].forEach(function (rm) {
       const c = document.createElement('button');
       c.type = 'button';
@@ -452,12 +516,12 @@
     const recBox = document.createElement('div');
     recBox.className = 'sh-recorder';
     recBox.innerHTML =
-      '<span id="sh-rec-status" class="sh-rec-status" data-en="Record locally on device to compare your pronunciation with the model." data-bn="অফলাইনে নিজের কণ্ঠ রেকর্ড করে মডেলের সাথে তুলনা করুন (ডিভাইসেই থাকে)।">' +
-        (bn ? 'অফলাইনে নিজের কণ্ঠ রেকর্ড করে মডেলের সাথে তুলনা করুন (ডিভাইসেই থাকে)।' : 'Record locally on device to compare your pronunciation with the model.') +
+      '<span id="sh-rec-status" class="sh-rec-status" data-en="Record locally on device to compare your pronunciation with the model." data-bn="\u0985\u09AB\u09B2\u09BE\u0987\u09A8\u09C7 \u09A8\u09BF\u099C\u09C7\u09B0 \u0995\u09A3\u09CD\u09A0 \u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u0995\u09B0\u09C7 \u09AE\u09A1\u09C7\u09B2\u09C7\u09B0 \u09B8\u09BE\u09A5\u09C7 \u09A4\u09C1\u09B2\u09A8\u09BE \u0995\u09B0\u09C1\u09A8 (\u09A1\u09BF\u09AD\u09BE\u0987\u09B8\u09C7\u0987 \u09A5\u09BE\u0995\u09C7)\u0964">' +
+        (bn ? '\u0985\u09AB\u09B2\u09BE\u0987\u09A8\u09C7 \u09A8\u09BF\u099C\u09C7\u09B0 \u0995\u09A3\u09CD\u09A0 \u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u0995\u09B0\u09C7 \u09AE\u09A1\u09C7\u09B2\u09C7\u09B0 \u09B8\u09BE\u09A5\u09C7 \u09A4\u09C1\u09B2\u09A8\u09BE \u0995\u09B0\u09C1\u09A8 (\u09A1\u09BF\u09AD\u09BE\u0987\u09B8\u09C7\u0987 \u09A5\u09BE\u0995\u09C7)\u0964' : 'Record locally on device to compare your pronunciation with the model.') +
       '</span>' +
       '<div class="sh-controls">' +
-        '<button type="button" id="sh-rec-btn" class="sh-btn sh-btn-primary">' + SVG.mic + '<span data-en="Record Voice" data-bn="রেকর্ড করুন">' + (bn ? 'রেকর্ড করুন' : 'Record Voice') + '</span></button>' +
-        '<button type="button" id="sh-play-rec" class="sh-btn"' + (state.recordingUrl ? '' : ' hidden') + '>' + SVG.play + '<span data-en="Play My Voice" data-bn="নিজের কণ্ঠ শুনুন">' + (bn ? 'নিজের কণ্ঠ শুনুন' : 'Play My Voice') + '</span></button>' +
+        '<button type="button" id="sh-rec-btn" class="sh-btn sh-btn-primary">' + SVG.mic + '<span data-en="Record Voice" data-bn="\u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u0995\u09B0\u09C1\u09A8">' + (bn ? '\u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u0995\u09B0\u09C1\u09A8' : 'Record Voice') + '</span></button>' +
+        '<button type="button" id="sh-play-rec" class="sh-btn"' + (state.recordingUrl ? '' : ' hidden') + '>' + SVG.play + '<span data-en="Play My Voice" data-bn="\u09A8\u09BF\u099C\u09C7\u09B0 \u0995\u09A3\u09CD\u09A0 \u09B6\u09C1\u09A8\u09C1\u09A8">' + (bn ? '\u09A8\u09BF\u099C\u09C7\u09B0 \u0995\u09A3\u09CD\u09A0 \u09B6\u09C1\u09A8\u09C1\u09A8' : 'Play My Voice') + '</span></button>' +
       '</div>';
     els.stage.appendChild(recBox);
     recBox.querySelector('#sh-rec-btn').addEventListener('click', toggleRecord);
@@ -473,17 +537,18 @@
       head.className = 'sh-line-head';
       const sp = document.createElement('span');
       sp.className = 'sh-speaker';
-      sp.textContent = (bn ? (ln.speaker_bn || ln.speaker_en || '') : (ln.speaker_en || ln.speaker_bn || '')) + (muted ? (bn ? ' · আপনার পালা' : ' · Your Turn') : '');
+      sp.textContent = (bn ? (ln.speaker_bn || ln.speaker_en || '') : (ln.speaker_en || ln.speaker_bn || '')) + (muted ? (bn ? ' \u00B7 \u0986\u09AA\u09A8\u09BE\u09B0 \u09AA\u09BE\u09B2\u09BE' : ' \u00B7 Your Turn') : '');
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sh-btn sh-btn-icon';
       btn.innerHTML = SVG.speaker;
-      btn.setAttribute('aria-label', bn ? 'শুনুন' : 'Listen');
+      btn.setAttribute('aria-label', bn ? '\u09B6\u09C1\u09A8\u09C1\u09A8' : 'Listen');
       btn.addEventListener('click', function () {
         if (!window.JPClubAudioBus) return;
         const tok = window.JPClubAudioBus.claim(resetPlaybackUI);
         state.playingIdx = idx;
+        state.playStartMs = Date.now();
         syncLineHighlight(true);
         playLineWithBus({ role: ln.role, ja: ln.ja, audio: ln.audio }, tok, resetPlaybackUI);
       });
@@ -493,10 +558,14 @@
 
       const jp = document.createElement('div');
       jp.className = 'sh-jp';
+      jp.setAttribute('dir', 'ltr');
+      jp.setAttribute('lang', 'ja');
       jp.textContent = ln.ja || '';
 
       const furi = document.createElement('div');
       furi.className = 'sh-furi furi';
+      furi.setAttribute('dir', 'ltr');
+      furi.setAttribute('lang', 'ja');
       furi.textContent = ln.furigana || '';
 
       const tbn = document.createElement('div');
@@ -546,11 +615,14 @@
     showList();
   }
 
-  window.addEventListener('languageChanged', function () {
+  function onLangChange() {
     updatePill();
     if (state.activeDialog) renderStage();
     else renderList(false);
-  });
+  }
+
+  window.addEventListener('languageChanged', onLangChange);
+  document.addEventListener('ui:langchange', onLangChange);
 
   window.addEventListener('storage:updated', function () {
     state.completed = loadCompleted();
@@ -566,7 +638,11 @@
     else renderList(false);
   });
 
-  window.addEventListener('pagehide', stopPlayback);
+  window.addEventListener('pagehide', function () {
+    flushPlayTimer(0);
+    flushRecTimer();
+    stopPlayback();
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
