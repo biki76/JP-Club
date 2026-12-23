@@ -1,48 +1,86 @@
-/* Offline Inline Dictionary Lookup — Tap/Click Caret Extraction + Selection Fallback */
+/* Offline Inline Dictionary Lookup — Exact-First Matching + Metadata Guard + Monochrome SVGs */
 (function () {
   'use strict';
 
-  const SAVED_KEY = 'jpclub_dict_saved';
-  const PREFS_KEY = 'jpclub_prefs';
-  const DICT_BASE = 'data/dict/';
-  const JP_RE = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbfー]+/;
-  const JP_CHAR_RE = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbfー]/;
-  const KANJI_CHAR_RE = /[\u4e00-\u9faf\u3400-\u4dbf]/;
-  const TRAILING_STRIP = /[。、！？「」『』（）()\sはがをにでともへやのねよ]+$/g;
-  const LEADING_STRIP = /^[。、！？「」『』（）()\s]+/g;
-  const IGNORE_SELECTOR = 'input, textarea, select, button, a, label, summary, [role="button"], [role="tab"], .rd-card, .sh-card, .il-popover, .rc-bar, .rc-pill';
-  const SPK_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;flex-shrink:0" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+  var SAVED_KEY = 'jpclub_dict_saved';
+  var PREFS_KEY = 'jpclub_prefs';
+  var DICT_BASE = 'data/dict/';
+  var JP_RE = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf\u30fc]+/;
+  var JP_CHAR_RE = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf\u30fc]/;
+  var KANJI_CHAR_RE = /[\u4e00-\u9faf\u3400-\u4dbf]/;
+  var META_LABEL_RE = /^\s*(?:on|kun|onyomi|kunyomi|\u97f3|\u8a13|\u97f3\u8aad\u307f|\u8a13\u8aad\u307f)\s*[:\uFF1A]/i;
+  var TRAILING_STRIP = /[\u3002\u3001\uff01\uff1f\u300c\u300d\u300e\u300f\uff08\uff09()\s\u306f\u304c\u3092\u306b\u3067\u3068\u3082\u3078\u3084\u306e\u306d\u3088]+$/g;
+  var LEADING_STRIP = /^[\u3002\u3001\uff01\uff1f\u300c\u300d\u300e\u300f\uff08\uff09()\s]+/g;
 
-  const KANA_ROWS = [
-    ['a', 'あいうえおぁぃぅぇぉアイウエオァィゥェォ'],
-    ['ka', 'かきくけこがぎぐげごカキクケコガギグゲゴ'],
-    ['sa', 'さしすせそざじずぜぞサシスセソザジズゼゾ'],
-    ['ta', 'たちつてとだぢづでどっタチツテトダヂヅデドッ'],
-    ['na', 'なにぬねのナニヌネノ'],
-    ['ha', 'はひふへほばびぶべぼぱぴぷぺぽハヒフヘホバビブベボパピプペポ'],
-    ['ma', 'まみむめもマミムメモ'],
-    ['ya', 'やゆよゃゅょヤユヨャュョ'],
-    ['ra', 'らりるれろラリルレロ'],
-    ['wa', 'わをんワヲン']
+  var IGNORE_SELECTOR = [
+    'input', 'textarea', 'select', 'button', 'a', 'label', 'summary', 'rt',
+    '[role="button"]', '[role="tab"]', '[data-no-lookup]',
+    '.rd-card', '.sh-card', '.il-popover', '.rc-bar', '.rc-pill',
+    '.lv-kanji-readings', '.lv-kanji-meta', '.lv-meta', '.lv-badge',
+    '.kt-sub', '.kt-badge', '.kn-romaji', '.kn-furi', '.sh-speaker', '.ex-meta',
+    '.shell-header', '.shell-bottomnav', '.shell-drawer', '.ul-menu'
+  ].join(', ');
+
+  var SPK_ICON =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:4px;flex-shrink:0" aria-hidden="true">' +
+      '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>' +
+      '<path d="M15.5 8.5a5 5 0 0 1 0 7"/>' +
+    '</svg>';
+
+  var CLOSE_ICON =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>' +
+    '</svg>';
+
+  var STAR_OUTLINE =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:4px;flex-shrink:0" aria-hidden="true">' +
+      '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' +
+    '</svg>';
+
+  var STAR_FILLED =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:4px;flex-shrink:0" aria-hidden="true">' +
+      '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' +
+    '</svg>';
+
+  var KANA_ROWS = [
+    ['a',  '\u3042\u3044\u3046\u3048\u304a\u3041\u3043\u3045\u3047\u3049\u30a2\u30a4\u30a6\u30a8\u30aa\u30a1\u30a3\u30a5\u30a7\u30a9'],
+    ['ka', '\u304b\u304d\u304f\u3051\u3053\u304c\u304e\u3050\u3052\u3054\u30ab\u30ad\u30af\u30b1\u30b3\u30ac\u30ae\u30b0\u30b2\u30b4'],
+    ['sa', '\u3055\u3057\u3059\u305b\u305d\u3056\u3058\u305a\u305c\u305e\u30b5\u30b7\u30b9\u30bb\u30bd\u30b6\u30b8\u30ba\u30bc\u30be'],
+    ['ta', '\u305f\u3061\u3064\u3066\u3068\u3060\u3062\u3065\u3067\u3069\u3063\u30bf\u30c1\u30c4\u30c6\u30c8\u30c0\u30c2\u30c5\u30c7\u30c9\u30c3'],
+    ['na', '\u306a\u306b\u306c\u306d\u306e\u30ca\u30cb\u30cc\u30cd\u30ce'],
+    ['ha', '\u306f\u3072\u3075\u3078\u307b\u3070\u3073\u3076\u3079\u307c\u3071\u3074\u3077\u307a\u307d\u30cf\u30d2\u30d5\u30d8\u30db\u30d0\u30d3\u30d6\u30d9\u30dc\u30d1\u30d4\u30d7\u30da\u30dd'],
+    ['ma', '\u307e\u307f\u3080\u3081\u3082\u30de\u30df\u30e0\u30e1\u30e2'],
+    ['ya', '\u3084\u3086\u3088\u3083\u3085\u3087\u30e4\u30e6\u30e8\u30e3\u30e5\u30e7'],
+    ['ra', '\u3089\u308a\u308b\u308c\u308d\u30e9\u30ea\u30eb\u30ec\u30ed'],
+    ['wa', '\u308f\u3092\u3093\u30ef\u30f2\u30f3']
   ];
 
-  const shardCache = new Map();
-  let kanjiMapPromise = null;
-  let popoverEl = null;
-  let downPos = null;
+  var shardCache = new Map();
+  var kanjiMapPromise = null;
+  var popoverEl = null;
+  var downPos = null;
+
+  function kataToHira(str) {
+    return String(str || '').replace(/[\u30a1-\u30f6]/g, function (ch) {
+      return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+    });
+  }
 
   function getLang() {
-    const raw = (document.documentElement.getAttribute('data-lang') ||
-      document.documentElement.lang ||
-      localStorage.getItem('jpclub_lang') ||
-      localStorage.getItem('ui_lang') ||
-      'en').toLowerCase();
+    var ui = '';
+    try {
+      ui = localStorage.getItem('nihongo_ui_lang') ||
+        localStorage.getItem('nihongo_lang') ||
+        localStorage.getItem('jpclub_lang') ||
+        localStorage.getItem('ui_lang') || '';
+    } catch (_) {}
+    var raw = (ui || document.documentElement.getAttribute('data-lang') || document.documentElement.lang || 'en').toLowerCase();
     return raw.indexOf('bn') === 0 ? 'bn' : 'en';
   }
 
   function getSpeed() {
     try {
-      const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+      var p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
       return Number(p.audioSpeed || p.audioRate) || 1.0;
     } catch (_) {
       return 1.0;
@@ -51,7 +89,7 @@
 
   function loadSaved() {
     try {
-      const arr = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+      var arr = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
       return Array.isArray(arr) ? arr : [];
     } catch (_) {
       return [];
@@ -68,8 +106,8 @@
 
   function toggleSave(entry) {
     if (!entry || !entry.id) return false;
-    const list = loadSaved();
-    const idx = list.findIndex(function (x) { return x && x.id === entry.id; });
+    var list = loadSaved();
+    var idx = list.findIndex(function (x) { return x && x.id === entry.id; });
     if (idx >= 0) {
       list.splice(idx, 1);
       saveEntryList(list);
@@ -90,7 +128,7 @@
   }
 
   function shardForChar(ch) {
-    for (let i = 0; i < KANA_ROWS.length; i++) {
+    for (var i = 0; i < KANA_ROWS.length; i++) {
       if (KANA_ROWS[i][1].indexOf(ch) !== -1) return KANA_ROWS[i][0];
     }
     return 'other';
@@ -98,7 +136,7 @@
 
   function fetchShard(key) {
     if (shardCache.has(key)) return shardCache.get(key);
-    const p = fetch(DICT_BASE + 'shard-' + key + '.json')
+    var p = fetch(DICT_BASE + 'shard-' + key + '.json')
       .then(function (r) { return r.ok ? r.json() : []; })
       .catch(function () { return []; });
     shardCache.set(key, p);
@@ -115,11 +153,13 @@
   }
 
   async function queryPool(q) {
-    const candidateKeys = new Set();
+    var candidateKeys = new Set();
     candidateKeys.add(shardForChar(q[0]));
+    var hiraFirst = kataToHira(q[0]);
+    candidateKeys.add(shardForChar(hiraFirst));
 
     if (KANJI_CHAR_RE.test(q)) {
-      const kmap = await fetchKanjiMap();
+      var kmap = await fetchKanjiMap();
       if (kmap[q]) {
         kmap[q].forEach(function (k) { candidateKeys.add(k); });
       } else {
@@ -131,39 +171,58 @@
       }
     }
 
-    const arrays = await Promise.all(Array.from(candidateKeys).map(fetchShard));
+    var arrays = await Promise.all(Array.from(candidateKeys).map(fetchShard));
     return [].concat.apply([], arrays);
   }
 
   async function lookupTerm(raw, exactOnly) {
-    const cleaned = String(raw || '').replace(LEADING_STRIP, '').replace(TRAILING_STRIP, '').trim();
-    const m = cleaned.match(JP_RE);
+    var cleaned = String(raw || '').replace(LEADING_STRIP, '').replace(TRAILING_STRIP, '').trim();
+    var m = cleaned.match(JP_RE);
     if (!m) return { query: cleaned, match: null, exact: false };
-    const q = m[0];
-    const pool = await queryPool(q);
+    var q = m[0];
+    var hiraQ = kataToHira(q);
+    var pool = await queryPool(q);
 
-    const exactMatch = pool.find(function (e) { return e.ja === q || e.furi === q; });
+    /* 1. Exact match on ja or furi (case/kana-script normalized) */
+    var exactMatch = pool.find(function (e) {
+      return e.ja === q || e.furi === q ||
+        (e.ja && kataToHira(e.ja) === hiraQ) ||
+        (e.furi && kataToHira(e.furi) === hiraQ);
+    });
     if (exactMatch) return { query: q, match: exactMatch, exact: true };
     if (exactOnly) return { query: q, match: null, exact: false };
 
-    const partial = pool.find(function (e) {
-      return (e.ja && (e.ja.indexOf(q) === 0 || q.indexOf(e.ja) === 0)) ||
-             (e.furi && (e.furi.indexOf(q) === 0 || q.indexOf(e.furi) === 0));
+    /* 2. Controlled partial fallback: never allow 1-2 char kana fragments to match unrelated compounds */
+    var hasKanji = KANJI_CHAR_RE.test(q);
+    if (!hasKanji && q.length < 3) {
+      return { query: q, match: null, exact: false };
+    }
+
+    var partial = pool.find(function (e) {
+      var ej = e.ja || '';
+      var ef = kataToHira(e.furi || '');
+      if (hasKanji && ej && (ej.indexOf(q) === 0 || (ej.length >= 2 && q.indexOf(ej) === 0))) {
+        return true;
+      }
+      if (q.length >= 3 && ef && ef.indexOf(hiraQ) === 0) {
+        return true;
+      }
+      return false;
     });
     return { query: q, match: partial || null, exact: false };
   }
 
   async function lookupCandidates(candidates) {
-    const unique = [];
+    var unique = [];
     candidates.forEach(function (c) {
-      const cleaned = String(c || '').replace(LEADING_STRIP, '').replace(TRAILING_STRIP, '').trim();
-      const m = cleaned.match(JP_RE);
+      var cleaned = String(c || '').replace(LEADING_STRIP, '').replace(TRAILING_STRIP, '').trim();
+      var m = cleaned.match(JP_RE);
       if (m && m[0] && unique.indexOf(m[0]) === -1) unique.push(m[0]);
     });
     if (!unique.length) return { query: '', match: null };
 
-    for (let i = 0; i < unique.length; i++) {
-      const res = await lookupTerm(unique[i], true);
+    for (var i = 0; i < unique.length; i++) {
+      var res = await lookupTerm(unique[i], true);
       if (res.match) return res;
     }
     return lookupTerm(unique[0], false);
@@ -171,13 +230,18 @@
 
   function speak(text) {
     if (!text) return;
+    if (window.JPClubAudioBus) {
+      var tok = window.JPClubAudioBus.claim();
+      window.JPClubAudioBus.speakTTS(text, getSpeed(), tok);
+      return;
+    }
     if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') {
       window.AudioEngine.speak(text);
       return;
     }
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      var u = new SpeechSynthesisUtterance(text);
       u.lang = 'ja-JP';
       u.rate = getSpeed();
       window.speechSynthesis.speak(u);
@@ -186,7 +250,7 @@
 
   function ensurePopover() {
     if (popoverEl) return popoverEl;
-    const el = document.createElement('div');
+    var el = document.createElement('div');
     el.id = 'il-popover';
     el.className = 'il-popover';
     el.setAttribute('role', 'dialog');
@@ -198,15 +262,15 @@
   }
 
   function positionPopover(el, rect) {
-    const pad = 12;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    var pad = 12;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
     el.hidden = false;
     el.style.zIndex = '950';
-    const box = el.getBoundingClientRect();
-    let left = rect.left + (rect.width / 2) - (box.width / 2);
+    var box = el.getBoundingClientRect();
+    var left = rect.left + (rect.width / 2) - (box.width / 2);
     left = Math.max(pad, Math.min(left, vw - box.width - pad));
-    let top = rect.bottom + 10;
+    var top = rect.bottom + 10;
     if (top + box.height > vh - pad) {
       top = Math.max(pad, rect.top - box.height - 10);
     }
@@ -219,22 +283,22 @@
   }
 
   function renderPopover(query, entry, rect) {
-    const el = ensurePopover();
-    const isBn = getLang() === 'bn';
+    var el = ensurePopover();
+    var isBn = getLang() === 'bn';
 
     if (!entry) {
       el.innerHTML =
         '<div class="il-head">' +
-          '<div class="il-word-wrap"><h3 class="il-ja"></h3></div>' +
-          '<button type="button" class="il-close" aria-label="Close">✕</button>' +
+          '<div class="il-word-wrap"><h3 class="il-ja" dir="ltr" lang="ja"></h3></div>' +
+          '<button type="button" class="il-close" aria-label="Close">' + CLOSE_ICON + '</button>' +
         '</div>' +
-        '<p class="il-empty" data-en="No exact lesson match found." data-bn="পাঠের শব্দভান্ডারে সঠিক মিল পাওয়া যায়নি।">' +
-          (isBn ? 'পাঠের শব্দভান্ডারে সঠিক মিল পাওয়া যায়নি।' : 'No exact lesson match found.') +
+        '<p class="il-empty" data-en="No exact lesson match found." data-bn="\u09AA\u09BE\u09A0\u09C7\u09B0 \u09B6\u09AC\u09CD\u09A6\u09AD\u09BE\u09A8\u09CD\u09A1\u09BE\u09B0\u09C7 \u09B8\u09A0\u09BF\u0995 \u09AE\u09BF\u09B2 \u09AA\u09BE\u0993\u09AF\u09BC\u09BE \u09AF\u09BE\u09AF\u09BC\u09A8\u09BF\u0964">' +
+          (isBn ? '\u09AA\u09BE\u09A0\u09C7\u09B0 \u09B6\u09AC\u09CD\u09A6\u09AD\u09BE\u09A8\u09CD\u09A1\u09BE\u09B0\u09C7 \u09B8\u09A0\u09BF\u0995 \u09AE\u09BF\u09B2 \u09AA\u09BE\u0993\u09AF\u09BC\u09BE \u09AF\u09BE\u09AF\u09BC\u09A8\u09BF\u0964' : 'No exact lesson match found.') +
         '</p>' +
         '<div class="il-actions">' +
-          '<button type="button" class="il-btn" data-il-speak="1" data-en="Listen" data-bn="শুনুন">' + SPK_ICON + (isBn ? 'শুনুন' : 'Listen') + '</button>' +
-          '<a class="il-open-dict" href="dictionary.html?q=' + encodeURIComponent(query) + '" data-en="Search in Dictionary →" data-bn="অভিধানে খুঁজুন →">' +
-            (isBn ? 'অভিধানে খুঁজুন →' : 'Search in Dictionary →') +
+          '<button type="button" class="il-btn" data-il-speak="1">' + SPK_ICON + (isBn ? '\u09B6\u09C1\u09A8\u09C1\u09A8' : 'Listen') + '</button>' +
+          '<a class="il-open-dict" href="dictionary.html?q=' + encodeURIComponent(query) + '">' +
+            (isBn ? '\u0985\u09AD\u09BF\u09A7\u09BE\u09A8\u09C7 \u0996\u09C1\u0981\u099C\u09C1\u09A8 \u2192' : 'Search in Dictionary \u2192') +
           '</a>' +
         '</div>';
       el.querySelector('.il-ja').textContent = query;
@@ -244,18 +308,18 @@
       return;
     }
 
-    const saved = isSaved(entry.id);
-    const saveText = saved
-      ? (isBn ? '★ সংরক্ষিত' : '★ Saved')
-      : (isBn ? '☆ সংরক্ষণ' : '☆ Save');
+    var saved = isSaved(entry.id);
+    var saveHtml = saved
+      ? STAR_FILLED + (isBn ? '\u09B8\u0982\u09B0\u0995\u09CD\u09B7\u09BF\u09A4' : 'Saved')
+      : STAR_OUTLINE + (isBn ? '\u09B8\u0982\u09B0\u0995\u09CD\u09B7\u09A3' : 'Save');
 
     el.innerHTML =
       '<div class="il-head">' +
         '<div class="il-word-wrap">' +
-          '<h3 class="il-ja"></h3>' +
-          '<div><span class="il-furi"></span><span class="il-romaji"></span></div>' +
+          '<h3 class="il-ja" dir="ltr" lang="ja"></h3>' +
+          '<div><span class="il-furi" dir="ltr" lang="ja"></span><span class="il-romaji" dir="ltr"></span></div>' +
         '</div>' +
-        '<button type="button" class="il-close" aria-label="Close">✕</button>' +
+        '<button type="button" class="il-close" aria-label="Close">' + CLOSE_ICON + '</button>' +
       '</div>' +
       '<div class="il-meanings">' +
         '<div class="il-bn"></div>' +
@@ -266,26 +330,24 @@
         '<a class="il-lesson-link"></a>' +
       '</div>' +
       '<div class="il-actions">' +
-        '<button type="button" class="il-btn" data-il-speak="1" data-en="Listen" data-bn="শুনুন">' + SPK_ICON + (isBn ? 'শুনুন' : 'Listen') + '</button>' +
-        '<button type="button" class="il-btn' + (saved ? ' is-saved' : '') + '" data-il-save="1">' + saveText + '</button>' +
-        '<a class="il-open-dict" href="dictionary.html?q=' + encodeURIComponent(entry.ja) + '" data-en="Dictionary →" data-bn="অভিধান →">' +
-          (isBn ? 'অভিধান →' : 'Dictionary →') +
+        '<button type="button" class="il-btn" data-il-speak="1">' + SPK_ICON + (isBn ? '\u09B6\u09C1\u09A8\u09C1\u09A8' : 'Listen') + '</button>' +
+        '<button type="button" class="il-btn' + (saved ? ' is-saved' : '') + '" data-il-save="1">' + saveHtml + '</button>' +
+        '<a class="il-open-dict" href="dictionary.html?q=' + encodeURIComponent(entry.ja) + '">' +
+          (isBn ? '\u0985\u09AD\u09BF\u09A7\u09BE\u09A8 \u2192' : 'Dictionary \u2192') +
         '</a>' +
       '</div>';
 
     el.querySelector('.il-ja').textContent = entry.ja;
     el.querySelector('.il-furi').textContent = entry.furi !== entry.ja ? entry.furi : '';
     el.querySelector('.il-romaji').textContent = entry.romaji ? '(' + entry.romaji + ')' : '';
-    el.querySelector('.il-bn').textContent = entry.bn || '—';
-    el.querySelector('.il-en').textContent = entry.en || '—';
+    el.querySelector('.il-bn').textContent = entry.bn || '\u2014';
+    el.querySelector('.il-en').textContent = entry.en || '\u2014';
     el.querySelector('.il-badge').textContent = entry.lesson ? entry.lesson.toUpperCase() : 'VOCAB';
 
-    const lessonLink = el.querySelector('.il-lesson-link');
+    var lessonLink = el.querySelector('.il-lesson-link');
     if (entry.lesson && entry.lesson.indexOf('minna-') === 0) {
       lessonLink.href = 'lesson.html?lesson=' + encodeURIComponent(entry.lesson);
-      lessonLink.setAttribute('data-en', 'Open Lesson →');
-      lessonLink.setAttribute('data-bn', 'পাঠে যান →');
-      lessonLink.textContent = isBn ? 'পাঠে যান →' : 'Open Lesson →';
+      lessonLink.textContent = isBn ? '\u09AA\u09BE\u09A0\u09C7 \u09AF\u09BE\u09A8 \u2192' : 'Open Lesson \u2192';
     } else {
       lessonLink.hidden = true;
     }
@@ -294,12 +356,14 @@
     el.querySelector('[data-il-speak]').addEventListener('click', function () {
       speak(entry.furi || entry.ja);
     });
-    const saveBtn = el.querySelector('[data-il-save]');
+    var saveBtn = el.querySelector('[data-il-save]');
     saveBtn.addEventListener('click', function () {
-      const nowSaved = toggleSave(entry);
+      var nowSaved = toggleSave(entry);
       saveBtn.classList.toggle('is-saved', nowSaved);
-      const bn = getLang() === 'bn';
-      saveBtn.textContent = nowSaved ? (bn ? '★ সংরক্ষিত' : '★ Saved') : (bn ? '☆ সংরক্ষণ' : '☆ Save');
+      var bn = getLang() === 'bn';
+      saveBtn.innerHTML = nowSaved
+        ? STAR_FILLED + (bn ? '\u09B8\u0982\u09B0\u0995\u09CD\u09B7\u09BF\u09A4' : 'Saved')
+        : STAR_OUTLINE + (bn ? '\u09B8\u0982\u09B0\u0995\u09CD\u09B7\u09A3' : 'Save');
     });
 
     positionPopover(el, rect);
@@ -307,25 +371,25 @@
 
   function getCaretAtPoint(x, y) {
     if (typeof document.caretPositionFromPoint === 'function') {
-      const pos = document.caretPositionFromPoint(x, y);
+      var pos = document.caretPositionFromPoint(x, y);
       if (pos && pos.offsetNode && pos.offsetNode.nodeType === 3) {
-        const r = document.createRange();
-        const len = pos.offsetNode.nodeValue ? pos.offsetNode.nodeValue.length : 0;
-        const start = Math.max(0, Math.min(pos.offset, Math.max(0, len - 1)));
+        var r = document.createRange();
+        var len = pos.offsetNode.nodeValue ? pos.offsetNode.nodeValue.length : 0;
+        var start = Math.max(0, Math.min(pos.offset, Math.max(0, len - 1)));
         r.setStart(pos.offsetNode, start);
         r.setEnd(pos.offsetNode, Math.min(len, start + 1));
         return { node: pos.offsetNode, offset: pos.offset, rect: r.getBoundingClientRect() };
       }
     }
     if (typeof document.caretRangeFromPoint === 'function') {
-      const range = document.caretRangeFromPoint(x, y);
+      var range = document.caretRangeFromPoint(x, y);
       if (range && range.startContainer && range.startContainer.nodeType === 3) {
-        const len = range.startContainer.nodeValue ? range.startContainer.nodeValue.length : 0;
-        const start = Math.max(0, Math.min(range.startOffset, Math.max(0, len - 1)));
-        const r = document.createRange();
-        r.setStart(range.startContainer, start);
-        r.setEnd(range.startContainer, Math.min(len, start + 1));
-        return { node: range.startContainer, offset: range.startOffset, rect: r.getBoundingClientRect() };
+        var len2 = range.startContainer.nodeValue ? range.startContainer.nodeValue.length : 0;
+        var start2 = Math.max(0, Math.min(range.startOffset, Math.max(0, len2 - 1)));
+        var r2 = document.createRange();
+        r2.setStart(range.startContainer, start2);
+        r2.setEnd(range.startContainer, Math.min(len2, start2 + 1));
+        return { node: range.startContainer, offset: range.startOffset, rect: r2.getBoundingClientRect() };
       }
     }
     return null;
@@ -333,37 +397,37 @@
 
   function extractCandidatesFromCaret(text, offset) {
     if (!text) return [];
-    let idx = Math.min(offset, text.length - 1);
+    var idx = Math.min(offset, text.length - 1);
     if (idx < 0) return [];
     if (!JP_CHAR_RE.test(text[idx])) {
       if (idx > 0 && JP_CHAR_RE.test(text[idx - 1])) idx = idx - 1;
       else return [];
     }
 
-    let left = idx;
+    var left = idx;
     while (left > 0 && JP_CHAR_RE.test(text[left - 1])) left--;
-    let right = idx + 1;
+    var right = idx + 1;
     while (right < text.length && JP_CHAR_RE.test(text[right])) right++;
 
-    const token = text.slice(left, right);
-    const candidates = [];
+    var token = text.slice(left, right);
+    var candidates = [];
 
     if (token.length <= 10) {
       candidates.push(token);
     }
 
     if (KANJI_CHAR_RE.test(text[idx])) {
-      let kL = idx;
+      var kL = idx;
       while (kL > left && KANJI_CHAR_RE.test(text[kL - 1])) kL--;
-      let kR = idx + 1;
+      var kR = idx + 1;
       while (kR < right && KANJI_CHAR_RE.test(text[kR])) kR++;
-      const kRun = text.slice(kL, kR);
+      var kRun = text.slice(kL, kR);
       if (kRun) candidates.push(kRun);
     }
 
-    for (let shift = 0; shift <= 2; shift++) {
-      const s = Math.max(left, idx - shift);
-      for (let len = Math.min(6, right - s); len >= 1; len--) {
+    for (var shift = 0; shift <= 2; shift++) {
+      var s = Math.max(left, idx - shift);
+      for (var len = Math.min(6, right - s); len >= 1; len--) {
         if (s <= idx && s + len > idx) {
           candidates.push(text.slice(s, s + len));
         }
@@ -373,20 +437,31 @@
     return candidates;
   }
 
-  async function handleSelection(evt) {
-    if (popoverEl && popoverEl.contains(evt.target)) return;
-    if (evt.target && evt.target.closest && evt.target.closest(IGNORE_SELECTOR)) return;
+  function isMetadataContext(node) {
+    if (!node) return true;
+    var parent = node.nodeType === 3 ? node.parentElement : node;
+    if (!parent) return true;
+    if (parent.closest && parent.closest(IGNORE_SELECTOR)) return true;
+    var text = (parent.textContent || '').trim();
+    if (META_LABEL_RE.test(text)) return true;
+    return false;
+  }
 
-    const sel = window.getSelection();
+  async function handleSelection(evt) {
+    if (popoverEl && popoverEl.contains(evt.target)) return false;
+    if (evt.target && evt.target.closest && evt.target.closest(IGNORE_SELECTOR)) return false;
+
+    var sel = window.getSelection();
     if (!sel || sel.isCollapsed) return false;
-    const text = sel.toString().trim();
+    var text = sel.toString().trim();
     if (!text || text.length > 24 || !JP_RE.test(text)) return false;
 
-    const range = sel.getRangeAt(0);
-    const rect = range.getBoundingClientRect();
+    var range = sel.getRangeAt(0);
+    if (isMetadataContext(range.startContainer)) return false;
+    var rect = range.getBoundingClientRect();
     if (!rect || (rect.width === 0 && rect.height === 0)) return false;
 
-    const res = await lookupTerm(text, false);
+    var res = await lookupTerm(text, false);
     if (res.query) {
       renderPopover(res.query, res.match, rect);
       return true;
@@ -401,16 +476,16 @@
       return;
     }
     if (downPos) {
-      const dx = Math.abs(evt.clientX - downPos.x);
-      const dy = Math.abs(evt.clientY - downPos.y);
+      var dx = Math.abs(evt.clientX - downPos.x);
+      var dy = Math.abs(evt.clientY - downPos.y);
       if (dx > 10 || dy > 10) return;
     }
 
-    const handledSel = await handleSelection(evt);
+    var handledSel = await handleSelection(evt);
     if (handledSel) return;
 
-    const caret = getCaretAtPoint(evt.clientX, evt.clientY);
-    if (!caret || !caret.node || !caret.node.nodeValue) {
+    var caret = getCaretAtPoint(evt.clientX, evt.clientY);
+    if (!caret || !caret.node || !caret.node.nodeValue || isMetadataContext(caret.node)) {
       if (popoverEl && !popoverEl.hidden) closePopover();
       return;
     }
@@ -419,15 +494,15 @@
       return;
     }
 
-    const candidates = extractCandidatesFromCaret(caret.node.nodeValue, caret.offset);
+    var candidates = extractCandidatesFromCaret(caret.node.nodeValue, caret.offset);
     if (!candidates.length) {
       if (popoverEl && !popoverEl.hidden) closePopover();
       return;
     }
 
-    const res = await lookupCandidates(candidates);
+    var res = await lookupCandidates(candidates);
     if (res.query) {
-      const rect = (caret.rect && (caret.rect.width || caret.rect.height))
+      var rect = (caret.rect && (caret.rect.width || caret.rect.height))
         ? caret.rect
         : { left: evt.clientX, right: evt.clientX, top: evt.clientY, bottom: evt.clientY, width: 1, height: 18 };
       renderPopover(res.query, res.match, rect);

@@ -152,13 +152,19 @@
       if (!line.text && !line.audio) return next();
       if (line.audio) {
         bus.playUrl(line.audio, baseRate, token, next, function () {
-          bus.speakTTS(line.text || '', baseRate, token, next);
+          bus.speakTTS(stripSpeakerPrefix(line.text || ''), baseRate, token, next);
         });
       } else {
-        bus.speakTTS(line.text || '', baseRate, token, next);
+        bus.speakTTS(stripSpeakerPrefix(line.text || ''), baseRate, token, next);
       }
     }
     next();
+  }
+
+  function stripSpeakerPrefix(txt) {
+    return String(txt || '')
+      .replace(/^\s*(?:[\(（][^\)）]{1,8}[\)）]\s*)?[^:\uFF1A\n]{1,10}[:\uFF1A]\s*/u, '')
+      .trim();
   }
 
   function speak(text) {

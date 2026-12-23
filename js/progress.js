@@ -123,10 +123,10 @@
     var pctDone = total ? Math.round((done / total) * 100) : 0;
 
     el.innerHTML =
-      statCard('📚', done + ' / ' + total, 'Lessons completed', 'সম্পন্ন পাঠ', pctDone + '% of course') +
-      statCard('🔥', String(streak), 'Day streak', 'দিনের স্ট্রিক', 'Longest: ' + longest) +
-      statCard('🎯', accuracy + '%', 'Review accuracy', 'পুনরালোচনার নির্ভুলতা', reviews + ' reviews') +
-      statCard('⏱️', String(meta ? (meta.totalReviews || 0) : 0), 'Total reviews', 'মোট পুনরালোচনা', 'All time');
+      statCard('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H6a2 2 0 0 1-2-2V5z"/><path d="M20 5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H18a2 2 0 0 0 2-2V5z"/></svg>', done + ' / ' + total, 'Lessons completed', 'সম্পন্ন পাঠ', pctDone + '% of course') +
+      statCard('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 3.5-2 5.5-2 8.5a3 3 0 0 0 6 0c0-1.5-.6-2.8-1.2-3.8 2.6 1.2 4.2 3.8 4.2 6.8a7 7 0 1 1-14 0c0-3.8 2.4-7.2 7-11.5z"/></svg>', String(streak), 'Day streak', 'দিনের স্ট্রিক', 'Longest: ' + longest) +
+      statCard('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>', accuracy + '%', 'Review accuracy', 'পুনরালোচনার নির্ভুলতা', reviews + ' reviews') +
+      statCard('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>', String(meta ? (meta.totalReviews || 0) : 0), 'Total reviews', 'মোট পুনরালোচনা', 'All time');
   }
 
   function statCard(icon, value, labelEn, labelBn, sub) {
