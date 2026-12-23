@@ -9,7 +9,7 @@
       "vocabulary",
       "lesson-21"
     ],
-    "kanji": "［〜と］思います"
+    "kanji": "〜と思います"
   },
   {
     "id": "minna-021-v002",
@@ -21,7 +21,7 @@
       "vocabulary",
       "lesson-21"
     ],
-    "kanji": "［〜と］言います"
+    "kanji": "〜と言います"
   },
   {
     "id": "minna-021-v003",
@@ -33,7 +33,7 @@
       "vocabulary",
       "lesson-21"
     ],
-    "kanji": "［〜に］勝ちます"
+    "kanji": "〜に勝ちます"
   },
   {
     "id": "minna-021-v004",
@@ -45,11 +45,11 @@
       "vocabulary",
       "lesson-21"
     ],
-    "kanji": "［〜に］負けます"
+    "kanji": "〜に負けます"
   },
   {
     "id": "minna-021-v005",
-    "furigana": "［おまつりが〜］あります",
+    "furigana": "おまつりが〜あります",
     "romaji": "",
     "english_meaning": "[festival] be held",
     "bengali_meaning": "[উৎসব] অনুষ্ঠিত হওয়া",
@@ -57,7 +57,7 @@
       "vocabulary",
       "lesson-21"
     ],
-    "kanji": "［お祭りが〜］あります"
+    "kanji": "お祭りが〜あります"
   },
   {
     "id": "minna-021-v006",
@@ -85,7 +85,7 @@
   },
   {
     "id": "minna-021-v008",
-    "furigana": "［かいしゃを〜］やめます",
+    "furigana": "かいしゃを〜やめます",
     "romaji": "",
     "english_meaning": "quit, retire from [company]",
     "bengali_meaning": "[চাকরি] ছেড়ে দেওয়া / অবসর নেওয়া",
@@ -93,7 +93,7 @@
       "vocabulary",
       "lesson-21"
     ],
-    "kanji": "［会社を〜］やめます"
+    "kanji": "会社を〜やめます"
   },
   {
     "id": "minna-021-v009",
@@ -121,27 +121,27 @@
   },
   {
     "id": "minna-021-v011",
-    "furigana": "むだ［な］",
-    "romaji": "muda [na]",
+    "furigana": "むだな",
+    "romaji": "muda na",
     "english_meaning": "wasteful",
     "bengali_meaning": "অপচয়মূলক / অনর্থক",
     "tags": [
       "vocabulary",
       "lesson-21"
     ],
-    "kanji": "無駄［な］"
+    "kanji": "無駄な"
   },
   {
     "id": "minna-021-v012",
-    "furigana": "ふべん［な］",
-    "romaji": "fuben [na]",
+    "furigana": "ふべんな",
+    "romaji": "fuben na",
     "english_meaning": "inconvenient",
     "bengali_meaning": "অসুবিধাজনক",
     "tags": [
       "vocabulary",
       "lesson-21"
     ],
-    "kanji": "不便［な］"
+    "kanji": "不便な"
   },
   {
     "id": "minna-021-v013",

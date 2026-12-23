@@ -9,7 +9,7 @@
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［〜を］覚えます"
+    "kanji": "〜を覚えます"
   },
   {
     "id": "minna-017-v002",
@@ -21,11 +21,11 @@
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［〜を］忘れます"
+    "kanji": "〜を忘れます"
   },
   {
     "id": "minna-017-v003",
-    "furigana": "［〜を］なくします",
+    "furigana": "〜をなくします",
     "romaji": "",
     "english_meaning": "lose",
     "bengali_meaning": "হারিয়ে ফেলা",
@@ -44,7 +44,7 @@
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［〜を］払います"
+    "kanji": "〜を払います"
   },
   {
     "id": "minna-017-v005",
@@ -56,7 +56,7 @@
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［〜を］返します"
+    "kanji": "〜を返します"
   },
   {
     "id": "minna-017-v006",
@@ -80,7 +80,7 @@
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［〜を］脱ぎます"
+    "kanji": "〜を脱ぎます"
   },
   {
     "id": "minna-017-v008",
@@ -92,7 +92,7 @@
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［〜を］持って 行きます"
+    "kanji": "〜を持って 行きます"
   },
   {
     "id": "minna-017-v009",
@@ -104,7 +104,7 @@
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［〜を］持って 来ます"
+    "kanji": "〜を持って 来ます"
   },
   {
     "id": "minna-017-v010",
@@ -144,7 +144,7 @@
   },
   {
     "id": "minna-017-v013",
-    "furigana": "［くすりを〜］のみます",
+    "furigana": "くすりを〜のみます",
     "romaji": "",
     "english_meaning": "take [medicine]",
     "bengali_meaning": "[ওষুধ] খাওয়া / সেবন করা",
@@ -152,11 +152,11 @@
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［薬を〜］飲みます"
+    "kanji": "薬を〜飲みます"
   },
   {
     "id": "minna-017-v014",
-    "furigana": "［おふろに〜］はいります",
+    "furigana": "おふろに〜はいります",
     "romaji": "",
     "english_meaning": "take [a bath]",
     "bengali_meaning": "গোসল করা",
@@ -164,31 +164,31 @@
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［お風呂に〜］入ります"
+    "kanji": "お風呂に〜入ります"
   },
   {
     "id": "minna-017-v015",
-    "furigana": "たいせつ［な］",
-    "romaji": "taisetsu [na]",
+    "furigana": "たいせつな",
+    "romaji": "taisetsu na",
     "english_meaning": "important, precious",
     "bengali_meaning": "গুরুত্বপূর্ণ / মূল্যবান",
     "tags": [
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "大切［な］"
+    "kanji": "大切な"
   },
   {
     "id": "minna-017-v016",
-    "furigana": "だいじょうぶ［な］",
-    "romaji": "daijōbu [na]",
+    "furigana": "だいじょうぶな",
+    "romaji": "daijōbu na",
     "english_meaning": "all right, okay",
     "bengali_meaning": "ঠিক আছে / সমস্যা নেই",
     "tags": [
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "大丈夫［な］"
+    "kanji": "大丈夫な"
   },
   {
     "id": "minna-017-v017",
@@ -216,15 +216,15 @@
   },
   {
     "id": "minna-017-v019",
-    "furigana": "［けんこう］ほけんしょう",
-    "romaji": "[kenkō] hokenshō",
+    "furigana": "けんこうほけんしょう",
+    "romaji": "kenkō hokenshō",
     "english_meaning": "[health] insurance card",
     "bengali_meaning": "[স্বাস্থ্য] বীমা কার্ড",
     "tags": [
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［健康］保険証"
+    "kanji": "健康保険証"
   },
   {
     "id": "minna-017-v020",
@@ -264,15 +264,15 @@
   },
   {
     "id": "minna-017-v023",
-    "furigana": "［お］ふろ",
-    "romaji": "[o] furo",
+    "furigana": "おふろ",
+    "romaji": "o furo",
     "english_meaning": "bath",
     "bengali_meaning": "স্নান / বাথটাব",
     "tags": [
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［お］風呂"
+    "kanji": "お風呂"
   },
   {
     "id": "minna-017-v024",
@@ -368,7 +368,7 @@
   },
   {
     "id": "minna-017-v032",
-    "furigana": "［〜が］いたいです",
+    "furigana": "〜がいたいです",
     "romaji": "",
     "english_meaning": "have pain in ~",
     "bengali_meaning": "[] ব্যথা করছে",
@@ -376,7 +376,7 @@
       "vocabulary",
       "lesson-17"
     ],
-    "kanji": "［〜が］痛いです"
+    "kanji": "〜が痛いです"
   },
   {
     "id": "minna-017-v033",

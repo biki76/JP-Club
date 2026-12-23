@@ -9,7 +9,7 @@
       "vocabulary",
       "lesson-19"
     ],
-    "kanji": "［山に〜］登ります"
+    "kanji": "山に〜登ります"
   },
   {
     "id": "minna-019-v002",
@@ -21,7 +21,7 @@
       "vocabulary",
       "lesson-19"
     ],
-    "kanji": "［ホテルに〜］泊まります"
+    "kanji": "ホテルに〜泊まります"
   },
   {
     "id": "minna-019-v003",
@@ -33,7 +33,7 @@
       "vocabulary",
       "lesson-19"
     ],
-    "kanji": "［〜を］掃除します"
+    "kanji": "〜を掃除します"
   },
   {
     "id": "minna-019-v004",
@@ -45,11 +45,11 @@
       "vocabulary",
       "lesson-19"
     ],
-    "kanji": "［〜を］洗濯します"
+    "kanji": "〜を洗濯します"
   },
   {
     "id": "minna-019-v005",
-    "furigana": "［〜に］なります",
+    "furigana": "〜になります",
     "romaji": "",
     "english_meaning": "become",
     "bengali_meaning": "হওয়া / পরিণত হওয়া",
@@ -258,15 +258,15 @@
   },
   {
     "id": "minna-019-v023",
-    "furigana": "むり［な］",
-    "romaji": "muri [na]",
+    "furigana": "むりな",
+    "romaji": "muri na",
     "english_meaning": "excessive, impossible",
     "bengali_meaning": "অসম্ভব / মাত্রাতিরিক্ত",
     "tags": [
       "vocabulary",
       "lesson-19"
     ],
-    "kanji": "無理［な］"
+    "kanji": "無理な"
   },
   {
     "id": "minna-019-v024",

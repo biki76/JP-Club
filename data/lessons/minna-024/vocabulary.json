@@ -20,7 +20,7 @@
       "vocabulary",
       "lesson-24"
     ],
-    "kanji": "［〜を］直します"
+    "kanji": "〜を直します"
   },
   {
     "id": "minna-024-v003",
@@ -32,7 +32,7 @@
       "vocabulary",
       "lesson-24"
     ],
-    "kanji": "［人を〜］連れて 行きます"
+    "kanji": "人を〜連れて 行きます"
   },
   {
     "id": "minna-024-v004",
@@ -44,7 +44,7 @@
       "vocabulary",
       "lesson-24"
     ],
-    "kanji": "［人を〜］連れて 来ます"
+    "kanji": "人を〜連れて 来ます"
   },
   {
     "id": "minna-024-v005",
@@ -56,7 +56,7 @@
       "vocabulary",
       "lesson-24"
     ],
-    "kanji": "［人を〜］送ります"
+    "kanji": "人を〜送ります"
   },
   {
     "id": "minna-024-v006",
@@ -68,7 +68,7 @@
       "vocabulary",
       "lesson-24"
     ],
-    "kanji": "［〜を］紹介します"
+    "kanji": "〜を紹介します"
   },
   {
     "id": "minna-024-v007",
@@ -80,7 +80,7 @@
       "vocabulary",
       "lesson-24"
     ],
-    "kanji": "［〜を］案内します"
+    "kanji": "〜を案内します"
   },
   {
     "id": "minna-024-v008",
@@ -92,7 +92,7 @@
       "vocabulary",
       "lesson-24"
     ],
-    "kanji": "［〜を］説明します"
+    "kanji": "〜を説明します"
   },
   {
     "id": "minna-024-v009",
@@ -142,15 +142,15 @@
   },
   {
     "id": "minna-024-v013",
-    "furigana": "［お］かし",
-    "romaji": "[o] kashi",
+    "furigana": "おかし",
+    "romaji": "o kashi",
     "english_meaning": "sweets, snacks",
     "bengali_meaning": "মিষ্টান্ন / স্ন্যাক্স",
     "tags": [
       "vocabulary",
       "lesson-24"
     ],
-    "kanji": "［お］菓子"
+    "kanji": "お菓子"
   },
   {
     "id": "minna-024-v014",

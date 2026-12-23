@@ -420,3 +420,39 @@ body:has([data-shell-header]) .op-back,
 body:has([data-shell-header]) .cr-back {
   display: none;
 }
+
+/* Phase 6 — Lesson Tab Scroll Cue, Placement Centering & Touch Polish */
+#lv-tabs,
+.lv-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: var(--s-2);
+  padding-inline: var(--s-1);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#lv-tabs::-webkit-scrollbar,
+.lv-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+#lv-tabs > button,
+.lv-tabs > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: var(--touch-min);
+  scroll-snap-align: start;
+}
+
+.phase-tabs {
+  justify-content: center;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  kbd {
+    display: none;
+  }
+}

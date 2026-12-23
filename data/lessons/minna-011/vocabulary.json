@@ -1,7 +1,7 @@
 [
   {
     "id": "minna-011-v001",
-    "furigana": "［こどもが〜］います",
+    "furigana": "こどもが〜います",
     "romaji": "",
     "english_meaning": "have [a child]",
     "bengali_meaning": "[সন্তান] থাকা / আছে",
@@ -9,11 +9,11 @@
       "vocabulary",
       "lesson-11"
     ],
-    "kanji": "［子どもが〜］います"
+    "kanji": "子どもが〜います"
   },
   {
     "id": "minna-011-v002",
-    "furigana": "［にほんに〜］います",
+    "furigana": "にほんに〜います",
     "romaji": "",
     "english_meaning": "stay, be [in Japan]",
     "bengali_meaning": "[জাপানে] থাকা / অবস্থান করা",
@@ -21,7 +21,7 @@
       "vocabulary",
       "lesson-11"
     ],
-    "kanji": "［日本に〜］います"
+    "kanji": "日本に〜います"
   },
   {
     "id": "minna-011-v003",
@@ -36,7 +36,7 @@
   },
   {
     "id": "minna-011-v004",
-    "furigana": "［かいしゃを〜］やすみます",
+    "furigana": "かいしゃを〜やすみます",
     "romaji": "",
     "english_meaning": "take day off [work]",
     "bengali_meaning": "[অফিস] ছুটি নেওয়া",
@@ -44,7 +44,7 @@
       "vocabulary",
       "lesson-11"
     ],
-    "kanji": "［会社を〜］休みます"
+    "kanji": "会社を〜休みます"
   },
   {
     "id": "minna-011-v005",
@@ -274,8 +274,8 @@
   },
   {
     "id": "minna-011-v025",
-    "furigana": "カレー［ライス］",
-    "romaji": "karē [raisu]",
+    "furigana": "カレーライス",
+    "romaji": "karē raisu",
     "english_meaning": "curry [with rice]",
     "bengali_meaning": "কারি [ভাতসহ]",
     "tags": [
@@ -602,7 +602,7 @@
   },
   {
     "id": "minna-011-v053",
-    "furigana": "いい［お］てんきですね",
+    "furigana": "いいおてんきですね",
     "romaji": "",
     "english_meaning": "nice weather, isn't it?",
     "bengali_meaning": "সুন্দর আবহাওয়া, তাই না?",
@@ -610,7 +610,7 @@
       "vocabulary",
       "lesson-11"
     ],
-    "kanji": "いい［お］天気ですね"
+    "kanji": "いいお天気ですね"
   },
   {
     "id": "minna-011-v054",

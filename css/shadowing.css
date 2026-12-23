@@ -337,3 +337,34 @@
     max-width: 100%;
   }
 }
+
+/* Phase 6 — Single-Row Scrollable Track Rail & Touch Targets */
+.sh-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sh-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sh-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: var(--touch-min);
+  scroll-snap-align: start;
+}
+
+.sh-btn,
+.sh-chip {
+  min-height: var(--touch-min);
+}
+
+.sh-controls {
+  row-gap: var(--s-2);
+  column-gap: var(--s-2);
+}

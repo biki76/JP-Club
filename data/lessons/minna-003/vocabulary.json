@@ -253,15 +253,15 @@
   },
   {
     "id": "minna-003-v023",
-    "furigana": "［お］くに",
-    "romaji": "[o] kuni",
+    "furigana": "おくに",
+    "romaji": "o kuni",
     "english_meaning": "country",
     "bengali_meaning": "দেশ",
     "tags": [
       "vocabulary",
       "lesson-3"
     ],
-    "kanji": "［お］国"
+    "kanji": "お国"
   },
   {
     "id": "minna-003-v024",
@@ -462,7 +462,7 @@
   },
   {
     "id": "minna-003-v041",
-    "furigana": "［〜を］みせて ください",
+    "furigana": "〜をみせて ください",
     "romaji": "",
     "english_meaning": "please show me []",
     "bengali_meaning": "দয়া করে [] দেখান",
@@ -470,7 +470,7 @@
       "vocabulary",
       "lesson-3"
     ],
-    "kanji": "［〜を］見せて ください"
+    "kanji": "〜を見せて ください"
   },
   {
     "id": "minna-003-v042",
@@ -485,7 +485,7 @@
   },
   {
     "id": "minna-003-v043",
-    "furigana": "［〜を］ください",
+    "furigana": "〜をください",
     "romaji": "",
     "english_meaning": "give me [], please",
     "bengali_meaning": "দয়া করে [] দিন",

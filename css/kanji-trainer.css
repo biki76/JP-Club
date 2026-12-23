@@ -129,7 +129,7 @@
   font-size: var(--fs-xs);
   font-weight: 700;
 }
-.kt-btn-primary { background: var(--primary); border-color: var(--primary); color: var(--surface); }
+.kt-btn-primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .kt-btn-done { border-color: var(--success); color: var(--success); }
 .kt-sec-title { margin: var(--s-4, 1rem) 0 var(--s-3, 0.75rem); font-size: var(--fs-lg); color: var(--ink); }
 .kt-canvas-wrap {
@@ -181,4 +181,38 @@
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+}
+
+/* Phase 6 — Kanji Canvas Touch Lock, 44px Controls & Dark-Mode Stroke Visibility */
+#kt-canvas,
+.kt-pad {
+  touch-action: none;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.kt-tab,
+.kt-chip,
+.kt-btn {
+  min-height: var(--touch-min);
+}
+
+html[data-theme="dark"] .kt-pad-ghost svg path,
+html[data-theme="dark"] .kt-stroke-box svg path,
+html[data-theme="dark"] .kt-kanjivg svg path {
+  stroke: var(--ink);
+}
+
+html[data-theme="dark"] .kt-pad-ghost svg text,
+html[data-theme="dark"] .kt-stroke-box svg text {
+  fill: var(--ink-muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .kt-pad-ghost svg path,
+  html:not([data-theme="light"]) .kt-stroke-box svg path,
+  html:not([data-theme="light"]) .kt-kanjivg svg path {
+    stroke: var(--ink);
+  }
 }

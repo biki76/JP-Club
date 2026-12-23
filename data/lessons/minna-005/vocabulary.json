@@ -9,7 +9,7 @@
       "vocabulary",
       "lesson-5"
     ],
-    "kanji": "［〜に］行きます"
+    "kanji": "〜に行きます"
   },
   {
     "id": "minna-005-v002",
@@ -21,7 +21,7 @@
       "vocabulary",
       "lesson-5"
     ],
-    "kanji": "［〜に］来ます"
+    "kanji": "〜に来ます"
   },
   {
     "id": "minna-005-v003",
@@ -33,7 +33,7 @@
       "vocabulary",
       "lesson-5"
     ],
-    "kanji": "［〜に］帰ります"
+    "kanji": "〜に帰ります"
   },
   {
     "id": "minna-005-v004",
@@ -620,7 +620,7 @@
   },
   {
     "id": "minna-005-v053",
-    "furigana": "［どうも］ありがとう ございました",
+    "furigana": "どうもありがとう ございました",
     "romaji": "",
     "english_meaning": "thank you very much",
     "bengali_meaning": "আপনাকে অনেক ধন্যবাদ",

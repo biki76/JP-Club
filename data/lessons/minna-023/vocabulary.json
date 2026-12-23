@@ -9,7 +9,7 @@
       "vocabulary",
       "lesson-23"
     ],
-    "kanji": "［先生に〜］聞きます"
+    "kanji": "先生に〜聞きます"
   },
   {
     "id": "minna-023-v002",
@@ -21,7 +21,7 @@
       "vocabulary",
       "lesson-23"
     ],
-    "kanji": "［〜を］回します"
+    "kanji": "〜を回します"
   },
   {
     "id": "minna-023-v003",
@@ -33,7 +33,7 @@
       "vocabulary",
       "lesson-23"
     ],
-    "kanji": "［〜を］引きます"
+    "kanji": "〜を引きます"
   },
   {
     "id": "minna-023-v004",
@@ -45,7 +45,7 @@
       "vocabulary",
       "lesson-23"
     ],
-    "kanji": "［〜を］変えます"
+    "kanji": "〜を変えます"
   },
   {
     "id": "minna-023-v005",
@@ -57,7 +57,7 @@
       "vocabulary",
       "lesson-23"
     ],
-    "kanji": "［ドアに〜］触ります"
+    "kanji": "ドアに〜触ります"
   },
   {
     "id": "minna-023-v006",
@@ -69,7 +69,7 @@
       "vocabulary",
       "lesson-23"
     ],
-    "kanji": "［お釣りが〜］出ます"
+    "kanji": "お釣りが〜出ます"
   },
   {
     "id": "minna-023-v007",
@@ -81,7 +81,7 @@
       "vocabulary",
       "lesson-23"
     ],
-    "kanji": "［〜を］歩きます"
+    "kanji": "〜を歩きます"
   },
   {
     "id": "minna-023-v008",
@@ -93,7 +93,7 @@
       "vocabulary",
       "lesson-23"
     ],
-    "kanji": "［橋を〜］渡ります"
+    "kanji": "橋を〜渡ります"
   },
   {
     "id": "minna-023-v009",
@@ -105,7 +105,7 @@
       "vocabulary",
       "lesson-23"
     ],
-    "kanji": "［右へ〜］曲がります"
+    "kanji": "右へ〜曲がります"
   },
   {
     "id": "minna-023-v010",
@@ -121,15 +121,15 @@
   },
   {
     "id": "minna-023-v011",
-    "furigana": "［お］ゆ",
-    "romaji": "[o] yu",
+    "furigana": "おゆ",
+    "romaji": "o yu",
     "english_meaning": "hot water",
     "bengali_meaning": "গরম পানি",
     "tags": [
       "vocabulary",
       "lesson-23"
     ],
-    "kanji": "［お］湯"
+    "kanji": "お湯"
   },
   {
     "id": "minna-023-v012",

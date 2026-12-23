@@ -33,7 +33,7 @@
       "vocabulary",
       "lesson-13"
     ],
-    "kanji": "［〜を］迎えます"
+    "kanji": "〜を迎えます"
   },
   {
     "id": "minna-013-v004",
@@ -85,7 +85,7 @@
   },
   {
     "id": "minna-013-v008",
-    "furigana": "［こうえんを〜］さんぽします",
+    "furigana": "こうえんを〜さんぽします",
     "romaji": "",
     "english_meaning": "take a walk [in a park]",
     "bengali_meaning": "[পার্কে] হাঁটাহাঁটি করা",
@@ -93,19 +93,19 @@
       "vocabulary",
       "lesson-13"
     ],
-    "kanji": "［公園を〜］散歩します"
+    "kanji": "公園を〜散歩します"
   },
   {
     "id": "minna-013-v009",
-    "furigana": "たいへん［な］",
-    "romaji": "taihen [na]",
+    "furigana": "たいへんな",
+    "romaji": "taihen na",
     "english_meaning": "hard, tough, severe",
     "bengali_meaning": "কঠিন / কষ্টকর",
     "tags": [
       "vocabulary",
       "lesson-13"
     ],
-    "kanji": "大変［な］"
+    "kanji": "大変な"
   },
   {
     "id": "minna-013-v010",
@@ -215,15 +215,15 @@
   },
   {
     "id": "minna-013-v019",
-    "furigana": "［お］しょうがつ",
-    "romaji": "[o] shōgatsu",
+    "furigana": "おしょうがつ",
+    "romaji": "o shōgatsu",
     "english_meaning": "New Year's Day",
     "bengali_meaning": "নববর্ষের দিন",
     "tags": [
       "vocabulary",
       "lesson-13"
     ],
-    "kanji": "［お］正月"
+    "kanji": "お正月"
   },
   {
     "id": "minna-013-v020",
@@ -330,7 +330,7 @@
   },
   {
     "id": "minna-013-v029",
-    "furigana": "［しょうしょう］おまち ください",
+    "furigana": "しょうしょうおまち ください",
     "romaji": "",
     "english_meaning": "please wait [a moment]",
     "bengali_meaning": "দয়া করে [একটু] অপেক্ষা করুন",
@@ -338,7 +338,7 @@
       "vocabulary",
       "lesson-13"
     ],
-    "kanji": "［少々］お待ち ください"
+    "kanji": "少々お待ち ください"
   },
   {
     "id": "minna-013-v030",

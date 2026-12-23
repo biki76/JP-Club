@@ -9,7 +9,7 @@
       "vocabulary",
       "lesson-22"
     ],
-    "kanji": "［シャツを〜］着ます"
+    "kanji": "シャツを〜着ます"
   },
   {
     "id": "minna-022-v002",
@@ -21,7 +21,7 @@
       "vocabulary",
       "lesson-22"
     ],
-    "kanji": "［靴を〜］履きます"
+    "kanji": "靴を〜履きます"
   },
   {
     "id": "minna-022-v003",
@@ -33,7 +33,7 @@
       "vocabulary",
       "lesson-22"
     ],
-    "kanji": "［帽子を〜］被ります"
+    "kanji": "帽子を〜被ります"
   },
   {
     "id": "minna-022-v004",
@@ -45,11 +45,11 @@
       "vocabulary",
       "lesson-22"
     ],
-    "kanji": "［眼鏡を〜］かけます"
+    "kanji": "眼鏡を〜かけます"
   },
   {
     "id": "minna-022-v005",
-    "furigana": "［ネクタイを〜］します",
+    "furigana": "ネクタイを〜します",
     "romaji": "",
     "english_meaning": "put on [tie]",
     "bengali_meaning": "[টাই] বাঁধা / পরা",
@@ -152,15 +152,15 @@
   },
   {
     "id": "minna-022-v014",
-    "furigana": "［お］べんとう",
-    "romaji": "[o] bentō",
+    "furigana": "おべんとう",
+    "romaji": "o bentō",
     "english_meaning": "box lunch",
     "bengali_meaning": "লাঞ্চ বক্স / টিফিন",
     "tags": [
       "vocabulary",
       "lesson-22"
     ],
-    "kanji": "［お］弁当"
+    "kanji": "お弁当"
   },
   {
     "id": "minna-022-v015",
@@ -220,7 +220,7 @@
   },
   {
     "id": "minna-022-v020",
-    "furigana": "おめでとう［ございます］",
+    "furigana": "おめでとうございます",
     "romaji": "",
     "english_meaning": "congratulations",
     "bengali_meaning": "অভিনন্দন",

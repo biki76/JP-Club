@@ -9,11 +9,11 @@
       "vocabulary",
       "lesson-9"
     ],
-    "kanji": "［〜が］分かります"
+    "kanji": "〜が分かります"
   },
   {
     "id": "minna-009-v002",
-    "furigana": "［〜が］あります",
+    "furigana": "〜があります",
     "romaji": "",
     "english_meaning": "have, possess",
     "bengali_meaning": "থাকা / আছে",
@@ -24,51 +24,51 @@
   },
   {
     "id": "minna-009-v003",
-    "furigana": "すき［な］",
-    "romaji": "suki [na]",
+    "furigana": "すきな",
+    "romaji": "suki na",
     "english_meaning": "like, fond of",
     "bengali_meaning": "পছন্দ / প্রিয়",
     "tags": [
       "vocabulary",
       "lesson-9"
     ],
-    "kanji": "好き［な］"
+    "kanji": "好きな"
   },
   {
     "id": "minna-009-v004",
-    "furigana": "きらい［な］",
-    "romaji": "kirai [na]",
+    "furigana": "きらいな",
+    "romaji": "kirai na",
     "english_meaning": "dislike, hate",
     "bengali_meaning": "অপছন্দ",
     "tags": [
       "vocabulary",
       "lesson-9"
     ],
-    "kanji": "嫌い［な］"
+    "kanji": "嫌いな"
   },
   {
     "id": "minna-009-v005",
-    "furigana": "じょうず［な］",
-    "romaji": "jōzu [na]",
+    "furigana": "じょうずな",
+    "romaji": "jōzu na",
     "english_meaning": "good at",
     "bengali_meaning": "দক্ষ / পারদর্শী",
     "tags": [
       "vocabulary",
       "lesson-9"
     ],
-    "kanji": "上手［な］"
+    "kanji": "上手な"
   },
   {
     "id": "minna-009-v006",
-    "furigana": "へた［な］",
-    "romaji": "heta [na]",
+    "furigana": "へたな",
+    "romaji": "heta na",
     "english_meaning": "poor at",
     "bengali_meaning": "অদক্ষ / কাঁচা",
     "tags": [
       "vocabulary",
       "lesson-9"
     ],
-    "kanji": "下手［な］"
+    "kanji": "下手な"
   },
   {
     "id": "minna-009-v007",
@@ -572,15 +572,15 @@
   },
   {
     "id": "minna-009-v050",
-    "furigana": "ざんねんです［が］",
-    "romaji": "zannendesu [ga]",
+    "furigana": "ざんねんですが",
+    "romaji": "zannendesu ga",
     "english_meaning": "I'm sorry [, but]",
     "bengali_meaning": "দুঃখজনক [, তবে]",
     "tags": [
       "vocabulary",
       "lesson-9"
     ],
-    "kanji": "残念です［が］"
+    "kanji": "残念ですが"
   },
   {
     "id": "minna-009-v051",
@@ -606,7 +606,7 @@
   },
   {
     "id": "minna-009-v053",
-    "furigana": "［〜は］ちょっと……",
+    "furigana": "〜はちょっと……",
     "romaji": "",
     "english_meaning": "[] is a bit difficult",
     "bengali_meaning": "[] একটু সমস্যা হবে...",

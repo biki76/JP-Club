@@ -1,15 +1,15 @@
 [
   {
     "id": "minna-012-v001",
-    "furigana": "かんたん［な］",
-    "romaji": "kantan [na]",
+    "furigana": "かんたんな",
+    "romaji": "kantan na",
     "english_meaning": "easy, simple",
     "bengali_meaning": "সহজ / সরল",
     "tags": [
       "vocabulary",
       "lesson-12"
     ],
-    "kanji": "簡単［な］"
+    "kanji": "簡単な"
   },
   {
     "id": "minna-012-v002",
@@ -61,7 +61,7 @@
   },
   {
     "id": "minna-012-v006",
-    "furigana": "［ひとが〜］おおい",
+    "furigana": "ひとが〜おおい",
     "romaji": "",
     "english_meaning": "many [people], much",
     "bengali_meaning": "[মানুষ] বেশি / অনেক",
@@ -69,11 +69,11 @@
       "vocabulary",
       "lesson-12"
     ],
-    "kanji": "［人が〜］多い"
+    "kanji": "人が〜多い"
   },
   {
     "id": "minna-012-v007",
-    "furigana": "［ひとが〜］すくない",
+    "furigana": "ひとが〜すくない",
     "romaji": "",
     "english_meaning": "few [people], a little",
     "bengali_meaning": "[মানুষ] কম / অল্প",
@@ -81,7 +81,7 @@
       "vocabulary",
       "lesson-12"
     ],
-    "kanji": "［人が〜］少ない"
+    "kanji": "人が〜少ない"
   },
   {
     "id": "minna-012-v008",
@@ -157,7 +157,7 @@
   },
   {
     "id": "minna-012-v014",
-    "furigana": "［コーヒーが〜］いい",
+    "furigana": "コーヒーが〜いい",
     "romaji": "",
     "english_meaning": "prefer [coffee]",
     "bengali_meaning": "[কফি] শ্রেয় / পছন্দ",
@@ -334,15 +334,15 @@
   },
   {
     "id": "minna-012-v029",
-    "furigana": "［お］まつり",
-    "romaji": "[o] matsuri",
+    "furigana": "おまつり",
+    "romaji": "o matsuri",
     "english_meaning": "festival",
     "bengali_meaning": "উৎসব",
     "tags": [
       "vocabulary",
       "lesson-12"
     ],
-    "kanji": "［お］祭り"
+    "kanji": "お祭り"
   },
   {
     "id": "minna-012-v030",
@@ -370,15 +370,15 @@
   },
   {
     "id": "minna-012-v032",
-    "furigana": "［お］すし",
-    "romaji": "[o] sushi",
+    "furigana": "おすし",
+    "romaji": "o sushi",
     "english_meaning": "sushi",
     "bengali_meaning": "সুশি",
     "tags": [
       "vocabulary",
       "lesson-12"
     ],
-    "kanji": "［お］寿司"
+    "kanji": "お寿司"
   },
   {
     "id": "minna-012-v033",

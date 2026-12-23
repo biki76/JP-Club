@@ -1,7 +1,7 @@
 [
   {
     "id": "minna-014-v001",
-    "furigana": "［〜を］つけます",
+    "furigana": "〜をつけます",
     "romaji": "",
     "english_meaning": "turn on",
     "bengali_meaning": "চালু করা / জ্বালানো",
@@ -20,7 +20,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］消します"
+    "kanji": "〜を消します"
   },
   {
     "id": "minna-014-v003",
@@ -32,7 +32,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］開けます"
+    "kanji": "〜を開けます"
   },
   {
     "id": "minna-014-v004",
@@ -44,7 +44,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］閉めます"
+    "kanji": "〜を閉めます"
   },
   {
     "id": "minna-014-v005",
@@ -68,7 +68,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］待ちます"
+    "kanji": "〜を待ちます"
   },
   {
     "id": "minna-014-v007",
@@ -80,7 +80,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］持ちます"
+    "kanji": "〜を持ちます"
   },
   {
     "id": "minna-014-v008",
@@ -92,7 +92,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］取ります"
+    "kanji": "〜を取ります"
   },
   {
     "id": "minna-014-v009",
@@ -104,7 +104,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］手伝います"
+    "kanji": "〜を手伝います"
   },
   {
     "id": "minna-014-v010",
@@ -116,7 +116,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］呼びます"
+    "kanji": "〜を呼びます"
   },
   {
     "id": "minna-014-v011",
@@ -128,7 +128,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］話します"
+    "kanji": "〜を話します"
   },
   {
     "id": "minna-014-v012",
@@ -140,7 +140,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］使います"
+    "kanji": "〜を使います"
   },
   {
     "id": "minna-014-v013",
@@ -152,7 +152,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］止めます"
+    "kanji": "〜を止めます"
   },
   {
     "id": "minna-014-v014",
@@ -164,11 +164,11 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜を］見せます"
+    "kanji": "〜を見せます"
   },
   {
     "id": "minna-014-v015",
-    "furigana": "［じゅうしょを〜］おしえます",
+    "furigana": "じゅうしょを〜おしえます",
     "romaji": "",
     "english_meaning": "tell [an address]",
     "bengali_meaning": "[ঠিকানা] বলা / জানানো",
@@ -176,7 +176,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［住所を〜］教えます"
+    "kanji": "住所を〜教えます"
   },
   {
     "id": "minna-014-v016",
@@ -188,7 +188,7 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［〜に］座ります"
+    "kanji": "〜に座ります"
   },
   {
     "id": "minna-014-v017",
@@ -204,7 +204,7 @@
   },
   {
     "id": "minna-014-v018",
-    "furigana": "［きっさてんに〜］はいります",
+    "furigana": "きっさてんに〜はいります",
     "romaji": "",
     "english_meaning": "enter [a café]",
     "bengali_meaning": "[ক্যাফেতে] ঢোকা / প্রবেশ করা",
@@ -212,11 +212,11 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［喫茶店に〜］入ります"
+    "kanji": "喫茶店に〜入ります"
   },
   {
     "id": "minna-014-v019",
-    "furigana": "［きっさてんを〜］でます",
+    "furigana": "きっさてんを〜でます",
     "romaji": "",
     "english_meaning": "go out [of café]",
     "bengali_meaning": "[ক্যাফে থেকে] বের হওয়া",
@@ -224,11 +224,11 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［喫茶店を〜］出ます"
+    "kanji": "喫茶店を〜出ます"
   },
   {
     "id": "minna-014-v020",
-    "furigana": "［あめが〜］ふります",
+    "furigana": "あめが〜ふります",
     "romaji": "",
     "english_meaning": "rain",
     "bengali_meaning": "[বৃষ্টি] পড়া",
@@ -236,11 +236,11 @@
       "vocabulary",
       "lesson-14"
     ],
-    "kanji": "［雨が〜］降ります"
+    "kanji": "雨が〜降ります"
   },
   {
     "id": "minna-014-v021",
-    "furigana": "［〜を］コピーします",
+    "furigana": "〜をコピーします",
     "romaji": "",
     "english_meaning": "copy",
     "bengali_meaning": "ফটোকপি করা",
