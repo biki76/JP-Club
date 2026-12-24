@@ -1,4 +1,4 @@
-/* Phase 0 + Commit 1 — Universal light/dark theme + furigana toggles (icon-safe ARIA, zero text overwrite) */
+/* Universal light/dark theme + furigana toggles (icon-safe ARIA + Brave/Chrome Auto-Dark opt-out in Light mode) */
 (function () {
   'use strict';
 
@@ -21,9 +21,22 @@
     return 'light';
   }
 
+  function syncColorSchemeMeta(mode) {
+    var val = mode === 'dark' ? 'dark' : 'only light';
+    root.style.colorScheme = val;
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    if (!meta && document.head) {
+      meta = document.createElement('meta');
+      meta.name = 'color-scheme';
+      document.head.appendChild(meta);
+    }
+    if (meta) meta.setAttribute('content', val);
+  }
+
   function applyTheme(t) {
     var mode = t === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', mode);
+    syncColorSchemeMeta(mode);
     window.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: mode } }));
   }
 
@@ -62,7 +75,10 @@
   applyFurigana(get(FURI_KEY, 'on'));
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', syncButtons);
+    document.addEventListener('DOMContentLoaded', function () {
+      syncColorSchemeMeta(window.Theme.get());
+      syncButtons();
+    });
   } else {
     syncButtons();
   }

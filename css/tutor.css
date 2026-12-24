@@ -1,4 +1,4 @@
-/* Commit 2 — Moon Universal Light & Dark Live Voice Stage (100% token-driven, zero raw hex/rgba) */
+/* Moon Universal Light & Dark Live Voice Stage + Animated Profile Portrait (100% token-driven, zero raw hex/rgba) */
 
 * {
   box-sizing: border-box;
@@ -27,6 +27,12 @@ body.tutor-page {
   background: var(--tutor-bg);
   color: var(--tutor-ink);
   --orb-level: 0;
+  --orb-tilt: 0deg;
+  --bar-1: 0.25;
+  --bar-2: 0.35;
+  --bar-3: 0.45;
+  --bar-4: 0.35;
+  --bar-5: 0.25;
 }
 
 .tutor-root :focus-visible {
@@ -122,53 +128,220 @@ html:not([data-theme="dark"]) .top-icon-btn .ico-sun {
   display: none;
 }
 
-/* ---------- Animated Cartoon Moon Portrait Row ---------- */
+/* ---------- Animated Living Profile Portrait Row ---------- */
 .tutor-avatar-row {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--s-4);
-  padding: var(--s-1) 0;
+  padding: var(--s-1) 0 var(--s-2);
 }
 
 .moon-avatar {
   position: relative;
-  width: 76px;
-  height: 76px;
+  width: 88px;
+  height: 88px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
+}
+
+.moon-avatar__aura {
+  position: absolute;
+  inset: -12px;
+  border-radius: var(--r-full);
+  background: radial-gradient(circle, var(--tutor-cyan-glow) 0%, var(--tutor-cyan-soft) 45%, transparent 72%);
+  opacity: 0.25;
+  transform: scale(calc(0.96 + var(--orb-level) * 0.24));
+  transition: transform 90ms linear, opacity 220ms var(--ease);
+  pointer-events: none;
+}
+
+.moon-avatar__pulse {
+  position: absolute;
+  inset: -5px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--tutor-cyan);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .moon-avatar__ring {
   position: absolute;
   inset: -4px;
   border-radius: var(--r-full);
-  border: 2px solid var(--tutor-border);
+  border: 2.5px solid var(--tutor-border);
   transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 90ms linear;
+  pointer-events: none;
+}
+
+.moon-portrait-wrap {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--r-full);
+  overflow: hidden;
+  background: var(--tutor-avatar-bg);
+  box-shadow: var(--shadow-md);
+  transform: translateZ(0);
+}
+
+.moon-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transform-origin: 50% 60%;
+  transform: scale(1.06);
+  will-change: transform;
+  transition: transform 120ms ease-out;
+}
+
+.moon-photo[hidden],
+.moon-face[hidden] {
+  display: none;
+}
+
+.moon-avatar__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-full);
+  background: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--surface) 30%, transparent) 0%, transparent 60%);
+  opacity: calc(0.18 + var(--orb-level) * 0.42);
+  transition: opacity 110ms linear;
+  pointer-events: none;
+}
+
+.tutor-root[data-state="idle"] .moon-photo {
+  animation: moon-idle-breathe 4.4s ease-in-out infinite;
+}
+
+.tutor-root[data-state="speaking"] .moon-avatar__aura {
+  opacity: calc(0.55 + var(--orb-level) * 0.45);
 }
 
 .tutor-root[data-state="speaking"] .moon-avatar__ring {
   border-color: var(--tutor-cyan);
   box-shadow: 0 0 18px var(--tutor-cyan-glow);
-  transform: scale(calc(1 + var(--orb-level) * 0.08));
+  transform: scale(calc(1 + var(--orb-level) * 0.06));
+}
+
+.tutor-root[data-state="speaking"] .moon-avatar__pulse {
+  border-color: var(--tutor-cyan);
+  animation: moon-acoustic-ripple 1.6s ease-out infinite;
+}
+
+.tutor-root[data-state="speaking"] .moon-photo {
+  transform: translateY(calc(var(--orb-level) * -3px)) scale(calc(1.06 + var(--orb-level) * 0.065)) rotate(var(--orb-tilt));
+}
+
+.tutor-root[data-state="listening"] .moon-avatar__aura {
+  background: radial-gradient(circle, color-mix(in srgb, var(--tutor-listen) 44%, transparent) 0%, transparent 72%);
+  opacity: calc(0.45 + var(--orb-level) * 0.5);
 }
 
 .tutor-root[data-state="listening"] .moon-avatar__ring {
   border-color: var(--tutor-listen);
-  box-shadow: 0 0 18px var(--tutor-listen);
-  transform: scale(calc(1 + var(--orb-level) * 0.09));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--tutor-listen) 55%, transparent);
+  transform: scale(calc(1 + var(--orb-level) * 0.08));
 }
 
-.tutor-root[data-state="thinking"] .moon-avatar__ring {
+.tutor-root[data-state="listening"] .moon-avatar__pulse {
+  border-color: var(--tutor-listen);
+  animation: moon-acoustic-ripple 1.4s ease-out infinite;
+}
+
+.tutor-root[data-state="listening"] .moon-photo {
+  transform: scale(calc(1.09 + var(--orb-level) * 0.04)) rotate(-2deg);
+}
+
+.tutor-root[data-state="thinking"] .moon-avatar__ring,
+.tutor-root[data-state="preparing"] .moon-avatar__ring {
   border-color: var(--tutor-think);
-  animation: tutor-orb-think 1.2s ease-in-out infinite;
+  border-top-color: transparent;
+  animation: moon-think-spin 1.4s linear infinite;
 }
 
+.tutor-root[data-state="thinking"] .moon-photo,
+.tutor-root[data-state="preparing"] .moon-photo {
+  animation: moon-think-sway 2.2s ease-in-out infinite;
+}
+
+@keyframes moon-idle-breathe {
+  0%, 100% { transform: translateY(0) scale(1.06) rotate(0deg); }
+  50% { transform: translateY(-1.8px) scale(1.095) rotate(0.9deg); }
+}
+
+@keyframes moon-acoustic-ripple {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(1.34); opacity: 0; }
+}
+
+@keyframes moon-think-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes moon-think-sway {
+  0%, 100% { transform: scale(1.07) rotate(-1.6deg); }
+  50% { transform: scale(1.09) rotate(2deg); }
+}
+
+/* 5-Bar Live Voice Equalizer Pill */
+.moon-voice-bars {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 18px;
+  padding: 0 8px;
+  border-radius: var(--r-full);
+  background: var(--tutor-surface);
+  border: 1px solid var(--tutor-border);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transition: opacity 180ms var(--ease), border-color 180ms var(--ease);
+  pointer-events: none;
+}
+
+.tutor-root[data-state="speaking"] .moon-voice-bars {
+  opacity: 1;
+  border-color: var(--tutor-cyan);
+}
+
+.tutor-root[data-state="listening"] .moon-voice-bars {
+  opacity: 1;
+  border-color: var(--tutor-listen);
+}
+
+.mv-bar {
+  width: 3px;
+  height: 11px;
+  border-radius: var(--r-full);
+  background: var(--tutor-cyan);
+  transform-origin: center;
+  transition: transform 75ms linear;
+}
+
+.tutor-root[data-state="listening"] .mv-bar {
+  background: var(--tutor-listen);
+}
+
+.mv-b1 { transform: scaleY(var(--bar-1)); }
+.mv-b2 { transform: scaleY(var(--bar-2)); }
+.mv-b3 { transform: scaleY(var(--bar-3)); }
+.mv-b4 { transform: scaleY(var(--bar-4)); }
+.mv-b5 { transform: scaleY(var(--bar-5)); }
+
+/* Fallback SVG Cartoon Face Styles */
 .moon-face {
   position: relative;
-  width: 76px;
-  height: 76px;
+  width: 88px;
+  height: 88px;
   border-radius: var(--r-full);
   overflow: hidden;
   display: block;
@@ -195,30 +368,10 @@ html:not([data-theme="dark"]) .top-icon-btn .ico-sun {
   transition: transform 240ms var(--ease);
 }
 
-.tutor-root[data-state="listening"] .mf-head {
-  transform: rotate(-3deg) translateY(-1px);
-}
-
-.tutor-root[data-state="thinking"] .mf-eyes {
-  transform: translate(2.5px, -2.5px);
-  transition: transform 220ms var(--ease);
-}
-
-.tutor-root[data-state="speaking"] .mf-head {
-  animation: moon-nod 2.4s ease-in-out infinite;
-}
-
-@keyframes moon-nod {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-1.6px) rotate(1.4deg); }
-}
-
-/* Natural blinking */
 .mf-eye-blink { display: none; }
 .moon-avatar.is-blinking .mf-eye-open { display: none; }
 .moon-avatar.is-blinking .mf-eye-blink { display: inline; }
 
-/* Lip-sync mouth shapes */
 .mf-mouth-closed {
   fill: none;
   stroke: var(--tutor-lip);
@@ -275,7 +428,8 @@ html:not([data-theme="dark"]) .top-icon-btn .ico-sun {
   box-shadow: 0 0 10px var(--tutor-listen);
 }
 
-.tutor-root[data-state="thinking"] .tutor-dot {
+.tutor-root[data-state="thinking"] .tutor-dot,
+.tutor-root[data-state="preparing"] .tutor-dot {
   background: var(--tutor-think);
   box-shadow: 0 0 10px var(--tutor-think);
 }
@@ -609,7 +763,8 @@ html:not([data-theme="dark"]) .top-icon-btn .ico-sun {
   box-shadow: 0 0 26px var(--tutor-listen);
 }
 
-.tutor-root[data-state="thinking"] .dock-orb__core {
+.tutor-root[data-state="thinking"] .dock-orb__core,
+.tutor-root[data-state="preparing"] .dock-orb__core {
   animation: tutor-orb-think 1.2s ease-in-out infinite;
 }
 
@@ -848,9 +1003,20 @@ html:not([data-theme="dark"]) .top-icon-btn .ico-sun {
   .tutor-dot,
   .interrupt-pill,
   .dock-btn,
+  .moon-avatar__aura,
+  .moon-avatar__pulse,
   .moon-avatar__ring,
+  .moon-avatar__sheen,
+  .moon-photo,
+  .mv-bar,
   .mf-head {
     animation: none !important;
     transition: none !important;
+  }
+  .tutor-root[data-state="speaking"] .moon-photo,
+  .tutor-root[data-state="listening"] .moon-photo,
+  .tutor-root[data-state="thinking"] .moon-photo,
+  .tutor-root[data-state="preparing"] .moon-photo {
+    transform: scale(1.06) !important;
   }
 }

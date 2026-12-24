@@ -1,10 +1,4 @@
-/* Commit 2 — Moon AI Voice Tutor v2
- * - Universal light/dark theme synced via window.Theme
- * - Animated cartoon SVG Moon face with real-time audio-driven lip-sync & natural blink
- * - Serialized sentence-chunked Neural TTS (free Cloudflare MeloTTS via voice-speak) + hardened browser TTS fallback (zero voice skip/overlap)
- * - Free OpenAI Whisper STT (via voice-transcribe -> Groq whisper-large-v3-turbo / CF Whisper) + Web Speech offline fallback
- * - Versatile JLPT N5-N1 grammar coaching + deep bilingual Grammar Breakdown sheet
- */
+/* Moon AI Voice Tutor v2.1 — Animated Portrait, 5-Band Equalizer, Accurate Preparing->Speaking State, TTS Cache */
 (function () {
   'use strict';
 
@@ -17,7 +11,6 @@
     { id: 'coach',   en: 'JLPT Grammar Coach', bn: 'JLPT \u09AC\u09CD\u09AF\u09BE\u0995\u09B0\u09A3 \u0995\u09CB\u099A' }
   ];
 
-  /* Situation-wise tone, tempo, and LLM delivery temperature */
   var SCENARIO_PROFILES = {
     interview: { temp: 0.45, tempo: 0.95, tone: 'polite_manager',     labelEn: 'Polite Manager',     labelBn: '\u09AD\u09A6\u09CD\u09B0 \u09AE\u09CD\u09AF\u09BE\u09A8\u09C7\u099C\u09BE\u09B0' },
     free:      { temp: 0.78, tempo: 1.00, tone: 'warm_conversational', labelEn: 'Warm Natural',      labelBn: '\u09B8\u09CD\u09AC\u09BE\u09AD\u09BE\u09AC\u09BF\u0995 \u0986\u09B2\u09BE\u09AA' },
@@ -68,6 +61,8 @@
     ]
   };
 
+  var ttsCache = new Map();
+
   var state = {
     phase: 'idle',
     level: detectDefaultLevel(),
@@ -87,7 +82,6 @@
     spokenPrefix: '',
     sessionStartMs: Date.now(),
     loggedSeconds: 0,
-    /* Persistent audio element + lip-sync analyser */
     audioEl: null,
     audioCtx: null,
     audioAnalyser: null,
@@ -96,7 +90,6 @@
     lipRaf: null,
     synthLipTimer: null,
     blinkTimer: null,
-    /* Whisper MediaRecorder state */
     recStream: null,
     recorder: null,
     recChunks: [],
@@ -106,13 +99,16 @@
     recStartMs: 0,
     recHeardSpeech: false,
     recSilentSince: 0,
-    /* Offline Web Speech fallback */
     recognition: null,
     interimText: '',
     silenceTimer: null
   };
 
   var els = {};
+
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
 
   function detectDefaultLevel() {
     try {
@@ -222,16 +218,32 @@
     } catch (_) {}
   }
 
-  /* ---------- Animated Moon Face: Blink + Audio-Driven Lip-Sync ---------- */
+  /* ---------- Animated Portrait + 5-Band Voice Wave ---------- */
   function setMouth(shape) {
     if (els.avatar) els.avatar.setAttribute('data-mouth', shape || 'closed');
+  }
+
+  function setVoiceVisuals(level, bars, tiltDeg) {
+    if (!els.root) return;
+    if (prefersReducedMotion()) {
+      els.root.style.setProperty('--orb-level', '0');
+      els.root.style.setProperty('--orb-tilt', '0deg');
+      return;
+    }
+    els.root.style.setProperty('--orb-level', Math.max(0, Math.min(1, level)).toFixed(2));
+    els.root.style.setProperty('--orb-tilt', (tiltDeg || 0).toFixed(2) + 'deg');
+    var b = bars || [0.25, 0.35, 0.45, 0.35, 0.25];
+    for (var i = 0; i < 5; i++) {
+      var val = Math.max(0.22, Math.min(1.25, Number(b[i]) || 0.25));
+      els.root.style.setProperty('--bar-' + (i + 1), val.toFixed(2));
+    }
   }
 
   function scheduleBlink() {
     clearTimeout(state.blinkTimer);
     var delay = 3200 + Math.floor(Math.random() * 2600);
     state.blinkTimer = setTimeout(function () {
-      if (els.avatar && state.phase !== 'thinking') {
+      if (els.avatar && state.phase !== 'thinking' && state.phase !== 'preparing') {
         els.avatar.classList.add('is-blinking');
         setTimeout(function () {
           if (els.avatar) els.avatar.classList.remove('is-blinking');
@@ -247,34 +259,50 @@
     if (state.lipRaf) { cancelAnimationFrame(state.lipRaf); state.lipRaf = null; }
     if (state.synthLipTimer) { clearInterval(state.synthLipTimer); state.synthLipTimer = null; }
     setMouth('closed');
-    if (els.root) els.root.style.setProperty('--orb-level', '0');
+    setVoiceVisuals(0, [0.25, 0.35, 0.45, 0.35, 0.25], 0);
   }
 
   function startAudioLipSync() {
     stopLipSync();
+    if (prefersReducedMotion()) return;
     if (!state.audioAnalyser) {
       startSyntheticLipSync();
       return;
     }
-    var buf = new Uint8Array(state.audioAnalyser.fftSize);
+    var timeBuf = new Uint8Array(state.audioAnalyser.fftSize);
+    var freqBuf = new Uint8Array(state.audioAnalyser.frequencyBinCount);
+    var startMs = performance.now();
+
     function frame() {
       if (state.phase !== 'speaking' || !state.audioAnalyser) {
         stopLipSync();
         return;
       }
-      state.audioAnalyser.getByteTimeDomainData(buf);
+      state.audioAnalyser.getByteTimeDomainData(timeBuf);
+      state.audioAnalyser.getByteFrequencyData(freqBuf);
+
       var sum = 0;
-      for (var i = 0; i < buf.length; i++) {
-        var v = (buf[i] - 128) / 128;
+      for (var i = 0; i < timeBuf.length; i++) {
+        var v = (timeBuf[i] - 128) / 128;
         sum += v * v;
       }
-      var rms = Math.sqrt(sum / buf.length);
+      var rms = Math.sqrt(sum / timeBuf.length);
       var level = Math.min(1, rms * 5.2);
-      if (els.root) els.root.style.setProperty('--orb-level', level.toFixed(2));
+
+      var idxMap = [2, 5, 10, 18, 28];
+      var bars = [];
+      for (var k = 0; k < 5; k++) {
+        var bin = freqBuf[Math.min(freqBuf.length - 1, idxMap[k])] || 0;
+        bars.push(0.24 + (bin / 255) * 0.98);
+      }
+      var sway = Math.sin((performance.now() - startMs) / 420) * (1.8 * Math.max(0.25, level));
+      setVoiceVisuals(level, bars, sway);
+
       if (rms > 0.12) setMouth('open');
       else if (rms > 0.065) setMouth('med');
       else if (rms > 0.025) setMouth('small');
       else setMouth('closed');
+
       state.lipRaf = requestAnimationFrame(frame);
     }
     state.lipRaf = requestAnimationFrame(frame);
@@ -282,6 +310,7 @@
 
   function startSyntheticLipSync() {
     stopLipSync();
+    if (prefersReducedMotion()) return;
     var seq = ['small', 'med', 'open', 'med', 'small', 'closed', 'med', 'small'];
     var idx = 0;
     state.synthLipTimer = setInterval(function () {
@@ -289,9 +318,17 @@
       var shape = seq[idx % seq.length];
       idx += 1;
       setMouth(shape);
-      var lvl = shape === 'open' ? 0.72 : shape === 'med' ? 0.48 : shape === 'small' ? 0.25 : 0.06;
-      if (els.root) els.root.style.setProperty('--orb-level', String(lvl));
-    }, 115);
+      var lvl = shape === 'open' ? 0.78 : shape === 'med' ? 0.52 : shape === 'small' ? 0.28 : 0.08;
+      var bars = [
+        0.26 + lvl * 0.55,
+        0.34 + lvl * 0.85,
+        0.42 + lvl * 0.95,
+        0.32 + lvl * 0.78,
+        0.24 + lvl * 0.48
+      ];
+      var tilt = Math.sin(idx * 0.7) * 1.4;
+      setVoiceVisuals(lvl, bars, tilt);
+    }, 110);
   }
 
   /* ---------- Safe <ruby>/<rt> Renderer ---------- */
@@ -353,10 +390,11 @@
 
     var bn = isBn();
     var map = {
-      speaking:  { en: 'Speaking...',  bn: '\u09AC\u09B2\u099B\u09C7...',     pillEn: 'Tap to interrupt', pillBn: '\u09A5\u09BE\u09AE\u09BE\u09A4\u09C7 \u099F\u09CD\u09AF\u09BE\u09AA \u0995\u09B0\u09C1\u09A8' },
-      listening: { en: 'Listening...', bn: '\u09B6\u09C1\u09A8\u099B\u09C7...', pillEn: 'Listening\u2026 tap to send', pillBn: '\u09B6\u09C1\u09A8\u099B\u09C7\u2026 \u09AA\u09BE\u09A0\u09BE\u09A4\u09C7 \u099F\u09CD\u09AF\u09BE\u09AA \u0995\u09B0\u09C1\u09A8' },
-      thinking:  { en: 'Thinking...',  bn: '\u09AD\u09BE\u09AC\u099B\u09C7...', pillEn: 'Tap to interrupt', pillBn: '\u09A5\u09BE\u09AE\u09BE\u09A4\u09C7 \u099F\u09CD\u09AF\u09BE\u09AA \u0995\u09B0\u09C1\u09A8' },
-      idle:      { en: 'Ready',        bn: '\u09AA\u09CD\u09B0\u09B8\u09CD\u09A4\u09C1\u09A4', pillEn: 'Tap to speak', pillBn: '\u0995\u09A5\u09BE \u09AC\u09B2\u09A4\u09C7 \u099F\u09CD\u09AF\u09BE\u09AA \u0995\u09B0\u09C1\u09A8' }
+      speaking:  { en: 'Speaking...',        bn: '\u09AC\u09B2\u099B\u09C7...',             pillEn: 'Tap to interrupt', pillBn: '\u09A5\u09BE\u09AE\u09BE\u09A4\u09C7 \u099F\u09CD\u09AF\u09BE\u09AA \u0995\u09B0\u09C1\u09A8' },
+      preparing: { en: 'Preparing voice...', bn: '\u0995\u09A3\u09CD\u09A0 \u09AA\u09CD\u09B0\u09B8\u09CD\u09A4\u09C1\u09A4 \u09B9\u099A\u09CD\u099B\u09C7...', pillEn: 'Tap to interrupt', pillBn: '\u09A5\u09BE\u09AE\u09BE\u09A4\u09C7 \u099F\u09CD\u09AF\u09BE\u09AA \u0995\u09B0\u09C1\u09A8' },
+      listening: { en: 'Listening...',       bn: '\u09B6\u09C1\u09A8\u099B\u09C7...',       pillEn: 'Listening\u2026 tap to send', pillBn: '\u09B6\u09C1\u09A8\u099B\u09C7\u2026 \u09AA\u09BE\u09A0\u09BE\u09A4\u09C7 \u099F\u09CD\u09AF\u09BE\u09AA \u0995\u09B0\u09C1\u09A8' },
+      thinking:  { en: 'Thinking...',        bn: '\u09AD\u09BE\u09AC\u099B\u09C7...',       pillEn: 'Tap to interrupt', pillBn: '\u09A5\u09BE\u09AE\u09BE\u09A4\u09C7 \u099F\u09CD\u09AF\u09BE\u09AA \u0995\u09B0\u09C1\u09A8' },
+      idle:      { en: 'Ready',              bn: '\u09AA\u09CD\u09B0\u09B8\u09CD\u09A4\u09C1\u09A4', pillEn: 'Tap to speak', pillBn: '\u0995\u09A5\u09BE \u09AC\u09B2\u09A4\u09C7 \u099F\u09CD\u09AF\u09BE\u09AA \u0995\u09B0\u09C1\u09A8' }
     };
     var cfg = map[next] || map.idle;
     if (els.status) {
@@ -528,7 +566,7 @@
     return headers;
   }
 
-  /* ---------- Serialized Anti-Skip Audio Engine (Free Neural MeloTTS + Hardened Fallback) ---------- */
+  /* ---------- Serialized Anti-Skip Audio Engine + Pre-Warm Cache ---------- */
   function ensureAudioEl() {
     if (!state.audioEl) {
       state.audioEl = new Audio();
@@ -537,9 +575,7 @@
     }
     var AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (AudioCtx && !state.audioCtx) {
-      try {
-        state.audioCtx = new AudioCtx();
-      } catch (_) {}
+      try { state.audioCtx = new AudioCtx(); } catch (_) {}
     }
     if (state.audioCtx && state.audioCtx.state === 'suspended') {
       try { state.audioCtx.resume(); } catch (_) {}
@@ -549,6 +585,7 @@
         var src = state.audioCtx.createMediaElementSource(state.audioEl);
         var an = state.audioCtx.createAnalyser();
         an.fftSize = 256;
+        an.smoothingTimeConstant = 0.72;
         src.connect(an);
         an.connect(state.audioCtx.destination);
         state.audioAnalyser = an;
@@ -604,29 +641,43 @@
     return new Blob([bytes], { type: mime || 'audio/mpeg' });
   }
 
-  async function fetchNeuralChunk(text, epoch) {
+  async function fetchNeuralChunk(text, epoch, silentPrewarm) {
     if (state.voiceEngine !== 'neural' || !navigator.onLine) return null;
+    var tone = getScenarioProfile().tone;
+    var cacheKey = text + '|' + tone;
+    if (ttsCache.has(cacheKey)) return ttsCache.get(cacheKey);
+
     try {
       var headers = await resolveAuthHeaders('application/json');
       var res = await fetch(edgeUrl('voice-speak'), {
         method: 'POST',
         headers: headers,
-        signal: state.abortCtrl ? state.abortCtrl.signal : undefined,
-        body: JSON.stringify({
-          text: text,
-          speed: effectivePlaybackRate(),
-          tone: getScenarioProfile().tone
-        })
+        signal: (!silentPrewarm && state.abortCtrl) ? state.abortCtrl.signal : undefined,
+        body: JSON.stringify({ text: text, speed: effectivePlaybackRate(), tone: tone })
       });
-      if (!res.ok || epoch !== state.turnEpoch) return null;
+      if (!res.ok) return null;
+      if (!silentPrewarm && epoch !== state.turnEpoch) return null;
       var data = await res.json();
       if (data && data.audio) {
-        return base64ToBlob(data.audio, data.mime || 'audio/mpeg');
+        var blob = base64ToBlob(data.audio, data.mime || 'audio/mpeg');
+        if (ttsCache.size >= 24) {
+          var firstKey = ttsCache.keys().next().value;
+          ttsCache.delete(firstKey);
+        }
+        ttsCache.set(cacheKey, blob);
+        return blob;
       }
       return null;
     } catch (_) {
       return null;
     }
+  }
+
+  function prewarmOpeningAudio() {
+    if (state.voiceEngine !== 'neural' || !navigator.onLine) return;
+    splitSpeechChunks(OPENING_TURN.reply).forEach(function (chunk) {
+      fetchNeuralChunk(chunk, state.turnEpoch, true);
+    });
   }
 
   function playBlobChunk(blob, epoch) {
@@ -658,17 +709,19 @@
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise.then(function () {
           if (epoch !== state.turnEpoch) { done(false); return; }
+          /* Switch to Speaking ONLY when audio actually starts playing */
+          setPhase('speaking');
           startAudioLipSync();
         }).catch(function () {
           done(false);
         });
       } else {
+        setPhase('speaking');
         startAudioLipSync();
       }
     });
   }
 
-  /* Hardened offline browser-TTS chunk playback (180ms Android cancel settle + unique utteranceSeq) */
   function isJapaneseVoice(v) {
     if (!v) return false;
     var lang = String(v.lang || '').toLowerCase();
@@ -737,7 +790,10 @@
           };
 
           u.onstart = function () {
-            if (epoch === state.turnEpoch && seq === state.utteranceSeq) startSyntheticLipSync();
+            if (epoch === state.turnEpoch && seq === state.utteranceSeq) {
+              setPhase('speaking');
+              startSyntheticLipSync();
+            }
           };
           u.onend = done;
           u.onerror = done;
@@ -758,10 +814,13 @@
     }
 
     stopAudioNow();
-    setPhase('speaking');
+    var tone = getScenarioProfile().tone;
+    var firstCached = ttsCache.has(chunks[0] + '|' + tone);
+    if (!firstCached && state.voiceEngine === 'neural') {
+      setPhase('preparing');
+    }
 
-    /* Pre-fetch chunk 0 while keeping chunk i+1 pipelined so playback has zero skips */
-    var nextFetch = state.voiceEngine === 'neural' ? fetchNeuralChunk(chunks[0], epoch) : Promise.resolve(null);
+    var nextFetch = state.voiceEngine === 'neural' ? fetchNeuralChunk(chunks[0], epoch, false) : Promise.resolve(null);
 
     for (var i = 0; i < chunks.length; i++) {
       if (epoch !== state.turnEpoch) return;
@@ -769,7 +828,7 @@
       if (epoch !== state.turnEpoch) return;
 
       if (i + 1 < chunks.length && state.voiceEngine === 'neural') {
-        nextFetch = fetchNeuralChunk(chunks[i + 1], epoch);
+        nextFetch = fetchNeuralChunk(chunks[i + 1], epoch, false);
       } else {
         nextFetch = Promise.resolve(null);
       }
@@ -797,7 +856,7 @@
     }
   }
 
-  /* ---------- Free OpenAI Whisper STT (MediaRecorder -> voice-transcribe) + Offline Fallback ---------- */
+  /* ---------- Free OpenAI Whisper STT (MediaRecorder -> voice-transcribe) ---------- */
   function pickRecorderMime() {
     if (typeof MediaRecorder === 'undefined') return '';
     var list = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
@@ -819,13 +878,12 @@
       state.recCtx = null;
     }
     state.recorder = null;
-    if (els.root) els.root.style.setProperty('--orb-level', '0');
+    setVoiceVisuals(0, [0.25, 0.35, 0.45, 0.35, 0.25], 0);
   }
 
   function stopListening(commit) {
     if (state.silenceTimer) { clearTimeout(state.silenceTimer); state.silenceTimer = null; }
 
-    /* Stop Whisper MediaRecorder if active */
     if (state.recorder && state.recorder.state === 'recording') {
       var rec = state.recorder;
       rec._shouldCommit = !!commit;
@@ -834,7 +892,6 @@
       return;
     }
 
-    /* Stop Web Speech fallback if active */
     var captured = state.interimText.trim();
     state.interimText = '';
     if (state.recognition) {
@@ -949,7 +1006,6 @@
   async function startListening(wasInterrupted) {
     stopAudioNow();
     stopListening(false);
-    /* Always keep mic toggle button strictly synced with active listening state */
     state.micEnabled = true;
     syncMicButton();
     showNotice('', '');
@@ -1000,29 +1056,38 @@
         transcribeWithWhisper(blob, epoch, wasInterrupted);
       };
 
-      /* Live amplitude visualizer + auto-stop after 1.35s silence following speech */
       var AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) {
         state.recCtx = new AudioCtx();
         var src = state.recCtx.createMediaStreamSource(stream);
         var an = state.recCtx.createAnalyser();
-        an.fftSize = 512;
+        an.fftSize = 256;
         src.connect(an);
         state.recAnalyser = an;
         var buf = new Uint8Array(an.fftSize);
+        var freq = new Uint8Array(an.frequencyBinCount);
 
         var monitor = function () {
           if (!state.recAnalyser || !state.recorder || state.recorder.state !== 'recording') return;
           an.getByteTimeDomainData(buf);
+          an.getByteFrequencyData(freq);
           var sum = 0;
           for (var i = 0; i < buf.length; i++) {
             var v = (buf[i] - 128) / 128;
             sum += v * v;
           }
           var rms = Math.sqrt(sum / buf.length);
-          var now = performance.now();
-          if (els.root) els.root.style.setProperty('--orb-level', Math.min(1, rms * 6).toFixed(2));
+          var lvl = Math.min(1, rms * 6);
+          var bars = [
+            0.24 + (freq[2] / 255) * 0.9,
+            0.28 + (freq[5] / 255) * 0.95,
+            0.34 + (freq[10] / 255) * 1.0,
+            0.28 + (freq[16] / 255) * 0.95,
+            0.24 + (freq[24] / 255) * 0.85
+          ];
+          setVoiceVisuals(lvl, bars, 0);
 
+          var now = performance.now();
           if (rms > 0.028) {
             state.recHeardSpeech = true;
             state.recSilentSince = 0;
@@ -1063,7 +1128,7 @@
 
   /* ---------- Instant Tap-to-Interrupt Barge-In ---------- */
   function triggerBargeIn() {
-    var wasActive = state.phase === 'speaking' || state.phase === 'thinking';
+    var wasActive = state.phase === 'speaking' || state.phase === 'thinking' || state.phase === 'preparing';
     state.turnEpoch += 1;
     if (state.abortCtrl) { try { state.abortCtrl.abort(); } catch (_) {} state.abortCtrl = null; }
     stopAudioNow();
@@ -1278,12 +1343,17 @@
     if (els.userEcho) els.userEcho.hidden = true;
     renderTurn(OPENING_TURN);
     if (autoSpeak) speakMoonSerialized(OPENING_TURN.reply, state.turnEpoch);
-    else setPhase('idle');
+    else {
+      setPhase('idle');
+      prewarmOpeningAudio();
+    }
   }
 
   function bindElements() {
     els.root = document.getElementById('tutor-root');
     els.avatar = document.getElementById('moon-avatar');
+    els.photo = document.getElementById('moon-photo');
+    els.svgFallback = document.getElementById('moon-svg-fallback');
     els.status = document.getElementById('tutor-status');
     els.timer = document.getElementById('tutor-timer');
     els.profileChip = document.getElementById('tutor-profile-chip');
@@ -1328,6 +1398,18 @@
 
   function init() {
     bindElements();
+
+    if (els.photo && els.svgFallback) {
+      els.photo.addEventListener('error', function () {
+        els.photo.hidden = true;
+        els.svgFallback.hidden = false;
+      });
+      if (els.photo.complete && els.photo.naturalWidth === 0) {
+        els.photo.hidden = true;
+        els.svgFallback.hidden = false;
+      }
+    }
+
     loadPrefs();
     updateContextHeader();
     buildSettingsUI();
@@ -1363,9 +1445,8 @@
     }
 
     function onPrimaryTrigger() {
-      /* Unlock audio context on user gesture */
       ensureAudioEl();
-      if (state.phase === 'speaking' || state.phase === 'thinking') {
+      if (state.phase === 'speaking' || state.phase === 'thinking' || state.phase === 'preparing') {
         triggerBargeIn();
       } else if (state.phase === 'listening') {
         stopListening(true);
@@ -1388,7 +1469,7 @@
         var val = (els.kbdInput && els.kbdInput.value || '').trim();
         if (!val) return;
         els.kbdInput.value = '';
-        handleUserInput(val, state.phase === 'speaking' || state.phase === 'thinking');
+        handleUserInput(val, state.phase === 'speaking' || state.phase === 'thinking' || state.phase === 'preparing');
       });
     }
 

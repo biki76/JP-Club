@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
   <meta name="google" content="notranslate">
   <title>Moon · AI Voice Tutor | JP-Club</title>
   <script>
     (function () {
       try {
         var t = localStorage.getItem('nihongo_theme');
-        if (t === 'dark' || t === 'light') {
-          document.documentElement.setAttribute('data-theme', t);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
+        var mode = (t === 'dark' || t === 'light')
+          ? t
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', mode);
+        document.documentElement.style.colorScheme = mode === 'dark' ? 'dark' : 'only light';
+        var cs = document.querySelector('meta[name="color-scheme"]');
+        if (cs) cs.setAttribute('content', mode === 'dark' ? 'dark' : 'only light');
         var l = localStorage.getItem('nihongo_ui_lang') || localStorage.getItem('nihongo_lang') || localStorage.getItem('jpclub_lang');
         if (l) {
           document.documentElement.setAttribute('lang', l === 'bn' ? 'bn' : 'en');
@@ -32,7 +35,7 @@
 </head>
 <body class="tutor-page">
   <div id="tutor-root" class="tutor-root" data-state="idle">
-    <!-- Top Row: Visible Context Pill | Animated Moon Face + Status | Theme + Settings -->
+    <!-- Top Row: Visible Context Pill | Theme & Settings -->
     <header class="tutor-top">
       <div class="tutor-top-bar">
         <button id="tutor-context-btn" class="tutor-context-pill" type="button" aria-haspopup="dialog" aria-controls="tutor-sheet">
@@ -66,52 +69,61 @@
         </div>
       </div>
 
-      <!-- Animated Cartoon Moon Portrait + Live Status -->
+      <!-- Animated Living Moon Portrait + Live Status -->
       <div class="tutor-avatar-row">
         <div id="moon-avatar" class="moon-avatar" data-mouth="closed" aria-hidden="true">
+          <span class="moon-avatar__aura"></span>
+          <span class="moon-avatar__pulse"></span>
           <span class="moon-avatar__ring"></span>
-          <svg class="moon-face" viewBox="0 0 120 120" width="76" height="76" role="img">
-            <circle class="mf-bg" cx="60" cy="60" r="56"/>
-            <!-- Back hair -->
-            <path class="mf-hair" d="M24 62 C22 30 38 16 60 16 C82 16 98 30 96 62 L98 92 C90 98 30 98 22 92 Z"/>
-            <!-- Shoulders / collar -->
-            <path class="mf-shirt" d="M28 112 C32 94 45 88 60 88 C75 88 88 94 92 112 Z"/>
-            <rect class="mf-skin" x="53" y="79" width="14" height="14" rx="6"/>
-            <!-- Head group (tilts slightly when listening/speaking) -->
-            <g class="mf-head">
-              <circle class="mf-skin" cx="31" cy="60" r="6"/>
-              <circle class="mf-skin" cx="89" cy="60" r="6"/>
-              <rect class="mf-skin" x="33" y="29" width="54" height="57" rx="26"/>
-              <!-- Front bangs -->
-              <path class="mf-hair" d="M31 50 C33 26 48 20 62 20 C78 20 89 30 89 50 C82 40 74 36 66 42 C58 34 45 36 31 50 Z"/>
-              <!-- Cheeks -->
-              <ellipse class="mf-blush" cx="43" cy="66" rx="5.5" ry="3.2"/>
-              <ellipse class="mf-blush" cx="77" cy="66" rx="5.5" ry="3.2"/>
-              <!-- Eyebrows -->
-              <path class="mf-brow mf-brow-l" d="M42 48 Q48 45 53 47"/>
-              <path class="mf-brow mf-brow-r" d="M67 47 Q72 45 78 48"/>
-              <!-- Eyes -->
-              <g class="mf-eyes">
-                <g class="mf-eye-open">
-                  <ellipse class="mf-eye" cx="48" cy="56" rx="3.4" ry="4.2"/>
-                  <ellipse class="mf-eye" cx="72" cy="56" rx="3.4" ry="4.2"/>
-                  <circle class="mf-spark" cx="49.2" cy="54.4" r="1.3"/>
-                  <circle class="mf-spark" cx="73.2" cy="54.4" r="1.3"/>
+
+          <div class="moon-portrait-wrap">
+            <img id="moon-photo" class="moon-photo" src="assets/img/moon-avatar.png" alt="Moon" width="88" height="88" decoding="async" />
+            <span class="moon-avatar__sheen"></span>
+
+            <!-- Automatic SVG fallback shown only if assets/img/moon-avatar.png fails to load -->
+            <svg id="moon-svg-fallback" class="moon-face" viewBox="0 0 120 120" width="88" height="88" role="img" hidden>
+              <circle class="mf-bg" cx="60" cy="60" r="56"/>
+              <path class="mf-hair" d="M24 62 C22 30 38 16 60 16 C82 16 98 30 96 62 L98 92 C90 98 30 98 22 92 Z"/>
+              <path class="mf-shirt" d="M28 112 C32 94 45 88 60 88 C75 88 88 94 92 112 Z"/>
+              <rect class="mf-skin" x="53" y="79" width="14" height="14" rx="6"/>
+              <g class="mf-head">
+                <circle class="mf-skin" cx="31" cy="60" r="6"/>
+                <circle class="mf-skin" cx="89" cy="60" r="6"/>
+                <rect class="mf-skin" x="33" y="29" width="54" height="57" rx="26"/>
+                <path class="mf-hair" d="M31 50 C33 26 48 20 62 20 C78 20 89 30 89 50 C82 40 74 36 66 42 C58 34 45 36 31 50 Z"/>
+                <ellipse class="mf-blush" cx="43" cy="66" rx="5.5" ry="3.2"/>
+                <ellipse class="mf-blush" cx="77" cy="66" rx="5.5" ry="3.2"/>
+                <path class="mf-brow mf-brow-l" d="M42 48 Q48 45 53 47"/>
+                <path class="mf-brow mf-brow-r" d="M67 47 Q72 45 78 48"/>
+                <g class="mf-eyes">
+                  <g class="mf-eye-open">
+                    <ellipse class="mf-eye" cx="48" cy="56" rx="3.4" ry="4.2"/>
+                    <ellipse class="mf-eye" cx="72" cy="56" rx="3.4" ry="4.2"/>
+                    <circle class="mf-spark" cx="49.2" cy="54.4" r="1.3"/>
+                    <circle class="mf-spark" cx="73.2" cy="54.4" r="1.3"/>
+                  </g>
+                  <g class="mf-eye-blink">
+                    <path class="mf-blink-line" d="M43 56 Q48 59 53 56"/>
+                    <path class="mf-blink-line" d="M67 56 Q72 59 77 56"/>
+                  </g>
                 </g>
-                <g class="mf-eye-blink">
-                  <path class="mf-blink-line" d="M43 56 Q48 59 53 56"/>
-                  <path class="mf-blink-line" d="M67 56 Q72 59 77 56"/>
+                <g class="mf-mouth">
+                  <path class="mf-mouth-closed" d="M52 70 Q60 75 68 70"/>
+                  <ellipse class="mf-mouth-small" cx="60" cy="71" rx="4.5" ry="3.5"/>
+                  <path class="mf-mouth-med" d="M52 69 Q60 68 68 69 Q67 77 60 77 Q53 77 52 69 Z"/>
+                  <path class="mf-mouth-open" d="M51 68 Q60 66.5 69 68 Q68 80 60 80 Q52 80 51 68 Z"/>
                 </g>
               </g>
-              <!-- Mouth shapes driven by real-time audio amplitude -->
-              <g class="mf-mouth">
-                <path class="mf-mouth-closed" d="M52 70 Q60 75 68 70"/>
-                <ellipse class="mf-mouth-small" cx="60" cy="71" rx="4.5" ry="3.5"/>
-                <path class="mf-mouth-med" d="M52 69 Q60 68 68 69 Q67 77 60 77 Q53 77 52 69 Z"/>
-                <path class="mf-mouth-open" d="M51 68 Q60 66.5 69 68 Q68 80 60 80 Q52 80 51 68 Z"/>
-              </g>
-            </g>
-          </svg>
+            </svg>
+          </div>
+
+          <div class="moon-voice-bars">
+            <span class="mv-bar mv-b1"></span>
+            <span class="mv-bar mv-b2"></span>
+            <span class="mv-bar mv-b3"></span>
+            <span class="mv-bar mv-b4"></span>
+            <span class="mv-bar mv-b5"></span>
+          </div>
         </div>
 
         <div class="tutor-status-meta">
