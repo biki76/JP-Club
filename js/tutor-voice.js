@@ -297,7 +297,7 @@
   /* ---------- Safe <ruby>/<rt> Renderer ---------- */
   function renderRubyLines(container, rubyHtml, plainText) {
     container.innerHTML = '';
-    var raw = String(rubyHtml || plainText || '').trim();
+    var raw = String(rubyHtml || plainText || '').trim().replace(/<\/ruby>\s*(<rt>[\s\S]*?<\/rt>)/gi, '$1</ruby>');
     if (!raw) return;
 
     raw.split(/\n+/).forEach(function (line) {

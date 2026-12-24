@@ -1,5 +1,5 @@
-// bust 1798099150
-/* Service worker v139
+// bust 1798116034
+/* Service worker v140
  *  - Never caches *.supabase.co (per-user JWTs).
  *  - Precaches the app shell (pages, css, js, offline page) so the site works
  *    offline from the very first visit, under any base path (e.g. /JP-Club/).
@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const VERSION    = 'v139';
+const VERSION    = 'v140';
 const APP_CACHE  = `nihongo-${VERSION}-app`;
 const DATA_CACHE = `nihongo-${VERSION}-data`;
 const EXT_CACHE  = `nihongo-${VERSION}-ext`;
