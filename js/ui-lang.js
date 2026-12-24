@@ -1,4 +1,4 @@
-// js/ui-lang.js
+// js/ui-lang.js — Live no-reload switcher, SVG icon guard, RTL BiDi isolation & Japanese notranslate protection
 (function () {
   'use strict';
 
@@ -75,14 +75,13 @@
     return String(s || '').replace(/\s+/g, ' ').trim();
   }
 
-  function isolateBidiNodes() {
+  function protectJapaneseAndBidi() {
     var rtl = cur === 'ur';
     if (!rtl) {
       document.querySelectorAll('[data-bidi-auto]').forEach(function (el) {
         el.removeAttribute('data-bidi-auto');
         if (el.getAttribute('dir') === 'ltr') el.removeAttribute('dir');
       });
-      return;
     }
 
     var candidates = document.querySelectorAll(
@@ -95,13 +94,19 @@
       if (!txt) continue;
 
       if (JP_CHAR_RE.test(txt)) {
+        if (el.getAttribute('translate') !== 'no') {
+          el.setAttribute('translate', 'no');
+          el.classList.add('notranslate');
+        }
+        if (rtl) {
+          el.setAttribute('dir', 'ltr');
+          el.setAttribute('data-bidi-auto', 'ltr');
+          if (!el.getAttribute('lang')) el.setAttribute('lang', 'ja');
+        }
+      } else if (rtl && LATIN_RE.test(txt) && !RTL_SCRIPT_RE.test(txt)) {
         el.setAttribute('dir', 'ltr');
         el.setAttribute('data-bidi-auto', 'ltr');
-        if (!el.getAttribute('lang')) el.setAttribute('lang', 'ja');
-      } else if (LATIN_RE.test(txt) && !RTL_SCRIPT_RE.test(txt)) {
-        el.setAttribute('dir', 'ltr');
-        el.setAttribute('data-bidi-auto', 'ltr');
-      } else if (el.getAttribute('data-bidi-auto')) {
+      } else if (rtl && el.getAttribute('data-bidi-auto')) {
         el.removeAttribute('data-bidi-auto');
         el.removeAttribute('dir');
       }
@@ -121,6 +126,10 @@
 
       if (cur !== 'bn') {
         document.querySelectorAll('[data-en]').forEach(function (el) {
+          /* Never overwrite textContent of icon buttons (prevents SVG destruction in HI/NE/FIL) */
+          if (el.querySelector('svg') || el.hasAttribute('data-theme-toggle') || el.hasAttribute('data-furigana-toggle')) {
+            return;
+          }
           var key = norm(el.getAttribute('data-en'));
           var t = dict[key];
           if (t && el.textContent !== t) el.textContent = t;
@@ -137,26 +146,20 @@
         });
       }
 
-      isolateBidiNodes();
+      protectJapaneseAndBidi();
     } finally {
       isApplying = false;
     }
   }
 
   function loadDict(code) {
-    if (code === 'bn') {
-      return Promise.resolve(Object.create(null));
-    }
+    if (code === 'bn') return Promise.resolve(Object.create(null));
     if (code === 'en') {
       var enMap = Object.create(null);
-      Object.keys(EN_OVERRIDES).forEach(function (k) {
-        enMap[norm(k)] = EN_OVERRIDES[k];
-      });
+      Object.keys(EN_OVERRIDES).forEach(function (k) { enMap[norm(k)] = EN_OVERRIDES[k]; });
       return Promise.resolve(enMap);
     }
-    if (dictCache[code]) {
-      return Promise.resolve(dictCache[code]);
-    }
+    if (dictCache[code]) return Promise.resolve(dictCache[code]);
     return fetch('content/i18n/' + code + '.json')
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (j) {
@@ -166,9 +169,7 @@
         dictCache[code] = out;
         return out;
       })
-      .catch(function () {
-        return Object.create(null);
-      });
+      .catch(function () { return Object.create(null); });
   }
 
   function updateSwitcherUI() {
@@ -274,9 +275,7 @@
     scrim = document.createElement('div');
     scrim.className = 'ul-scrim';
     scrim.hidden = true;
-    scrim.addEventListener('click', function () {
-      closeMenu(true);
-    });
+    scrim.addEventListener('click', function () { closeMenu(true); });
 
     menu = document.createElement('div');
     menu.className = 'ul-menu';
@@ -296,9 +295,7 @@
         (cur === 'bn' ? '\u09AD\u09BE\u09B7\u09BE' : 'Language') +
       '</h2>' +
       '<button type="button" class="ul-sheet-close" aria-label="Close language menu">' + ICON_CLOSE + '</button>';
-    head.querySelector('.ul-sheet-close').addEventListener('click', function () {
-      closeMenu(true);
-    });
+    head.querySelector('.ul-sheet-close').addEventListener('click', function () { closeMenu(true); });
     menu.appendChild(head);
 
     LANGS.forEach(function (x) {
@@ -342,27 +339,15 @@
     menu.addEventListener('keydown', function (e) {
       var items = Array.prototype.slice.call(menu.querySelectorAll('.ul-item'));
       var k = items.indexOf(document.activeElement);
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeMenu(true);
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        items[(k + 1) % items.length].focus();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        items[(k - 1 + items.length) % items.length].focus();
-      }
+      if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); items[(k + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(k - 1 + items.length) % items.length].focus(); }
     });
 
     document.addEventListener('click', function (e) {
-      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) {
-        closeMenu(false);
-      }
+      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) closeMenu(false);
     });
-
-    window.addEventListener('resize', function () {
-      closeMenu(false);
-    });
+    window.addEventListener('resize', function () { closeMenu(false); });
   }
 
   function start() {

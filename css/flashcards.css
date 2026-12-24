@@ -373,3 +373,13 @@ html[lang="bn"] .fc-empty__hint { line-height: var(--lh-bn); }
     display: none;
   }
 }
+
+/* Commit 1 — Hide Desktop Keycaps on Mobile/Touch */
+@media (max-width: 1023px), (hover: none) {
+  .fc-grade__key,
+  .fc-reveal kbd,
+  .fc-card kbd,
+  .fc-actions kbd {
+    display: none !important;
+  }
+}

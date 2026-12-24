@@ -456,3 +456,38 @@ body:has([data-shell-header]) .cr-back {
     display: none;
   }
 }
+
+/* Commit 1 — Flush Study Tab, Legacy Toggle FOUC Guard & 900px Desktop Breakpoint */
+.shell-header .lang-toggle {
+  display: none;
+}
+
+nav.shell-bottomnav a.is-study {
+  margin-top: 0 !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: var(--r-md) !important;
+  background: var(--primary-glow) !important;
+  color: var(--primary-ink) !important;
+  box-shadow: none !important;
+  padding: var(--s-1) var(--s-2) !important;
+}
+
+nav.shell-bottomnav a.is-study svg {
+  color: var(--primary-ink) !important;
+}
+
+@media (min-width: 900px) {
+  .shell-bottomnav {
+    display: none !important;
+  }
+}
+
+.books {
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)) !important;
+}
+
+.quiz-feedback:empty {
+  display: none !important;
+}

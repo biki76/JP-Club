@@ -1,4 +1,4 @@
-/* Phase 2A — Reader Controls (44px touch targets, zero bottom-left content occlusion, token-only) */
+/* Commit 1 — Inline-docked Reader Controls (zero pill/content overlap, 44px touch targets, token-only) */
 
 html.jp-hide-furigana rt,
 html.jp-hide-furigana .furigana,
@@ -7,40 +7,21 @@ html.jp-hide-furigana .kn-phrase-furi {
   display: none !important;
 }
 
-body.has-rc-bar main,
-body.has-rc-bar .shell-main {
-  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
-}
-
-/* Docked cleanly in top-end corner below sticky header so bottom quiz/reader choices are never blocked */
 .rc-bar {
-  position: fixed;
-  top: calc(var(--header-h, 56px) + var(--s-2));
-  inset-inline-end: var(--s-3);
-  bottom: auto;
-  left: auto;
-  z-index: var(--z-popover);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--s-2);
-  pointer-events: none;
-}
-
-/* Inline docked mode when mounted inside a page toolbar */
-.rc-bar.is-docked {
   position: relative;
-  top: auto;
-  inset-inline-end: auto;
-  z-index: var(--z-sticky);
-  flex-direction: row;
+  display: inline-flex;
   align-items: center;
-  pointer-events: auto;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  z-index: var(--z-sticky);
 }
 
-.rc-toggle,
-.rc-panel {
-  pointer-events: auto;
+/* Fallback inline row at top of <main> when page has no subheader right-slot */
+.rc-bar.is-inline-top {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  margin-bottom: var(--s-2);
 }
 
 .rc-toggle {
@@ -53,18 +34,21 @@ body.has-rc-bar .shell-main {
   padding: 0;
   border-radius: var(--r-full);
   border: 1px solid var(--border-strong);
-  background: var(--surface-glass);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
   transition: border-color 140ms var(--ease), background-color 140ms var(--ease), transform 120ms var(--ease);
+}
+
+.rc-toggle:hover {
+  border-color: var(--primary);
+  background: var(--surface-2);
 }
 
 .rc-toggle[aria-expanded="true"] {
   border-color: var(--primary);
-  background: var(--surface);
+  background: var(--primary-glow);
   color: var(--primary-ink);
 }
 
@@ -90,7 +74,12 @@ body.has-rc-bar .shell-main {
   opacity: 1;
 }
 
+/* Dropdown panel floats strictly while expanded without shifting surrounding header/pills */
 .rc-panel {
+  position: absolute;
+  top: calc(100% + var(--s-2));
+  inset-inline-end: 0;
+  z-index: var(--z-popover);
   display: flex;
   flex-direction: column;
   gap: var(--s-2);

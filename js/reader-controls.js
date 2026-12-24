@@ -1,4 +1,4 @@
-// js/reader-controls.js — Top-down non-occluding reader controls with live i18n & dock support
+// js/reader-controls.js — Zero-overlap inline-docked reader controls
 (function () {
   'use strict';
 
@@ -119,16 +119,34 @@
     applyDOM();
   }
 
+  function resolveDockTarget() {
+    var explicit = document.querySelector('[data-rc-dock]');
+    if (explicit) return { host: explicit, inlineTop: false };
+
+    var subRight = document.querySelector(
+      '.kn-head-right, .kt-head-right, .rd-head-right, .sh-head-right, .ex-head-right, .op-head-right, .cr-head-right'
+    );
+    if (subRight) return { host: subRight, inlineTop: false };
+
+    var subHeader = document.querySelector(
+      '.kn-header, .kt-header, .rd-header, .sh-header, .ex-header'
+    );
+    if (subHeader) return { host: subHeader, inlineTop: false };
+
+    var mainEl = document.querySelector('main.shell-main, main');
+    if (mainEl) return { host: mainEl, inlineTop: true };
+
+    return { host: document.body, inlineTop: true };
+  }
+
   function mountBar() {
     if (document.getElementById('rc-bar')) return;
-    document.body.classList.add('has-rc-bar');
 
-    var dock = document.querySelector('[data-rc-dock]');
+    var target = resolveDockTarget();
     var bar = document.createElement('aside');
     bar.id = 'rc-bar';
-    bar.className = dock ? 'rc-bar is-docked' : 'rc-bar';
+    bar.className = target.inlineTop ? 'rc-bar is-inline-top' : 'rc-bar is-docked';
     bar.setAttribute('aria-label', 'Reader controls');
-    /* Trigger button first so panel opens downward from top-end corner */
     bar.innerHTML =
       '<button type="button" id="rc-toggle-btn" class="rc-toggle" aria-expanded="false" aria-controls="rc-panel">' +
         ICON_CONTROLS +
@@ -140,7 +158,11 @@
         '<button type="button" id="rc-speed-btn" class="rc-btn" title="Alt+S"></button>' +
       '</div>';
 
-    (dock || document.body).appendChild(bar);
+    if (target.inlineTop && target.host.firstChild) {
+      target.host.insertBefore(bar, target.host.firstChild);
+    } else {
+      target.host.appendChild(bar);
+    }
 
     document.getElementById('rc-toggle-btn').addEventListener('click', function () {
       setOpen(!state.open);

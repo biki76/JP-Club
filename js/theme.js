@@ -1,4 +1,4 @@
-/* Phase 0 — theme + furigana toggles. State root: <html data-theme data-furigana>. */
+/* Phase 0 + Commit 1 — Universal light/dark theme + furigana toggles (icon-safe ARIA, zero text overwrite) */
 (function () {
   'use strict';
 
@@ -9,29 +9,48 @@
   function get(k, fb) { try { return localStorage.getItem(k) || fb; } catch (e) { return fb; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  function applyTheme(t) {
-    root.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  function isBn() {
+    var l = get('nihongo_ui_lang', '') || get('nihongo_lang', '') || root.lang || 'en';
+    return String(l).toLowerCase().indexOf('bn') === 0;
   }
+
+  function resolveInitialTheme() {
+    var saved = get(THEME_KEY, '');
+    if (saved === 'dark' || saved === 'light') return saved;
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    return 'light';
+  }
+
+  function applyTheme(t) {
+    var mode = t === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', mode);
+    window.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: mode } }));
+  }
+
   function applyFurigana(f) {
     root.setAttribute('data-furigana', f === 'off' ? 'off' : 'on');
   }
 
   window.Theme = {
-    get: function () { return get(THEME_KEY, 'light'); },
-    set: function (t) { set(THEME_KEY, t); applyTheme(t); syncButtons(); },
+    get: function () { return resolveInitialTheme(); },
+    set: function (t) { set(THEME_KEY, t === 'dark' ? 'dark' : 'light'); applyTheme(t); syncButtons(); },
     toggle: function () { window.Theme.set(window.Theme.get() === 'dark' ? 'light' : 'dark'); },
     getFurigana: function () { return get(FURI_KEY, 'on'); },
-    setFurigana: function (f) { set(FURI_KEY, f); applyFurigana(f); syncButtons(); },
+    setFurigana: function (f) { set(FURI_KEY, f === 'off' ? 'off' : 'on'); applyFurigana(f); syncButtons(); },
     toggleFurigana: function () { window.Theme.setFurigana(window.Theme.getFurigana() === 'on' ? 'off' : 'on'); }
   };
 
   function syncButtons() {
     var dark = window.Theme.get() === 'dark';
+    var en = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    var bn = dark ? '\u09B2\u09BE\u0987\u099F \u09AE\u09CB\u09A1\u09C7 \u09AF\u09BE\u09A8' : '\u09A1\u09BE\u09B0\u09CD\u0995 \u09AE\u09CB\u09A1\u09C7 \u09AF\u09BE\u09A8';
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.removeAttribute('data-en');
+      b.removeAttribute('data-bn');
       b.setAttribute('aria-pressed', String(dark));
-      b.setAttribute('data-en', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      b.setAttribute('data-bn', dark ? 'লাইট মোডে যান' : 'ডার্ক মোডে যান');
-      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('data-aria-label-en', en);
+      b.setAttribute('data-aria-label-bn', bn);
+      b.setAttribute('aria-label', isBn() ? bn : en);
     });
     var furiOn = window.Theme.getFurigana() === 'on';
     document.querySelectorAll('[data-furigana-toggle]').forEach(function (b) {
@@ -39,16 +58,19 @@
     });
   }
 
-  applyTheme(get(THEME_KEY, 'light'));
+  applyTheme(resolveInitialTheme());
   applyFurigana(get(FURI_KEY, 'on'));
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', syncButtons);
-  } else { syncButtons(); }
+  } else {
+    syncButtons();
+  }
 
-  // Cross-tab sync
   window.addEventListener('storage', function (e) {
-    if (e.key === THEME_KEY) { applyTheme(e.newValue || 'light'); syncButtons(); }
+    if (e.key === THEME_KEY) { applyTheme(e.newValue || resolveInitialTheme()); syncButtons(); }
     if (e.key === FURI_KEY) { applyFurigana(e.newValue || 'on'); syncButtons(); }
   });
+  window.addEventListener('languageChanged', syncButtons);
+  document.addEventListener('ui:langchange', syncButtons);
 })();
