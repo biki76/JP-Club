@@ -1,56 +1,105 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+// supabase/functions/voice-speak/index.ts
+// Commit 2 — Free Natural Japanese Neural TTS via existing Cloudflare Workers AI (@cf/myshell-ai/melotts)
 
-const BUILD = "s2";
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 
-function json(body: unknown, status = 200) {
+const ALLOWED_ORIGINS_RAW = Deno.env.get("ALLOWED_ORIGINS") || "";
+const ALLOWED_ORIGINS = ALLOWED_ORIGINS_RAW.split(",").map((s) => s.trim()).filter(Boolean);
+
+function corsHeaders(origin: string): Record<string, string> {
+  let allow = "*";
+  if (ALLOWED_ORIGINS.length > 0) {
+    if (origin && ALLOWED_ORIGINS.includes(origin)) allow = origin;
+    else if (!ALLOWED_ORIGINS.includes("*")) allow = ALLOWED_ORIGINS[0];
+  }
+  return {
+    "Access-Control-Allow-Origin": allow,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "authorization, content-type, apikey, x-client-info",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin"
+  };
+}
+
+function jsonResponse(body: unknown, status: number, cors: Record<string, string>): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...CORS, "Content-Type": "application/json" },
+    headers: { "content-type": "application/json", ...cors }
   });
 }
 
-Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+function cleanSpeechText(raw: string): string {
+  return String(raw || "")
+    .replace(/ムーン/g, "むーん")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 320);
+}
+
+serve(async (req: Request) => {
+  const origin = req.headers.get("origin") || "";
+  const cors = corsHeaders(origin);
+
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (req.method !== "POST") {
+    return jsonResponse({ error: { code: "METHOD_NOT_ALLOWED", message: "Only POST is supported" } }, 405, cors);
+  }
+
   try {
-    const sb = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
-      { global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } } },
-    );
-    const { data } = await sb.auth.getUser();
-    if (!data?.user) return json({ error: "[" + BUILD + "] Please sign in." }, 401);
+    const auth = req.headers.get("authorization") || "";
+    const apiKeyHdr = req.headers.get("apikey") || "";
+    if (!/^Bearer\s+\S+/i.test(auth) && !apiKeyHdr) {
+      return jsonResponse({ error: { code: "UNAUTHORIZED", message: "Missing authorization or apikey header" } }, 401, cors);
+    }
 
-    const body = await req.json();
-    const text = String(body.text ?? "").replace(/\s+/g, " ").trim().slice(0, 300);
-    if (!text) return json({ error: "[" + BUILD + "] No text." }, 400);
+    const body = await req.json().catch(() => ({})) as Record<string, unknown>;
+    const text = cleanSpeechText(String(body.text || ""));
+    if (!text) {
+      return jsonResponse({ error: { code: "BAD_REQUEST", message: "No text provided" } }, 400, cors);
+    }
 
-    const acct = Deno.env.get("CF_ACCOUNT_ID");
-    const tok = Deno.env.get("CF_API_TOKEN");
-    if (!acct || !tok) return json({ error: "[" + BUILD + "] CF_ACCOUNT_ID / CF_API_TOKEN secrets are missing." }, 500);
+    const acct = Deno.env.get("CF_ACCOUNT_ID") || "";
+    const tok = Deno.env.get("CF_API_TOKEN") || "";
+    if (!acct || !tok) {
+      return jsonResponse({ error: { code: "CONFIG_ERROR", message: "CF_ACCOUNT_ID / CF_API_TOKEN missing" } }, 500, cors);
+    }
 
-    const url = "https://api.cloudflare.com/client/v4/accounts/" + acct + "/ai/run/@cf/myshell-ai/melotts";
-    let last = "";
+    const url = `https://api.cloudflare.com/client/v4/accounts/${acct}/ai/run/@cf/myshell-ai/melotts`;
+    let lastErr = "";
     for (const lang of ["jp", "ja"]) {
       const r = await fetch(url, {
         method: "POST",
-        headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: text, lang }),
+        headers: {
+          "authorization": `Bearer ${tok}`,
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({ prompt: text, lang })
       });
       const raw = await r.text();
       if (r.ok) {
-        const audio = JSON.parse(raw)?.result?.audio;
-        if (audio) return json({ build: BUILD, audio });
-        last = "no audio in response: " + raw.slice(0, 200);
+        try {
+          const parsed = JSON.parse(raw);
+          const audio = parsed?.result?.audio;
+          if (audio) {
+            return jsonResponse({
+              audio,
+              mime: "audio/mpeg",
+              provider: "cloudflare:melotts"
+            }, 200, cors);
+          }
+          lastErr = "empty audio payload";
+        } catch (_) {
+          lastErr = "invalid JSON from melotts";
+        }
       } else {
-        last = r.status + ": " + raw.slice(0, 200);
+        lastErr = `HTTP ${r.status}: ${raw.slice(0, 180)}`;
       }
     }
-    return json({ error: "[" + BUILD + "] Cloudflare " + last }, 502);
-  } catch (e) {
-    return json({ error: "[" + BUILD + "] " + String((e as Error)?.message ?? e) }, 500);
+
+    return jsonResponse({ error: { code: "TTS_UPSTREAM_ERROR", message: lastErr } }, 502, cors);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "server error";
+    return jsonResponse({ error: { code: "INTERNAL_ERROR", message: msg } }, 500, cors);
   }
 });

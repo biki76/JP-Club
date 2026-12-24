@@ -230,12 +230,40 @@ html[data-theme="dark"] {
 }
 
 
-/* --- AI Tutor Dark Live Stage Tokens (Phase 4) --- */
+/* --- AI Tutor Universal Light & Dark Stage Tokens (Commit 2) --- */
 :root {
+  --tutor-bg: var(--bg);
+  --tutor-surface: var(--surface);
+  --tutor-surface-2: var(--surface-2);
+  --tutor-border: var(--border-strong);
+  --tutor-ink: var(--ink);
+  --tutor-ink-muted: var(--ink-muted);
+  --tutor-cyan: #0891B2;
+  --tutor-cyan-deep: #0E7490;
+  --tutor-cyan-glow: rgba(8, 145, 178, 0.28);
+  --tutor-cyan-soft: rgba(8, 145, 178, 0.12);
+  --tutor-orb-top: #38BDF8;
+  --tutor-orb-mid: #0891B2;
+  --tutor-orb-bot: #0E7490;
+  --tutor-listen: #059669;
+  --tutor-think: #D97706;
+  --tutor-danger: #DC2626;
+  --tutor-scrim: rgba(15, 23, 42, 0.56);
+  --tutor-avatar-bg: #E0F2FE;
+  --tutor-hair: #1E293B;
+  --tutor-skin: #FDE2CC;
+  --tutor-blush: rgba(244, 114, 182, 0.34);
+  --tutor-eye: #0F172A;
+  --tutor-lip: #E11D48;
+  --tutor-mouth-inner: #881337;
+  --tutor-shirt: #0891B2;
+}
+
+html[data-theme="dark"] {
   --tutor-bg: #0A0B0D;
   --tutor-surface: #181A1F;
   --tutor-surface-2: #242830;
-  --tutor-border: rgba(255, 255, 255, 0.12);
+  --tutor-border: rgba(255, 255, 255, 0.14);
   --tutor-ink: #F8FAFC;
   --tutor-ink-muted: #A1A8B3;
   --tutor-cyan: #22D3EE;
@@ -248,7 +276,15 @@ html[data-theme="dark"] {
   --tutor-listen: #34D399;
   --tutor-think: #FBBF24;
   --tutor-danger: #F87171;
-  --tutor-scrim: rgba(0, 0, 0, 0.72);
+  --tutor-scrim: rgba(0, 0, 0, 0.74);
+  --tutor-avatar-bg: #16232D;
+  --tutor-hair: #1E1B4B;
+  --tutor-skin: #F9D8BE;
+  --tutor-blush: rgba(244, 114, 182, 0.30);
+  --tutor-eye: #0F172A;
+  --tutor-lip: #FB7185;
+  --tutor-mouth-inner: #881337;
+  --tutor-shirt: #0E7490;
 }
 
 /* --- Global Typography & Script Alignment --- */
