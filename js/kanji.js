@@ -428,15 +428,24 @@
       el('p', { class: 'kanji-section-lead' },
         txt(
           'Trace the character below with your mouse, stylus, or finger.',
-          'নিচে ইঁদুর, স্টাইলাস বা আঙুল দিয়ে অক্ষরটি আঁকুন।'
+          'নিচে মাউস, স্টাইলাস বা আঙুল দিয়ে অক্ষরটি আঁকুন।'
         )
       )
     );
     main.appendChild(practiceHead);
     initPracticeCanvas(main, char);
 
-    // Examples
-    const examples = findExamples(char, 8);
+    // Examples (deduplicated by kanji + reading)
+    const rawExamples = findExamples(char, 24);
+    const seenEx = new Set();
+    const examples = [];
+    for (const ex of rawExamples) {
+      const key = `${String(ex.kanji || '').trim()}|${String(ex.furigana || '').trim()}`;
+      if (key === '|' || seenEx.has(key)) continue;
+      seenEx.add(key);
+      examples.push(ex);
+      if (examples.length >= 8) break;
+    }
     if (examples.length) {
       main.appendChild(el('h2', { class: 'kanji-section-title' },
         txt('Example words', 'উদাহরণ শব্দ')

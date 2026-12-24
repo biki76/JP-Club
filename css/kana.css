@@ -360,3 +360,9 @@
 }
 
 .kn-main, .cr-main { padding-bottom: 5.5rem; }
+
+/* Commit 1B — Respect hidden attribute on kana sub-filters */
+#kn-subfilters[hidden],
+.kn-subfilters[hidden] {
+  display: none !important;
+}

@@ -377,12 +377,25 @@
   }
 
   function renderSide(v, lang, isFront) {
+    if (!v) return '';
+    const kanji = String(v.kanji || '').trim();
+    const furi = String(v.furigana || v.reading || '').trim();
+    const romaji = String(v.romaji || '').trim();
+    const bn = String(v.bengali_meaning || v.bn || '').trim();
+    const en = String(v.english_meaning || v.en || '').trim();
+
     if (lang === 'jp') {
-      const jp = v.kanji ? ruby(v.kanji, v.furigana) : esc(v.furigana || '');
-      return `<div class="fc-jp" lang="ja">${jp}</div>`;
+      const jp = (kanji && furi && kanji !== furi)
+        ? ruby(kanji, furi)
+        : esc(kanji || furi || romaji || en || bn || '—');
+      return `<div class="fc-jp notranslate" lang="ja" dir="ltr" translate="no">${jp}</div>`;
     }
-    if (lang === 'bn') return `<div class="fc-bn" lang="bn">${esc(v.bengali_meaning || '')}</div>`;
-    if (lang === 'en') return `<div class="fc-en" lang="en">${esc(v.english_meaning || '')}</div>`;
+    if (lang === 'bn') {
+      return `<div class="fc-bn" lang="bn">${esc(bn || en || kanji || furi || romaji || '—')}</div>`;
+    }
+    if (lang === 'en') {
+      return `<div class="fc-en" lang="en">${esc(en || bn || kanji || furi || romaji || '—')}</div>`;
+    }
     return '';
   }
 
