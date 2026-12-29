@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "main"
+  path_filters:
+    - "!data/**"
+    - "!assets/**"
+    - "!fonts/**"
+    - "!JLPT_MASTER_QUESTION_BANK/**"
+    - "!JLPT_ZIPS/**"
+    - "!css/tailwind.css"
+    - "!**/*.mp3"
+    - "!**/*.svg"
+    - "!**/*.jpg"
+    - "!**/*.png"
+  path_instructions:
+    - path: "css/**/*.css"
+      instructions: |
+        Enforce token-only CSS: flag any raw hex (#...) or rgb()/rgba() outside css/tokens.css and css/tokens-extra.css.
+        Verify WCAG AA contrast, prefers-reduced-motion support, --touch-min touch targets, and RTL safety.
+    - path: "js/**/*.js"
+      instructions: |
+        Zero-build vanilla JS IIFEs only. Never write to Supabase directly from page scripts (use localStorage -> js/cloud.js for study progress).
+        CRITICAL SECURITY: Never trust localStorage or client state for VIP status, expiry, admin access, or daily quotas — those must come from server-authoritative Edge Functions.
+        Call Edge Functions via window.SUPABASE_CONFIG.url, never relative paths. Flag any UI emojis or XSS risks in innerHTML.
+    - path: "supabase/**/*.sql"
+      instructions: |
+        Verify Row Level Security (RLS) is enabled on every public table, clients cannot self-grant VIP/admin or mutate payment status, tx_id is UNIQUE, and SECURITY DEFINER functions set search_path = public.
+    - path: "supabase/functions/**/*.ts"
+      instructions: |
+        Verify every privileged route validates the Supabase JWT via requireAuthenticatedUser, admin routes verify is_admin from the database (never client headers), and no secrets or service keys are hardcoded.
+    - path: "*.html"
+      instructions: |
+        Verify bilingual data-en/data-bn attributes, lang="ja" dir="ltr" on Japanese blocks, zero UI emojis, unified js/shell.js header/sidebar/bottom-nav, and zero leftover NihonSync or commercial textbook branding.
+    - path: "sw.js"
+      instructions: |
+        Verify VERSION is bumped on every release, every precached path exists on disk, *.supabase.co is never cached, and VIP offline packs respect server-issued expiry.
+
+chat:
+  auto_reply: true

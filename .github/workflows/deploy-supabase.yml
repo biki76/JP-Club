@@ -1,0 +1,71 @@
+name: Deploy Supabase (Migrations & Edge Functions)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_migrations:
+        description: "Push SQL migrations (supabase db push)"
+        type: boolean
+        default: true
+      deploy_functions:
+        description: "Deploy Edge Functions (entitlements-api, admin-api)"
+        type: boolean
+        default: true
+      deploy_all_functions:
+        description: "Also redeploy existing AI/Voice Edge Functions"
+        type: boolean
+        default: false
+
+jobs:
+  verify-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Phase 1 security & entitlement tests
+        run: node tests/phase1-entitlements.test.mjs
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Link Supabase project
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase link --project-ref ojphbocroiqgbgzxrmwx --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Push database migrations
+        if: ${{ inputs.run_migrations }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase db push
+
+      - name: Deploy Phase 1 Edge Functions
+        if: ${{ inputs.deploy_functions }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          supabase functions deploy entitlements-api --project-ref ojphbocroiqgbgzxrmwx --no-verify-jwt
+          supabase functions deploy admin-api --project-ref ojphbocroiqgbgzxrmwx --no-verify-jwt
+
+      - name: Deploy AI & Voice Edge Functions (optional)
+        if: ${{ inputs.deploy_all_functions }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          supabase functions deploy ai-tutor --project-ref ojphbocroiqgbgzxrmwx
+          supabase functions deploy voice-speak --project-ref ojphbocroiqgbgzxrmwx
+          supabase functions deploy voice-transcribe --project-ref ojphbocroiqgbgzxrmwx
+          supabase functions deploy voice-tutor --project-ref ojphbocroiqgbgzxrmwx
