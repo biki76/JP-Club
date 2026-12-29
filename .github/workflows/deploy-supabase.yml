@@ -60,15 +60,15 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          supabase functions deploy entitlements-api --project-ref ojphbocroiqgbgzxrmwx --no-verify-jwt
-          supabase functions deploy admin-api --project-ref ojphbocroiqgbgzxrmwx --no-verify-jwt
+          supabase functions deploy entitlements-api --remote=ojphbocroiqgbgzxrmwx --yes --no-verify-jwt
+          supabase functions deploy admin-api --remote=ojphbocroiqgbgzxrmwx --yes --no-verify-jwt
 
       - name: Deploy AI & Voice Edge Functions (optional)
         if: ${{ inputs.deploy_all_functions }}
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          supabase functions deploy ai-tutor --project-ref ojphbocroiqgbgzxrmwx
-          supabase functions deploy voice-speak --project-ref ojphbocroiqgbgzxrmwx
-          supabase functions deploy voice-transcribe --project-ref ojphbocroiqgbgzxrmwx
-          supabase functions deploy voice-tutor --project-ref ojphbocroiqgbgzxrmwx
+          supabase functions deploy ai-tutor --remote=ojphbocroiqgbgzxrmwx --yes
+          supabase functions deploy voice-speak --remote=ojphbocroiqgbgzxrmwx --yes
+          supabase functions deploy voice-transcribe --remote=ojphbocroiqgbgzxrmwx --yes
+          supabase functions deploy voice-tutor --remote=ojphbocroiqgbgzxrmwx --yes
