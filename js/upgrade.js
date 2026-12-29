@@ -57,10 +57,10 @@
     renderPlans(st.plans);
 
     var bkashEl = document.getElementById('vip-bkash-num');
-    var nagadEl = document.getElementById('vip-nagad-num');
+    var rocketEl = document.getElementById('vip-rocket-num');
     var ch = st.payment_channels || {};
     if (bkashEl) bkashEl.textContent = ch.bkash_number || 'SET_IN_SUPABASE_CONFIG';
-    if (nagadEl) nagadEl.textContent = ch.nagad_number || 'SET_IN_SUPABASE_CONFIG';
+    if (rocketEl) rocketEl.textContent = ch.rocket_number || 'SET_IN_SUPABASE_CONFIG';
     var tierEl = document.getElementById('vip-tier-label');
     var expEl = document.getElementById('vip-expiry-label');
     if (tierEl && expEl) {

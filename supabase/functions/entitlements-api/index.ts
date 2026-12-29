@@ -223,7 +223,7 @@ Deno.serve(async (req: Request) => {
       const txId = String(body?.tx_id || "").trim().toUpperCase();
       const senderNumber = String(body?.sender_number || "").trim().slice(0, 32);
 
-      if (!["bkash", "nagad"].includes(method)) {
+      if (!["bkash", "rocket"].includes(method)) {
         return jsonResponse({ ok: false, error: "invalid_payment_method" }, 400);
       }
       if (txId.length < 6 || txId.length > 64 || !/^[A-Z0-9_-]+$/.test(txId)) {
