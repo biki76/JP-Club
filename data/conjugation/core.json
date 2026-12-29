@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title_en": "Original Conjugation Core Dataset",
+    "title_bn": "মৌলিক কনজুগেশন ডেটাসেট",
+    "license": "Original JP-Club content (2026)"
+  },
+  "forms": [
+    { "id": "masu", "label_en": "Polite (ます)", "label_bn": "ভদ্র রূপ (ます)", "rule_en": "Godan: u-row → i-row + ます. Ichidan: drop る + ます.", "rule_bn": "গোদান: u-সারি → i-সারি + ます। ইচিদান: る বাদ দিয়ে + ます।" },
+    { "id": "te", "label_en": "Te-form (て)", "label_bn": "তে-ফর্ম (て)", "rule_en": "Connects actions, requests (〜てください), and progressive (〜ています).", "rule_bn": "কাজ যুক্ত করা, অনুরোধ (〜てください) ও চলমান কাজ (〜ています)-এ ব্যবহৃত।" },
+    { "id": "nai", "label_en": "Negative (ない)", "label_bn": "নাবাচক (ない)", "rule_en": "Plain negative. Godan: u-row → a-row + ない (う → わない).", "rule_bn": "সাধারণ নাবাচক। গোদান: u-সারি → a-সারি + ない (う → わない)।" },
+    { "id": "ta", "label_en": "Past (た)", "label_bn": "অতীত (た)", "rule_en": "Same sound changes as te-form, replacing て/で with た/だ.", "rule_bn": "তে-ফর্মের মতোই ধ্বনি পরিবর্তন; て/で এর বদলে た/だ বসে।" },
+    { "id": "potential", "label_en": "Potential (can)", "label_bn": "সম্ভাবনা (পারি)", "rule_en": "Godan: u-row → e-row + る. Ichidan: drop る + られる.", "rule_bn": "গোদান: u-সারি → e-সারি + る। ইচিদান: る বাদ দিয়ে + られる।" },
+    { "id": "volitional", "label_en": "Volitional (let's)", "label_bn": "ইচ্ছা / প্রস্তাব (চলো)", "rule_en": "Godan: u-row → o-row + う. Ichidan: drop る + よう.", "rule_bn": "গোদান: u-সারি → o-সারি + う। ইচিদান: る বাদ দিয়ে + よう।" }
+  ],
+  "items": [
+    { "id": "taberu", "group": "ichidan", "dict": "食べる", "reading": "たべる", "romaji": "taberu", "en": "to eat", "bn": "খাওয়া", "forms": { "masu": "食べます", "te": "食べて", "nai": "食べない", "ta": "食べた", "potential": "食べられる", "volitional": "食べよう" } },
+    { "id": "miru", "group": "ichidan", "dict": "見る", "reading": "みる", "romaji": "miru", "en": "to see / watch", "bn": "দেখা", "forms": { "masu": "見ます", "te": "見て", "nai": "見ない", "ta": "見た", "potential": "見られる", "volitional": "見よう" } },
+    { "id": "okiru", "group": "ichidan", "dict": "起きる", "reading": "おきる", "romaji": "okiru", "en": "to wake up", "bn": "ঘুম থেকে ওঠা", "forms": { "masu": "起きます", "te": "起きて", "nai": "起きない", "ta": "起きた", "potential": "起きられる", "volitional": "起きよう" } },
+    { "id": "neru", "group": "ichidan", "dict": "寝る", "reading": "ねる", "romaji": "neru", "en": "to sleep", "bn": "ঘুমানো", "forms": { "masu": "寝ます", "te": "寝て", "nai": "寝ない", "ta": "寝た", "potential": "寝られる", "volitional": "寝よう" } },
+    { "id": "oshieru", "group": "ichidan", "dict": "教える", "reading": "おしえる", "romaji": "oshieru", "en": "to teach / tell", "bn": "শেখানো / বলা", "forms": { "masu": "教えます", "te": "教えて", "nai": "教えない", "ta": "教えた", "potential": "教えられる", "volitional": "教えよう" } },
+    { "id": "kaku", "group": "godan", "dict": "書く", "reading": "かく", "romaji": "kaku", "en": "to write", "bn": "লেখা", "forms": { "masu": "書きます", "te": "書いて", "nai": "書かない", "ta": "書いた", "potential": "書ける", "volitional": "書こう" } },
+    { "id": "yomu", "group": "godan", "dict": "読む", "reading": "よむ", "romaji": "yomu", "en": "to read", "bn": "পড়া", "forms": { "masu": "読みます", "te": "読んで", "nai": "読まない", "ta": "読んだ", "potential": "読める", "volitional": "読もう" } },
+    { "id": "nomu", "group": "godan", "dict": "飲む", "reading": "のむ", "romaji": "nomu", "en": "to drink", "bn": "পান করা", "forms": { "masu": "飲みます", "te": "飲んで", "nai": "飲まない", "ta": "飲んだ", "potential": "飲める", "volitional": "飲もう" } },
+    { "id": "hanasu", "group": "godan", "dict": "話す", "reading": "はなす", "romaji": "hanasu", "en": "to speak", "bn": "কথা বলা", "forms": { "masu": "話します", "te": "話して", "nai": "話さない", "ta": "話した", "potential": "話せる", "volitional": "話そう" } },
+    { "id": "kau", "group": "godan", "dict": "買う", "reading": "かう", "romaji": "kau", "en": "to buy", "bn": "কেনা", "forms": { "masu": "買います", "te": "買って", "nai": "買わない", "ta": "買った", "potential": "買える", "volitional": "買おう" } },
+    { "id": "matsu", "group": "godan", "dict": "待つ", "reading": "まつ", "romaji": "matsu", "en": "to wait", "bn": "অপেক্ষা করা", "forms": { "masu": "待ちます", "te": "待って", "nai": "待たない", "ta": "待った", "potential": "待てる", "volitional": "待とう" } },
+    { "id": "kaeru", "group": "godan", "dict": "帰る", "reading": "かえる", "romaji": "kaeru", "en": "to return home", "bn": "বাড়ি ফেরা", "forms": { "masu": "帰ります", "te": "帰って", "nai": "帰らない", "ta": "帰った", "potential": "帰れる", "volitional": "帰ろう" } },
+    { "id": "oyogu", "group": "godan", "dict": "泳ぐ", "reading": "およぐ", "romaji": "oyogu", "en": "to swim", "bn": "সাঁতার কাটা", "forms": { "masu": "泳ぎます", "te": "泳いで", "nai": "泳がない", "ta": "泳いだ", "potential": "泳げる", "volitional": "泳ごう" } },
+    { "id": "asobu", "group": "godan", "dict": "遊ぶ", "reading": "あそぶ", "romaji": "asobu", "en": "to play / hang out", "bn": "খেলা / সময় কাটানো", "forms": { "masu": "遊びます", "te": "遊んで", "nai": "遊ばない", "ta": "遊んだ", "potential": "遊べる", "volitional": "遊ぼう" } },
+    { "id": "iku", "group": "irregular", "dict": "行く", "reading": "いく", "romaji": "iku", "en": "to go", "bn": "যাওয়া", "forms": { "masu": "行きます", "te": "行って", "nai": "行かない", "ta": "行った", "potential": "行ける", "volitional": "行こう" } },
+    { "id": "suru", "group": "irregular", "dict": "する", "reading": "する", "romaji": "suru", "en": "to do", "bn": "করা", "forms": { "masu": "します", "te": "して", "nai": "しない", "ta": "した", "potential": "できる", "volitional": "しよう" } },
+    { "id": "kuru", "group": "irregular", "dict": "来る", "reading": "くる", "romaji": "kuru", "en": "to come", "bn": "আসা", "forms": { "masu": "来ます", "te": "来て", "nai": "来ない", "ta": "来た", "potential": "来られる", "volitional": "来よう" } },
+    { "id": "takai", "group": "i-adj", "dict": "高い", "reading": "たかい", "romaji": "takai", "en": "high / expensive", "bn": "উঁচু / দামী", "forms": { "masu": "高いです", "te": "高くて", "nai": "高くない", "ta": "高かった", "potential": "高くできる", "volitional": "高くなろう" } },
+    { "id": "samui", "group": "i-adj", "dict": "寒い", "reading": "さむい", "romaji": "samui", "en": "cold (weather)", "bn": "ঠান্ডা (আবহাওয়া)", "forms": { "masu": "寒いです", "te": "寒くて", "nai": "寒くない", "ta": "寒かった", "potential": "寒くなりうる", "volitional": "寒くなろう" } },
+    { "id": "shizuka", "group": "na-adj", "dict": "静か", "reading": "しずか", "romaji": "shizuka", "en": "quiet", "bn": "শান্ত / নীরব", "forms": { "masu": "静かです", "te": "静かで", "nai": "静かではない", "ta": "静かだった", "potential": "静かにできる", "volitional": "静かになろう" } }
+  ]
+}
