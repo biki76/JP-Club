@@ -25,6 +25,7 @@
     readers: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     dict: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="20" y1="20" x2="15.2" y2="15.2"/><path d="M8 10.5h5M10.5 8v5"/></svg>',
     vip: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    conjugation: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M11 4l3 3-3 3"/><path d="M20 17H10"/><path d="M13 14l-3 3 3 3"/></svg>',
     practice: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 6V4.5A2.5 2.5 0 0 1 9.5 2h9A2.5 2.5 0 0 1 21 4.5v11a2.5 2.5 0 0 1-2.5 2.5H17"/></svg>'
   };
 
@@ -47,6 +48,7 @@
           { key: 'tutor',      icon: 'tutor',    href: 'tutor.html',      label: { en: 'AI Tutor',       bn: '\u098F\u0986\u0987 \u099F\u09BF\u0989\u099F\u09B0' } },
           { key: 'shadowing',  icon: 'speaking', href: 'shadowing.html',  label: { en: 'Speaking Lab',   bn: '\u09B8\u09CD\u09AA\u09BF\u0995\u09BF\u0982 \u09B2\u09CD\u09AF\u09BE\u09AC' } },
           { key: 'flashcards', icon: 'cards',    href: 'flashcards.html', label: { en: 'Flashcards',     bn: '\u09AB\u09CD\u09B2\u09CD\u09AF\u09BE\u09B6\u0995\u09BE\u09B0\u09CD\u09A1' } },
+          { key: 'conjugation', icon: 'conjugation', href: 'conjugation.html', label: { en: 'Conjugation', bn: '\u0995\u09CD\u09B0\u09BF\u09AF\u09BC\u09BE\u09B0\u09C2\u09AA' } },
           { key: 'quiz',       icon: 'quiz',     href: 'quiz.html',       label: { en: 'Quiz',           bn: '\u0995\u09C1\u0987\u099C' } },
           { key: 'jlpt-exam',  icon: 'exam',     href: 'jlpt-exam.html',  label: { en: 'JLPT Simulator', bn: 'JLPT \u09B8\u09BF\u09AE\u09C1\u09B2\u09C7\u099F\u09B0' } }
         ]

@@ -484,7 +484,8 @@
 
   /* ─── Keyboard shortcuts ──────────────────────── */
   document.addEventListener('keydown', e => {
-    if (e.target.matches('input, select, textarea')) return;
+    if (e.defaultPrevented || e.target.isContentEditable ||
+        e.target.closest('a[href], button, input, select, textarea, summary, [role="button"], [role="link"]')) return;
     if (!state.current) return;
 
     if (!state.revealed) {

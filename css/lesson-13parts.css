@@ -1,0 +1,96 @@
+/* Token-only styles for 13-part Lesson Roadmap & Drill Drawer (0 raw hex/rgba) */
+.l13-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+}
+
+.l13-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.l13-strip__title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.l13-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: var(--s-2);
+}
+
+.l13-chip {
+  min-height: var(--touch-min);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  cursor: pointer;
+}
+
+.l13-chip:hover {
+  border-color: var(--primary);
+}
+
+.l13-chip__num {
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.l13-panel {
+  border-top: 1px solid var(--border);
+  padding-top: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.l13-panel[hidden] {
+  display: none;
+}
+
+.l13-row {
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.l13-jp {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.l13-muted {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}

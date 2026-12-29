@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-furigana="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Conjugation Drills | JP-Club</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nihongo_theme'); if (t) document.documentElement.setAttribute('data-theme', t);
+        var f = localStorage.getItem('nihongo_furigana'); if (f) document.documentElement.setAttribute('data-furigana', f);
+        var l = localStorage.getItem('nihongo_lang'); if (l) document.documentElement.setAttribute('lang', l === 'bn' ? 'bn' : 'en');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/a11y.css" />
+  <link rel="stylesheet" href="css/pwa.css" />
+  <link rel="stylesheet" href="css/ui-lang.css" />
+  <link rel="stylesheet" href="css/typography-jp.css" />
+  <link rel="stylesheet" href="css/conjugation.css" />
+  <script src="js/ui-lang-init.js"></script>
+  <script>
+    window.SHELL_CONFIG = {
+      navGroups: [
+        { title: { en: 'Learn', bn: 'শিখুন' }, items: [
+          { key: 'home', icon: 'home', href: 'home.html', label: { en: 'Home', bn: 'হোম' } },
+          { key: 'lesson', icon: 'book', href: 'lessons.html', label: { en: 'Lessons', bn: 'পাঠ' } },
+          { key: 'conjugation', icon: 'practice', href: 'conjugation.html', label: { en: 'Conjugation', bn: 'কনজুগেশন' } },
+          { key: 'flashcards', icon: 'practice', href: 'flashcards.html', label: { en: 'Flashcards', bn: 'ফ্ল্যাশকার্ড' } },
+          { key: 'kanji', icon: 'kanji', href: 'kanji.html', label: { en: 'Kanji', bn: 'কাঞ্জি' } }
+        ]}
+      ],
+      bottomNav: [
+        { href: 'home.html', icon: 'home', label: { en: 'Home', bn: 'হোম' } },
+        { href: 'conjugation.html', icon: 'practice', label: { en: 'Drills', bn: 'ড্রিল' } },
+        { href: 'flashcards.html', icon: 'practice', label: { en: 'Cards', bn: 'কার্ড' } },
+        { href: 'progress.html', icon: 'practice', label: { en: 'Progress', bn: 'অগ্রগতি' } }
+      ],
+      searchEnabled: true
+    };
+  </script>
+</head>
+<body class="shell-body">
+  <header data-shell-header></header>
+  <div class="shell-frame">
+    <aside class="shell-sidebar" data-shell-sidebar></aside>
+    <main class="shell-main">
+      <div class="conj-page">
+        <header class="conj-head">
+          <p class="conj-kicker" data-en="Practice Engine" data-bn="অনুশীলন ইঞ্জিন">Practice Engine</p>
+          <h1 class="conj-title" data-en="Verb & Adjective Conjugation" data-bn="ক্রিয়া ও বিশেষণ রূপান্তর">Verb &amp; Adjective Conjugation</h1>
+          <p class="conj-lead" data-en="Drill polite, te-form, negative, past, potential, and volitional forms with bilingual rules and Japanese audio." data-bn="দ্বিভাষিক নিয়ম ও অডিওসহ ভদ্র, তে-ফর্ম, নাবাচক, অতীত, সম্ভাবনা ও প্রস্তাব রূপ অনুশীলন করুন।">Drill polite, te-form, negative, past, potential, and volitional forms with bilingual rules and Japanese audio.</p>
+        </header>
+
+        <div class="conj-toolbar">
+          <div class="conj-pills" role="group" aria-label="Mode">
+            <button type="button" class="conj-pill" data-conj-mode="drill" aria-pressed="true" data-en="Interactive Drill" data-bn="ইন্টারেক্টিভ ড্রিল">Interactive Drill</button>
+            <button type="button" class="conj-pill" data-conj-mode="table" aria-pressed="false" data-en="Reference Table" data-bn="রেফারেন্স টেবিল">Reference Table</button>
+          </div>
+          <div class="conj-pills" role="group" aria-label="Word group">
+            <button type="button" class="conj-pill" data-conj-group="all" aria-pressed="true" data-en="All" data-bn="সব">All</button>
+            <button type="button" class="conj-pill" data-conj-group="godan" aria-pressed="false" data-en="Godan" data-bn="গোদান">Godan</button>
+            <button type="button" class="conj-pill" data-conj-group="ichidan" aria-pressed="false" data-en="Ichidan" data-bn="ইচিদান">Ichidan</button>
+            <button type="button" class="conj-pill" data-conj-group="irregular" aria-pressed="false" data-en="Irregular" data-bn="অনিয়মিত">Irregular</button>
+            <button type="button" class="conj-pill" data-conj-group="i-adj" aria-pressed="false" data-en="i-Adj" data-bn="い-বিশেষণ">i-Adj</button>
+            <button type="button" class="conj-pill" data-conj-group="na-adj" aria-pressed="false" data-en="na-Adj" data-bn="な-বিশেষণ">na-Adj</button>
+          </div>
+        </div>
+
+        <section id="conj-root" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+  <nav class="shell-bottomnav" data-shell-bottomnav></nav>
+  <footer class="shell-footer" data-shell-footer></footer>
+  <aside class="shell-drawer" data-shell-drawer data-open="false"></aside>
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/ui-lang.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/conjugation.js" defer></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>
