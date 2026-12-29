@@ -1,3 +1,4 @@
+import { checkAiBudgetAndQuota } from "../_shared/entitlements.ts";
 // supabase/functions/voice-tutor/index.ts
 // Commit 2 — Versatile JLPT N5-N1 Grammar Tutor + Situation-Wise Tone/Temperature + Deep Pattern Breakdown
 // Free tier: Groq (qwen/qwen3.8-27b -> openai/gpt-oss-120b -> openai/gpt-oss-20b) + Cloudflare Workers AI fallback.
@@ -332,6 +333,8 @@ serve(async (req: Request) => {
       messages.push({ role: "user", content: userText });
     }
 
+    const denial = await checkAiBudgetAndQuota(req, "voice-tutor");
+    if (denial) return denial;
     const { parsed, provider } = await generateTurn(messages, temperature, jlptLevel);
 
     return jsonResponse({

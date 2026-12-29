@@ -478,7 +478,7 @@ nav.shell-bottomnav a.is-study svg {
   color: var(--primary-ink) !important;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .shell-bottomnav {
     display: none !important;
   }

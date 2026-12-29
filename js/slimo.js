@@ -638,17 +638,27 @@
   function waitFor(find, found, timeoutMs, notFound) {
     var r = find();
     if (r) { found(r); return; }
+    var done = false;
+    var timer = null;
     var mo = new MutationObserver(function () {
       var x = find();
-      if (x) { mo.disconnect(); found(x); }
+      if (x && !done) {
+        done = true;
+        clearTimeout(timer);
+        mo.disconnect();
+        found(x);
+      }
     });
-
-    installPageBehaviors();
-    installDarkModeWatch();
-    checkDayGreeting();
-
-    setState('idle', 0, 0);
-    start();
+    if (document.body) {
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+    timer = setTimeout(function () {
+      if (!done) {
+        done = true;
+        mo.disconnect();
+        if (typeof notFound === 'function') notFound();
+      }
+    }, timeoutMs || 6000);
   }
   var mounted = false;
   function doMount(anchor) {

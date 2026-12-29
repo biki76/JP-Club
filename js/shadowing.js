@@ -296,8 +296,9 @@
     const anon = cfg.anonKey || '';
     let token = anon;
     try {
-      if (window.supabase && window.supabase.auth && typeof window.supabase.auth.getSession === 'function') {
-        const s = await window.supabase.auth.getSession();
+      var client = window.__sb || (window.CloudSync && window.CloudSync.client) || window.supabase;
+      if (client && client.auth) {
+        const s = await client.auth.getSession();
         if (s && s.data && s.data.session && s.data.session.access_token) {
           token = s.data.session.access_token;
         }
@@ -1393,7 +1394,10 @@
   window.addEventListener('languageChanged', onLangChange);
   document.addEventListener('ui:langchange', onLangChange);
 
-  function onSyncRefresh() {
+  function onSyncRefresh(event) {
+    const detail = event.detail || {};
+    const keys = detail.keys || (detail.key ? [detail.key] : null);
+    if (keys && !keys.includes(STORAGE_KEY) && !keys.includes(CHECKS_KEY)) return;
     state.completed = loadCompleted();
     state.checks = loadChecks();
     updatePill();

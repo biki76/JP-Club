@@ -1,3 +1,4 @@
+import { checkAiBudgetAndQuota } from "../_shared/entitlements.ts";
 // supabase/functions/voice-transcribe/index.ts
 // Commit 2 + 3 Shared Free OpenAI Whisper STT Edge Function
 // Primary: Groq whisper-large-v3-turbo (free tier) | Backup: Cloudflare @cf/openai/whisper-large-v3-turbo
@@ -51,7 +52,7 @@ async function transcribeViaGroq(
 
   for (const model of models) {
     const fd = new FormData();
-    const blob = new Blob([audioBytes], { type: mimeType || "audio/webm" });
+    const blob = new Blob([audioBytes.slice()], { type: mimeType || "audio/webm" });
     fd.append("file", blob, filename || "speech.webm");
     fd.append("model", model);
     if (language) fd.append("language", language);
@@ -157,6 +158,8 @@ serve(async (req: Request) => {
       prompt = String(body.prompt || "").slice(0, 200);
     }
 
+    const denial = await checkAiBudgetAndQuota(req, "voice-transcribe");
+    if (denial) return denial;
     const groqKey = Deno.env.get("GROQ_API_KEY") || "";
     const cfId = Deno.env.get("CF_ACCOUNT_ID") || "";
     const cfToken = Deno.env.get("CF_API_TOKEN") || "";

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-furigana="on">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>VIP Admin Panel · JP-Club</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <script>
+    try {
+      var t = localStorage.getItem('nihongo_theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/a11y.css" />
+  <link rel="stylesheet" href="css/cloud.css" />
+  <link rel="stylesheet" href="css/ui-lang.css" />
+  <link rel="stylesheet" href="css/vip.css" />
+</head>
+<body>
+  <header data-shell-header></header>
+  <div class="shell-frame">
+    <aside class="shell-sidebar" data-shell-sidebar></aside>
+    <main class="shell-main">
+      <div class="vip-page">
+        <section class="vip-hero">
+          <p class="vip-kicker" data-en="JP-Club Operations" data-bn="JP-Club অ্যাডমিন">JP-Club Operations</p>
+          <h1 data-en="VIP Payments & Entitlements Admin" data-bn="VIP পেমেন্ট ও এনটাইটেলমেন্ট অ্যাডমিন">VIP Payments &amp; Entitlements Admin</h1>
+          <p class="vip-feedback" id="admin-auth-status" aria-live="polite" data-en="Verifying admin access on server…" data-bn="সার্ভারে অ্যাডমিন অনুমতি যাচাই হচ্ছে…">Verifying admin access on server…</p>
+        </section>
+
+        <div id="admin-workspace" hidden>
+          <section class="vip-card">
+            <h2 data-en="Pending & Recent Payment Submissions" data-bn="অপেক্ষমাণ ও সাম্প্রতিক পেমেন্ট">Pending &amp; Recent Payment Submissions</h2>
+            <div class="vip-admin-actions">
+              <button type="button" class="vip-copy-btn" data-filter="submitted" data-en="Submitted" data-bn="জমা হয়েছে">Submitted</button>
+              <button type="button" class="vip-copy-btn" data-filter="checking" data-en="Checking" data-bn="যাচাই চলছে">Checking</button>
+              <button type="button" class="vip-copy-btn" data-filter="active" data-en="Active" data-bn="সক্রিয়">Active</button>
+              <button type="button" class="vip-copy-btn" data-filter="rejected" data-en="Rejected" data-bn="বাতিল">Rejected</button>
+              <button type="button" class="vip-copy-btn" data-filter="refunds" data-en="Refund requests" data-bn="রিফান্ড অনুরোধ">Refund requests</button>
+              <button type="button" class="vip-copy-btn" data-filter="all" data-en="All" data-bn="সব">All</button>
+            </div>
+            <div class="vip-tracker-list" id="admin-payments-list"></div>
+          </section>
+
+          <section class="vip-card">
+            <h2 data-en="Manual VIP Grant / Revoke" data-bn="ম্যানুয়াল VIP অনুমোদন / বাতিল">Manual VIP Grant / Revoke</h2>
+            <form class="vip-form" id="admin-grant-form">
+              <div class="vip-field">
+                <label for="admin-uid" data-en="User UUID" data-bn="ব্যবহারকারীর UUID">User UUID</label>
+                <input id="admin-uid" type="text" required placeholder="00000000-0000-0000-0000-000000000000" />
+              </div>
+              <div class="vip-field">
+                <label for="admin-days" data-en="Days to Add (Grant)" data-bn="যোগ করার দিন সংখ্যা">Days to Add (Grant)</label>
+                <input id="admin-days" type="number" min="1" max="3650" value="365" required />
+              </div>
+              <div class="vip-field">
+                <label for="admin-reason" data-en="Reason / Audit Note" data-bn="কারণ / অডিট নোট">Reason / Audit Note</label>
+                <input id="admin-reason" type="text" required placeholder="Manual verification / support" />
+              </div>
+              <div class="vip-field" style="justify-content:flex-end">
+                <div class="vip-admin-actions">
+                  <button type="submit" class="btn btn--primary" style="min-height:var(--touch-min)" data-en="Grant VIP" data-bn="VIP দিন">Grant VIP</button>
+                  <button type="button" class="vip-copy-btn" id="admin-revoke-btn" data-en="Revoke VIP" data-bn="VIP বাতিল করুন">Revoke VIP</button>
+                </div>
+              </div>
+            </form>
+            <p class="vip-feedback" id="admin-grant-feedback" aria-live="polite"></p>
+          </section>
+
+          <section class="vip-card">
+            <h2 data-en="Active VIP Users & Expiry" data-bn="সক্রিয় VIP ও মেয়াদ">Active VIP Users &amp; Expiry</h2>
+            <div class="vip-tracker-list" id="admin-vips-list"></div>
+          </section>
+
+          <section class="vip-card">
+            <h2 data-en="Admin Audit Log" data-bn="অ্যাডমিন অডিট লগ">Admin Audit Log</h2>
+            <div class="vip-tracker-list" id="admin-audit-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <nav data-shell-bottomnav></nav>
+  <aside class="shell-drawer" data-shell-drawer data-open="false"></aside>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui-lang.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/entitlements.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
