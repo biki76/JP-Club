@@ -24,6 +24,7 @@
     exam: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><path d="M9 16l2 2 4-4"/></svg>',
     readers: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     dict: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="20" y1="20" x2="15.2" y2="15.2"/><path d="M8 10.5h5M10.5 8v5"/></svg>',
+    vip: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
     practice: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 6V4.5A2.5 2.5 0 0 1 9.5 2h9A2.5 2.5 0 0 1 21 4.5v11a2.5 2.5 0 0 1-2.5 2.5H17"/></svg>'
   };
 
@@ -58,6 +59,7 @@
           { key: 'progress',      icon: 'progress',  href: 'progress.html',      label: { en: 'Progress',      bn: '\u0985\u0997\u09CD\u09B0\u0997\u09A4\u09BF' } },
           { key: 'placement',     icon: 'placement', href: 'placement.html',     label: { en: 'Placement',     bn: '\u09AA\u09CD\u09B2\u09C7\u09B8\u09AE\u09C7\u09A8\u09CD\u099F' } },
           { key: 'offline-packs', icon: 'offline',   href: 'offline-packs.html', label: { en: 'Offline Packs', bn: '\u0985\u09AB\u09B2\u09BE\u0987\u09A8 \u09AA\u09CD\u09AF\u09BE\u0995' } },
+          { key: 'upgrade',       icon: 'vip',       href: 'upgrade.html',       label: { en: 'Upgrade VIP',   bn: 'VIP \u0986\u09AA\u0997\u09CD\u09B0\u09C7\u09A1' } },
           { key: 'credits',       icon: 'credits',   href: 'credits.html',       label: { en: 'Credits',       bn: '\u09B2\u09BE\u0987\u09B8\u09C7\u09A8\u09CD\u09B8' } }
         ]
       }
