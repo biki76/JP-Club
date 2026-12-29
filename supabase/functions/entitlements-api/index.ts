@@ -261,15 +261,16 @@ Deno.serve(async (req: Request) => {
         if (!ent || ent.tier !== "vip" || expMs <= Date.now()) {
           return jsonResponse({ ok: false, error: "vip_required", upgrade_url: "upgrade.html" }, 403);
         }
-        if (deviceId) {
-          const { data: devReg } = await sb.rpc("register_user_device", {
-            p_user_id: user.id,
-            p_device_id: deviceId,
-            p_device_label: "Browser",
-          });
-          if (devReg && !devReg.ok) {
-            return jsonResponse({ ok: false, error: "device_limit_reached", max_devices: devReg.max_devices || 2 }, 409);
-          }
+        if (!deviceId) {
+          return jsonResponse({ ok: false, error: "missing_device_id" }, 400);
+        }
+        const { data: devReg } = await sb.rpc("register_user_device", {
+          p_user_id: user.id,
+          p_device_id: deviceId,
+          p_device_label: "Browser",
+        });
+        if (!devReg || !devReg.ok) {
+          return jsonResponse({ ok: false, error: "device_limit_reached", max_devices: devReg?.max_devices || 2 }, 409);
         }
         const ttlDays = 14;
         const offlineExpMs = Math.min(expMs, Date.now() + ttlDays * 86400000);

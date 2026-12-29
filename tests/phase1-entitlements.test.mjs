@@ -23,7 +23,8 @@ for (const tbl of requiredTables) {
 assert.match(sql, /constraint payment_submissions_tx_id_unique unique \(tx_id\)/i, 'tx_id must have UNIQUE constraint');
 assert.doesNotMatch(sql, /create policy .* on public\.user_entitlements for (insert|update|delete)/i, 'Clients must NEVER be allowed to insert/update/delete user_entitlements');
 assert.doesNotMatch(sql, /create policy .* on public\.payment_submissions for update/i, 'Clients must NEVER be allowed to update payment_submissions status');
-assert.match(sql, /create policy "vip_content_gated_read" on public\.vip_content_items[\s\S]*is_active_vip\(auth\.uid\(\)\)/i, 'VIP content must be server-gated by is_active_vip');
+assert.match(sql, /revoke all on public\.vip_content_items from anon,\s*authenticated;/i, 'Direct client REST reads of vip_content_items must be revoked');
+assert.doesNotMatch(sql, /create policy "vip_content_gated_read"/i, 'Direct client SELECT policy on vip_content_items must stay removed');
 assert.match(sql, /greatest\(coalesce\(expires_at, now\(\)\), now\(\)\)/i, 'VIP renewal must stack onto remaining time');
 assert.match(sql, /ai_monthly_cost_cap_usd/i, 'Global AI monthly cost cap must be configured');
 assert.match(sql, /\('vip_3m'.*90,\s*380,\s*3\.00/i, '3-month half-price plan (380 BDT / $3) must be seeded');

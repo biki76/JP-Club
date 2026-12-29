@@ -453,7 +453,7 @@ create policy "audit_admin_select" on public.admin_audit_log for select using (p
 drop policy if exists "ai_ledger_select_own" on public.ai_usage_ledger;
 create policy "ai_ledger_select_own" on public.ai_usage_ledger for select using (auth.uid() = user_id);
 
--- Private VIP content items: Free items readable by all; VIP items ONLY if server-verified active VIP
+-- Private VIP content items: server-side Edge Function (service_role) only.
+-- Direct client REST reads are revoked so callers cannot bypass device-limit enforcement.
 drop policy if exists "vip_content_gated_read" on public.vip_content_items;
-create policy "vip_content_gated_read" on public.vip_content_items
-  for select using (min_tier = 'free' or public.is_active_vip(auth.uid()));
+revoke all on public.vip_content_items from anon, authenticated;
