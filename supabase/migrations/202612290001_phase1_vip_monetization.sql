@@ -99,8 +99,10 @@ create table if not exists public.payment_submissions (
   reviewed_by uuid references auth.users(id),
   reviewed_at timestamptz,
   created_at timestamptz not null default now(),
+  constraint payment_submissions_tx_id_check check (tx_id = upper(btrim(tx_id)) and length(tx_id) >= 4),
   constraint payment_submissions_tx_id_unique unique (tx_id)
 );
+create unique index if not exists idx_payment_submissions_tx_id_norm on public.payment_submissions (upper(btrim(tx_id)));
 
 create index if not exists idx_payment_submissions_user_created on public.payment_submissions (user_id, created_at desc);
 create index if not exists idx_payment_submissions_status on public.payment_submissions (status, created_at desc);
@@ -301,6 +303,7 @@ begin
     return jsonb_build_object('ok', true, 'registered', true);
   end if;
 
+  perform pg_advisory_xact_lock(hashtextextended(p_user_id::text || ':devices', 0));
   select count(*) into v_count from public.user_devices where user_id = p_user_id;
   if v_count >= v_max then
     return jsonb_build_object('ok', false, 'error', 'device_limit_reached', 'max_devices', v_max, 'current_devices', v_count);
@@ -343,9 +346,11 @@ begin
     return jsonb_build_object('ok', false, 'error', 'invalid_plan');
   end if;
 
+  perform pg_advisory_xact_lock(hashtextextended(v_pay.user_id::text || ':entitlement', 0));
   select greatest(coalesce(expires_at, now()), now()) into v_base
   from public.user_entitlements
-  where user_id = v_pay.user_id;
+  where user_id = v_pay.user_id
+  for update;
 
   if v_base is null then
     v_base := now();

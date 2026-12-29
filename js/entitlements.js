@@ -42,6 +42,8 @@
     });
   }
 
+  var ephemeralDeviceId = null;
+
   function getDeviceId() {
     try {
       var id = localStorage.getItem(DEVICE_ID_KEY);
@@ -56,7 +58,10 @@
       localStorage.setItem(DEVICE_ID_KEY, id);
       return id;
     } catch (_) {
-      return 'dev_ephemeral_' + Math.random().toString(36).slice(2, 12);
+      if (!ephemeralDeviceId) {
+        ephemeralDeviceId = 'dev_ephemeral_' + Math.random().toString(36).slice(2, 12);
+      }
+      return ephemeralDeviceId;
     }
   }
 
@@ -141,6 +146,9 @@
     if (!token) {
       memoryState.signedIn = false;
       memoryState.entitlement = { tier: 'free', is_vip: false, is_admin: false, starts_at: null, expires_at: null, days_left: 0, expiry_reminder_7d: false };
+      memoryState.quotas = {};
+      memoryState.devices = [];
+      memoryState.payments = [];
       try {
         var pub = await apiFetch('/config', { auth: false });
         if (pub.data && pub.data.ok) {

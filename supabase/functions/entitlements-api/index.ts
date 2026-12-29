@@ -272,7 +272,12 @@ Deno.serve(async (req: Request) => {
         if (!devReg || !devReg.ok) {
           return jsonResponse({ ok: false, error: "device_limit_reached", max_devices: devReg?.max_devices || 2 }, 409);
         }
-        const ttlDays = 14;
+        const { data: ttlCfg } = await sb
+          .from("vip_limits_config")
+          .select("vip_value")
+          .eq("config_key", "vip_offline_pack_ttl_days")
+          .maybeSingle();
+        const ttlDays = Number(ttlCfg?.vip_value) > 0 ? Number(ttlCfg.vip_value) : 14;
         const offlineExpMs = Math.min(expMs, Date.now() + ttlDays * 86400000);
         let signedUrl: string | null = null;
         if (item.storage_path) {
