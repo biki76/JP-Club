@@ -17,10 +17,11 @@ Deno.serve(async (req: Request) => {
 
     // Public read-only config for Upgrade page before sign-in
     if (req.method === "GET" && path === "/config") {
-      const [{ data: plans }, { data: limits }] = await Promise.all([
+      const [{ data: plans, error: plansError }, { data: limits }] = await Promise.all([
         sb.from("vip_plans_config").select("*").eq("is_active", true).order("sort_order", { ascending: true }),
         sb.from("vip_limits_config").select("config_key, free_value, vip_value, unit, meta"),
       ]);
+      if (plansError) return jsonResponse({ ok: false, error: "plans_unavailable" }, 503);
       const limitsMap: Record<string, unknown> = {};
       (limits || []).forEach((r) => { limitsMap[r.config_key] = r; });
       return jsonResponse({ ok: true, plans: plans || [], limits: limitsMap });
@@ -56,16 +57,27 @@ Deno.serve(async (req: Request) => {
         })
         .select("id")
         .single();
+      let paymentId = inserted?.id;
       if (insErr) {
-        const dup = insErr.code === "23505";
-        return jsonResponse({ ok: false, error: dup ? "duplicate_tx_id" : insErr.message }, dup ? 409 : 400);
+        if (insErr.code !== "23505") return jsonResponse({ ok: false, error: insErr.message }, 400);
+        const { data: prior, error } = await sb.from("payment_submissions")
+          .select("id, status").eq("tx_id", cleanTx).eq("user_id", user_id).eq("plan_id", plan_id)
+          .eq("method", "paypal").eq("sender_number", "paypal_auto")
+          .eq("amount_usd", Number(amount_usd) || Number(plan.price_usd)).maybeSingle();
+        if (error) return jsonResponse({ ok: false, error: "lookup_failed" }, 503);
+        if (!prior || prior.status === "rejected") return jsonResponse({ ok: false, error: "duplicate_tx_id" }, 409);
+        if (prior.status === "active") return jsonResponse({ ok: true, activated: true });
+        paymentId = prior.id;
       }
       const { data: approved, error: appErr } = await sb.rpc("approve_payment_and_grant_vip", {
-        p_payment_id: inserted.id,
+        p_payment_id: paymentId,
         p_admin_user_id: user_id,
         p_note: "PayPal auto-activation",
       });
       if (appErr) return jsonResponse({ ok: false, error: appErr.message }, 500);
+      if (!approved?.ok && approved?.error !== "already_active") {
+        return jsonResponse({ ok: false, error: approved?.error || "approval_failed" }, 500);
+      }
       return jsonResponse({ ok: true, activated: true, result: approved });
     }
 
@@ -87,6 +99,9 @@ Deno.serve(async (req: Request) => {
         sb.from("payment_submissions").select("id, plan_id, method, amount_bdt, tx_id, status, admin_note, created_at, reviewed_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(10),
       ]);
 
+      if ([entRes, devRes, usageRes, limitsRes, plansRes, payRes].some((r) => r.error)) {
+        return jsonResponse({ ok: false, error: "status_unavailable" }, 503);
+      }
       const ent = entRes.data;
       const nowMs = Date.now();
       const expMs = ent?.expires_at ? Date.parse(ent.expires_at) : 0;
@@ -187,6 +202,19 @@ Deno.serve(async (req: Request) => {
       return jsonResponse({ ok: true, removed: targetId });
     }
 
+    if (req.method === "POST" && path === "/payments/refund-request") {
+      const body = await req.json();
+      const txId = String(body?.tx_id || "").trim().toUpperCase();
+      if (!txId) return jsonResponse({ ok: false, error: "missing_tx_id" }, 400);
+      const { data, error } = await sb.from("payment_submissions")
+        .update({ refund_requested_at: new Date().toISOString() })
+        .eq("user_id", user.id).eq("tx_id", txId).is("refund_requested_at", null)
+        .select("id").maybeSingle();
+      if (error) return jsonResponse({ ok: false, error: "request_failed" }, 503);
+      if (!data) return jsonResponse({ ok: false, error: "not_found_or_requested" }, 409);
+      return jsonResponse({ ok: true });
+    }
+
     // POST /payments/submit — bKash / Nagad manual submission with unique tx_id
     if (req.method === "POST" && path === "/payments/submit") {
       const body = await req.json();
@@ -261,15 +289,16 @@ Deno.serve(async (req: Request) => {
         if (!ent || ent.tier !== "vip" || expMs <= Date.now()) {
           return jsonResponse({ ok: false, error: "vip_required", upgrade_url: "upgrade.html" }, 403);
         }
-        if (!deviceId) {
-          return jsonResponse({ ok: false, error: "missing_device_id" }, 400);
+        if (deviceId.length < 8 || deviceId.length > 128) {
+          return jsonResponse({ ok: false, error: "invalid_device_id" }, 400);
         }
-        const { data: devReg } = await sb.rpc("register_user_device", {
+        const { data: devReg, error: registrationError } = await sb.rpc("register_user_device", {
           p_user_id: user.id,
           p_device_id: deviceId,
           p_device_label: "Browser",
         });
-        if (!devReg || !devReg.ok) {
+        if (registrationError || !devReg) return jsonResponse({ ok: false, error: "registration_failed" }, 503);
+        if (devReg.ok !== true) {
           return jsonResponse({ ok: false, error: "device_limit_reached", max_devices: devReg?.max_devices || 2 }, 409);
         }
         const { data: ttlCfg } = await sb
@@ -277,7 +306,8 @@ Deno.serve(async (req: Request) => {
           .select("vip_value")
           .eq("config_key", "vip_offline_pack_ttl_days")
           .maybeSingle();
-        const ttlDays = Number(ttlCfg?.vip_value) > 0 ? Number(ttlCfg.vip_value) : 14;
+        const configuredDays = Number(ttlCfg?.vip_value);
+        const ttlDays = configuredDays > 0 ? configuredDays : 14;
         const offlineExpMs = Math.min(expMs, Date.now() + ttlDays * 86400000);
         let signedUrl: string | null = null;
         if (item.storage_path) {

@@ -31,6 +31,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install isolated PostgreSQL test dependency
+        run: npm install --prefix tests/db --ignore-scripts --no-audit
+
       - name: Run Phase 1 security & entitlement tests
         run: node tests/phase1-entitlements.test.mjs
 

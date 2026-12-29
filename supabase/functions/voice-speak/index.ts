@@ -1,3 +1,4 @@
+import { checkAiBudgetAndQuota } from "../_shared/entitlements.ts";
 // supabase/functions/voice-speak/index.ts
 // Free Natural Japanese TTS (Replaces deprecated Cloudflare MeloTTS)
 // 1. Optional GEMINI_API_KEY (free Google AI Studio key -> Gemini TTS)
@@ -182,6 +183,8 @@ serve(async (req: Request) => {
       return jsonResponse({ error: { code: "BAD_REQUEST", message: "No text provided" } }, 400, cors);
     }
 
+    const denial = await checkAiBudgetAndQuota(req, "voice-speak");
+    if (denial) return denial;
     const geminiKey = Deno.env.get("GEMINI_API_KEY") || "";
     if (geminiKey) {
       const gem = await synthesizeGeminiTts(geminiKey, text, tone).catch(() => null);

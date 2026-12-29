@@ -7,6 +7,10 @@
 
 ## 1. Verified Existing vs. Missing Asset Counts
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:b888dc35bb8bcfbfbc9a1a8a55c2d9b2de5209554c9b43056343e031ee9c895e -->
+
 | Category | Location | Exists Today (Verified) | Target (Parity + Upgrade) | Missing / Gap |
 | :--- | :--- | :--- | :--- | :--- |
 | **Foundations Lessons** | `data/lessons/minna-001..050/` | **50 lessons** (`1,812` vocab, `217` grammar, `451` kanji, `393` practice, `50` tests; 50/50 have `manifest`, `vocabulary`, `grammar`, `kanji`, `practice`, `listening`, `reading`, `roleplay`, `culture`, `test`) | 50 × 13-part original lessons | Missing dedicated `sentence-patterns.json`, `drills-a/b/c.json`, and `conversation.json` across 50 lessons; `minna-001/listening.json` has empty `audio_url`; `minna-001/reading.json` has placeholder BN (`"এটি I।"`) |
@@ -17,11 +21,13 @@
 | **Dictionary Shards** | `data/dict/` | **11 shards / 5,013 vocab entries**, `grammar.json` (266), `kanji-map.json` (4,085) | Full JMdict + Bengali glosses + KRADFILE/RADKFILE radical index | Full JMdict expansion + radical/handwriting index |
 | **Graded Readers & Bridge** | `data/readers/`, `data/bridge/`, `data/temabetsu/` | **50 graded readers** (`graded-50.json`), **24 bridge lessons** (`bridge-01..24`), **35 temabetsu readings** (20 inter + 15 adv) | 50 graded + 24 intermediate + 35 themed + audio | Reader audio & full Bengali explanations/exercises |
 | **JLPT Exam JSONs** | `data/exams/` (`JLPT_MASTER_QUESTION_BANK/`) | **100 exam sets** (20 × N5–N1), **875 questions total**: N5 `240`, N4 `275`, N3 `180`, N2 `80`, N1 `100` | Full-length original mocks per level | N2 (`80` Qs across 20 sets = 4/set) and N1 (`100` Qs = 5/set) banks are thin and need expansion |
-| **JLPT Exam Studio Audio** | `assets/audio/exams/` | **223 MP3s** total: N5 `91` (Sets 1–14), N4 `132` (Sets 1–2), **N3 `0`, N2 `0`, N1 `0`** | Full listening audio across N5–N1 | **N5 Sets 15–20**, **N4 Sets 3–15**, and **all N3/N2/N1** listening MP3s missing |
+| **JLPT Exam Studio Audio** | `assets/audio/exams/` | **223 MP3s** total: N5 `91` (Sets 01–02), N4 `132` (Sets 01–02), **N3 `0`, N2 `0`, N1 `0`** | Full listening audio across N5–N1 | **N5 Sets 03–20**, **N4 Sets 03–20**, and **all N3/N2/N1** listening MP3s missing |
 | **Shadowing Dialogues & Audio** | `data/shadowing/`, `assets/audio/shadowing/` | **15 dialogues** (`elem`: 4, `inter`: 3, `business`: 4, `domains`: 4), **56 studio MP3s** | **240 dialogues** + studio MP3s | **225 dialogues** and corresponding studio MP3s missing |
 | **JLPT Skill Tracks** | `data/tracks/`, `data/mimikara/`, `data/shin-kanzen/` | **20 track modules** (4 skills × N5–N1) + `mimikara/vocabulary.json` (**1,659** rows; manifest says 880, some blank `bengali_meaning`) + `shin-kanzen/grammar.json` (**55** rows; manifest says 54) | Original Tango-style N5–N1 vocab (10,000 words) + original N5–N1 skill modules | Manifest count mismatches; Tango-style sentence-building drills missing |
 | **Scene Illustrations** | `assets/img/scenes/` | **10 JPGs** (`clinic`, `dialogue`, `factory`, `grocery`, `office`, `restaurant`, `schedule`, `stationery`, `store`, `umbrella`) | Expanded listening & culture illustrations | `assets/img/moon-avatar.png` missing (404 on `tutor.html`); additional exam/culture scenes needed |
 | **UI Localization** | `content/i18n/` | `en.json` (1 override key; canonical EN in HTML `data-en`), `ur/hi/ko/ne/zh` (312 keys), `id/vi` (310), `fil` (303) | 100% EN + BN coverage (+ clean RTL CSS if UR kept) | Page-specific CSS has **0** `[dir="rtl"]` rules; all 8 non-EN JSONs still contain `"Minna no Nihongo"` strings |
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ---
 

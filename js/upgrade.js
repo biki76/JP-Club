@@ -2,13 +2,8 @@
 (function () {
   'use strict';
 
-  var DEFAULT_PLANS = [
-    { plan_id: 'vip_3m', label_en: 'VIP · 3 Months', label_bn: 'VIP · ৩ মাস', duration_days: 90, price_bdt: 380, price_usd: 3, badge_en: 'Starter', badge_bn: 'শুরু' },
-    { plan_id: 'vip_6m', label_en: 'VIP · 6 Months', label_bn: 'VIP · ৬ মাস', duration_days: 180, price_bdt: 630, price_usd: 5, badge_en: 'Save 17%', badge_bn: '১৭% সাশ্রয়' },
-    { plan_id: 'vip_1y', label_en: 'VIP · 1 Year', label_bn: 'VIP · ১ বছর', duration_days: 365, price_bdt: 1000, price_usd: 8, badge_en: 'Best Value', badge_bn: 'সেরা মান' }
-  ];
-
-  var selectedPlanId = 'vip_1y';
+  var submitting = false;
+  var selectedPlanId = null;
 
   function isBn() {
     return (document.documentElement.lang || localStorage.getItem('nihongo_lang') || 'en').indexOf('bn') === 0;
@@ -21,10 +16,21 @@
   }
 
   function renderPlans(plans) {
-    var list = (plans && plans.length) ? plans : DEFAULT_PLANS;
+    var list = plans || [];
+    if (!list.some(function (p) { return p.plan_id === selectedPlanId; })) {
+      var preferred = list.find(function (p) { return p.plan_id === 'vip_1y'; }) || list[0];
+      selectedPlanId = preferred ? preferred.plan_id : null;
+    }
+    var submit = document.getElementById('vip-submit-btn');
+    if (submit) submit.disabled = submitting || !list.length;
     var grid = document.getElementById('vip-plans-grid');
     if (!grid) return;
     var bn = isBn();
+    if (!list.length) {
+      grid.textContent = plans ? (bn ? 'কোনো প্ল্যান নেই।' : 'No active plans.') :
+        (bn ? 'প্ল্যান পাওয়া যাচ্ছে না।' : 'Plans unavailable.');
+      return;
+    }
     grid.innerHTML = list.map(function (p) {
       var sel = p.plan_id === selectedPlanId;
       var perMo = Math.round(p.price_bdt / Math.max(1, p.duration_days / 30));
@@ -55,9 +61,6 @@
     var ch = st.payment_channels || {};
     if (bkashEl) bkashEl.textContent = ch.bkash_number || 'SET_IN_SUPABASE_CONFIG';
     if (nagadEl) nagadEl.textContent = ch.nagad_number || 'SET_IN_SUPABASE_CONFIG';
-    var ppBox = document.getElementById('vip-paypal-box');
-    if (ppBox) ppBox.hidden = !ch.paypal_enabled;
-
     var tierEl = document.getElementById('vip-tier-label');
     var expEl = document.getElementById('vip-expiry-label');
     if (tierEl && expEl) {
@@ -118,8 +121,18 @@
         devList.querySelectorAll('[data-remove-device]').forEach(function (btn) {
           btn.addEventListener('click', async function () {
             btn.disabled = true;
-            await window.JPClubVIP.removeDevice(btn.getAttribute('data-remove-device'));
-            await window.JPClubVIP.refresh();
+            var feedback = document.getElementById('vip-device-feedback');
+            feedback.textContent = '';
+            try {
+              var result = await window.JPClubVIP.removeDevice(btn.getAttribute('data-remove-device'));
+              if (result.status !== 200 || !result.data.ok) throw new Error(result.data.error || 'device_removal_failed');
+              var updated = await window.JPClubVIP.refresh();
+              if (updated.lastError) throw new Error(updated.lastError);
+            } catch (err) {
+              feedback.textContent = (bn ? 'ত্রুটি: ' : 'Error: ') + err.message;
+            } finally {
+              btn.disabled = false;
+            }
           });
         });
       }
@@ -141,6 +154,18 @@
     });
   }
 
+  async function refreshTracker(fb) {
+    try {
+      var state = await window.JPClubVIP.refresh();
+      if (!state.lastError) return;
+    } catch (_) { /* The payment has already been accepted. */ }
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = isBn() ? 'ট্র্যাকার আবার লোড করুন' : 'Retry tracker refresh';
+    retry.onclick = function () { retry.remove(); refreshTracker(fb); };
+    fb.appendChild(retry);
+  }
+
   function bindForm() {
     var form = document.getElementById('vip-payment-form');
     var fb = document.getElementById('vip-form-feedback');
@@ -148,7 +173,7 @@
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       var bn = isBn();
-      if (!window.JPClubVIP) return;
+      if (!window.JPClubVIP || submitting || !selectedPlanId) return;
       var method = document.getElementById('vip-method').value;
       var sender = document.getElementById('vip-sender').value.trim();
       var txId = document.getElementById('vip-txid').value.trim();
@@ -158,6 +183,7 @@
         return;
       }
       var btn = document.getElementById('vip-submit-btn');
+      submitting = true;
       btn.disabled = true;
       fb.className = 'vip-feedback';
       fb.textContent = bn ? 'জমা দেওয়া হচ্ছে…' : 'Submitting…';
@@ -172,7 +198,7 @@
           fb.className = 'vip-feedback';
           fb.textContent = bn ? 'পেমেন্ট জমা হয়েছে! সাধারণত ৫–৩০ মিনিটের মধ্যে সক্রিয় হবে।' : 'Payment submitted! Activation usually takes 5–30 minutes.';
           form.reset();
-          await window.JPClubVIP.refresh();
+          await refreshTracker(fb);
         } else {
           fb.className = 'vip-feedback is-error';
           var err = (res.data && res.data.error) || 'submit_failed';
@@ -184,7 +210,8 @@
         fb.className = 'vip-feedback is-error';
         fb.textContent = err.message;
       } finally {
-        btn.disabled = false;
+        submitting = false;
+        btn.disabled = !selectedPlanId;
       }
     });
   }
@@ -197,6 +224,26 @@
   document.addEventListener('DOMContentLoaded', function () {
     bindCopyButtons();
     bindForm();
+    var refund = document.getElementById('refund-request');
+    if (refund) refund.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      var feedback = document.getElementById('refund-feedback');
+      var button = refund.querySelector('button');
+      button.disabled = true;
+      try {
+        var result = await window.JPClubVIP.requestRefund(document.getElementById('refund-tx').value);
+        if (result.status === 409) {
+          feedback.textContent = isBn() ? 'পেমেন্ট পাওয়া যায়নি বা আগেই অনুরোধ করা হয়েছে।' : 'Payment not found or review already requested.';
+        } else if (result.data.ok) {
+          refund.reset();
+          feedback.textContent = isBn() ? 'অনুরোধ জমা হয়েছে।' : 'Review requested.';
+        } else throw new Error();
+      } catch (_) {
+        feedback.textContent = isBn() ? 'সাইন ইন করে আবার চেষ্টা করুন।' : 'Check your sign-in and try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
     if (window.JPClubVIP) renderState(window.JPClubVIP.getState());
   });
 })();

@@ -20,7 +20,7 @@
     },
     quotas: {},
     devices: [],
-    plans: [],
+    plans: null,
     payment_channels: {},
     payments: [],
     lastError: null
@@ -105,7 +105,7 @@
       'x-jpclub-device-id': getDeviceId()
     }, options.headers || {});
     if (options.auth !== false) {
-      var token = await getAccessToken();
+      var token = options.token || await getAccessToken();
       if (!token) return { status: 401, data: { ok: false, error: 'not_signed_in' } };
       headers.Authorization = 'Bearer ' + token;
     }
@@ -141,63 +141,82 @@
     } catch (_) {}
   }
 
-  async function refresh() {
-    var token = await getAccessToken();
-    if (!token) {
-      memoryState.signedIn = false;
-      memoryState.entitlement = { tier: 'free', is_vip: false, is_admin: false, starts_at: null, expires_at: null, days_left: 0, expiry_reminder_7d: false };
-      memoryState.quotas = {};
-      memoryState.devices = [];
-      memoryState.payments = [];
-      try {
-        var pub = await apiFetch('/config', { auth: false });
-        if (pub.data && pub.data.ok) {
-          memoryState.plans = pub.data.plans || [];
-          if (pub.data.limits && pub.data.limits.payment_channels) {
-            memoryState.payment_channels = pub.data.limits.payment_channels.meta || {};
-          }
-        }
-      } catch (err) {
-        memoryState.lastError = err.message;
-      }
-      memoryState.loaded = true;
-      await purgeExpiredVipCaches(false);
-      window.dispatchEvent(new CustomEvent('vip:updated', { detail: memoryState }));
-      return memoryState;
-    }
+  var generation = 0;
+  var accountToken = null;
 
-    var res = await apiFetch('/status');
-    if (res.status === 200 && res.data && res.data.ok) {
-      memoryState.loaded = true;
-      memoryState.signedIn = true;
-      memoryState.entitlement = res.data.entitlement;
-      memoryState.quotas = res.data.quotas || {};
-      memoryState.devices = res.data.devices || [];
-      memoryState.plans = res.data.plans || [];
-      memoryState.payment_channels = res.data.payment_channels || {};
-      memoryState.payments = res.data.payments || [];
+  function clearAccount() {
+    accountToken = null;
+    memoryState.signedIn = false;
+    memoryState.entitlement = { tier: 'free', is_vip: false, is_admin: false, starts_at: null, expires_at: null, days_left: 0, expiry_reminder_7d: false };
+    memoryState.quotas = {};
+    memoryState.devices = [];
+    memoryState.payments = [];
+    memoryState.lastError = null;
+  }
+
+  function publish() {
+    window.dispatchEvent(new CustomEvent('vip:updated', { detail: memoryState }));
+  }
+
+  async function refresh() {
+    var request = ++generation;
+    var token = await getAccessToken();
+    if (request !== generation) return memoryState;
+    if (!token || token !== accountToken) clearAccount();
+    accountToken = token;
+    var res;
+    try {
+      res = token ? await apiFetch('/status', { token: token }) : await apiFetch('/config', { auth: false });
+    } catch (err) {
+      res = { status: 0, data: { error: err.message } };
+    }
+    var current = await getAccessToken();
+    if (request !== generation) return memoryState;
+    if (current !== token) return refresh();
+    var data = res.data || {};
+    if (res.status === 200 && data.ok) {
+      memoryState.plans = data.plans || [];
+      var channels = data.limits && data.limits.payment_channels;
+      memoryState.payment_channels = data.payment_channels || (channels && channels.meta) || {};
       memoryState.lastError = null;
-      await purgeExpiredVipCaches(Boolean(memoryState.entitlement.is_vip));
-      if (memoryState.entitlement.is_vip) {
-        apiFetch('/devices/register', {
-          method: 'POST',
-          body: { device_id: getDeviceId(), device_label: getDeviceLabel() }
-        }).catch(function () {});
+      if (token) {
+        memoryState.signedIn = true;
+        memoryState.entitlement = data.entitlement;
+        memoryState.quotas = data.quotas || {};
+        memoryState.devices = data.devices || [];
+        memoryState.payments = data.payments || [];
+        if (data.entitlement.is_vip) {
+          apiFetch('/devices/register', {
+            method: 'POST', token: token,
+            body: { device_id: getDeviceId(), device_label: getDeviceLabel() }
+          }).catch(function () {});
+        }
       }
     } else {
-      memoryState.loaded = true;
-      memoryState.lastError = (res.data && res.data.error) || 'status_failed';
+      if (res.status === 401) clearAccount();
+      memoryState.lastError = data.error || 'status_failed';
     }
-    window.dispatchEvent(new CustomEvent('vip:updated', { detail: memoryState }));
+    memoryState.loaded = true;
+    publish();
+    await purgeExpiredVipCaches(Boolean(memoryState.entitlement.is_vip));
     return memoryState;
   }
 
+  document.addEventListener('cloud:user', function () {
+    generation++;
+    clearAccount();
+    memoryState.loaded = false;
+    publish();
+    refresh();
+  });
+
   async function consumeQuota(featureKey, amount) {
+    var request = generation;
     var res = await apiFetch('/quota/consume', {
       method: 'POST',
       body: { feature_key: featureKey, amount: amount || 1 }
     });
-    if (res.data && typeof res.data.remaining === 'number' && memoryState.quotas[featureKey]) {
+    if (request === generation && res.data && typeof res.data.remaining === 'number' && memoryState.quotas[featureKey]) {
       memoryState.quotas[featureKey].used = res.data.used;
       memoryState.quotas[featureKey].remaining = res.data.remaining;
       window.dispatchEvent(new CustomEvent('vip:updated', { detail: memoryState }));
@@ -258,13 +277,16 @@
   }
 
   function renderExpiryReminderIfNeeded() {
-    if (!memoryState.entitlement.expiry_reminder_7d) return;
-    if (document.getElementById('vip-expiry-banner')) return;
+    var existing = document.getElementById('vip-expiry-banner');
+    if (!memoryState.entitlement.expiry_reminder_7d) {
+      if (existing) existing.remove();
+      return;
+    }
     var main = document.querySelector('main');
     if (!main) return;
     var days = memoryState.entitlement.days_left;
     var bn = isBn();
-    var bar = document.createElement('div');
+    var bar = existing || document.createElement('div');
     bar.id = 'vip-expiry-banner';
     bar.className = 'vip-expiry-banner';
     bar.setAttribute('role', 'status');
@@ -272,7 +294,7 @@
     var bnt = 'আপনার VIP মেয়াদ ' + days + ' দিনে শেষ হবে। আগে রিনিউ করলে বাকি দিনের সাথে নতুন মেয়াদ যোগ হবে।';
     bar.innerHTML = '<span data-en="' + esc(en) + '" data-bn="' + esc(bnt) + '">' + esc(bn ? bnt : en) + '</span>' +
       ' <a class="vip-expiry-banner__link" href="upgrade.html"><span data-en="Renew" data-bn="রিনিউ">' + (bn ? 'রিনিউ' : 'Renew') + '</span></a>';
-    main.insertBefore(bar, main.firstChild);
+    if (!existing) main.insertBefore(bar, main.firstChild);
   }
 
   window.JPClubVIP = {
@@ -283,6 +305,9 @@
     refresh: refresh,
     consumeQuota: consumeQuota,
     submitPayment: submitPayment,
+    requestRefund: function (txId) {
+      return apiFetch('/payments/refund-request', { method: 'POST', body: { tx_id: txId } });
+    },
     removeDevice: removeDevice,
     fetchVipContent: fetchVipContent,
     renderQuotaPill: renderQuotaPill,

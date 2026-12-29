@@ -36,26 +36,16 @@ export async function requireAuthenticatedUser(req: Request, sb: SupabaseClient)
 }
 
 export async function checkAiBudgetAndQuota(
-  sb: SupabaseClient,
-  userId: string,
-  featureKey: "ai_tutor_daily" | "ai_pronunciation_daily" | "my_reading_photos_daily",
-) {
-  const { data: budget } = await sb.rpc("check_ai_monthly_budget");
-  if (budget && budget.allowed === false) {
-    return { allowed: false, status: 503, reason: "monthly_ai_cost_cap_reached", budget };
-  }
-  const { data: quota, error } = await sb.rpc("consume_daily_quota", {
-    p_user_id: userId,
-    p_feature_key: featureKey,
-    p_amount: 1,
-  });
-  if (error || !quota?.allowed) {
-    return {
-      allowed: false,
-      status: quota?.reason === "vip_required" ? 403 : 429,
-      reason: quota?.reason || "quota_denied",
-      quota,
-    };
-  }
-  return { allowed: true, status: 200, quota, budget };
+  req: Request,
+  route: "ai-tutor" | "voice-tutor" | "voice-transcribe" | "voice-speak",
+  verifiedUserId?: string,
+): Promise<Response | null> {
+  const sb = getServiceClient();
+  const userId = verifiedUserId ?? (await requireAuthenticatedUser(req, sb)).user?.id;
+  if (!userId) return jsonResponse({ ok: false, error: "unauthorized" }, 401);
+  const { data, error } = await sb.rpc("reserve_ai_request", { p_user_id: userId, p_route: route });
+  if (error || !data) return jsonResponse({ ok: false, error: "quota_unavailable" }, 503);
+  if (data.allowed === true) return null;
+  const status = data.reason === "vip_required" ? 403 : data.reason === "daily_limit_reached" ? 429 : 503;
+  return jsonResponse({ ok: false, error: data.reason || "quota_denied" }, status);
 }

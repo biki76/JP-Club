@@ -552,8 +552,9 @@
     var anon = cfg.anonKey || '';
     var token = anon;
     try {
-      if (window.supabase && window.supabase.auth && typeof window.supabase.auth.getSession === 'function') {
-        var s = await window.supabase.auth.getSession();
+      var client = window.__sb || (window.CloudSync && window.CloudSync.client) || window.supabase;
+      if (client && client.auth) {
+        var s = await client.auth.getSession();
         if (s && s.data && s.data.session && s.data.session.access_token) {
           token = s.data.session.access_token;
         }

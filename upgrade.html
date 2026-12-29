@@ -43,7 +43,7 @@
 
         <section class="vip-card" aria-labelledby="vip-plans-heading">
           <h2 id="vip-plans-heading" data-en="1. Choose Your Plan" data-bn="১. আপনার প্ল্যান বেছে নিন">1. Choose Your Plan</h2>
-          <div class="vip-plans" id="vip-plans-grid" role="radiogroup" aria-label="VIP Plans"></div>
+          <div class="vip-plans" id="vip-plans-grid" role="radiogroup" aria-labelledby="vip-plans-heading"></div>
         </section>
 
         <section class="vip-card" aria-labelledby="vip-pay-heading">
@@ -77,8 +77,8 @@
             <div class="vip-field">
               <label for="vip-method" data-en="Payment Method" data-bn="পেমেন্ট মাধ্যম">Payment Method</label>
               <select id="vip-method" name="method" required>
-                <option value="bkash">bKash (Send Money)</option>
-                <option value="nagad">Nagad (Send Money)</option>
+                <option value="bkash" data-en="bKash (Send Money)" data-bn="বিকাশ (সেন্ড মানি)">bKash (Send Money)</option>
+                <option value="nagad" data-en="Nagad (Send Money)" data-bn="নগদ (সেন্ড মানি)">Nagad (Send Money)</option>
               </select>
             </div>
             <div class="vip-field">
@@ -90,15 +90,12 @@
               <input id="vip-txid" name="tx_id" type="text" autocomplete="off" placeholder="e.g. 9G7K2M4P1Q" required />
             </div>
             <div class="vip-field" style="justify-content:flex-end">
-              <button type="submit" class="btn btn--primary" id="vip-submit-btn" style="min-height:var(--touch-min)">
+              <button type="submit" class="btn btn--primary" id="vip-submit-btn" disabled style="min-height:var(--touch-min)">
                 <span data-en="Submit for Activation" data-bn="অ্যাক্টিভেশনের জন্য জমা দিন">Submit for Activation</span>
               </button>
             </div>
           </form>
           <p class="vip-feedback" id="vip-form-feedback" aria-live="polite"></p>
-          <div id="vip-paypal-box" hidden>
-            <p class="vip-lead" data-en="International card / PayPal available with instant automatic activation." data-bn="আন্তর্জাতিক কার্ড / পেপাল দিয়ে তাৎক্ষণিক অটো-অ্যাক্টিভেশন উপলব্ধ।">International card / PayPal available with instant automatic activation.</p>
-          </div>
         </section>
 
         <section class="vip-card" aria-labelledby="vip-tracker-heading">
@@ -108,8 +105,16 @@
           </div>
         </section>
 
+        <form class="vip-card" id="refund-request">
+          <label for="refund-tx" data-en="Refund review: submitted Transaction ID" data-bn="রিফান্ড: জমা দেওয়া ট্রানজেকশন আইডি">Refund review: submitted Transaction ID</label>
+          <input id="refund-tx" required />
+          <button class="vip-copy-btn" type="submit" data-en="Request review" data-bn="অনুরোধ করুন">Request review</button>
+          <p role="status" id="refund-feedback"></p>
+        </form>
+
         <section class="vip-card" aria-labelledby="vip-devices-heading">
           <h2 id="vip-devices-heading" data-en="Registered Devices (Max 2)" data-bn="নিবন্ধিত ডিভাইস (সর্বোচ্চ ২টি)">Registered Devices (Max 2)</h2>
+          <p id="vip-device-feedback" role="alert"></p>
           <div class="vip-device-list" id="vip-device-list">
             <p class="vip-lead" data-en="Sign in to view or remove registered devices." data-bn="নিবন্ধিত ডিভাইস দেখতে বা সরাতে সাইন ইন করুন।">Sign in to view or remove registered devices.</p>
           </div>

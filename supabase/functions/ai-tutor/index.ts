@@ -1,3 +1,4 @@
+import { checkAiBudgetAndQuota } from "../_shared/entitlements.ts";
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { verifyAuth } from './utils/auth.ts';
@@ -56,10 +57,12 @@ serve(async (req) => {
       const systemPrompt = `${getSystemPrompt(validated.level)}\n\n${JSON_SCHEMA_INSTRUCTION}`;
       const llmMessages = [{ role: 'system', content: systemPrompt }, ...(history || []).reverse().map((m: any) => ({ role: m.role, content: m.content })), { role: 'user', content: validated.message }];
 
+      const denial = await checkAiBudgetAndQuota(req, "ai-tutor", user.id);
+      if (denial) return denial;
       const provider = Deno.env.get('AI_PROVIDER') || 'groq';
       const rawResponse = provider === 'groq' 
-        ? await callGroq(llmMessages, Deno.env.get('AI_MODEL'), Deno.env.get('GROQ_API_KEY')!)
-        : await callGemini(llmMessages, Deno.env.get('AI_MODEL'), Deno.env.get('GEMINI_API_KEY')!);
+        ? await callGroq(llmMessages, Deno.env.get('AI_MODEL') ?? '', Deno.env.get('GROQ_API_KEY')!)
+        : await callGemini(llmMessages, Deno.env.get('AI_MODEL') ?? '', Deno.env.get('GEMINI_API_KEY')!);
 
       const cleanJson = rawResponse.replace(/^```json\s*|\s*```$/g, '').trim();
       const parsedResponse = JSON.parse(cleanJson);

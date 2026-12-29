@@ -1,7 +1,13 @@
 # JP-Club — Execution State (`STATE.md`)
 
 **Last Updated:** 2026-12-29  
-**Current Phase:** Phase 1 (Monetization, Entitlements, Admin & Legal) — **Implemented & Verified on Branch `feat/phase1-monetization-entitlements`**  
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fd17d8d6ca3e90512d98cb40eb371fb28dae2090c32e856e46d29c495b33096f -->
+
+**Current Phase:** Phase 1 (Monetization, Entitlements, Admin & Legal) — private content migration outstanding.
+
+<!-- /coderabbit-ai-generated:v1 -->
 **Branch Stack:** `main` (`302aa8d`) → `fix/immediate-audit-fixes` (`70ad95b`) → `feat/phase1-monetization-entitlements`
 
 ## Approved User Decisions (Locked in Phase 0 → Phase 1)
@@ -9,7 +15,13 @@
    - 3 Months (`vip_3m`, 90d): **৳380 / $3**
    - 6 Months (`vip_6m`, 180d): **৳630 / $5**
    - 1 Year (`vip_1y`, 365d): **৳1,000 / $8**
-2. **Free vs. Private Supabase Split:** Free acquisition/foundation assets stay public in repo; VIP-only payloads (N3–N1 L6+ practice, newest original mocks, N2/N1 full reading explanations, SSW L6+ quizzes, expiring VIP offline packs) are gated server-side via `vip_content_items` RLS + private `vip-content` Storage bucket.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:69a4f41b425d16e7270f6e0d831e67eda90b44578ae76d350d8293c9a00772dc -->
+
+2. **Free vs. Private Supabase Split — incomplete.** The intended private assets are listed in ASSET_INVENTORY.md. The exam page still fetches public files such as `data/exams/n3/set-06.json` directly. Database policies cannot protect those copies. Move gated delivery to private storage and author private replacements before claiming exclusivity; published copies remain in Git history.
+
+<!-- /coderabbit-ai-generated:v1 -->
 3. **8 Partial Non-EN/BN Locales:** Keep all 8 locales (`vi`, `zh`, `id`, `ko`, `fil`, `ne`, `hi`, `ur`) visible in the language switcher and complete 100% translation + full page-CSS RTL mirroring in Phase 3.
 
 ## Phase 1 Completed

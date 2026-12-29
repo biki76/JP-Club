@@ -40,11 +40,15 @@
     return { status: resp.status, data: data };
   }
 
+  var paymentRequest = 0;
   async function loadPayments() {
+    var request = ++paymentRequest;
     var box = document.getElementById('admin-payments-list');
     if (!box) return;
     box.innerHTML = '<p class="vip-lead">Loading…</p>';
-    var res = await adminFetch('/payments?status=' + encodeURIComponent(currentFilter));
+    var res = await adminFetch('/payments?status=' + encodeURIComponent(currentFilter))
+      .catch(function (err) { return { status: 0, data: { error: err.message } }; });
+    if (request !== paymentRequest) return;
     if (res.status !== 200 || !res.data.ok) {
       box.innerHTML = '<p class="vip-feedback is-error">Error: ' + esc(res.data.error) + '</p>';
       return;
@@ -62,6 +66,7 @@
           '<strong>' + esc(p.method.toUpperCase()) + ' · ৳' + esc(p.amount_bdt) + ' · ' + esc(p.plan_id) + '</strong> ' +
           '<span class="vip-pill ' + cls + '">' + esc(p.status.toUpperCase()) + '</span>' +
           '<div class="vip-status-bar__sub">TxID: ' + esc(p.tx_id) + ' · Sender: ' + esc(p.sender_number) + ' · User: ' + esc(p.user_id) + '</div>' +
+          (p.refund_requested_at ? '<div>Refund requested: ' + esc(new Date(p.refund_requested_at).toLocaleString()) + '</div>' : '') +
           '<div class="vip-status-bar__sub">Submitted: ' + esc(new Date(p.created_at).toLocaleString()) + (p.admin_note ? ' · Note: ' + esc(p.admin_note) : '') + '</div>' +
         '</div>' +
         (actionable
@@ -110,11 +115,15 @@
   async function initAdmin(st) {
     var statusEl = document.getElementById('admin-auth-status');
     var ws = document.getElementById('admin-workspace');
-    if (!st.loaded) return;
+    if (!st.loaded) {
+      paymentRequest++;
+      if (ws) ws.hidden = true;
+      return;
+    }
     if (!st.signedIn || !st.entitlement.is_admin) {
       if (statusEl) {
         statusEl.className = 'vip-feedback is-error';
-        statusEl.textContent = 'Admin access denied. Sign in with an authorized admin account.';
+        statusEl.textContent = st.lastError || 'Admin access denied. Sign in with an authorized admin account.';
       }
       if (ws) ws.hidden = true;
       return;

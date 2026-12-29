@@ -37,11 +37,12 @@
           <section class="vip-card">
             <h2 data-en="Pending & Recent Payment Submissions" data-bn="অপেক্ষমাণ ও সাম্প্রতিক পেমেন্ট">Pending &amp; Recent Payment Submissions</h2>
             <div class="vip-admin-actions">
-              <button type="button" class="vip-copy-btn" data-filter="submitted">Submitted</button>
-              <button type="button" class="vip-copy-btn" data-filter="checking">Checking</button>
-              <button type="button" class="vip-copy-btn" data-filter="active">Active</button>
-              <button type="button" class="vip-copy-btn" data-filter="rejected">Rejected</button>
-              <button type="button" class="vip-copy-btn" data-filter="all">All</button>
+              <button type="button" class="vip-copy-btn" data-filter="submitted" data-en="Submitted" data-bn="জমা হয়েছে">Submitted</button>
+              <button type="button" class="vip-copy-btn" data-filter="checking" data-en="Checking" data-bn="যাচাই চলছে">Checking</button>
+              <button type="button" class="vip-copy-btn" data-filter="active" data-en="Active" data-bn="সক্রিয়">Active</button>
+              <button type="button" class="vip-copy-btn" data-filter="rejected" data-en="Rejected" data-bn="বাতিল">Rejected</button>
+              <button type="button" class="vip-copy-btn" data-filter="refunds" data-en="Refund requests" data-bn="রিফান্ড অনুরোধ">Refund requests</button>
+              <button type="button" class="vip-copy-btn" data-filter="all" data-en="All" data-bn="সব">All</button>
             </div>
             <div class="vip-tracker-list" id="admin-payments-list"></div>
           </section>
@@ -50,21 +51,21 @@
             <h2 data-en="Manual VIP Grant / Revoke" data-bn="ম্যানুয়াল VIP অনুমোদন / বাতিল">Manual VIP Grant / Revoke</h2>
             <form class="vip-form" id="admin-grant-form">
               <div class="vip-field">
-                <label for="admin-uid">User UUID</label>
+                <label for="admin-uid" data-en="User UUID" data-bn="ব্যবহারকারীর UUID">User UUID</label>
                 <input id="admin-uid" type="text" required placeholder="00000000-0000-0000-0000-000000000000" />
               </div>
               <div class="vip-field">
-                <label for="admin-days">Days to Add (Grant)</label>
+                <label for="admin-days" data-en="Days to Add (Grant)" data-bn="যোগ করার দিন সংখ্যা">Days to Add (Grant)</label>
                 <input id="admin-days" type="number" min="1" max="3650" value="365" required />
               </div>
               <div class="vip-field">
-                <label for="admin-reason">Reason / Audit Note</label>
+                <label for="admin-reason" data-en="Reason / Audit Note" data-bn="কারণ / অডিট নোট">Reason / Audit Note</label>
                 <input id="admin-reason" type="text" required placeholder="Manual verification / support" />
               </div>
               <div class="vip-field" style="justify-content:flex-end">
                 <div class="vip-admin-actions">
-                  <button type="submit" class="btn btn--primary" style="min-height:var(--touch-min)">Grant VIP</button>
-                  <button type="button" class="vip-copy-btn" id="admin-revoke-btn">Revoke VIP</button>
+                  <button type="submit" class="btn btn--primary" style="min-height:var(--touch-min)" data-en="Grant VIP" data-bn="VIP দিন">Grant VIP</button>
+                  <button type="button" class="vip-copy-btn" id="admin-revoke-btn" data-en="Revoke VIP" data-bn="VIP বাতিল করুন">Revoke VIP</button>
                 </div>
               </div>
             </form>

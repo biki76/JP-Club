@@ -6,6 +6,7 @@ console.log('Running Phase 1 Entitlements, Security & Design System Tests...');
 
 // 1. SQL Migration Security & Server-Authoritative Invariants
 const sql = fs.readFileSync('supabase/migrations/202612290001_phase1_vip_monetization.sql', 'utf8');
+await import('./db/phase1.mjs');
 const requiredTables = [
   'vip_plans_config',
   'vip_limits_config',
