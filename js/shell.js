@@ -39,7 +39,9 @@
           { key: 'lesson',    icon: 'book',    href: 'lesson.html?lesson=minna-001', label: { en: 'Lessons',        bn: '\u09AA\u09BE\u09A0' } },
           { key: 'kanji',     icon: 'kanji',   href: 'kanji.html',                 label: { en: 'Kanji',            bn: '\u0995\u09BE\u099E\u09CD\u099C\u09BF' } },
           { key: 'kanji-lab', icon: 'lab',     href: 'kanji-lab.html',             label: { en: 'Kanji Lab',        bn: '\u0995\u09BE\u099E\u09CD\u099C\u09BF \u09B2\u09CD\u09AF\u09BE\u09AC' } },
-          { key: 'readers',   icon: 'readers', href: 'readers.html',               label: { en: 'Readers & Bridge', bn: '\u09B0\u09BF\u09A1\u09BE\u09B0 \u0993 \u09AC\u09CD\u09B0\u09BF\u099C' } }
+          { key: 'readers',   icon: 'readers', href: 'readers.html',               label: { en: 'Readers & Bridge', bn: '\u09B0\u09BF\u09A1\u09BE\u09B0 \u0993 \u09AC\u09CD\u09B0\u09BF\u099C' } },
+          { key: 'my-reading', icon: 'readers', href: 'my-reading.html', label: { en: 'My Reading', bn: '\u0986\u09AE\u09BE\u09B0 \u09AA\u09A1\u09BC\u09BE' } },
+          { key: 'translate',  icon: 'dict',    href: 'translate.html',  label: { en: 'Translate',  bn: '\u0985\u09A8\u09C1\u09AC\u09BE\u09A6' } }
         ]
       },
       {

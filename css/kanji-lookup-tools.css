@@ -1,0 +1,114 @@
+/* Radical Picker + Handwriting Pad (token-only, 0 raw hex/rgba) */
+.klt-panel {
+  margin: var(--s-4) 0;
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg, 14px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.klt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.klt-tab {
+  min-height: var(--touch-min, 44px);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-pill, 999px);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.klt-tab[aria-selected="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.klt-body[hidden] {
+  display: none;
+}
+
+.klt-rad-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.klt-rad-btn {
+  min-width: var(--touch-min, 44px);
+  min-height: var(--touch-min, 44px);
+  border-radius: var(--r-md, 10px);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-jp);
+  font-size: var(--fs-lg, 1.15rem);
+  cursor: pointer;
+}
+
+.klt-rad-btn:hover,
+.klt-rad-btn:focus-visible {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.klt-pad-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.klt-canvas {
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  border-radius: var(--r-md, 10px);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.klt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.klt-btn {
+  min-height: var(--touch-min, 44px);
+  padding: 0 var(--s-3);
+  border-radius: var(--r-md, 10px);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.klt-status {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .klt-tab,
+  .klt-rad-btn,
+  .klt-btn {
+    transition: none;
+  }
+}

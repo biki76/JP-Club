@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-furigana="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>My Reading | JP-Club</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nihongo_theme'); if (t) document.documentElement.setAttribute('data-theme', t);
+        var f = localStorage.getItem('nihongo_furigana'); if (f) document.documentElement.setAttribute('data-furigana', f);
+        var l = localStorage.getItem('nihongo_lang'); if (l) document.documentElement.setAttribute('lang', l === 'bn' ? 'bn' : 'en');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/a11y.css" />
+  <link rel="stylesheet" href="css/pwa.css" />
+  <link rel="stylesheet" href="css/ui-lang.css" />
+  <link rel="stylesheet" href="css/typography-jp.css" />
+  <link rel="stylesheet" href="css/vip.css" />
+  <link rel="stylesheet" href="css/my-reading.css" />
+  <script src="js/ui-lang-init.js"></script>
+</head>
+<body class="shell-body">
+  <header data-shell-header></header>
+  <div class="shell-frame">
+    <aside class="shell-sidebar" data-shell-sidebar></aside>
+    <main class="shell-main">
+      <div class="mr-page">
+        <header class="mr-head">
+          <p class="mr-kicker" data-en="Reading Studio" data-bn="রিডিং স্টুডিও">Reading Studio</p>
+          <h1 class="mr-title" data-en="My Reading" data-bn="আমার পড়া">My Reading</h1>
+          <p class="mr-lead" data-en="Paste any Japanese passage for word-by-word lookup and audio playback. Save passages locally or use VIP Photo OCR (up to 30 photos/day)." data-bn="শব্দভিত্তিক লুকআপ ও অডিওর জন্য যেকোনো জাপানি অনুচ্ছেদ পেস্ট করুন। ডিভাইসে সংরক্ষণ করুন বা VIP ফটো OCR ব্যবহার করুন (দিনে সর্বোচ্চ ৩০টি ছবি)।">Paste any Japanese passage for word-by-word lookup and audio playback. Save passages locally or use VIP Photo OCR (up to 30 photos/day).</p>
+        </header>
+
+        <section class="mr-card" aria-label="Paste Japanese text">
+          <label for="mr-title-input" class="mr-status" data-en="Title (optional)" data-bn="শিরোনাম (ঐচ্ছিক)">Title (optional)</label>
+          <input id="mr-title-input" type="text" class="mr-input" lang="ja" dir="ltr" placeholder="Example: 朝のニュース" />
+          <label for="mr-input" class="mr-status" data-en="Japanese passage" data-bn="জাপানি অনুচ্ছেদ">Japanese passage</label>
+          <textarea id="mr-input" class="mr-textarea" lang="ja" dir="ltr" placeholder="ここに日本語の文章を貼り付けてください。"></textarea>
+          <div class="mr-actions">
+            <button type="button" id="mr-analyze" class="mr-btn mr-btn-primary" data-en="Analyze" data-bn="বিশ্লেষণ করুন">Analyze</button>
+            <button type="button" id="mr-speak" class="mr-btn" data-en="Read Aloud" data-bn="পড়ে শোনান">Read Aloud</button>
+            <button type="button" id="mr-save" class="mr-btn" data-en="Save" data-bn="সংরক্ষণ করুন">Save</button>
+            <button type="button" id="mr-clear" class="mr-btn" data-en="Clear" data-bn="মুছুন">Clear</button>
+          </div>
+          <p id="mr-status" class="mr-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="mr-card" aria-label="Interactive reader">
+          <div class="mr-row">
+            <strong data-en="Tap-to-Lookup Reader" data-bn="ট্যাপ-টু-লুকআপ রিডার">Tap-to-Lookup Reader</strong>
+          </div>
+          <div id="mr-reader" class="mr-reader" lang="ja" dir="ltr"></div>
+        </section>
+
+        <section class="mr-card" aria-label="VIP Photo OCR">
+          <div class="mr-row">
+            <strong data-en="Photo OCR (VIP)" data-bn="ফটো OCR (VIP)">Photo OCR (VIP)</strong>
+            <span id="mr-ocr-quota"></span>
+          </div>
+          <input id="mr-ocr-file" class="mr-file-input" type="file" accept="image/*" />
+          <div class="mr-actions">
+            <button type="button" id="mr-ocr-submit" class="mr-btn" data-en="Extract Japanese Text" data-bn="জাপানি টেক্সট বের করুন">Extract Japanese Text</button>
+            <a href="upgrade.html" class="mr-btn" data-en="Upgrade to VIP" data-bn="VIP-তে আপগ্রেড করুন">Upgrade to VIP</a>
+          </div>
+          <p id="mr-ocr-status" class="mr-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="mr-card" aria-label="Saved passages">
+          <strong data-en="Saved on this device" data-bn="এই ডিভাইসে সংরক্ষিত">Saved on this device</strong>
+          <ul id="mr-saved-list" class="mr-saved-list"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+  <nav class="shell-bottomnav" data-shell-bottomnav></nav>
+  <footer class="shell-footer" data-shell-footer></footer>
+  <aside class="shell-drawer" data-shell-drawer data-open="false"></aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/entitlements.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/ui-lang.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/my-reading.js" defer></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-furigana="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Translate | JP-Club</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nihongo_theme'); if (t) document.documentElement.setAttribute('data-theme', t);
+        var f = localStorage.getItem('nihongo_furigana'); if (f) document.documentElement.setAttribute('data-furigana', f);
+        var l = localStorage.getItem('nihongo_lang'); if (l) document.documentElement.setAttribute('lang', l === 'bn' ? 'bn' : 'en');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/a11y.css" />
+  <link rel="stylesheet" href="css/pwa.css" />
+  <link rel="stylesheet" href="css/ui-lang.css" />
+  <link rel="stylesheet" href="css/typography-jp.css" />
+  <link rel="stylesheet" href="css/vip.css" />
+  <link rel="stylesheet" href="css/translate.css" />
+  <script src="js/ui-lang-init.js"></script>
+</head>
+<body class="shell-body">
+  <header data-shell-header></header>
+  <div class="shell-frame">
+    <aside class="shell-sidebar" data-shell-sidebar></aside>
+    <main class="shell-main">
+      <div class="tr-page">
+        <header class="tr-head">
+          <p class="tr-kicker" data-en="Tools" data-bn="টুলস">Tools</p>
+          <h1 class="tr-title" data-en="Japanese Translator" data-bn="জাপানি অনুবাদক">Japanese Translator</h1>
+          <p class="tr-lead" data-en="Translate between Japanese, English, and Bengali. Free: 50/day up to 2,000 chars. VIP: unlimited fair-use up to 5,000 chars." data-bn="জাপানি, ইংরেজি ও বাংলার মধ্যে অনুবাদ করুন। ফ্রি: দিনে ৫০টি (সর্বোচ্চ ২,০০০ অক্ষর)। VIP: সীমাহীন ফেয়ার-ইউজ (সর্বোচ্চ ৫,০০০ অক্ষর)।">Translate between Japanese, English, and Bengali. Free: 50/day up to 2,000 chars. VIP: unlimited fair-use up to 5,000 chars.</p>
+          <div class="tr-meta-bar">
+            <span id="tr-quota"></span>
+            <span id="tr-tier-pill" class="vip-quota-pill" data-en="Free · up to 2,000 chars" data-bn="ফ্রি · সর্বোচ্চ ২,০০০ অক্ষর">Free · up to 2,000 chars</span>
+            <a href="upgrade.html" class="tr-btn" data-en="View VIP Plans" data-bn="VIP প্ল্যান দেখুন">View VIP Plans</a>
+          </div>
+        </header>
+
+        <div class="tr-controls" role="group" aria-label="Translation direction">
+          <button type="button" class="tr-pill" data-tr-dir="ja-en" aria-pressed="true" data-en="JP → EN" data-bn="JP → EN">JP → EN</button>
+          <button type="button" class="tr-pill" data-tr-dir="ja-bn" aria-pressed="false" data-en="JP → BN" data-bn="JP → BN">JP → BN</button>
+          <button type="button" class="tr-pill" data-tr-dir="en-ja" aria-pressed="false" data-en="EN → JP" data-bn="EN → JP">EN → JP</button>
+          <button type="button" class="tr-pill" data-tr-dir="bn-ja" aria-pressed="false" data-en="BN → JP" data-bn="BN → JP">BN → JP</button>
+        </div>
+
+        <section class="tr-card" aria-label="Source text">
+          <div class="tr-label-row">
+            <label for="tr-input" data-en="Source text" data-bn="মূল লেখা">Source text</label>
+            <span id="tr-counter" class="tr-counter">0 / 2000</span>
+          </div>
+          <textarea id="tr-input" class="tr-textarea" lang="ja" dir="ltr" placeholder="Type or paste text here..."></textarea>
+          <div class="tr-actions">
+            <button type="button" id="tr-submit" class="tr-btn tr-btn-primary" disabled data-en="Translate" data-bn="অনুবাদ করুন">Translate</button>
+            <button type="button" id="tr-clear" class="tr-btn" data-en="Clear" data-bn="মুছুন">Clear</button>
+          </div>
+        </section>
+
+        <section class="tr-card" aria-label="Translation result">
+          <div class="tr-label-row">
+            <span data-en="Translation" data-bn="অনুবাদ">Translation</span>
+          </div>
+          <div id="tr-output" class="tr-output" lang="en" dir="ltr" aria-live="polite"></div>
+          <p id="tr-status" class="tr-status" role="status" aria-live="polite"></p>
+          <div class="tr-actions">
+            <button type="button" id="tr-copy" class="tr-btn" data-en="Copy" data-bn="কপি">Copy</button>
+            <button type="button" id="tr-speak-out" class="tr-btn" data-en="Listen" data-bn="শুনুন">Listen</button>
+          </div>
+        </section>
+
+        <section class="tr-card" aria-label="Recent translations">
+          <div class="tr-label-row">
+            <span data-en="Recent (this device)" data-bn="সাম্প্রতিক (এই ডিভাইস)">Recent (this device)</span>
+            <button type="button" id="tr-clear-history" class="tr-btn" data-en="Clear history" data-bn="ইতিহাস মুছুন">Clear history</button>
+          </div>
+          <ul id="tr-history" class="tr-history-list"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+  <nav class="shell-bottomnav" data-shell-bottomnav></nav>
+  <footer class="shell-footer" data-shell-footer></footer>
+  <aside class="shell-drawer" data-shell-drawer data-open="false"></aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/entitlements.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/ui-lang.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/translate.js" defer></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>
