@@ -407,6 +407,20 @@ begin
 end;
 $$;
 
+-- Lock down SECURITY DEFINER RPCs: server-side Edge Functions (service_role) only.
+-- Prevents authenticated clients from calling approval, quota, device, or budget RPCs directly.
+revoke execute on function public.consume_daily_quota(uuid, text, integer) from public, anon, authenticated;
+grant execute on function public.consume_daily_quota(uuid, text, integer) to service_role;
+
+revoke execute on function public.register_user_device(uuid, text, text) from public, anon, authenticated;
+grant execute on function public.register_user_device(uuid, text, text) to service_role;
+
+revoke execute on function public.approve_payment_and_grant_vip(uuid, uuid, text) from public, anon, authenticated;
+grant execute on function public.approve_payment_and_grant_vip(uuid, uuid, text) to service_role;
+
+revoke execute on function public.check_ai_monthly_budget() from public, anon, authenticated;
+grant execute on function public.check_ai_monthly_budget() to service_role;
+
 -- ============================================================================
 -- Row-Level Security (RLS) — Server-Authoritative Enforcement
 -- ============================================================================

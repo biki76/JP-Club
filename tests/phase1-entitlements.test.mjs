@@ -27,6 +27,10 @@ assert.match(sql, /revoke all on public\.vip_content_items from anon,\s*authenti
 assert.doesNotMatch(sql, /create policy "vip_content_gated_read"/i, 'Direct client SELECT policy on vip_content_items must stay removed');
 assert.match(sql, /greatest\(coalesce\(expires_at, now\(\)\), now\(\)\)/i, 'VIP renewal must stack onto remaining time');
 assert.match(sql, /ai_monthly_cost_cap_usd/i, 'Global AI monthly cost cap must be configured');
+assert.match(sql, /revoke execute on function public\.approve_payment_and_grant_vip\(uuid, uuid, text\) from public, anon, authenticated;/i, 'approve_payment_and_grant_vip must revoke client EXECUTE');
+assert.match(sql, /revoke execute on function public\.consume_daily_quota\(uuid, text, integer\) from public, anon, authenticated;/i, 'consume_daily_quota must revoke client EXECUTE');
+assert.match(sql, /revoke execute on function public\.register_user_device\(uuid, text, text\) from public, anon, authenticated;/i, 'register_user_device must revoke client EXECUTE');
+assert.match(sql, /revoke execute on function public\.check_ai_monthly_budget\(\) from public, anon, authenticated;/i, 'check_ai_monthly_budget must revoke client EXECUTE');
 assert.match(sql, /\('vip_3m'.*90,\s*380,\s*3\.00/i, '3-month half-price plan (380 BDT / $3) must be seeded');
 assert.match(sql, /\('vip_6m'.*180,\s*630,\s*5\.00/i, '6-month half-price plan (630 BDT / $5) must be seeded');
 assert.match(sql, /\('vip_1y'.*365,\s*1000,\s*8\.00/i, '1-year half-price plan (1000 BDT / $8) must be seeded');
