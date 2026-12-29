@@ -43,6 +43,7 @@
     if (this !== window.localStorage) return;
     if (!SYNC_KEY_SET[key]) return;
     markDirty(key);
+    window.dispatchEvent(new CustomEvent('storage:updated', { detail: { key: key } }));
   };
 
   function markDirty(key) {
@@ -249,7 +250,7 @@
         meta[key] = Math.max(la, ra);
       });
       writeJSON(META_KEY, meta);
-      if (changed.length) emit('pulled', { keys: changed });
+      if (changed.length) { emit('pulled', { keys: changed }); window.dispatchEvent(new CustomEvent('sync:completed', { detail: { phase: 'pull', keys: changed } })); }
     } catch (err) {
       console.warn('[cloud] pull failed', err);
       emit('error', { phase: 'pull', error: err });
@@ -282,7 +283,7 @@
         pushed.push(key);
       }
       clearDirty(pushed);
-      emit('pushed', { keys: pushed });
+      emit('pushed', { keys: pushed }); window.dispatchEvent(new CustomEvent('sync:completed', { detail: { phase: 'push', keys: pushed } }));
     } catch (err) {
       console.warn('[cloud] push failed', err);
       emit('error', { phase: 'push', error: err });

@@ -28,12 +28,12 @@
     },
     {
       id: 'edrdg-kanji',
-      title_en: 'EDRDG KANJIDIC2 & KRADFILE',
-      title_bn: 'EDRDG KANJIDIC2 ও KRADFILE',
+      title_en: 'EDRDG KANJIDIC2, KRADFILE/RADKFILE & JMdict',
+      title_bn: 'EDRDG KANJIDIC2, KRADFILE/RADKFILE ও JMdict',
       license: 'CC BY-SA 4.0',
       author: 'Electronic Dictionary Research and Development Group',
-      desc_en: 'Kanji radical decompositions and reading metadata are aligned with EDRDG open linguistic datasets under CC BY-SA 4.0.',
-      desc_bn: 'কাঞ্জি র‍্যাডিক্যাল ও উচ্চারণ তথ্য EDRDG-এর উন্মুক্ত ডেটাসেট (CC BY-SA 4.0) অনুসরণে ব্যবহৃত।',
+      desc_en: 'Dictionary entries (JMdict), kanji readings (KANJIDIC2), and radical decompositions (KRADFILE/RADKFILE) are derived from EDRDG open linguistic datasets under CC BY-SA 4.0.',
+      desc_bn: 'অভিধান এন্ট্রি (JMdict), কাঞ্জি উচ্চারণ (KANJIDIC2) এবং র‍্যাডিক্যাল তথ্য (KRADFILE/RADKFILE) EDRDG-এর উন্মুক্ত ডেটাসেট (CC BY-SA 4.0) থেকে ব্যবহৃত।',
       url: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project',
       link_en: 'Visit EDRDG →',
       link_bn: 'EDRDG দেখুন →'

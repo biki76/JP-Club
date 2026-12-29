@@ -1,5 +1,5 @@
-// bust 1798118691
-/* Service worker v141
+// bust 1798518223
+/* Service worker v142
  *  - Never caches *.supabase.co (per-user JWTs).
  *  - Precaches the app shell (pages, css, js, offline page) so the site works
  *    offline from the very first visit, under any base path (e.g. /JP-Club/).
@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const VERSION    = 'v141';
+const VERSION    = 'v142';
 const APP_CACHE  = `nihongo-${VERSION}-app`;
 const DATA_CACHE = `nihongo-${VERSION}-data`;
 const EXT_CACHE  = `nihongo-${VERSION}-ext`;
@@ -68,7 +68,6 @@ const PRECACHE = [
   'js/home.js',
   'js/data-schemas.js',
   'js/data-loader.js',
-  'js/lesson.js',
   'js/audio-engine.js',
   'js/audio-ui.js',
   'js/srs.js',
@@ -137,6 +136,37 @@ const PRECACHE = [
   'data/shadowing/inter.json',
   'data/shadowing/business.json',
   'data/shadowing/domains.json',
+  // Added in v142 audit
+  'grammar.html',
+  'shinkanzen.html',
+  'temabetsu.html',
+  'tutor.html',
+  'privacy.html',
+  'terms.html',
+  'css/tailwind.css',
+  'css/ui-lang.css',
+  'css/home-fix.css',
+  'css/lessons.css',
+  'css/kana.css',
+  'css/dictionary.css',
+  'css/credits.css',
+  'css/progress-speaking.css',
+  'css/tracks.css',
+  'css/tutor.css',
+  'css/tutor-page.css',
+  'css/tutor-voice.css',
+  'js/ui-lang.js',
+  'js/lessons.js',
+  'js/lesson-practice.js',
+  'js/lesson-questions.js',
+  'js/progress-speaking.js',
+  'js/tracks.js',
+  'js/tutor-page.js',
+  'js/tutor-voice.js',
+  'js/mimikara.js',
+  'js/shinkanzen.js',
+  'js/phrase-of-day.js',
+  'js/home-hero.js',
 ];
 
 self.addEventListener('install', (event) => {

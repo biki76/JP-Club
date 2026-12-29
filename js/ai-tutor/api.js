@@ -2,7 +2,7 @@
   'use strict';
 
   const SUPABASE_URL = window.SUPABASE_CONFIG?.url;
-  const SUPABASE_KEY = window.SUPABASE_CONFIG?.publishableKey;
+  const SUPABASE_KEY = window.SUPABASE_CONFIG?.anonKey || window.SUPABASE_CONFIG?.publishableKey;
 
   async function getAuthToken() {
     var client = window.__sb || (window.CloudSync && window.CloudSync.client);
