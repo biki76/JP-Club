@@ -112,10 +112,10 @@ console.log('  [PASS] 5. Edge Function auth & secret hygiene verified');
 
 // 6. Service Worker precache check
 const sw = fs.readFileSync('sw.js', 'utf8');
-assert.match(sw, /const VERSION\s*=\s*'v143';/, 'sw.js must be bumped to v143');
+assert.match(sw, /const VERSION\s*=\s*'v144';/, 'sw.js must be bumped to v144');
 for (const asset of ['upgrade.html', 'admin.html', 'refund-policy.html', 'css/vip.css', 'js/entitlements.js', 'js/upgrade.js', 'js/admin.js']) {
   assert.ok(sw.includes(`'${asset}'`), `sw.js PRECACHE must include ${asset}`);
 }
-console.log('  [PASS] 6. sw.js v143 PRECACHE completeness verified');
+console.log('  [PASS] 6. sw.js v144 PRECACHE completeness verified');
 
 console.log('\nALL 6 PHASE 1 VERIFICATION SUITES PASSED.');

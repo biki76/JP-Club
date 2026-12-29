@@ -24,7 +24,7 @@
     var active = params.get('deck') || 'lesson';
     var tabs = [
       { id: 'lesson', href: 'flashcards.html?deck=lesson', en: 'Lesson Vocab', bn: 'পাঠের শব্দ' },
-      { id: 'combined', href: 'flashcards.html?deck=combined', en: 'Combined Lesson', bn: 'সম্মিলিত পাঠ' },
+      { id: 'combined', href: 'flashcards.html?deck=combined&lesson=all', en: 'Combined Lesson', bn: 'সম্মিলিত পাঠ' },
       { id: 'kanji', href: 'kanji.html', en: 'Kanji SRS', bn: 'কাঞ্জি SRS' },
       { id: 'jlpt', href: 'mimikara.html', en: 'JLPT Decks', bn: 'JLPT ডেক' },
       { id: 'grammar', href: 'grammar.html', en: 'Grammar SRS', bn: 'ব্যাকরণ SRS' }
@@ -32,7 +32,7 @@
 
     var tabsHtml = tabs.map(function (t) {
       var cur = t.id === active ? ' aria-current="page"' : '';
-      return '<a class="fc-hub__tab" href="' + t.href + '"' + cur + '>' + esc(bn ? t.bn : t.en) + '</a>';
+      return '<a class="fc-hub__tab" href="' + esc(t.href) + '"' + cur + '>' + esc(bn ? t.bn : t.en) + '</a>';
     }).join('');
 
     var isVip = Boolean(vipState && vipState.entitlement && vipState.entitlement.is_vip);

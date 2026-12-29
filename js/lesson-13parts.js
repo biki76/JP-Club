@@ -2,10 +2,10 @@
   'use strict';
 
   var PARTS = [
-    { n: 1, key: 'vocab', en: 'Vocabulary', bn: 'শব্দভাণ্ডার', kind: 'tab' },
+    { n: 1, key: 'vocabulary', en: 'Vocabulary', bn: 'শব্দভাণ্ডার', kind: 'tab' },
     { n: 2, key: 'grammar', en: 'Grammar', bn: 'ব্যাকরণ', kind: 'tab' },
     { n: 3, key: 'kanji', en: 'Kanji', bn: 'কাঞ্জি', kind: 'tab' },
-    { n: 4, key: 'audio', en: 'Audio', bn: 'অডিও', kind: 'tab' },
+    { n: 4, key: 'listening', en: 'Audio', bn: 'অডিও', kind: 'tab' },
     { n: 5, key: 'practice', en: 'Practice', bn: 'অনুশীলন', kind: 'tab' },
     { n: 6, key: 'drill-a', en: 'Drill A', bn: 'ড্রিল A', kind: 'extra' },
     { n: 7, key: 'drill-b', en: 'Drill B', bn: 'ড্রিল B', kind: 'extra' },
@@ -17,11 +17,11 @@
     { n: 13, key: 'timed', en: 'Timed Test', bn: 'সময়সীমা পরীক্ষা', kind: 'link', href: 'quiz.html' }
   ];
 
-  var lessonId = new URLSearchParams(window.location.search).get('lesson') || 'minna-001';
   var cache = { vocab: [], grammar: [] };
 
   function isBn() {
-    var l = document.documentElement.getAttribute('lang') || '';
+    var l = document.documentElement.getAttribute('data-ui-lang') || document.documentElement.getAttribute('lang');
+    if (l === 'en') return false;
     if (l === 'bn') return true;
     try {
       var k = localStorage.getItem('nihongo_ui_lang') || localStorage.getItem('nihongo_lang') || localStorage.getItem('jpclub_lang') || '';
@@ -37,11 +37,11 @@
       .replace(/"/g, '&quot;');
   }
 
-  async function ensureLessonData() {
+  async function ensureLessonData(lessonId) {
     if (cache.vocab.length || cache.grammar.length) return;
     try {
       var [vRes, gRes] = await Promise.all([
-        fetch('data/lessons/' + lessonId + '/vocab.json'),
+        fetch('data/lessons/' + lessonId + '/vocabulary.json'),
         fetch('data/lessons/' + lessonId + '/grammar.json')
       ]);
       if (vRes.ok) {
@@ -56,24 +56,14 @@
   }
 
   function activateExistingTab(key) {
-    var tabs = document.querySelectorAll('#lv-tabs [role="tab"]');
-    for (var i = 0; i < tabs.length; i++) {
-      var txt = (tabs[i].textContent || '').toLowerCase();
-      if (txt.indexOf(key) !== -1) {
-        tabs[i].click();
-        tabs[i].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        return true;
-      }
+    var tab = document.querySelector('#lv-tabs [data-tab="' + key + '"]');
+    if (tab) {
+      tab.click();
+      tab.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    return false;
   }
 
-  async function renderExtra(panel, key) {
-    var bn = isBn();
-    panel.hidden = false;
-    panel.innerHTML = '<p class="l13-muted">' + esc(bn ? 'লোড হচ্ছে…' : 'Loading…') + '</p>';
-    await ensureLessonData();
-
+  function renderExtra(panel, key, bn) {
     if (key === 'patterns' || key === 'drill-a') {
       var items = cache.grammar.slice(0, 6);
       if (!items.length) {
@@ -95,9 +85,11 @@
         return;
       }
       panel.innerHTML = words.map(function (w, i) {
-        var jp = w.ja || w.jp || w.word || w.kanji || '';
+        var jp = w.ja || w.jp || w.word || w.kanji || w.furigana || '';
         var rd = w.furigana || w.reading || w.kana || '';
-        var mn = bn ? (w.bn || w.meaning_bn || w.en || w.meaning || '') : (w.en || w.meaning_en || w.meaning || '');
+        if (rd === jp) rd = '';
+        var enMeaning = w.english_meaning || w.en || w.meaning_en || w.meaning || '';
+        var mn = bn ? (w.bengali_meaning || w.bn || w.meaning_bn || enMeaning) : enMeaning;
         return '<div class="l13-row"><p class="l13-jp" lang="ja" dir="ltr">' + (i + 1) + '. ' + esc(jp) + (rd ? ' (' + esc(rd) + ')' : '') + '</p><p class="l13-muted">' + esc(bn ? 'এই শব্দটি দিয়ে নিজের একটি বাক্য বলুন — অর্থ: ' + mn : 'Say an original sentence using this word — meaning: ' + mn) + '</p></div>';
       }).join('') + '<p class="l13-muted"><a href="conjugation.html">' + esc(bn ? 'ক্রিয়া ও বিশেষণ কনজুগেশন ড্রিল খুলুন' : 'Open Verb & Adjective Conjugation Drills') + '</a></p>';
       return;
@@ -128,23 +120,27 @@
   function init() {
     var head = document.getElementById('lv-head');
     if (!head || !head.parentNode) return;
+    // The lesson page resolves all supported URL forms before loading its data.
+    var lessonId = window.state.slug;
     var bn = isBn();
     var section = document.createElement('section');
     section.className = 'l13-strip';
-    section.setAttribute('aria-label', bn ? '১৩-অংশের পাঠ কাঠামো' : '13-part lesson roadmap');
+    section.setAttribute('data-aria-label-en', '13-part lesson roadmap');
+    section.setAttribute('data-aria-label-bn', '১৩-অংশের পাঠ কাঠামো');
+    section.setAttribute('aria-label', section.getAttribute(bn ? 'data-aria-label-bn' : 'data-aria-label-en'));
 
     var chips = PARTS.map(function (p) {
-      var label = '<span class="l13-chip__num">' + p.n + '</span><span>' + esc(bn ? p.bn : p.en) + '</span>';
+      var label = '<span class="l13-chip__num">' + p.n + '</span><span data-en="' + esc(p.en) + '" data-bn="' + esc(p.bn) + '">' + esc(bn ? p.bn : p.en) + '</span>';
       if (p.kind === 'link') {
         var href = p.href === 'flashcards.html?deck=lesson' ? ('flashcards.html?deck=lesson&lesson=' + encodeURIComponent(lessonId)) : p.href;
-        return '<a class="l13-chip" href="' + href + '">' + label + '</a>';
+        return '<a class="l13-chip" href="' + esc(href) + '">' + label + '</a>';
       }
       return '<button type="button" class="l13-chip" data-l13-key="' + p.key + '" data-l13-kind="' + p.kind + '">' + label + '</button>';
     }).join('');
 
     section.innerHTML =
       '<div class="l13-strip__head">' +
-        '<h2 class="l13-strip__title">' + esc(bn ? '১৩-অংশের পাঠ পথনকশা' : '13-Part Lesson Roadmap') + '</h2>' +
+        '<h2 class="l13-strip__title" data-en="13-Part Lesson Roadmap" data-bn="১৩-অংশের পাঠ পথনকশা">' + esc(bn ? '১৩-অংশের পাঠ পথনকশা' : '13-Part Lesson Roadmap') + '</h2>' +
       '</div>' +
       '<div class="l13-grid">' + chips + '</div>' +
       '<div class="l13-panel" id="l13-panel" hidden aria-live="polite"></div>';
@@ -152,15 +148,37 @@
     head.parentNode.insertBefore(section, head.nextSibling);
 
     var panel = section.querySelector('#l13-panel');
+    var openKey = null;
+    var generation = 0;
+
+    async function showPanel(key) {
+      var current = ++generation;
+      var inBengali = bn;
+      panel.hidden = false;
+      panel.innerHTML = '<p class="l13-muted">' + esc(inBengali ? 'লোড হচ্ছে…' : 'Loading…') + '</p>';
+      await ensureLessonData(lessonId);
+      if (current === generation) renderExtra(panel, key, inBengali);
+    }
+
+    window.addEventListener('languageChanged', function (event) {
+      var nextBn = event.detail ? event.detail.lang === 'bn' : isBn();
+      if (bn === nextBn) return;
+      bn = nextBn;
+      if (openKey) showPanel(openKey);
+    });
+
     section.querySelectorAll('[data-l13-key]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-l13-key');
         var kind = btn.getAttribute('data-l13-kind');
         if (kind === 'tab') {
+          openKey = null;
+          generation++;
           panel.hidden = true;
           activateExistingTab(key);
         } else {
-          renderExtra(panel, key);
+          openKey = key;
+          showPanel(key);
         }
       });
     });

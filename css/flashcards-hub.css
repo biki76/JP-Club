@@ -30,7 +30,7 @@
 
 .fc-hub__tab[aria-current="page"] {
   background: var(--primary);
-  color: var(--primary-ink);
+  color: var(--on-primary);
   border-color: var(--primary);
 }
 

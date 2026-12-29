@@ -7,7 +7,7 @@
     mode: 'drill',
     group: 'all',
     current: null,
-    answered: false,
+    selectedAnswer: null,
     stats: { correct: 0, total: 0, streak: 0 }
   };
 
@@ -50,7 +50,11 @@
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = 'ja-JP';
-      u.rate = Number((localStorage.getItem('nihongo_audio_rate') || '0.95')) || 0.95;
+      u.rate = 0.95;
+      try {
+        var rate = Number(localStorage.getItem('nihongo_audio_rate'));
+        if (rate >= 0.1 && rate <= 10) u.rate = rate;
+      } catch (_) {}
       window.speechSynthesis.speak(u);
     } catch (_) {}
   }
@@ -146,8 +150,8 @@
     root.innerHTML =
       '<div class="conj-card">' +
         '<div class="conj-stats">' +
-          '<span>' + esc(bn ? 'সঠিক: ' : 'Correct: ') + state.stats.correct + '/' + state.stats.total + '</span>' +
-          '<span>' + esc(bn ? 'ধারাবাহিকতা: ' : 'Streak: ') + state.stats.streak + '</span>' +
+          '<span id="conj-score"></span>' +
+          '<span id="conj-streak"></span>' +
         '</div>' +
         '<div class="conj-prompt">' +
           '<span class="conj-target-badge">' + esc(bn ? q.form.label_bn : q.form.label_en) + '</span>' +
@@ -166,45 +170,54 @@
     var listenBtn = document.getElementById('conj-listen-prompt');
     if (listenBtn) listenBtn.addEventListener('click', function () { speak(q.item.dict); });
 
-    root.querySelectorAll('[data-opt]').forEach(function (btn) {
+    var options = root.querySelectorAll('[data-opt]');
+    var feedback = root.querySelector('#conj-feedback');
+    var nextBtn = root.querySelector('#conj-next');
+
+    function updateStats() {
+      root.querySelector('#conj-score').textContent = (bn ? 'সঠিক: ' : 'Correct: ') + state.stats.correct + '/' + state.stats.total;
+      root.querySelector('#conj-streak').textContent = (bn ? 'ধারাবাহিকতা: ' : 'Streak: ') + state.stats.streak;
+    }
+
+    function showAnswer() {
+      var ok = state.selectedAnswer === q.answer;
+      options.forEach(function (btn) {
+        var option = btn.getAttribute('data-opt');
+        if (option === q.answer) btn.setAttribute('data-state', 'correct');
+        else if (option === state.selectedAnswer) btn.setAttribute('data-state', 'wrong');
+      });
+      feedback.textContent = (ok ? (bn ? 'সঠিক! ' : 'Correct! ') : (bn ? 'সঠিক উত্তর: ' + q.answer + ' — ' : 'Answer: ' + q.answer + ' — ')) +
+        (bn ? q.form.rule_bn : q.form.rule_en);
+      feedback.hidden = false;
+      nextBtn.hidden = false;
+    }
+
+    updateStats();
+    if (state.selectedAnswer !== null) showAnswer();
+
+    options.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (state.answered) return;
-        state.answered = true;
-        var chosen = btn.getAttribute('data-opt');
-        var ok = chosen === q.answer;
+        if (state.selectedAnswer !== null) return;
+        state.selectedAnswer = btn.getAttribute('data-opt');
         state.stats.total += 1;
-        if (ok) {
+        if (state.selectedAnswer === q.answer) {
           state.stats.correct += 1;
           state.stats.streak += 1;
-          btn.setAttribute('data-state', 'correct');
         } else {
           state.stats.streak = 0;
-          btn.setAttribute('data-state', 'wrong');
-          root.querySelectorAll('[data-opt]').forEach(function (b) {
-            if (b.getAttribute('data-opt') === q.answer) b.setAttribute('data-state', 'correct');
-          });
         }
         saveStats();
+        updateStats();
+        showAnswer();
         speak(q.answer);
-        var fb = document.getElementById('conj-feedback');
-        if (fb) {
-          fb.hidden = false;
-          fb.textContent = (ok ? (bn ? 'সঠিক! ' : 'Correct! ') : (bn ? 'সঠিক উত্তর: ' + q.answer + ' — ' : 'Answer: ' + q.answer + ' — ')) +
-            (bn ? q.form.rule_bn : q.form.rule_en);
-        }
-        var nextBtn = document.getElementById('conj-next');
-        if (nextBtn) nextBtn.hidden = false;
       });
     });
 
-    var nextBtn = document.getElementById('conj-next');
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
-        state.answered = false;
-        state.current = pickQuestion();
-        render();
-      });
-    }
+    nextBtn.addEventListener('click', function () {
+      state.selectedAnswer = null;
+      state.current = pickQuestion();
+      render();
+    });
   }
 
   function bindToolbar() {
@@ -221,7 +234,7 @@
       btn.addEventListener('click', function () {
         state.group = btn.getAttribute('data-conj-group');
         state.current = null;
-        state.answered = false;
+        state.selectedAnswer = null;
         document.querySelectorAll('[data-conj-group]').forEach(function (b) {
           b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
         });

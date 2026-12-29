@@ -176,7 +176,8 @@
     };
     const asList = v => Array.isArray(v) ? v : (v ? [v] : []);
 
-    let state = { n: 1, data: {}, tab: 'vocabulary', slug: null };
+    const initialLesson = numFromURL();
+    let state = { n: initialLesson, data: {}, tab: 'vocabulary', slug: slug(initialLesson) };
     window.state = state;
 
     const TABS = [
