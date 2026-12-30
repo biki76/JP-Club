@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "track": "kanji-n4-gold-sample",
+  "review_status": "needs human review",
+  "license": "EDRDG KANJIDIC2 (CC BY-SA 4.0) + JP-Club Original BN/EN Mnemonics",
+  "kanji": [
+    {
+      "id": "n4-gold-01",
+      "char": "駅",
+      "topic": "travel",
+      "strokes": 14,
+      "on": "エキ",
+      "kun": "",
+      "en": "station",
+      "bn": "স্টেশন",
+      "mnem_en": "A horse (馬) waiting beside a measuring stick (尺) marks the exact stop — a station.",
+      "mnem_bn": "ঘোড়া (馬) আর মাপকাঠি (尺) পাশাপাশি — আগে ঘোড়ার গাড়ির নির্দিষ্ট থামার জায়গা, এখন ট্রেন স্টেশন।",
+      "compounds": "駅前(えきまえ) in front of the station; 東京駅(とうきょうえき) Tokyo Station"
+    },
+    {
+      "id": "n4-gold-02",
+      "char": "病",
+      "topic": "health",
+      "strokes": 10,
+      "on": "ビョウ・ヘイ",
+      "kun": "や-む・やまい",
+      "en": "illness, sick",
+      "bn": "অসুস্থতা, রোগ",
+      "mnem_en": "Resting under the sickness roof (疒) on a bed frame (丙) when you have an illness.",
+      "mnem_bn": "অসুখের ছাউনির (疒) নিচে বিছানায় শুয়ে থাকা — অসুস্থতা বা রোগ।",
+      "compounds": "病院(びょういん) hospital; 病気(びょうき) illness"
+    },
+    {
+      "id": "n4-gold-03",
+      "char": "院",
+      "topic": "places",
+      "strokes": 10,
+      "on": "イン",
+      "kun": "",
+      "en": "institution, hospital, academy",
+      "bn": "প্রতিষ্ঠান, হাসপাতাল",
+      "mnem_en": "A walled mound (阝) housing a complete roofed building (完) — an official institution.",
+      "mnem_bn": "প্রাচীরের (阝) ভেতরে সম্পূর্ণ ছাদযুক্ত ভবন (完) — কোনো বড় প্রতিষ্ঠান বা হাসপাতাল।",
+      "compounds": "病院(びょういん) hospital; 大学院(だいがくいん) graduate school"
+    },
+    {
+      "id": "n4-gold-04",
+      "char": "運",
+      "topic": "action",
+      "strokes": 12,
+      "on": "ウン",
+      "kun": "はこ-ぶ",
+      "en": "carry, transport, luck",
+      "bn": "বহন করা, পরিবহন, ভাগ্য",
+      "mnem_en": "A covered vehicle (軍) moving smoothly along a road (辶) carries goods and good fortune.",
+      "mnem_bn": "রাস্তায় (辶) ঢাকা গাড়ি (軍) এগিয়ে যাচ্ছে — জিনিস বহন করা বা সৌভাগ্য বয়ে আনা।",
+      "compounds": "運転(うんてん) driving; 運動(うんどう) exercise"
+    },
+    {
+      "id": "n4-gold-05",
+      "char": "転",
+      "topic": "action",
+      "strokes": 11,
+      "on": "テン",
+      "kun": "ころ-がる・ころ-ぶ",
+      "en": "revolve, roll, turn over",
+      "bn": "ঘোরা, গড়িয়ে যাওয়া, পরিবর্তন",
+      "mnem_en": "A wheeled cart (車) spinning like drifting clouds (云) rolls and turns forward.",
+      "mnem_bn": "চাকাযুক্ত গাড়ি (車) মেঘের (云) মতো ঘুরে ঘুরে এগিয়ে চলছে — ঘোরা বা চালানো।",
+      "compounds": "自転車(じてんしゃ) bicycle; 運転手(うんてんしゅ) driver"
+    }
+  ]
+}

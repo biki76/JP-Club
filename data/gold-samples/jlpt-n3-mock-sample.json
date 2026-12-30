@@ -1,0 +1,89 @@
+{
+  "id": "n3-gold-sample-01",
+  "level": "N3",
+  "set": 1,
+  "original_practice_mock": true,
+  "review_status": "needs human review",
+  "label_en": "Original Practice Mock · N3 Gold Sample",
+  "label_bn": "মৌলিক অনুশীলন মক · N3 গোল্ড স্যাম্পল",
+  "minutes": 10,
+  "passTotalPct": 60,
+  "passSectionPct": 35,
+  "questions": [
+    {
+      "num": 1,
+      "section": "vocab",
+      "prompt": "電車の 時間を 確認（かくにん）してから 出かけましょう。 の「確認」の 意味に いちばん 近い ものは どれですか。",
+      "script": "",
+      "options": [
+        "たしかめる こと",
+        "わすれる こと",
+        "やめる こと",
+        "おくれる こと"
+      ],
+      "answer": 0,
+      "explanation": "確認 (かくにん) means to confirm/check (たしかめる). বাংলা: নিশ্চিত করা বা যাচাই করা।",
+      "lines": []
+    },
+    {
+      "num": 2,
+      "section": "vocab",
+      "prompt": "あしたの 会議は 午後三時に 変更（　）なりました。",
+      "script": "",
+      "options": [
+        "を",
+        "で",
+        "に",
+        "が"
+      ],
+      "answer": 2,
+      "explanation": "変更になる (to be changed) takes the particle に. বাংলা: পরিবর্তিত হওয়া বোঝাতে に বসে।",
+      "lines": []
+    },
+    {
+      "num": 3,
+      "section": "grammar",
+      "prompt": "雨が ふりそうなので、かさを もって 行った（　）いいですよ。",
+      "script": "",
+      "options": [
+        "ほうが",
+        "ものが",
+        "ことが",
+        "わけが"
+      ],
+      "answer": 0,
+      "explanation": "た-form + ほうがいい expresses strong friendly advice ('you had better...'). বাংলা: পরামর্শ দিতে た-ফর্ম + ほうがいい ব্যবহৃত হয়।",
+      "lines": []
+    },
+    {
+      "num": 4,
+      "section": "grammar",
+      "prompt": "日本へ 来た（　）の ころは、漢字が ぜんぜん 読めませんでした。",
+      "script": "",
+      "options": [
+        "ばかり",
+        "ながら",
+        "ほど",
+        "しか"
+      ],
+      "answer": 0,
+      "explanation": "た-form + ばかり means 'just did / newly arrived'. বাংলা: সদ্য ঘটেছে বোঝাতে た-ফর্ম + ばかり বসে।",
+      "lines": []
+    },
+    {
+      "num": 5,
+      "section": "reading",
+      "prompt": "お知らせ：「図書館は 今週の 金曜日、システム点検の ため 午後二時から 休館します。本の 返却は 入口の ポストを ご利用ください。」金曜日の 午後三時に できる ことは 何ですか。",
+      "script": "",
+      "options": [
+        "図書館の 中で 本を 読む",
+        "入口の ポストに 本を 返す",
+        "新しい 本を 借りる",
+        "システム点検を 申し込む"
+      ],
+      "answer": 1,
+      "explanation": "The library closes from 2:00 PM Friday, so at 3:00 PM you can only return books via the entrance drop-box (入口のポスト). বাংলা: দুপুর ২টা থেকে বন্ধ থাকায় ৩টায় শুধু প্রবেশপথের বক্সে বই ফেরত দেওয়া যাবে।",
+      "lines": []
+    }
+  ]
+}

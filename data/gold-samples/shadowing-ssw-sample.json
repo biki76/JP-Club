@@ -1,0 +1,81 @@
+{
+  "version": "1.0.0",
+  "track": "ssw-gold-sample",
+  "review_status": "needs human review",
+  "license": "JP-Club 100% Original Content",
+  "dialogues": [
+    {
+      "id": "sh-ssw-gold-01",
+      "level": "N4",
+      "tag_en": "Clinic Reception",
+      "tag_bn": "ক্লিনিক রিসেপশন",
+      "title_jp": "はじめての びょういん うけつけ",
+      "title_en": "First Visit at a Clinic Reception",
+      "title_bn": "ক্লিনিকের রিসেপশনে প্রথমবার",
+      "tip_en": "Use ～を持っていますか (do you have ~?) and きのうから (since yesterday) to describe symptoms clearly.",
+      "tip_bn": "লক্ষণ স্পষ্টভাবে বলতে きのうから (গতকাল থেকে) এবং ～が あります (আছে) গঠনটি ব্যবহার করুন।",
+      "lines": [
+        {
+          "role": "A",
+          "speaker_en": "Receptionist (A)",
+          "speaker_bn": "রিসেপশনিস্ট (A)",
+          "ja": "こんにちは。きょうは どう されましたか。",
+          "furigana": "こんにちは。きょうは どう されましたか。",
+          "bn": "হ্যালো। আজ আপনার কী সমস্যা হয়েছে?",
+          "en": "Hello. What brings you in today?",
+          "audio": ""
+        },
+        {
+          "role": "B",
+          "speaker_en": "Rahim (B)",
+          "speaker_bn": "রহিম (B)",
+          "ja": "きのうから ねつと のどの いたみが あります。",
+          "furigana": "きのうから ねつと のどの いたみが あります。",
+          "bn": "গতকাল থেকে আমার জ্বর আর গলা ব্যথা আছে।",
+          "en": "I have had a fever and a sore throat since yesterday.",
+          "audio": ""
+        },
+        {
+          "role": "A",
+          "speaker_en": "Receptionist (A)",
+          "speaker_bn": "রিসেপশনিস্ট (A)",
+          "ja": "わかりました。ほけんしょうを おもちですか。",
+          "furigana": "わかりました。ほけんしょうを おもちですか。",
+          "bn": "বুঝেছি। আপনার কাছে কি হেলথ ইনস্যুরেন্স কার্ড আছে?",
+          "en": "Understood. Do you have your health insurance card with you?",
+          "audio": ""
+        },
+        {
+          "role": "B",
+          "speaker_en": "Rahim (B)",
+          "speaker_bn": "রহিম (B)",
+          "ja": "はい、こちらです。おねがいします。",
+          "furigana": "はい、こちらです。おねがいします。",
+          "bn": "জি, এই যে। দয়া করে নিন।",
+          "en": "Yes, here it is. Thank you.",
+          "audio": ""
+        },
+        {
+          "role": "A",
+          "speaker_en": "Receptionist (A)",
+          "speaker_bn": "রিসেপশনিস্ট (A)",
+          "ja": "ありがとうございます。この かみに なまえと じゅうしょを かいて ください。",
+          "furigana": "ありがとうございます。この かみに なまえと じゅうしょを かいて ください。",
+          "bn": "ধন্যবাদ। দয়া করে এই কাগজে আপনার নাম আর ঠিকানা লিখুন।",
+          "en": "Thank you. Please write your name and address on this form.",
+          "audio": ""
+        },
+        {
+          "role": "B",
+          "speaker_en": "Rahim (B)",
+          "speaker_bn": "রহিম (B)",
+          "ja": "はい、わかりました。かいたら うけつけに だしますね。",
+          "furigana": "はい、わかりました。かいたら うけつけに だしますね。",
+          "bn": "জি, বুঝেছি। লেখা হলে রিসেপশনে জমা দেব।",
+          "en": "Got it. Once I finish writing, I'll hand it in at reception.",
+          "audio": ""
+        }
+      ]
+    }
+  ]
+}
