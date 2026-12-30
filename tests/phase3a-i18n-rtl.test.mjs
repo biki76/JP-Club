@@ -17,6 +17,9 @@ for (const code of locales) {
   for (const k of Object.keys(data.strings)) union.add(k);
 }
 
+const MIN_BASELINE_KEYS = 364;
+assert.ok(union.size >= MIN_BASELINE_KEYS, `Expected at least ${MIN_BASELINE_KEYS} baseline keys, found ${union.size}`);
+
 const commercialRe = /minna no nihongo|shin\s*kanzen|mimi\s*kara|sou\s*matome/i;
 const requiredKeys = [
   'Email', 'Menu', 'Upgrade VIP', 'Conjugation', 'Translate', 'My Reading',
