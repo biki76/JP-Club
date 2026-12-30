@@ -663,16 +663,42 @@
   var mounted = false;
   function doMount(anchor) {
     if (mounted) return; mounted = true;
+    var phraseHost = document.querySelector('.hero__phrase');
+    if (!phraseHost) return;
     build();
-    if (anchor && anchor.parentNode) {
-      var row = document.createElement('div');
-      row.className = 'slimo-row';
-      anchor.parentNode.insertBefore(row, anchor);
-      row.appendChild(anchor);
-      row.appendChild(widget);
-    } else {
-      widget.classList.add('slimo-widget--float');
-      document.body.appendChild(widget);
+    var stage = phraseHost.querySelector('.slimo-playground');
+    if (!stage) {
+      stage = document.createElement('div');
+      stage.className = 'slimo-playground';
+      stage.setAttribute('aria-label', 'Slimo companion');
+      phraseHost.appendChild(stage);
+    }
+    widget.classList.remove('slimo-widget--float');
+    widget.classList.add('slimo-widget--playground');
+    stage.appendChild(widget);
+
+    // Gentle roaming, jumping, smiling, cheering, and sleeping strictly inside the Daily Phrase stage
+    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var pos = 0;
+      var dir = 1;
+      var moods = ['idle', 'happy', 'celebrate', 'idle', 'sleepy'];
+      var moodIdx = 0;
+      var tick = function () {
+        if (!stage.isConnected) return;
+        var maxShift = Math.max(0, Math.min(72, (stage.clientWidth - 104) / 2));
+        pos += dir * 18;
+        if (pos >= maxShift) { pos = maxShift; dir = -1; }
+        if (pos <= -maxShift) { pos = -maxShift; dir = 1; }
+        widget.style.transform = 'translateX(' + Math.round(pos) + 'px)';
+        moodIdx = (moodIdx + 1) % moods.length;
+        try { if (typeof setState === 'function') setState(moods[moodIdx], 2600); } catch (e) {}
+      };
+      setInterval(tick, 3200);
+      widget.addEventListener('pointerdown', function () {
+        widget.classList.add('is-hop');
+        try { if (typeof setState === 'function') setState('celebrate', 1800); } catch (e) {}
+        setTimeout(function () { widget.classList.remove('is-hop'); }, 520);
+      });
     }
     var today = new Date().toISOString().slice(0, 10);
     if (prefs.lastSeenDay !== today && !STATIC) {
@@ -725,12 +751,9 @@
 
   /* ---- boot ---- */
   function init() {
-    if (STATIC) {
-      doMount(null);
-      if (widget) widget.classList.add('slimo-widget--float');
-      return;
-    }
-    waitFor(findAnchor, doMount, 6000, function () { doMount(null); });
+    var phraseHost = document.querySelector('.hero__phrase');
+    if (!phraseHost) return;
+    doMount(phraseHost);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

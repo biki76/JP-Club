@@ -245,18 +245,32 @@
   color: var(--surface);
 }
 .ex-btn {
-  padding: var(--s-2) calc(var(--s-2) * 1.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--touch-min, 44px);
+  padding: var(--s-2) var(--s-3);
   border-radius: var(--s-2);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
   font-size: var(--fs-xs);
   font-weight: 700;
+  cursor: pointer;
+}
+.ex-btn svg {
+  flex-shrink: 0;
 }
 .ex-btn-primary {
   background: var(--primary);
   border-color: var(--primary);
-  color: var(--surface);
+  color: var(--on-primary);
+}
+@media (max-width: 768px) {
+  .slimo-widget--float {
+    display: none !important;
+  }
 }
 .ex-btn-success {
   background: var(--success);

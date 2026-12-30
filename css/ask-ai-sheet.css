@@ -2,8 +2,8 @@
 .aai-fab {
   position: fixed;
   right: var(--s-4);
-  bottom: calc(var(--s-5) + 64px);
-  z-index: 40;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-fab, 500);
   min-height: var(--touch-min, 44px);
   padding: 0 var(--s-4);
   border-radius: var(--r-pill, 999px);
@@ -21,9 +21,9 @@
 .aai-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 60;
-  background: var(--overlay, var(--bg));
-  opacity: 0.75;
+  z-index: var(--z-modal, 800);
+  background: var(--ink);
+  opacity: 0.42;
 }
 
 .aai-backdrop[hidden],
@@ -36,12 +36,12 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 61;
+  z-index: calc(var(--z-modal, 800) + 1);
   max-height: 82vh;
   background: var(--surface);
   border-top: 1px solid var(--border);
   border-radius: var(--r-lg, 14px) var(--r-lg, 14px) 0 0;
-  padding: var(--s-4);
+  padding: var(--s-4) var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: var(--s-3);

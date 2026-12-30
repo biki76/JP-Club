@@ -256,3 +256,45 @@ html[lang="bn"] .slimo-bubble__bn { display: inline; }
   .slimo-mouth--talk,
   .slimo-z { animation: none !important; }
 }
+
+/* Home Daily Phrase Playground (strictly inline, never fixed over lessons/exams) */
+.slimo-playground {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 112px;
+  margin-top: var(--s-3);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.slimo-widget--playground {
+  position: relative !important;
+  inset: auto !important;
+  width: 96px !important;
+  transition: transform 1.4s ease-in-out;
+  will-change: transform;
+}
+
+.slimo-widget--playground.is-hop {
+  animation: slimo-hop 0.5s ease;
+}
+
+@keyframes slimo-hop {
+  0%, 100% { translate: 0 0; }
+  45% { translate: 0 -18px; }
+}
+
+.slimo-widget--float {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slimo-widget--playground {
+    transition: none;
+  }
+  .slimo-widget--playground.is-hop {
+    animation: none;
+  }
+}
