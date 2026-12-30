@@ -398,3 +398,15 @@
     transition: none;
   }
 }
+
+@media (max-width: 479px) {
+  .vip-table {
+    table-layout: fixed;
+    font-size: var(--fs-xs);
+  }
+  .vip-table th,
+  .vip-table td {
+    padding: var(--s-2);
+    overflow-wrap: anywhere;
+  }
+}

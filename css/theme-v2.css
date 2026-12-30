@@ -29,7 +29,7 @@
 
 /* Header: fixed height = zero CLS */
 [data-shell-header]{
-  position:sticky; top:0; z-index:40; min-height:var(--v2-header-h);
+  position:sticky; top:0; z-index:var(--z-header, 400); min-height:var(--v2-header-h);
   background:color-mix(in srgb,var(--v2-bg) 72%,transparent);
   backdrop-filter:blur(16px) saturate(1.4); -webkit-backdrop-filter:blur(16px) saturate(1.4);
   border-bottom:1px solid var(--v2-border);
@@ -147,9 +147,9 @@ section + section{ margin-top:32px; }
 /* study-btn */
 [data-shell-bottomnav] a.is-study{ position:relative; }
 [data-shell-bottomnav] a.is-study svg{
-  width:52px; height:52px; padding:13px; box-sizing:border-box; margin-top:-22px;
-  border-radius:50%; background:var(--v2-brand); color:var(--v2-brand-ink);
-  box-shadow:var(--v2-shadow-3); transition:transform 200ms var(--v2-ease);
+  width:20px; height:20px; padding:0; box-sizing:border-box; margin-top:0;
+  border-radius:0; background:transparent; color:var(--on-primary);
+  box-shadow:none; transition:transform 160ms var(--v2-ease);
 }
 [data-shell-bottomnav] a.is-study:active svg{ transform:scale(.94); }
 [data-shell-bottomnav] a.is-study:focus-visible{ outline:2px solid var(--focus); outline-offset:2px; border-radius:var(--v2-r-md); }

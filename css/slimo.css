@@ -16,7 +16,7 @@
 
   --slimo-size:       124px;
   --slimo-size-mobile:92px;
-  --slimo-z:          40;
+  --slimo-z:          1;
   --slimo-ease:       cubic-bezier(.34,1.56,.64,1);
   --focus:            #A66CF5;
 }
@@ -260,6 +260,8 @@ html[lang="bn"] .slimo-bubble__bn { display: inline; }
 /* Home Daily Phrase Playground (strictly inline, never fixed over lessons/exams) */
 .slimo-playground {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   display: flex;
   justify-content: center;
   align-items: flex-end;
