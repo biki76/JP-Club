@@ -18,3 +18,5 @@ Every external dataset, font, stroke-order diagram, and audio generator used in 
 ## IP Compliance Rules
 1. Never copy text, dialogues, audio, images, code, or artwork from `vnjpclub.com` or commercial textbooks (*Minna no Nihongo*, *Shin Kanzen Master*, *Somatome*, *Mimikara Oboeru*, etc.) or official JEES JLPT past papers.
 2. Any modified CC BY-SA 3.0 / 4.0 derivative dataset must preserve Share-Alike notices in `credits.html`.
+
+- **Phase 4 Gold-Standard Samples (`data/gold-samples/`)**: 100% original JP-Club content (`kanji-n4-sample.json` uses EDRDG KANJIDIC2 CC BY-SA 4.0 readings/strokes + original BN/EN mnemonics; `shadowing-ssw-sample.json` and `jlpt-n3-mock-sample.json` are original practice content tagged `needs human review`).
