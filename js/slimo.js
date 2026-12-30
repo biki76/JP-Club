@@ -67,9 +67,34 @@
 
   /* ---- SVG (part 1: setup + body) ---- */
   var SVG = [
-    '<svg class="slimo-svg" viewBox="205 270 340 370" aria-hidden="true" focusable="false">',
+    '<svg class="slimo-svg" viewBox="150 255 450 435" aria-hidden="true" focusable="false">',
     '<defs><clipPath id="slimo-body-clip"><path d="'+REST_PATH+'"/></clipPath></defs>',
-    '<ellipse class="slimo-ground" cx="375" cy="605" rx="162" ry="27"/>',
+    '<ellipse class="slimo-ground" cx="375" cy="648" rx="146" ry="22"/>',
+    '<g class="slimo-tail">',
+      '<path class="slimo-tail-path" d="M 488 552 C 555 548 588 492 562 448 C 546 422 520 432 528 452" fill="none" stroke="var(--slimo-shade, #6B47B8)" stroke-width="20" stroke-linecap="round"/>',
+    '</g>',
+    '<g class="slimo-legs">',
+      '<g class="slimo-leg-l">',
+        '<path d="M 326 575 Q 318 612 310 632" fill="none" stroke="var(--slimo-shade, #6B47B8)" stroke-width="26" stroke-linecap="round"/>',
+        '<ellipse class="slimo-foot" cx="300" cy="638" rx="26" ry="14" fill="var(--slimo-eye, #3A1F6E)"/>',
+      '</g>',
+      '<g class="slimo-leg-r">',
+        '<path d="M 424 575 Q 432 612 440 632" fill="none" stroke="var(--slimo-shade, #6B47B8)" stroke-width="26" stroke-linecap="round"/>',
+        '<ellipse class="slimo-foot" cx="450" cy="638" rx="26" ry="14" fill="var(--slimo-eye, #3A1F6E)"/>',
+      '</g>',
+    '</g>',
+    '<g class="slimo-arms">',
+      '<g class="slimo-arm-l">',
+        '<path d="M 248 492 Q 204 472 184 428" fill="none" stroke="var(--slimo-body, #9D7BFF)" stroke-width="26" stroke-linecap="round"/>',
+        '<circle class="slimo-hand" cx="182" cy="422" r="19" fill="var(--slimo-eye, #3A1F6E)"/>',
+        '<circle cx="174" cy="416" r="5" fill="var(--slimo-hi, #FFFFFF)" opacity="0.55"/>',
+      '</g>',
+      '<g class="slimo-arm-r">',
+        '<path d="M 500 492 Q 544 472 564 428" fill="none" stroke="var(--slimo-body, #9D7BFF)" stroke-width="26" stroke-linecap="round"/>',
+        '<circle class="slimo-hand" cx="566" cy="422" r="19" fill="var(--slimo-eye, #3A1F6E)"/>',
+        '<circle cx="558" cy="416" r="5" fill="var(--slimo-hi, #FFFFFF)" opacity="0.55"/>',
+      '</g>',
+    '</g>',
     '<g class="slimo-antenna">',
       '<g class="slimo-antenna-state">',
         '<path class="slimo-body" d="M382 356 C384 344 390 332 400 322 L408 322 C400 332 396 344 394 356 Z"/>',
@@ -677,25 +702,31 @@
     widget.classList.add('slimo-widget--playground');
     stage.appendChild(widget);
 
-    // Gentle roaming, jumping, smiling, cheering, and sleeping strictly inside the Daily Phrase stage
-    var pos = 0;
-    var dir = 1;
-    var moods = ['idle', 'joy', 'celebrate', 'idle', 'sleepy'];
-    var moodIdx = 0;
-    setInterval(function () {
+    // Active monkey-like jumping, swinging, waving, flipping, and napping strictly in right-side whitespace
+    var moves = ['is-leap', 'is-swing', 'is-wave', 'is-leap', 'is-backflip', 'is-swing', 'is-nap'];
+    var moods = ['joy', 'curious', 'celebrate', 'wink', 'proud', 'idle', 'sleepy'];
+    var stepIdx = 0;
+    var moveClasses = ['is-leap', 'is-swing', 'is-wave', 'is-backflip', 'is-nap', 'is-hop'];
+    var runMonkeyMove = function (forceMove, forceMood) {
       if (reduceMotion || !stage.isConnected || drag || menu.getAttribute('data-open') === 'true') return;
-      var maxShift = Math.max(0, Math.min(72, (stage.clientWidth - 104) / 2));
-      pos += dir * 18;
-      if (pos >= maxShift) { pos = maxShift; dir = -1; }
-      if (pos <= -maxShift) { pos = -maxShift; dir = 1; }
-      widget.style.transform = 'translateX(' + Math.round(pos) + 'px)';
-      moodIdx = (moodIdx + 1) % moods.length;
-      setState(moods[moodIdx], 2600, 0);
-    }, 3200);
+      moveClasses.forEach(function (c) { widget.classList.remove(c); });
+      var maxX = Math.max(0, Math.min(20, (stage.clientWidth - 68) / 2));
+      var x = forceMove ? 0 : Math.round((Math.random() * 2 - 1) * maxX);
+      var y = forceMove === 'is-backflip' ? -28 : (forceMove === 'is-nap' ? 4 : -Math.round(Math.random() * 24));
+      var move = forceMove || moves[stepIdx % moves.length];
+      var mood = forceMood || moods[stepIdx % moods.length];
+      stepIdx = (stepIdx + 1) % moves.length;
+      void widget.offsetWidth;
+      widget.style.setProperty('--slimo-x', x + 'px');
+      widget.style.setProperty('--slimo-y', (move === 'is-nap' ? 2 : y) + 'px');
+      widget.classList.add(move);
+      setState(mood, 1300, 0);
+    };
+    setTimeout(function () { runMonkeyMove('is-leap', 'joy'); }, 350);
+    setInterval(function () { runMonkeyMove(); }, 1350);
     btn.addEventListener('pointerdown', function (e) {
       if (reduceMotion || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      widget.classList.add('is-hop');
-      setTimeout(function () { widget.classList.remove('is-hop'); }, 520);
+      runMonkeyMove('is-backflip', 'celebrate');
     });
     var today = new Date().toISOString().slice(0, 10);
     if (prefs.lastSeenDay !== today && !STATIC) {

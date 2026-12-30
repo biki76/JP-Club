@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read = (p) => fs.readFileSync(p, 'utf8');
+const js = read('js/slimo.js');
+assert.ok(js.includes('slimo-arms') && js.includes('slimo-legs') && js.includes('slimo-tail'));
+assert.ok(js.includes('is-leap') && js.includes('is-backflip') && js.includes('reduceMotion'));
+const css = read('css/slimo.css');
+assert.ok(css.includes('.hero__phrase') && css.includes('width: 66px !important;') && css.includes('isolation: isolate;'));
+assert.match(read('sw.js'), /const VERSION\s*=\s*'v151'/);
+console.log('All Slimo monkey v151 tests passed.');
