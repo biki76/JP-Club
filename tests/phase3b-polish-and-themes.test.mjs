@@ -128,8 +128,10 @@ assert.equal(tutorHtml.includes('assets/img/moon-avatar.png'), false, 'tutor.htm
 assert.ok(tutorHtml.includes('href="home.html"'), 'tutor.html missing Home shell affordance link');
 console.log('  PASS: Both 404s fixed & tutor.html Home link added');
 
-// 4. sw.js v147
-assert.match(read('sw.js'), /const VERSION\s*=\s*'v147'/, 'sw.js VERSION not bumped to v147');
-console.log('  PASS: sw.js bumped to v147');
+// 4. sw.js version is at least the Phase 3B release (v147)
+const version = read('sw.js').match(/^const VERSION\s*=\s*'v([1-9][0-9]*)';/m);
+assert.ok(version, 'sw.js must declare VERSION in the form v<number>');
+assert.ok(Number(version[1]) >= 147, `sw.js VERSION must be at least v147, got v${version[1]}`);
+console.log(`  PASS: sw.js v${version[1]} meets the Phase 3B minimum (v147)`);
 
 console.log('All Phase 3B tests passed.');
