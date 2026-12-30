@@ -663,17 +663,40 @@
   var mounted = false;
   function doMount(anchor) {
     if (mounted) return; mounted = true;
+    var phraseHost = document.querySelector('.hero__phrase');
+    if (!phraseHost) return;
     build();
-    if (anchor && anchor.parentNode) {
-      var row = document.createElement('div');
-      row.className = 'slimo-row';
-      anchor.parentNode.insertBefore(row, anchor);
-      row.appendChild(anchor);
-      row.appendChild(widget);
-    } else {
-      widget.classList.add('slimo-widget--float');
-      document.body.appendChild(widget);
+    var stage = phraseHost.querySelector('.slimo-playground');
+    if (!stage) {
+      stage = document.createElement('div');
+      stage.className = 'slimo-playground';
+      stage.setAttribute('aria-label', 'Slimo companion');
+      phraseHost.appendChild(stage);
     }
+    widget.classList.remove('slimo-widget--float');
+    widget.classList.add('slimo-widget--playground');
+    stage.appendChild(widget);
+
+    // Gentle roaming, jumping, smiling, cheering, and sleeping strictly inside the Daily Phrase stage
+    var pos = 0;
+    var dir = 1;
+    var moods = ['idle', 'joy', 'celebrate', 'idle', 'sleepy'];
+    var moodIdx = 0;
+    setInterval(function () {
+      if (reduceMotion || !stage.isConnected || drag || menu.getAttribute('data-open') === 'true') return;
+      var maxShift = Math.max(0, Math.min(72, (stage.clientWidth - 104) / 2));
+      pos += dir * 18;
+      if (pos >= maxShift) { pos = maxShift; dir = -1; }
+      if (pos <= -maxShift) { pos = -maxShift; dir = 1; }
+      widget.style.transform = 'translateX(' + Math.round(pos) + 'px)';
+      moodIdx = (moodIdx + 1) % moods.length;
+      setState(moods[moodIdx], 2600, 0);
+    }, 3200);
+    btn.addEventListener('pointerdown', function (e) {
+      if (reduceMotion || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      widget.classList.add('is-hop');
+      setTimeout(function () { widget.classList.remove('is-hop'); }, 520);
+    });
     var today = new Date().toISOString().slice(0, 10);
     if (prefs.lastSeenDay !== today && !STATIC) {
       var daysDiff = 0;
@@ -698,7 +721,13 @@
 
   /* ---- public API ---- */
   function hide() { if (widget) widget.hidden = true; prefs.enabled = 0; savePrefs(); stop(); }
-  function show() { if (widget) widget.hidden = false; prefs.enabled = 1; savePrefs(); start(); }
+  function show() {
+    prefs.enabled = 1;
+    savePrefs();
+    if (!widget) return;
+    widget.hidden = false;
+    start();
+  }
   window.Slimo = {
     react: function (ev) {
       var h = {
@@ -725,12 +754,9 @@
 
   /* ---- boot ---- */
   function init() {
-    if (STATIC) {
-      doMount(null);
-      if (widget) widget.classList.add('slimo-widget--float');
-      return;
-    }
-    waitFor(findAnchor, doMount, 6000, function () { doMount(null); });
+    var phraseHost = document.querySelector('.hero__phrase');
+    if (!phraseHost) return;
+    doMount(phraseHost);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

@@ -49,9 +49,9 @@ for (const q of mock.questions) {
 }
 console.log('  PASS: data/gold-samples/jlpt-n3-mock-sample.json (5 original N3 questions)');
 
-// 6. License doc & sw.js v148
+// 6. License doc & sw.js v149
 assert.ok(read('ASSETS_LICENSES.md').includes('Phase 4 Gold-Standard Samples'), 'ASSETS_LICENSES.md missing Phase 4 entry');
-assert.match(read('sw.js'), /const VERSION\s*=\s*'v148'/, 'sw.js VERSION not bumped to v148');
-console.log('  PASS: ASSETS_LICENSES.md & sw.js v148 verified');
+assert.match(read('sw.js'), /^const VERSION\s*=\s*'v149';/m, 'sw.js VERSION not bumped to v149');
+console.log('  PASS: ASSETS_LICENSES.md & sw.js v149 verified');
 
 console.log('All Phase 4A tests passed.');

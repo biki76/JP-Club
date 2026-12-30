@@ -468,14 +468,26 @@ nav.shell-bottomnav a.is-study {
   width: auto !important;
   height: auto !important;
   border-radius: var(--r-md) !important;
-  background: var(--primary-glow) !important;
-  color: var(--primary-ink) !important;
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+  font-weight: 700 !important;
   box-shadow: none !important;
-  padding: var(--s-1) var(--s-2) !important;
+  padding: var(--s-1) var(--s-3) !important;
+  transition: transform 0.16s ease, background-color 0.16s ease;
 }
 
-nav.shell-bottomnav a.is-study svg {
-  color: var(--primary-ink) !important;
+nav.shell-bottomnav a.is-study svg,
+nav.shell-bottomnav a.is-study span {
+  color: var(--on-primary) !important;
+  stroke: var(--on-primary) !important;
+}
+
+nav.shell-bottomnav a.is-study:active {
+  transform: scale(0.95) !important;
+}
+
+nav.shell-bottomnav a.is-study:hover {
+  background: var(--primary-hover) !important;
 }
 
 @media (min-width: 1024px) {
