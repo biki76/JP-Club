@@ -263,10 +263,13 @@ html[lang="bn"] .slimo-bubble__bn { display: inline; }
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  min-height: 112px;
+  min-height: 124px;
   margin-top: var(--s-3);
-  overflow: hidden;
   pointer-events: auto;
+}
+
+.slimo-widget--playground .slimo-svg {
+  overflow: hidden;
 }
 
 .slimo-widget--playground {

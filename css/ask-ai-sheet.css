@@ -22,8 +22,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-modal, 800);
-  background: var(--ink);
-  opacity: 0.42;
+  background: var(--scrim);
 }
 
 .aai-backdrop[hidden],

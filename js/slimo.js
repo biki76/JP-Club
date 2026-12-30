@@ -678,28 +678,25 @@
     stage.appendChild(widget);
 
     // Gentle roaming, jumping, smiling, cheering, and sleeping strictly inside the Daily Phrase stage
-    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var pos = 0;
-      var dir = 1;
-      var moods = ['idle', 'happy', 'celebrate', 'idle', 'sleepy'];
-      var moodIdx = 0;
-      var tick = function () {
-        if (!stage.isConnected) return;
-        var maxShift = Math.max(0, Math.min(72, (stage.clientWidth - 104) / 2));
-        pos += dir * 18;
-        if (pos >= maxShift) { pos = maxShift; dir = -1; }
-        if (pos <= -maxShift) { pos = -maxShift; dir = 1; }
-        widget.style.transform = 'translateX(' + Math.round(pos) + 'px)';
-        moodIdx = (moodIdx + 1) % moods.length;
-        try { if (typeof setState === 'function') setState(moods[moodIdx], 2600); } catch (e) {}
-      };
-      setInterval(tick, 3200);
-      widget.addEventListener('pointerdown', function () {
-        widget.classList.add('is-hop');
-        try { if (typeof setState === 'function') setState('celebrate', 1800); } catch (e) {}
-        setTimeout(function () { widget.classList.remove('is-hop'); }, 520);
-      });
-    }
+    var pos = 0;
+    var dir = 1;
+    var moods = ['idle', 'joy', 'celebrate', 'idle', 'sleepy'];
+    var moodIdx = 0;
+    setInterval(function () {
+      if (reduceMotion || !stage.isConnected || drag || menu.getAttribute('data-open') === 'true') return;
+      var maxShift = Math.max(0, Math.min(72, (stage.clientWidth - 104) / 2));
+      pos += dir * 18;
+      if (pos >= maxShift) { pos = maxShift; dir = -1; }
+      if (pos <= -maxShift) { pos = -maxShift; dir = 1; }
+      widget.style.transform = 'translateX(' + Math.round(pos) + 'px)';
+      moodIdx = (moodIdx + 1) % moods.length;
+      setState(moods[moodIdx], 2600, 0);
+    }, 3200);
+    btn.addEventListener('pointerdown', function (e) {
+      if (reduceMotion || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      widget.classList.add('is-hop');
+      setTimeout(function () { widget.classList.remove('is-hop'); }, 520);
+    });
     var today = new Date().toISOString().slice(0, 10);
     if (prefs.lastSeenDay !== today && !STATIC) {
       var daysDiff = 0;
