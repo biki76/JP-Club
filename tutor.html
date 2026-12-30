@@ -38,6 +38,7 @@
     <!-- Top Row: Visible Context Pill | Theme & Settings -->
     <header class="tutor-top">
       <div class="tutor-top-bar">
+        <a href="home.html" class="top-icon-btn" data-aria-label-en="Back to Home" data-aria-label-bn="হোমে ফিরুন" aria-label="Back to Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
         <button id="tutor-context-btn" class="tutor-context-pill" type="button" aria-haspopup="dialog" aria-controls="tutor-sheet">
           <span id="tutor-level-badge" class="tutor-level-badge">N5</span>
           <span id="tutor-subtitle" class="tutor-subtitle-text" data-en="Part-time interview" data-bn="পার্ট-টাইম ইন্টারভিউ">Part-time interview</span>
@@ -77,11 +78,11 @@
           <span class="moon-avatar__ring"></span>
 
           <div class="moon-portrait-wrap">
-            <img id="moon-photo" class="moon-photo" src="assets/img/moon-avatar.png" alt="Moon" width="88" height="88" decoding="async" />
+            <img id="moon-photo" class="moon-photo" alt="Moon" width="88" height="88" decoding="async" hidden />
             <span class="moon-avatar__sheen"></span>
 
-            <!-- Automatic SVG fallback shown only if assets/img/moon-avatar.png fails to load -->
-            <svg id="moon-svg-fallback" class="moon-face" viewBox="0 0 120 120" width="88" height="88" role="img" hidden>
+            <!-- Inline animated SVG avatar (zero network 404s) -->
+            <svg id="moon-svg-fallback" class="moon-face" viewBox="0 0 120 120" width="88" height="88" role="img">
               <circle class="mf-bg" cx="60" cy="60" r="56"/>
               <path class="mf-hair" d="M24 62 C22 30 38 16 60 16 C82 16 98 30 96 62 L98 92 C90 98 30 98 22 92 Z"/>
               <path class="mf-shirt" d="M28 112 C32 94 45 88 60 88 C75 88 88 94 92 112 Z"/>

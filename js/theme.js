@@ -4,6 +4,8 @@
 
   var THEME_KEY = 'nihongo_theme';
   var FURI_KEY = 'nihongo_furigana';
+  var ACCENT_KEY = 'nihongo_accent';
+  var ACCENTS = ['indigo', 'emerald', 'crimson', 'amber', 'teal', 'violet'];
   var root = document.documentElement;
 
   function get(k, fb) { try { return localStorage.getItem(k) || fb; } catch (e) { return fb; } }
@@ -44,13 +46,26 @@
     root.setAttribute('data-furigana', f === 'off' ? 'off' : 'on');
   }
 
+  function normalizeAccent(a) {
+    return ACCENTS.indexOf(a) !== -1 ? a : 'indigo';
+  }
+
+  function applyAccent(a) {
+    var acc = normalizeAccent(a);
+    root.setAttribute('data-accent', acc);
+    window.dispatchEvent(new CustomEvent('theme:accent', { detail: { accent: acc } }));
+  }
+
   window.Theme = {
     get: function () { return resolveInitialTheme(); },
     set: function (t) { set(THEME_KEY, t === 'dark' ? 'dark' : 'light'); applyTheme(t); syncButtons(); },
     toggle: function () { window.Theme.set(window.Theme.get() === 'dark' ? 'light' : 'dark'); },
     getFurigana: function () { return get(FURI_KEY, 'on'); },
     setFurigana: function (f) { set(FURI_KEY, f === 'off' ? 'off' : 'on'); applyFurigana(f); syncButtons(); },
-    toggleFurigana: function () { window.Theme.setFurigana(window.Theme.getFurigana() === 'on' ? 'off' : 'on'); }
+    toggleFurigana: function () { window.Theme.setFurigana(window.Theme.getFurigana() === 'on' ? 'off' : 'on'); },
+    ACCENTS: ACCENTS,
+    getAccent: function () { return normalizeAccent(get(ACCENT_KEY, 'indigo')); },
+    setAccent: function (a) { var acc = normalizeAccent(a); set(ACCENT_KEY, acc); applyAccent(acc); syncButtons(); }
   };
 
   function syncButtons() {
@@ -65,6 +80,10 @@
       b.setAttribute('data-aria-label-bn', bn);
       b.setAttribute('aria-label', isBn() ? bn : en);
     });
+    var curAccent = window.Theme.getAccent();
+    document.querySelectorAll('[data-accent-choice]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-accent-choice') === curAccent));
+    });
     var furiOn = window.Theme.getFurigana() === 'on';
     document.querySelectorAll('[data-furigana-toggle]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(furiOn));
@@ -73,6 +92,7 @@
 
   applyTheme(resolveInitialTheme());
   applyFurigana(get(FURI_KEY, 'on'));
+  applyAccent(get(ACCENT_KEY, 'indigo'));
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
@@ -86,6 +106,7 @@
   window.addEventListener('storage', function (e) {
     if (e.key === THEME_KEY) { applyTheme(e.newValue || resolveInitialTheme()); syncButtons(); }
     if (e.key === FURI_KEY) { applyFurigana(e.newValue || 'on'); syncButtons(); }
+    if (e.key === ACCENT_KEY) { applyAccent(e.newValue || 'indigo'); syncButtons(); }
   });
   window.addEventListener('languageChanged', syncButtons);
   document.addEventListener('ui:langchange', syncButtons);

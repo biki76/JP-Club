@@ -9,11 +9,18 @@
     { href: 'progress.html', en: 'Progress', bn: 'অগ্রগতি' },
     { href: 'placement.html', en: 'Placement test', bn: 'প্লেসমেন্ট টেস্ট' },
     { href: 'mimikara.html', en: 'Mimikara Oboeru', bn: 'মিমিকারা ওবোয়েরু' },
-    { href: 'shinkanzen.html', en: 'Shin Kanzen Master', bn: 'শিন কানজেন মাস্টার' },
+    { href: 'conjugation.html', en: 'Conjugation', bn: 'ক্রিয়ারূপ' },
+    { href: 'translate.html', en: 'Translate', bn: 'অনুবাদ' },
+    { href: 'my-reading.html', en: 'My Reading', bn: 'আমার পড়া' },
+    { href: 'upgrade.html', en: 'Upgrade VIP', bn: 'VIP আপগ্রেড' },
   ];
   var lessons = [];
-  fetch('content/index.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (j) {
-    lessons = Array.isArray(j) ? j : Object.keys(j || {}).map(function (k) { return Object.assign({ slug: k }, j[k]); });
+  fetch('data/lessons/index.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+    var list = Array.isArray(j) ? j : (Array.isArray(j && j.manifests) ? j.manifests : Object.keys(j || {}));
+    lessons = list.map(function (item, idx) {
+      if (typeof item === 'string') return { slug: item, title_en: 'Lesson ' + (idx + 1), title_bn: 'পাঠ ' + (idx + 1) };
+      return item;
+    });
   }).catch(function () { lessons = []; });
 
   var wrap = document.createElement('div');
