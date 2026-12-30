@@ -260,9 +260,26 @@ html[lang="bn"] .slimo-bubble__bn { display: inline; }
 /* Home Daily Phrase Playground (strictly inside right-side whitespace, never covers text or header) */
 .hero__phrase { display: flex; align-items: stretch; justify-content: space-between; gap: var(--s-2); position: relative; }
 .hero__phrase .phrase-card { flex: 1 1 auto; min-width: 0; }
-.slimo-playground { flex: 0 0 104px; position: relative; z-index: 1; isolation: isolate; display: flex; justify-content: center; align-items: flex-end; min-height: 128px; overflow: hidden; pointer-events: auto; }
+.slimo-playground { flex: 0 0 104px; position: relative; z-index: 1; isolation: isolate; display: flex; min-height: 128px; }
 @media (max-width: 390px) { .slimo-playground { flex: 0 0 86px; min-height: 118px; } }
-.slimo-widget--playground { position: relative !important; inset: auto !important; width: 66px !important; --slimo-x: 0px; --slimo-y: 0px; transform: translate3d(var(--slimo-x), var(--slimo-y), 0); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; z-index: 1; cursor: pointer; }
+.slimo-widget--playground:not([hidden]) { display: grid; width: 100%; align-items: stretch; gap: 0; }
+.slimo-sprite-layer, .slimo-popover-anchor { grid-area: 1 / 1; }
+.slimo-sprite-layer { display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
+.slimo-popover-anchor {
+  position: relative;
+  justify-self: center;
+  align-self: end;
+  width: 66px;
+  aspect-ratio: 450 / 435; /* Match the resting SVG viewBox. */
+  pointer-events: none;
+  z-index: 1;
+}
+.slimo-popover-anchor .slimo-menu,
+.slimo-popover-anchor .slimo-bubble { left: auto; right: auto; inset-inline-end: 0; }
+.slimo-popover-anchor .slimo-bubble { transform: translateY(6px); }
+.slimo-popover-anchor .slimo-bubble[data-open="true"] { transform: none; }
+.slimo-popover-anchor .slimo-bubble::after { left: auto; inset-inline-end: 27px; transform: rotate(45deg); }
+.slimo-sprite-layer .slimo-button { width: 66px !important; --slimo-x: 0px; --slimo-y: 0px; transform: translate3d(var(--slimo-x), var(--slimo-y), 0); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; cursor: pointer; }
 .slimo-arm-l { transform-origin: 248px 492px; }
 .slimo-arm-r { transform-origin: 500px 492px; }
 .slimo-leg-l { transform-origin: 326px 575px; }
@@ -274,15 +291,15 @@ html[lang="bn"] .slimo-bubble__bn { display: inline; }
 @keyframes slimo-arm-swing-l { from { transform: rotate(-16deg); } to { transform: rotate(22deg); } }
 @keyframes slimo-arm-swing-r { from { transform: rotate(16deg); } to { transform: rotate(-22deg); } }
 @keyframes slimo-tail-wag    { from { transform: rotate(-10deg); } to { transform: rotate(16deg); } }
-.slimo-widget--playground.is-leap { animation: slimo-monkey-leap 0.72s cubic-bezier(0.3, 1.35, 0.5, 1); }
-.slimo-widget--playground.is-leap .slimo-leg-l { animation: slimo-leg-kick-l 0.45s ease-in-out 2; }
-.slimo-widget--playground.is-leap .slimo-leg-r { animation: slimo-leg-kick-r 0.45s ease-in-out 2; }
-.slimo-widget--playground.is-swing { animation: slimo-monkey-swing 0.95s ease-in-out; }
-.slimo-widget--playground.is-wave .slimo-arm-l { animation: slimo-arm-wave 0.32s ease-in-out 4 alternate; }
-.slimo-widget--playground.is-wave .slimo-arm-r { animation: slimo-arm-wave-r 0.32s ease-in-out 4 alternate; }
-.slimo-widget--playground.is-backflip { animation: slimo-monkey-backflip 0.85s cubic-bezier(0.25, 1.25, 0.4, 1); }
-.slimo-widget--playground.is-nap { transform: translate3d(var(--slimo-x), 6px, 0) scaleY(0.9) scaleX(1.06); }
-.slimo-widget--playground.is-hop { animation: slimo-hop 0.5s ease; }
+.slimo-sprite-layer .slimo-button.is-leap { animation: slimo-monkey-leap 0.72s cubic-bezier(0.3, 1.35, 0.5, 1); }
+.slimo-sprite-layer .slimo-button.is-leap .slimo-leg-l { animation: slimo-leg-kick-l 0.45s ease-in-out 2; }
+.slimo-sprite-layer .slimo-button.is-leap .slimo-leg-r { animation: slimo-leg-kick-r 0.45s ease-in-out 2; }
+.slimo-sprite-layer .slimo-button.is-swing { animation: slimo-monkey-swing 0.95s ease-in-out; }
+.slimo-sprite-layer .slimo-button.is-wave .slimo-arm-l { animation: slimo-arm-wave 0.32s ease-in-out 4 alternate; }
+.slimo-sprite-layer .slimo-button.is-wave .slimo-arm-r { animation: slimo-arm-wave-r 0.32s ease-in-out 4 alternate; }
+.slimo-sprite-layer .slimo-button.is-backflip { animation: slimo-monkey-backflip 0.85s cubic-bezier(0.25, 1.25, 0.4, 1); }
+.slimo-sprite-layer .slimo-button.is-nap { transform: translate3d(var(--slimo-x), 6px, 0) scaleY(0.9) scaleX(1.06); }
+.slimo-sprite-layer .slimo-button.is-hop { animation: slimo-hop 0.5s ease; }
 @keyframes slimo-monkey-leap { 0%, 100% { translate: 0 0; scale: 1 1; } 18% { translate: 0 4px; scale: 1.08 0.88; } 52% { translate: 0 -46px; scale: 0.94 1.08; } 80% { translate: 0 -8px; scale: 1.02 0.98; } }
 @keyframes slimo-monkey-swing { 0%, 100% { rotate: 0deg; } 25% { rotate: -14deg; translate: -6px -14px; } 65% { rotate: 14deg; translate: 6px -22px; } }
 @keyframes slimo-monkey-backflip { 0% { translate: 0 0; rotate: 0deg; scale: 1 1; } 15% { translate: 0 6px; rotate: -12deg; scale: 1.1 0.86; } 55% { translate: 0 -54px; rotate: 180deg; scale: 0.96 1.06; } 85% { translate: 0 -6px; rotate: 350deg; scale: 1.04 0.94; } 100% { translate: 0 0; rotate: 360deg; scale: 1 1; } }
@@ -293,7 +310,7 @@ html[lang="bn"] .slimo-bubble__bn { display: inline; }
 @keyframes slimo-hop        { 0%, 100% { translate: 0 0; } 45% { translate: 0 -22px; } }
 .slimo-widget--float { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  .slimo-widget--playground, .slimo-widget--playground .slimo-arm-l, .slimo-widget--playground .slimo-arm-r,
+  .slimo-sprite-layer .slimo-button, .slimo-widget--playground .slimo-arm-l, .slimo-widget--playground .slimo-arm-r,
   .slimo-widget--playground .slimo-tail, .slimo-widget--playground .slimo-leg-l, .slimo-widget--playground .slimo-leg-r {
     transition: none !important; animation: none !important;
   }

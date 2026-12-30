@@ -1,0 +1,6 @@
+.env*
+.dev.vars*
+.git
+node_modules
+.npmrc
+.wrangler

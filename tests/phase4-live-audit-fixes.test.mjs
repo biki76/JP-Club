@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const read = (p) => fs.readFileSync(path.resolve(p), 'utf8');
 
-console.log('Running Live Audit UI Hotfix Tests (v150)...');
+console.log('Running Live Audit UI Hotfix Tests (v151)...');
 
 const tv2 = read('css/theme-v2.css');
 assert.ok(tv2.includes('z-index:var(--z-header, 400);'), '[data-shell-header] must sit above Slimo using --z-header');
@@ -36,7 +36,7 @@ for (const fname of ['flashcards.html', 'my-reading.html', 'translate.html', 'tu
 }
 console.log('  PASS: all 6 cloud-enabled pages include css/cloud.css');
 
-assert.match(read('sw.js'), /const VERSION\s*=\s*'v150'/, 'sw.js must be bumped to v150');
-console.log('  PASS: sw.js bumped to v150');
+assert.match(read('sw.js'), /const VERSION\s*=\s*'v151'/, 'sw.js must be bumped to v151');
+console.log('  PASS: sw.js bumped to v151');
 
 console.log('All live audit hotfix tests passed.');
