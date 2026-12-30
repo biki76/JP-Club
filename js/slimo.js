@@ -721,7 +721,13 @@
 
   /* ---- public API ---- */
   function hide() { if (widget) widget.hidden = true; prefs.enabled = 0; savePrefs(); stop(); }
-  function show() { if (widget) widget.hidden = false; prefs.enabled = 1; savePrefs(); start(); }
+  function show() {
+    prefs.enabled = 1;
+    savePrefs();
+    if (!widget) return;
+    widget.hidden = false;
+    start();
+  }
   window.Slimo = {
     react: function (ev) {
       var h = {
