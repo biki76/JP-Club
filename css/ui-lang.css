@@ -246,3 +246,63 @@ html[dir="rtl"] .lq-opt,
 html[dir="rtl"] .lp-btn[data-opt] {
   text-align: start;
 }
+
+/* Phase 3A: Complete RTL mirroring across shell, tables, cards & Wave 1-2 tools */
+html[dir="rtl"] .shell-sidebar {
+  border-right: 0;
+  border-left: 1px solid var(--border);
+}
+
+html[dir="rtl"] .shell-nav-item,
+html[dir="rtl"] .shell-nav-link,
+html[dir="rtl"] .vip-compare th,
+html[dir="rtl"] .vip-compare td,
+html[dir="rtl"] .conj-table th,
+html[dir="rtl"] .conj-table td,
+html[dir="rtl"] .tr-card,
+html[dir="rtl"] .mr-card,
+html[dir="rtl"] .l13-panel,
+html[dir="rtl"] .klt-panel,
+html[dir="rtl"] .aai-sheet {
+  text-align: start;
+}
+
+html[dir="rtl"] .aai-fab {
+  right: auto;
+  left: var(--s-4);
+}
+
+@media (min-width: 768px) {
+  html[dir="rtl"] .aai-sheet {
+    right: auto;
+    left: var(--s-4);
+  }
+}
+
+html[dir="rtl"] .lv-crumb a,
+html[dir="rtl"] .vip-back-link,
+html[dir="rtl"] .l13-strip,
+html[dir="rtl"] .fch-tabs,
+html[dir="rtl"] .tr-controls,
+html[dir="rtl"] .tr-actions,
+html[dir="rtl"] .mr-actions,
+html[dir="rtl"] .klt-tabs,
+html[dir="rtl"] .klt-actions {
+  direction: rtl;
+}
+
+/* Preserve strict LTR isolation for Japanese text, ruby, kana, radicals & code */
+html[dir="rtl"] :lang(ja),
+html[dir="rtl"] [lang="ja"],
+html[dir="rtl"] .conj-jp,
+html[dir="rtl"] .conj-reading,
+html[dir="rtl"] .conj-opt,
+html[dir="rtl"] .tr-textarea[lang="ja"],
+html[dir="rtl"] .tr-output[lang="ja"],
+html[dir="rtl"] .mr-reader,
+html[dir="rtl"] .mr-token,
+html[dir="rtl"] .klt-rad-grid,
+html[dir="rtl"] .aai-context {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
