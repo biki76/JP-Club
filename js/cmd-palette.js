@@ -18,7 +18,7 @@
   fetch('data/lessons/index.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
     var list = Array.isArray(j) ? j : (Array.isArray(j && j.manifests) ? j.manifests : Object.keys(j || {}));
     lessons = list.map(function (item, idx) {
-      if (typeof item === 'string') return { slug: item, title_en: 'Lesson ' + (idx + 1), title_bn: 'পাঠ ' + (idx + 1) };
+      if (typeof item === 'string') return { slug: item, title: 'Lesson ' + (idx + 1), title_bn: 'পাঠ ' + (idx + 1) };
       return item;
     });
   }).catch(function () { lessons = []; });

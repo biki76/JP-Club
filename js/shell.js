@@ -300,16 +300,23 @@
   }
 
   function renderDrawer(host) {
+    var accentNamesBn = {
+      indigo: 'নীল', emerald: 'পান্না সবুজ', crimson: 'গাঢ় লাল',
+      amber: 'অ্যাম্বার', teal: 'নীলচে সবুজ', violet: 'বেগুনি'
+    };
+    var cur = (window.Theme && window.Theme.getAccent) ? window.Theme.getAccent() : 'indigo';
     host.innerHTML = '<div class="shell-drawer__head">'
       + '<strong>' + txt({ en: 'Menu', bn: '\u09AE\u09C7\u09A8\u09C1' }) + '</strong>'
       + '<button class="ctrl" type="button" data-drawer-close '
       + 'data-aria-label-en="Close menu" data-aria-label-bn="\u09AE\u09C7\u09A8\u09C1 \u09AC\u09A8\u09CD\u09A7 \u0995\u09B0\u09C1\u09A8" aria-label="Close menu">'
       + ICONS.close + '</button></div>' + navHTML()
-      + '<div class="shell-accents" role="group" aria-label="Accent color">'
+      + '<div class="shell-accents" role="group" aria-label="Accent color" data-aria-label-en="Accent color" data-aria-label-bn="থিমের রং">'
       + '<span class="shell-accents__label">' + txt({ en: 'Accent', bn: '\u09B0\u0999' }) + '</span>'
       + ['indigo', 'emerald', 'crimson', 'amber', 'teal', 'violet'].map(function (c) {
-          var cur = (window.Theme && window.Theme.getAccent) ? window.Theme.getAccent() : 'indigo';
-          return '<button type="button" class="shell-accent-btn" data-accent-choice="' + c + '" aria-pressed="' + String(c === cur) + '" aria-label="Accent ' + c + '">' + c.slice(0, 1).toUpperCase() + '</button>';
+          var en = 'Accent ' + c;
+          return '<button type="button" class="shell-accent-btn" data-accent-choice="' + c + '" aria-pressed="' + String(c === cur)
+            + '" aria-label="' + en + '" data-aria-label-en="' + en + '" data-aria-label-bn="' + accentNamesBn[c] + '">'
+            + c.slice(0, 1).toUpperCase() + '</button>';
         }).join('')
       + '</div>';
 

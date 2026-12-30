@@ -110,7 +110,7 @@ html[data-furigana="off"] rt { display: none; }
   white-space: nowrap;
 }
 .badge--neutral { background: color-mix(in srgb, var(--ink) 8%, var(--surface)); color: var(--ink-muted); }
-.badge--primary { background: color-mix(in srgb, var(--primary) 14%, var(--surface)); color: var(--primary); }
+.badge--primary { background: color-mix(in srgb, var(--primary) 14%, var(--surface)); color: var(--primary-ink); }
 .badge--accent  { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); }
 .badge--success { background: color-mix(in srgb, var(--success) 14%, var(--surface)); color: var(--success); }
 .badge--warn    { background: color-mix(in srgb, var(--warn) 16%, var(--surface)); color: var(--warn); }

@@ -11,6 +11,8 @@
   function get(k, fb) { try { return localStorage.getItem(k) || fb; } catch (e) { return fb; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
+  var currentAccent = normalizeAccent(get(ACCENT_KEY, 'indigo'));
+
   function isBn() {
     var l = get('nihongo_ui_lang', '') || get('nihongo_lang', '') || root.lang || 'en';
     return String(l).toLowerCase().indexOf('bn') === 0;
@@ -51,9 +53,9 @@
   }
 
   function applyAccent(a) {
-    var acc = normalizeAccent(a);
-    root.setAttribute('data-accent', acc);
-    window.dispatchEvent(new CustomEvent('theme:accent', { detail: { accent: acc } }));
+    currentAccent = normalizeAccent(a);
+    root.setAttribute('data-accent', currentAccent);
+    window.dispatchEvent(new CustomEvent('theme:accent', { detail: { accent: currentAccent } }));
   }
 
   window.Theme = {
@@ -64,7 +66,7 @@
     setFurigana: function (f) { set(FURI_KEY, f === 'off' ? 'off' : 'on'); applyFurigana(f); syncButtons(); },
     toggleFurigana: function () { window.Theme.setFurigana(window.Theme.getFurigana() === 'on' ? 'off' : 'on'); },
     ACCENTS: ACCENTS,
-    getAccent: function () { return normalizeAccent(get(ACCENT_KEY, 'indigo')); },
+    getAccent: function () { return currentAccent; },
     setAccent: function (a) { var acc = normalizeAccent(a); set(ACCENT_KEY, acc); applyAccent(acc); syncButtons(); }
   };
 
@@ -92,7 +94,7 @@
 
   applyTheme(resolveInitialTheme());
   applyFurigana(get(FURI_KEY, 'on'));
-  applyAccent(get(ACCENT_KEY, 'indigo'));
+  applyAccent(currentAccent);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
