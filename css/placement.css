@@ -9,6 +9,8 @@
 /* shared Phase-10 tab strip */
 .phase-tabs {
   display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: var(--s-1);
   border-bottom: 1px solid var(--border);
   margin: 0 0 var(--s-6);
@@ -153,15 +155,15 @@ html[lang="bn"] .placement-intro__title { line-height: var(--lh-bn); }
 }
 .placement-option__text { flex: 1; }
 .placement-option.is-correct {
-  border-color: #1a9d5f;
-  background: color-mix(in srgb, #1a9d5f 10%, var(--surface));
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, var(--surface));
 }
-.placement-option.is-correct .placement-option__letter { background: #1a9d5f; color: #fff; }
+.placement-option.is-correct .placement-option__letter { background: var(--success); color: var(--on-success); }
 .placement-option.is-wrong {
-  border-color: #d9465a;
-  background: color-mix(in srgb, #d9465a 10%, var(--surface));
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
 }
-.placement-option.is-wrong .placement-option__letter { background: #d9465a; color: #fff; }
+.placement-option.is-wrong .placement-option__letter { background: var(--danger); color: var(--on-danger); }
 
 /* ---------- results ---------- */
 .placement-result { padding: var(--s-2) 0 var(--s-4); }
@@ -248,12 +250,12 @@ html[lang="bn"] .placement-intro__title { line-height: var(--lh-bn); }
   flex-wrap: wrap;
 }
 .placement-recommend .btn--primary {
-  background: #fff;
+  background: var(--surface);
   color: var(--primary);
 }
 .placement-recommend .btn--secondary {
   background: transparent;
-  color: #fff;
+  color: var(--on-primary);
   border: 1px solid rgba(255, 255, 255, 0.55);
 }
 .placement-recommend .btn--secondary:hover { background: rgba(255, 255, 255, 0.1); }

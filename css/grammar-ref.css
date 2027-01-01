@@ -1,17 +1,90 @@
-/* qwen: grammar-ref */
-.grammar-ref-cta { display: block; max-width: 720px; margin: 12px auto 0; padding: 12px 16px; background: var(--bg-1); border: 1px solid var(--border, var(--text-2)); border-radius: var(--radius-md, 8px); color: var(--primary); text-decoration: none; font-weight: 600; }
-.grammar-ref-cta:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.gr-header { padding: 16px 12px; background: var(--bg-1); border-bottom: 1px solid var(--border, var(--text-2)); }
-.gr-back { color: var(--primary); text-decoration: none; display: inline-block; margin-bottom: 8px; }
-.gr-back:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.gr-header h1 { margin: 0 0 12px; color: var(--text-1); }
-.gr-filter { width: 100%; padding: 10px 12px; border: 1px solid var(--border, var(--text-2)); border-radius: var(--radius-md, 8px); background: var(--bg-2, var(--bg-1)); color: var(--text-1); font: inherit; }
-.gr-filter:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.gr-list { display: grid; gap: 12px; padding: 16px 12px 96px; max-width: 720px; margin: 0 auto; }
-.gr-card { background: var(--bg-1); border: 1px solid var(--border, var(--text-2)); border-radius: var(--radius-lg, 12px); padding: 14px; display: grid; gap: 6px; }
-.gr-lesson { font-size: 0.75rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.06em; }
-.gr-jp { margin: 0; color: var(--text-1); }
-.gr-romaji { margin: 0; color: var(--text-2); font-size: 0.85rem; }
-.gr-en { margin: 0; color: var(--text-2); }
-.gr-ex { margin: 0; color: var(--text-1); }
-.gr-empty { color: var(--text-2); text-align: center; padding: 24px; }
+/* qwen: grammar-ref (unified shell + tokens.css) */
+.grammar-ref-cta {
+  display: block;
+  max-width: 720px;
+  margin: var(--s-3, 12px) auto 0;
+  padding: var(--s-3, 12px) var(--s-4, 16px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 8px);
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.grammar-ref-cta:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.gr-subhead {
+  max-width: 720px;
+  margin: 0 auto var(--s-4, 16px);
+  padding: var(--s-4, 16px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg, 12px);
+}
+.gr-subhead__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2, 8px);
+  margin-bottom: var(--s-2, 8px);
+}
+.gr-back {
+  color: var(--primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min, 44px);
+  font-size: var(--fs-sm, 0.875rem);
+  font-weight: 600;
+}
+.gr-back:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-sm, 4px); }
+.gr-subhead h1 {
+  margin: 0 0 var(--s-3, 12px);
+  font-size: var(--fs-2xl, 1.5rem);
+  color: var(--ink);
+}
+.gr-filter {
+  width: 100%;
+  min-height: var(--touch-min, 44px);
+  padding: var(--s-2, 8px) var(--s-3, 12px);
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: var(--r-md, 8px);
+  background: var(--surface-2, var(--bg));
+  color: var(--ink);
+  font: inherit;
+}
+.gr-filter:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.gr-list {
+  display: grid;
+  gap: var(--s-3, 12px);
+  max-width: 720px;
+  margin: 0 auto;
+}
+.gr-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg, 12px);
+  padding: var(--s-4, 16px);
+  display: grid;
+  gap: var(--s-2, 8px);
+}
+.gr-lesson {
+  font-size: var(--fs-xs, 0.75rem);
+  color: var(--ink-subtle, var(--ink-muted));
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.gr-jp {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-jp);
+  line-height: var(--lh-jp, 1.95);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.gr-romaji { margin: 0; color: var(--ink-subtle, var(--ink-muted)); font-size: var(--fs-sm, 0.875rem); }
+.gr-en { margin: 0; color: var(--ink-muted); }
+.gr-ex { margin: 0; color: var(--ink); line-height: var(--lh-jp, 1.95); direction: ltr; unicode-bidi: isolate; }
+.gr-empty { color: var(--ink-muted); text-align: center; padding: var(--s-6, 24px); }
