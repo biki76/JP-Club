@@ -7,6 +7,7 @@
   const state = {
     lessons: [],
     selectedSlug: 'all',
+    deckMode: 'vocab',
     allVocab: [],
     queue: [],
     current: null,
@@ -44,6 +45,8 @@
       const prefs = SRS.loadPrefs();
       state.frontLang = prefs.front || 'jp';
       state.selectedSlug = params.get('lesson') || prefs.lastLesson || 'all';
+      const mParam = params.get('mode') || prefs.deckMode || 'vocab';
+      state.deckMode = ['vocab', 'kanji', 'combined'].includes(mParam) ? mParam : 'vocab';
 
       await loadVocab();
       state.loading = false;
@@ -71,14 +74,45 @@
     state.allVocab = [];
     results.forEach(lesson => {
       if (!lesson) return;
-      (lesson.vocabulary || []).forEach(v => {
-        state.allVocab.push({
-          key: `${lesson.slug}:${v.id}`,
-          lessonSlug: lesson.slug,
-          lessonNumber: lesson.manifest.lessonNumber,
-          vocab: v
+      if (state.deckMode === 'vocab' || state.deckMode === 'combined') {
+        (lesson.vocabulary || []).forEach(v => {
+          state.allVocab.push({
+            key: `${lesson.slug}:${v.id}`,
+            lessonSlug: lesson.slug,
+            lessonNumber: lesson.manifest.lessonNumber,
+            deck: 'vocab',
+            vocab: v
+          });
         });
-      });
+      }
+      if (state.deckMode === 'kanji' || state.deckMode === 'combined') {
+        (lesson.kanji || []).forEach((k, idx) => {
+          const ch = String(k.kanji || k.character || k.char || '').trim();
+          if (!ch) return;
+          const ony = Array.isArray(k.onyomi) ? k.onyomi.join(' / ') : String(k.onyomi || k.on || '').trim();
+          const kun = Array.isArray(k.kunyomi) ? k.kunyomi.join(' / ') : String(k.kunyomi || k.kun || '').trim();
+          const reading = [ony, kun].filter(Boolean).join(' · ') || String(k.reading || k.furigana || '').trim();
+          const en = String(k.meaning_en || k.english_meaning || k.en || (k.meaning && k.meaning.en) || '').trim();
+          const bn = String(k.meaning_bn || k.bengali_meaning || k.bn || (k.meaning && k.meaning.bn) || '').trim();
+          state.allVocab.push({
+            key: `${lesson.slug}:kanji:${ch || idx}`,
+            lessonSlug: lesson.slug,
+            lessonNumber: lesson.manifest.lessonNumber,
+            deck: 'kanji',
+            vocab: {
+              id: `kanji-${ch || idx}`,
+              kanji: ch,
+              furigana: reading,
+              reading: reading,
+              romaji: '',
+              english_meaning: en,
+              bengali_meaning: bn,
+              en: en,
+              bn: bn
+            }
+          });
+        });
+      }
     });
   }
 
@@ -227,6 +261,21 @@
                 `).join('')}
               </select>
             </label>
+          </div>
+        </div>
+        <div class="fc-header__front">
+          <span class="fc-front__label">${txt('Deck:', 'ডেক:')}</span>
+          <div class="fc-front__group" role="radiogroup" aria-label="Deck mode">
+            ${[
+              ['vocab', 'Vocab', 'শব্দ'],
+              ['kanji', 'Kanji', 'কাঞ্জি'],
+              ['combined', 'Combined', 'সম্মিলিত']
+            ].map(([m, en, bn]) => `
+              <button type="button" class="fc-front__btn fc-deck__btn${state.deckMode === m ? ' is-active' : ''}"
+                      role="radio" aria-checked="${state.deckMode === m}" data-deck="${m}">
+                ${txt(en, bn)}
+              </button>
+            `).join('')}
           </div>
         </div>
         <div class="fc-header__front">
@@ -423,7 +472,10 @@
         prefs.lastLesson = slug;
         SRS.savePrefs(prefs);
         try {
-          const qs = slug === 'all' ? '' : '?lesson=' + encodeURIComponent(slug);
+          const sp = new URLSearchParams();
+          if (slug !== 'all') sp.set('lesson', slug);
+          if (state.deckMode !== 'vocab') sp.set('mode', state.deckMode);
+          const qs = sp.toString() ? '?' + sp.toString() : '';
           history.replaceState(null, '', location.pathname + qs);
         } catch (er) {}
 
@@ -442,7 +494,37 @@
       });
     }
 
-    document.querySelectorAll('.fc-front__btn').forEach(btn => {
+        document.querySelectorAll('.fc-deck__btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const mode = btn.getAttribute('data-deck') || 'vocab';
+        if (mode === state.deckMode) return;
+        state.deckMode = mode;
+        const prefs = SRS.loadPrefs();
+        prefs.deckMode = mode;
+        SRS.savePrefs(prefs);
+        try {
+          const sp = new URLSearchParams();
+          if (state.selectedSlug !== 'all') sp.set('lesson', state.selectedSlug);
+          if (mode !== 'vocab') sp.set('mode', mode);
+          const qs = sp.toString() ? '?' + sp.toString() : '';
+          history.replaceState(null, '', location.pathname + qs);
+        } catch (er) {}
+        state.loading = true;
+        state.error = null;
+        render();
+        try {
+          await loadVocab();
+          state.loading = false;
+          startSession();
+        } catch (er) {
+          state.loading = false;
+          state.error = er.message || String(er);
+          render();
+        }
+      });
+    });
+
+    document.querySelectorAll('.fc-front__btn:not(.fc-deck__btn)').forEach(btn => {
       btn.addEventListener('click', () => {
         state.frontLang = btn.dataset.front;
         const prefs = SRS.loadPrefs();
