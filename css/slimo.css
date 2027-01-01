@@ -5,32 +5,22 @@
    ========================================================== */
 
 :root {
-  --slimo-body:       var(--primary);
-  --slimo-body-dark:  #8A57C9;
-  --slimo-hi:         #C9A4FF;
-  --slimo-eye:        #34196B;
-  --slimo-blush:      #FFA9DD;
-  --slimo-ground:     #D8D0E6;
-  --slimo-tongue:     #7A46C9;
-  --slimo-mouth:      #2A1457;
-
-  --slimo-size:       124px;
-  --slimo-size-mobile:92px;
-  --slimo-z:          1;
-  --slimo-ease:       cubic-bezier(.34,1.56,.64,1);
-  --focus:            #A66CF5;
+  --slimo-body:  color-mix(in srgb, var(--primary) 62%, #fff);
+  --slimo-shade: color-mix(in srgb, var(--primary) 78%, #fff);
+  --slimo-edge:  color-mix(in srgb, var(--primary) 88%, #000);
+  --slimo-rim:   color-mix(in srgb, var(--primary) 38%, #fff);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --slimo-body:       var(--primary);
+    --slimo-body:       color-mix(in srgb, var(--primary) 62%, #fff);
     --slimo-body-dark: #9362D6;
     --slimo-hi:        #D4B5FF;
     --slimo-ground:    #2A2440;
   }
 }
 html[data-theme="dark"] {
-  --slimo-body:       var(--primary);
+  --slimo-body:       color-mix(in srgb, var(--primary) 62%, #fff);
   --slimo-body-dark: #9362D6;
   --slimo-hi:        #D4B5FF;
   --slimo-ground:    #2A2440;

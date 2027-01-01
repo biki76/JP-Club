@@ -8,5 +8,5 @@ for (const banned of ['slimo-tail', 'slimo-antennae', 'slimo-arms', 'slimo-legs'
 assert.ok(js.includes('is-bulb-green') && js.includes('5000'));
 const css = read('css/slimo.css');
 assert.ok(css.includes('slimo-bulb-beep') && css.includes('#22c55e') && css.includes('width: 84px !important;'));
-assert.match(read('sw.js'), /const VERSION\s*=\s*'v158'/);
+assert.match(read('sw.js'), /const VERSION\s*=\s*'v159'/);
 console.log('All clean Slimo v158 tests passed.');
