@@ -45,7 +45,7 @@ assert.ok(slimoCss.includes('@keyframes slimo-hop'), 'css/slimo.css must define 
 assert.ok(slimoCss.includes('.slimo-widget--float') && slimoCss.includes('display: none !important;'), 'css/slimo.css must hide floating Slimo');
 console.log('  PASS: css/slimo.css playground styles & floating guard verified');
 
-assert.match(read('sw.js'), /const VERSION\s*=\s*'v149'/, 'sw.js must be bumped to v149');
-console.log('  PASS: sw.js bumped to v149');
+assert.match(read('sw.js'), /const VERSION\s*=\s*'v151'/, 'sw.js must be bumped to v151');
+console.log('  PASS: sw.js bumped to v151');
 
 console.log('All UI hotfix tests passed.');

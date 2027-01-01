@@ -364,6 +364,13 @@ html[lang="bn"] .fc-empty__hint { line-height: var(--lh-bn); }
   }
 }
 
+/* Two 78px cards, one gap, and the page's inline padding need 196px. */
+@media (max-width: 12.25em) {
+  .fc-stats { grid-template-columns: minmax(0, 1fr); }
+  .fc-stat { min-width: 0; }
+  .fc-stat__label { white-space: normal; overflow-wrap: anywhere; }
+}
+
 @media (hover: none) and (pointer: coarse) {
   .fc-card kbd,
   .fc-actions kbd,

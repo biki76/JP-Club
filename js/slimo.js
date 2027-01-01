@@ -343,9 +343,16 @@
       closeMenu();
     });
 
-    widget.appendChild(bubble);
-    widget.appendChild(btn);
-    widget.appendChild(menu);
+    var spriteLayer = document.createElement('div');
+    spriteLayer.className = 'slimo-sprite-layer';
+    spriteLayer.appendChild(btn);
+    widget.appendChild(spriteLayer);
+
+    var popoverAnchor = document.createElement('div');
+    popoverAnchor.className = 'slimo-popover-anchor';
+    popoverAnchor.appendChild(bubble);
+    popoverAnchor.appendChild(menu);
+    widget.appendChild(popoverAnchor);
 
     svg = btn.querySelector('svg');
     bodyPath = svg.querySelector('.slimo-body-path');
@@ -707,26 +714,26 @@
     var moods = ['joy', 'curious', 'celebrate', 'wink', 'proud', 'idle', 'sleepy'];
     var stepIdx = 0;
     var moveClasses = ['is-leap', 'is-swing', 'is-wave', 'is-backflip', 'is-nap', 'is-hop'];
-    var runMonkeyMove = function (forceMove, forceMood) {
-      if (reduceMotion || !stage.isConnected || drag || menu.getAttribute('data-open') === 'true') return;
-      moveClasses.forEach(function (c) { widget.classList.remove(c); });
+    var runMonkeyMove = function (forceMove, forceMood, fromPointer) {
+      if (reduceMotion || !stage.isConnected || (drag && !fromPointer) || menu.getAttribute('data-open') === 'true') return;
+      moveClasses.forEach(function (c) { btn.classList.remove(c); });
       var maxX = Math.max(0, Math.min(20, (stage.clientWidth - 68) / 2));
       var x = forceMove ? 0 : Math.round((Math.random() * 2 - 1) * maxX);
       var y = forceMove === 'is-backflip' ? -28 : (forceMove === 'is-nap' ? 4 : -Math.round(Math.random() * 24));
       var move = forceMove || moves[stepIdx % moves.length];
       var mood = forceMood || moods[stepIdx % moods.length];
       stepIdx = (stepIdx + 1) % moves.length;
-      void widget.offsetWidth;
-      widget.style.setProperty('--slimo-x', x + 'px');
-      widget.style.setProperty('--slimo-y', (move === 'is-nap' ? 2 : y) + 'px');
-      widget.classList.add(move);
+      void btn.offsetWidth;
+      btn.style.setProperty('--slimo-x', x + 'px');
+      btn.style.setProperty('--slimo-y', (move === 'is-nap' ? 2 : y) + 'px');
+      btn.classList.add(move);
       setState(mood, 1300, 0);
     };
     setTimeout(function () { runMonkeyMove('is-leap', 'joy'); }, 350);
     setInterval(function () { runMonkeyMove(); }, 1350);
     btn.addEventListener('pointerdown', function (e) {
       if (reduceMotion || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      runMonkeyMove('is-backflip', 'celebrate');
+      runMonkeyMove('is-backflip', 'celebrate', true);
     });
     var today = new Date().toISOString().slice(0, 10);
     if (prefs.lastSeenDay !== today && !STATIC) {
