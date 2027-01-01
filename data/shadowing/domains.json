@@ -213,6 +213,55 @@
           "audio": "assets/audio/shadowing/sh-dom-04-L04.mp3"
         }
       ]
+    },
+    {
+      "id": "sh-dom-05",
+      "level": "N4",
+      "tag_en": "IT Standup",
+      "tag_bn": "আইটি স্ট্যান্ডআপ",
+      "title_jp": "ログインの 不具合を 報告する",
+      "title_en": "Reporting a Login Bug",
+      "title_bn": "লগইন বাগ রিপোর্ট করা",
+      "tip_en": "不具合 (ふぐあい) is the standard Japanese workplace term for software bugs or hardware defects.",
+      "tip_bn": "不具合 (ふぐあい) হলো জাপানি আইটি বা এঞ্জিনিয়ারিং কর্মক্ষেত্রে বাগ বা ত্রুটি বোঝাতে ব্যবহৃত প্রচলিত শব্দ।",
+      "lines": [
+        {
+          "role": "A",
+          "speaker_en": "Engineer (A)",
+          "speaker_bn": "ইঞ্জিনিয়ার (A)",
+          "ja": "ログイン画面で 不具合が 見つかりました。",
+          "furigana": "ログインがめんで ふぐあいが みつかりました。",
+          "bn": "লগইন স্ক্রিনে একটা বাগ পাওয়া গেছে।",
+          "en": "We found a bug on the login screen."
+        },
+        {
+          "role": "B",
+          "speaker_en": "Lead (B)",
+          "speaker_bn": "টিম লিড (B)",
+          "ja": "どんな 症状ですか。",
+          "furigana": "どんな しょうじょうですか。",
+          "bn": "কী ধরনের সমস্যা হচ্ছে?",
+          "en": "What kind of behavior are you seeing?"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Engineer (A)",
+          "speaker_bn": "ইঞ্জিনিয়ার (A)",
+          "ja": "スマホだけ ボタンが 押せなく なっています。",
+          "furigana": "スマホだけ ボタンが おせなく なっています。",
+          "bn": "শুধু মোবাইলে বাটনটা ক্লিক করা যাচ্ছে না।",
+          "en": "The button cannot be tapped on mobile only."
+        },
+        {
+          "role": "B",
+          "speaker_en": "Lead (B)",
+          "speaker_bn": "টিম লিড (B)",
+          "ja": "わかりました。今すぐ 原因を 調べて 修正します。",
+          "furigana": "わかりました。いますぐ げんいんを しらべて しゅうせいします。",
+          "bn": "বুঝেছি। এখনই কারণটা খুঁজে ঠিক করে দিচ্ছি।",
+          "en": "Got it. I'll investigate the root cause and fix it right away."
+        }
+      ]
     }
   ]
 }

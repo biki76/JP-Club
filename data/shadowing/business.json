@@ -193,6 +193,55 @@
           "audio": "assets/audio/shadowing/sh-biz-04-L03.mp3"
         }
       ]
+    },
+    {
+      "id": "sh-biz-05",
+      "level": "N2",
+      "tag_en": "Meeting Agenda",
+      "tag_bn": "মিটিংয়ের এজেন্ডা",
+      "title_jp": "会議の 議題を 確認する",
+      "title_en": "Confirming the Meeting Agenda",
+      "title_bn": "মিটিংয়ের আলোচ্যসূচি নিশ্চিত করা",
+      "tip_en": "Note humble keigo お送りいたします (I will send) and respectful ご確認いただけますでしょうか (could you review).",
+      "tip_bn": "বিনীত কেইগো お送りいたします (আমি পাঠাব) এবং ご確認いただけますでしょうか (অনুগ্রহ করে দেখবেন কি) লক্ষ্য করুন।",
+      "lines": [
+        {
+          "role": "A",
+          "speaker_en": "Manager (A)",
+          "speaker_bn": "ম্যানেজার (A)",
+          "ja": "来週の 定例会議の 資料は 準備できていますか。",
+          "furigana": "らいしゅうの ていれいかいぎの しりょうは じゅんびできていますか。",
+          "bn": "আগামী সপ্তাহের নিয়মিত মিটিংয়ের ডকুমেন্ট তৈরি কি?",
+          "en": "Are the slides ready for next week's regular meeting?"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Arif (B)",
+          "speaker_bn": "আরিফ (B)",
+          "ja": "はい、本日中に メールで お送りいたします。",
+          "furigana": "はい、ほんじつちゅうに メールで おおくりいたします。",
+          "bn": "হ্যাঁ, আজকের মধ্যেই ইমেইলে পাঠিয়ে দেব।",
+          "en": "Yes, I will email them to you before the end of today."
+        },
+        {
+          "role": "A",
+          "speaker_en": "Manager (A)",
+          "speaker_bn": "ম্যানেজার (A)",
+          "ja": "予算の 更新点も 含めてください。",
+          "furigana": "よさんの こうしんてんも ふくめてください。",
+          "bn": "বাজেটের আপডেটগুলোও যোগ করে দিন।",
+          "en": "Please include the budget updates as well."
+        },
+        {
+          "role": "B",
+          "speaker_en": "Arif (B)",
+          "speaker_bn": "আরিফ (B)",
+          "ja": "承知いたしました。ご確認いただけますでしょうか。",
+          "furigana": "しょうちいたしました。ごかくにんいただけますでしょうか。",
+          "bn": "জি, বুঝেছি। অনুগ্রহ করে পাঠানোর পর দেখে নেবেন?",
+          "en": "Understood. Could you please review it once sent?"
+        }
+      ]
     }
   ]
 }

@@ -213,6 +213,55 @@
           "audio": "assets/audio/shadowing/sh-elem-04-L04.mp3"
         }
       ]
+    },
+    {
+      "id": "sh-elem-05",
+      "level": "N5",
+      "tag_en": "Convenience Store",
+      "tag_bn": "কনভিনিয়েন্স স্টোর",
+      "title_jp": "コンビニで お会計を する",
+      "title_en": "Paying at the Convenience Store",
+      "title_bn": "কনভিনিয়েন্স স্টোরে বিল পরিশোধ",
+      "tip_en": "Match を (wo) to Bengali object marker, and note お願いします as a polite request ender.",
+      "tip_bn": "を কে কর্ম বিভক্তি হিসেবে দেখুন; বাক্যের শেষে お願いしまख़ ভদ্র অনুরোধ বোঝায়।",
+      "lines": [
+        {
+          "role": "A",
+          "speaker_en": "Clerk (A)",
+          "speaker_bn": "বিক্রেতা (A)",
+          "ja": "お弁当を 温めますか。",
+          "furigana": "おべんとうを あたためますか。",
+          "bn": "লাঞ্চ বক্সটা গরম করে দেব?",
+          "en": "Would you like me to warm up the bento box?"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Nadia (B)",
+          "speaker_bn": "নাদিয়া (B)",
+          "ja": "はい、お願いします。",
+          "furigana": "はい、おねがいします。",
+          "bn": "হ্যাঁ, দয়া করে করে দিন।",
+          "en": "Yes, please."
+        },
+        {
+          "role": "A",
+          "speaker_en": "Clerk (A)",
+          "speaker_bn": "বিক্রেতা (A)",
+          "ja": "レジ袋は ご利用に なりますか。",
+          "furigana": "レジぶくろは ごりように なりますか。",
+          "bn": "আপনার কি ব্যাগ লাগবে?",
+          "en": "Would you like a shopping bag?"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Nadia (B)",
+          "speaker_bn": "নাদিয়া (B)",
+          "ja": "いいえ、大丈夫です。カードで 払います。",
+          "furigana": "いいえ、だいじょうぶです。カードで はらいます。",
+          "bn": "না, ঠিক আছে। আমি কার্ডে পেমেন্ট করব।",
+          "en": "No, I'm fine. I'll pay by card."
+        }
+      ]
     }
   ]
 }

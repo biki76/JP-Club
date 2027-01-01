@@ -140,6 +140,55 @@
           "audio": "assets/audio/shadowing/sh-inter-03-L03.mp3"
         }
       ]
+    },
+    {
+      "id": "sh-inter-04",
+      "level": "N3",
+      "tag_en": "Clinic Visit",
+      "tag_bn": "ক্লিনিক অ্যাপয়েন্টমেন্ট",
+      "title_jp": "病院の 予約を 取る",
+      "title_en": "Booking a Clinic Appointment",
+      "title_bn": "ক্লিনিকে অ্যাপয়েন্টমেন্ট নেওয়া",
+      "tip_en": "ても よろしいでしょうか is a polite permission pattern used frequently on phone calls in Japan.",
+      "tip_bn": "ても よろしいでしょうか হলো ফোনে বা অফিসে ভদ্রভাবে অনুমতি চাওয়ার ধরন।",
+      "lines": [
+        {
+          "role": "A",
+          "speaker_en": "Reception (A)",
+          "speaker_bn": "রিসেপশন (A)",
+          "ja": "はい、さくらクリニックです。",
+          "furigana": "はい、さくらクリニックです。",
+          "bn": "হ্যাঁ, সাকুরা ক্লিনিক থেকে বলছি।",
+          "en": "Hello, Sakura Clinic."
+        },
+        {
+          "role": "B",
+          "speaker_en": "Tariq (B)",
+          "speaker_bn": "তারিক (B)",
+          "ja": "明日の 午前中に 診察の 予約を お願いしても よろしいでしょうか。",
+          "furigana": "あしたの ごぜんちゅうに しんさつの よやくを おねがいしても よろしいでしょうか。",
+          "bn": "আগামীকাল সকালে ডাক্তার দেখানোর অ্যাপয়েন্টমেন্ট নিতে পারি?",
+          "en": "May I book an appointment for tomorrow morning?"
+        },
+        {
+          "role": "A",
+          "speaker_en": "Reception (A)",
+          "speaker_bn": "রিসেপশন (A)",
+          "ja": "１０時半なら 空いておりますが、いかがですか。",
+          "furigana": "じゅうじはんなら あいておりますが、いかがですか。",
+          "bn": "সকাল ১০:৩০টায় ফাঁকা আছে, হবে কি?",
+          "en": "10:30 AM is open — would that work for you?"
+        },
+        {
+          "role": "B",
+          "speaker_en": "Tariq (B)",
+          "speaker_bn": "তারিক (B)",
+          "ja": "はい、その 時間で お願いします。保険証も 持って 行きます。",
+          "furigana": "はい、その じかんで おねがいします。ほけんしょうも もって いきます。",
+          "bn": "হ্যাঁ, ওই সময়েই রাখুন। হেলথ ইনস্যুরেন্স কার্ডও নিয়ে যাব।",
+          "en": "Yes, that time works. I will also bring my insurance card."
+        }
+      ]
     }
   ]
 }
