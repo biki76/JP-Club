@@ -67,25 +67,11 @@
 
   /* ---- SVG (part 1: setup + body) ---- */
   var SVG = [
-    '<svg class="slimo-svg" viewBox="150 255 450 435" aria-hidden="true" focusable="false">',
+    '<svg class="slimo-svg" viewBox="205 270 340 370" aria-hidden="true" focusable="false">',
     '<defs><clipPath id="slimo-body-clip"><path d="'+REST_PATH+'"/></clipPath></defs>',
-    '<ellipse class="slimo-ground" cx="375" cy="648" rx="146" ry="22"/>',
-    '<g class="slimo-legs">',
-      '<g class="slimo-leg-l">',
-        '<ellipse cx="328" cy="608" rx="22" ry="18" fill="var(--slimo-shade)"/>',
-      '</g>',
-      '<g class="slimo-leg-r">',
-        '<ellipse cx="422" cy="608" rx="22" ry="18" fill="var(--slimo-shade)"/>',
-      '</g>',
-    '</g>',
-    '<g class="slimo-arms">',
-      '<g class="slimo-arm-l">',
-        '<ellipse cx="226" cy="500" rx="26" ry="20" fill="var(--slimo-body)"/>',
-      '</g>',
-      '<g class="slimo-arm-r">',
-        '<ellipse cx="524" cy="500" rx="26" ry="20" fill="var(--slimo-body)"/>',
-      '</g>',
-    '</g>',
+    '<ellipse class="slimo-ground" cx="375" cy="605" rx="162" ry="27"/>',
+    
+    
     
     
     '<g class="slimo-antenna">',
@@ -695,19 +681,22 @@
     widget.classList.add('slimo-widget--playground');
     stage.appendChild(widget);
 
-    // Smooth 5-second auto-interactions: smile, dance, walk, wink, celebrate, curious, sleepy
+    // 5-second auto-interactions: smile, dance, walk, wink, curious, sleepy + green bulb beep on happy/smile
     var actions = [
-      { cls: 'is-smile',     mood: 'joy',       ms: 2600 },
-      { cls: 'is-dance',     mood: 'celebrate', ms: 2600 },
-      { cls: 'is-walk',      mood: 'idle',      ms: 3200 },
-      { cls: 'is-smile',     mood: 'wink',      ms: 2200 },
-      { cls: 'is-dance',     mood: 'proud',     ms: 2600 },
-      { cls: 'is-walk',      mood: 'curious',   ms: 3200 },
-      { cls: 'is-nap',       mood: 'sleepy',    ms: 3000 }
+      { cls: 'is-smile', mood: 'joy',       ms: 2600, green: true },
+      { cls: 'is-dance', mood: 'celebrate', ms: 2600, green: true },
+      { cls: 'is-walk',  mood: 'idle',      ms: 3200, green: false },
+      { cls: 'is-smile', mood: 'wink',      ms: 2400, green: true },
+      { cls: 'is-dance', mood: 'proud',     ms: 2600, green: true },
+      { cls: 'is-walk',  mood: 'curious',   ms: 3200, green: false },
+      { cls: 'is-nap',   mood: 'sleepy',    ms: 3000, green: false }
     ];
     var actionClasses = ['is-smile', 'is-dance', 'is-walk', 'is-nap', 'is-hop'];
     var stepIdx = 0;
     var walkDir = 1;
+    var setGreenBulb = function (on) {
+      widget.classList.toggle('is-bulb-green', !!on);
+    };
     var runAuto = function (isTap) {
       if (reduceMotion || !stage.isConnected || drag || menu.getAttribute('data-open') === 'true') return;
       actionClasses.forEach(function (c) { widget.classList.remove(c); });
@@ -715,8 +704,12 @@
       var maxX = Math.max(0, Math.min(20, (stage.clientWidth - 88) / 2));
       if (isTap) {
         widget.classList.add('is-hop');
+        setGreenBulb(true);
         setState('celebrate', 1800, 0);
-        setTimeout(function () { widget.classList.remove('is-hop'); }, 800);
+        setTimeout(function () {
+          widget.classList.remove('is-hop');
+          setGreenBulb(false);
+        }, 1600);
         return;
       }
       var act = actions[stepIdx % actions.length];
@@ -728,8 +721,12 @@
         widget.style.setProperty('--slimo-x', '0px');
       }
       widget.classList.add(act.cls);
+      setGreenBulb(act.green);
       setState(act.mood, act.ms, 0);
-      setTimeout(function () { widget.classList.remove(act.cls); }, act.ms);
+      setTimeout(function () {
+        widget.classList.remove(act.cls);
+        if (act.green) setGreenBulb(false);
+      }, act.ms);
     };
     setTimeout(function () { runAuto(false); }, 900);
     setInterval(function () { runAuto(false); }, 5000);

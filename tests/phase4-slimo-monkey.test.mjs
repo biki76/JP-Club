@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = (p) => fs.readFileSync(p, 'utf8');
 const js = read('js/slimo.js');
-assert.ok(!js.includes('slimo-tail'), 'Tail must stay removed');
-assert.ok(!js.includes('slimo-antennae'), 'Extra twin antennae must be removed');
-assert.ok(js.includes('5000') && js.includes('is-dance') && js.includes('is-walk'));
+for (const banned of ['slimo-tail', 'slimo-antennae', 'slimo-arms', 'slimo-legs']) {
+  assert.ok(!js.includes(banned), `Extra ${banned} must be removed`);
+}
+assert.ok(js.includes('is-bulb-green') && js.includes('5000'));
 const css = read('css/slimo.css');
-assert.ok(css.includes('width: 84px !important;') && css.includes('v157 color, size & auto-interactions'));
-assert.match(read('sw.js'), /const VERSION\s*=\s*'v157'/);
-console.log('All Slimo v157 tests passed.');
+assert.ok(css.includes('slimo-bulb-beep') && css.includes('#22c55e') && css.includes('width: 84px !important;'));
+assert.match(read('sw.js'), /const VERSION\s*=\s*'v158'/);
+console.log('All clean Slimo v158 tests passed.');
