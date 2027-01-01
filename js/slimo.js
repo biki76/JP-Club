@@ -70,31 +70,31 @@
     '<svg class="slimo-svg" viewBox="150 255 450 435" aria-hidden="true" focusable="false">',
     '<defs><clipPath id="slimo-body-clip"><path d="'+REST_PATH+'"/></clipPath></defs>',
     '<ellipse class="slimo-ground" cx="375" cy="648" rx="146" ry="22"/>',
-    '<g class="slimo-tail">',
-      '<path class="slimo-tail-path" d="M 488 552 C 555 548 588 492 562 448 C 546 422 520 432 528 452" fill="none" stroke="var(--slimo-shade, #6B47B8)" stroke-width="20" stroke-linecap="round"/>',
+    '<g class="slimo-antennae">',
+      '<path class="slimo-ant-l" d="M 332 368 Q 312 316 286 300" fill="none" stroke="var(--slimo-shade)" stroke-width="16" stroke-linecap="round"/>',
+      '<circle class="slimo-ant-l" cx="282" cy="296" r="14" fill="var(--slimo-body)"/>',
+      '<path class="slimo-ant-r" d="M 418 368 Q 438 316 464 300" fill="none" stroke="var(--slimo-shade)" stroke-width="16" stroke-linecap="round"/>',
+      '<circle class="slimo-ant-r" cx="468" cy="296" r="14" fill="var(--slimo-body)"/>',
     '</g>',
     '<g class="slimo-legs">',
       '<g class="slimo-leg-l">',
-        '<path d="M 326 575 Q 318 612 310 632" fill="none" stroke="var(--slimo-shade, #6B47B8)" stroke-width="26" stroke-linecap="round"/>',
-        '<ellipse class="slimo-foot" cx="300" cy="638" rx="26" ry="14" fill="var(--slimo-eye, #3A1F6E)"/>',
+        '<rect x="314" y="576" width="34" height="58" rx="17" fill="var(--slimo-shade)"/>',
       '</g>',
       '<g class="slimo-leg-r">',
-        '<path d="M 424 575 Q 432 612 440 632" fill="none" stroke="var(--slimo-shade, #6B47B8)" stroke-width="26" stroke-linecap="round"/>',
-        '<ellipse class="slimo-foot" cx="450" cy="638" rx="26" ry="14" fill="var(--slimo-eye, #3A1F6E)"/>',
+        '<rect x="402" y="576" width="34" height="58" rx="17" fill="var(--slimo-shade)"/>',
       '</g>',
     '</g>',
     '<g class="slimo-arms">',
       '<g class="slimo-arm-l">',
-        '<path d="M 248 492 Q 204 472 184 428" fill="none" stroke="var(--slimo-body, #9D7BFF)" stroke-width="26" stroke-linecap="round"/>',
-        '<circle class="slimo-hand" cx="182" cy="422" r="19" fill="var(--slimo-eye, #3A1F6E)"/>',
-        '<circle cx="174" cy="416" r="5" fill="var(--slimo-hi, #FFFFFF)" opacity="0.55"/>',
+        '<path d="M 248 492 Q 208 486 190 458" fill="none" stroke="var(--slimo-body)" stroke-width="30" stroke-linecap="round"/>',
+        '<path class="slimo-claw-l" d="M 192 466 C 166 456 164 422 188 414 C 198 410 202 426 192 436 C 204 428 216 432 214 446 C 212 462 200 470 192 466 Z" fill="var(--slimo-body)"/>',
       '</g>',
       '<g class="slimo-arm-r">',
-        '<path d="M 500 492 Q 544 472 564 428" fill="none" stroke="var(--slimo-body, #9D7BFF)" stroke-width="26" stroke-linecap="round"/>',
-        '<circle class="slimo-hand" cx="566" cy="422" r="19" fill="var(--slimo-eye, #3A1F6E)"/>',
-        '<circle cx="558" cy="416" r="5" fill="var(--slimo-hi, #FFFFFF)" opacity="0.55"/>',
+        '<path d="M 502 492 Q 542 486 560 458" fill="none" stroke="var(--slimo-body)" stroke-width="30" stroke-linecap="round"/>',
+        '<path class="slimo-claw-r" d="M 558 466 C 584 456 586 422 562 414 C 552 410 548 426 558 436 C 546 428 534 432 536 446 C 538 462 550 470 558 466 Z" fill="var(--slimo-body)"/>',
       '</g>',
     '</g>',
+    
     '<g class="slimo-antenna">',
       '<g class="slimo-antenna-state">',
         '<path class="slimo-body" d="M382 356 C384 344 390 332 400 322 L408 322 C400 332 396 344 394 356 Z"/>',
@@ -343,16 +343,9 @@
       closeMenu();
     });
 
-    var spriteLayer = document.createElement('div');
-    spriteLayer.className = 'slimo-sprite-layer';
-    spriteLayer.appendChild(btn);
-    widget.appendChild(spriteLayer);
-
-    var popoverAnchor = document.createElement('div');
-    popoverAnchor.className = 'slimo-popover-anchor';
-    popoverAnchor.appendChild(bubble);
-    popoverAnchor.appendChild(menu);
-    widget.appendChild(popoverAnchor);
+    widget.appendChild(bubble);
+    widget.appendChild(btn);
+    widget.appendChild(menu);
 
     svg = btn.querySelector('svg');
     bodyPath = svg.querySelector('.slimo-body-path');
@@ -709,31 +702,29 @@
     widget.classList.add('slimo-widget--playground');
     stage.appendChild(widget);
 
-    // Active monkey-like jumping, swinging, waving, flipping, and napping strictly in right-side whitespace
-    var moves = ['is-leap', 'is-swing', 'is-wave', 'is-leap', 'is-backflip', 'is-swing', 'is-nap'];
-    var moods = ['joy', 'curious', 'celebrate', 'wink', 'proud', 'idle', 'sleepy'];
+    // Smooth OpenClaw-style glide, soft float, gentle claw wave, and cheerful tap hop
+    var moods = ['idle', 'joy', 'curious', 'wink', 'proud', 'celebrate'];
     var stepIdx = 0;
-    var moveClasses = ['is-leap', 'is-swing', 'is-wave', 'is-backflip', 'is-nap', 'is-hop'];
-    var runMonkeyMove = function (forceMove, forceMood, fromPointer) {
-      if (reduceMotion || !stage.isConnected || (drag && !fromPointer) || menu.getAttribute('data-open') === 'true') return;
-      moveClasses.forEach(function (c) { btn.classList.remove(c); });
-      var maxX = Math.max(0, Math.min(20, (stage.clientWidth - 68) / 2));
-      var x = forceMove ? 0 : Math.round((Math.random() * 2 - 1) * maxX);
-      var y = forceMove === 'is-backflip' ? -28 : (forceMove === 'is-nap' ? 4 : -Math.round(Math.random() * 24));
-      var move = forceMove || moves[stepIdx % moves.length];
-      var mood = forceMood || moods[stepIdx % moods.length];
-      stepIdx = (stepIdx + 1) % moves.length;
-      void btn.offsetWidth;
-      btn.style.setProperty('--slimo-x', x + 'px');
-      btn.style.setProperty('--slimo-y', (move === 'is-nap' ? 2 : y) + 'px');
-      btn.classList.add(move);
-      setState(mood, 1300, 0);
+    var runSmoothMove = function (isTap) {
+      if (reduceMotion || !stage.isConnected || drag || menu.getAttribute('data-open') === 'true') return;
+      var maxX = Math.max(0, Math.min(18, (stage.clientWidth - 68) / 2));
+      var x = isTap ? 0 : Math.round(Math.sin(stepIdx * 1.15) * maxX);
+      widget.style.setProperty('--slimo-x', x + 'px');
+      if (isTap) {
+        widget.classList.remove('is-hop');
+        void widget.offsetWidth;
+        widget.classList.add('is-hop');
+        setState('celebrate', 1600, 0);
+        setTimeout(function () { widget.classList.remove('is-hop'); }, 750);
+        return;
+      }
+      stepIdx = (stepIdx + 1) % moods.length;
+      setState(moods[stepIdx], 2800, 0);
     };
-    setTimeout(function () { runMonkeyMove('is-leap', 'joy'); }, 350);
-    setInterval(function () { runMonkeyMove(); }, 1350);
+    setInterval(function () { runSmoothMove(false); }, 3400);
     btn.addEventListener('pointerdown', function (e) {
       if (reduceMotion || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      runMonkeyMove('is-backflip', 'celebrate', true);
+      runSmoothMove(true);
     });
     var today = new Date().toISOString().slice(0, 10);
     if (prefs.lastSeenDay !== today && !STATIC) {

@@ -5,7 +5,7 @@
    ========================================================== */
 
 :root {
-  --slimo-body:       #A66CF5;
+  --slimo-body:       var(--primary);
   --slimo-body-dark:  #8A57C9;
   --slimo-hi:         #C9A4FF;
   --slimo-eye:        #34196B;
@@ -23,14 +23,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --slimo-body:      #B27CFF;
+    --slimo-body:       var(--primary);
     --slimo-body-dark: #9362D6;
     --slimo-hi:        #D4B5FF;
     --slimo-ground:    #2A2440;
   }
 }
 html[data-theme="dark"] {
-  --slimo-body:      #B27CFF;
+  --slimo-body:       var(--primary);
   --slimo-body-dark: #9362D6;
   --slimo-hi:        #D4B5FF;
   --slimo-ground:    #2A2440;
@@ -257,61 +257,110 @@ html[lang="bn"] .slimo-bubble__bn { display: inline; }
   .slimo-z { animation: none !important; }
 }
 
-/* Home Daily Phrase Playground (strictly inside right-side whitespace, never covers text or header) */
+/* Home Daily Phrase Playground (OpenClaw-inspired accent-matched mascot, strictly inside right whitespace) */
+:root {
+  --slimo-body:  var(--primary);
+  --slimo-shade: color-mix(in srgb, var(--primary) 76%, #000);
+  --slimo-edge:  color-mix(in srgb, var(--primary) 62%, #000);
+  --slimo-rim:   color-mix(in srgb, var(--primary) 55%, #fff);
+}
+
 .hero__phrase { display: flex; align-items: stretch; justify-content: space-between; gap: var(--s-2); position: relative; }
 .hero__phrase .phrase-card { flex: 1 1 auto; min-width: 0; }
-.slimo-playground { flex: 0 0 104px; position: relative; z-index: 1; isolation: isolate; display: flex; min-height: 128px; }
-@media (max-width: 390px) { .slimo-playground { flex: 0 0 86px; min-height: 118px; } }
-.slimo-widget--playground:not([hidden]) { display: grid; width: 100%; align-items: stretch; gap: 0; }
-.slimo-sprite-layer, .slimo-popover-anchor { grid-area: 1 / 1; }
-.slimo-sprite-layer { display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
-.slimo-popover-anchor {
+.slimo-playground {
+  flex: 0 0 104px;
   position: relative;
-  justify-self: center;
-  align-self: end;
-  width: 66px;
-  aspect-ratio: 450 / 435; /* Match the resting SVG viewBox. */
-  pointer-events: none;
   z-index: 1;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 124px;
+  overflow: hidden;
+  pointer-events: auto;
 }
-.slimo-popover-anchor .slimo-menu,
-.slimo-popover-anchor .slimo-bubble { left: auto; right: auto; inset-inline-end: 0; }
-.slimo-popover-anchor .slimo-bubble { transform: translateY(6px); }
-.slimo-popover-anchor .slimo-bubble[data-open="true"] { transform: none; }
-.slimo-popover-anchor .slimo-bubble::after { left: auto; inset-inline-end: 27px; transform: rotate(45deg); }
-.slimo-sprite-layer .slimo-button { width: 66px !important; --slimo-x: 0px; --slimo-y: 0px; transform: translate3d(var(--slimo-x), var(--slimo-y), 0); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; cursor: pointer; }
+@media (max-width: 390px) { .slimo-playground { flex: 0 0 86px; min-height: 112px; } }
+
+.slimo-widget--playground {
+  position: relative !important;
+  inset: auto !important;
+  width: 68px !important;
+  --slimo-x: 0px;
+  transform: translate3d(var(--slimo-x), 0, 0);
+  transition: transform 2.2s cubic-bezier(0.37, 0, 0.63, 1);
+  will-change: transform;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.slimo-widget--playground .slimo-svg {
+  animation: slimo-claw-float 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
 .slimo-arm-l { transform-origin: 248px 492px; }
-.slimo-arm-r { transform-origin: 500px 492px; }
-.slimo-leg-l { transform-origin: 326px 575px; }
-.slimo-leg-r { transform-origin: 424px 575px; }
-.slimo-tail  { transform-origin: 488px 552px; }
-.slimo-widget--playground .slimo-arm-l { animation: slimo-arm-swing-l 1.1s ease-in-out infinite alternate; }
-.slimo-widget--playground .slimo-arm-r { animation: slimo-arm-swing-r 1.1s ease-in-out infinite alternate; }
-.slimo-widget--playground .slimo-tail  { animation: slimo-tail-wag 1.4s ease-in-out infinite alternate; }
-@keyframes slimo-arm-swing-l { from { transform: rotate(-16deg); } to { transform: rotate(22deg); } }
-@keyframes slimo-arm-swing-r { from { transform: rotate(16deg); } to { transform: rotate(-22deg); } }
-@keyframes slimo-tail-wag    { from { transform: rotate(-10deg); } to { transform: rotate(16deg); } }
-.slimo-sprite-layer .slimo-button.is-leap { animation: slimo-monkey-leap 0.72s cubic-bezier(0.3, 1.35, 0.5, 1); }
-.slimo-sprite-layer .slimo-button.is-leap .slimo-leg-l { animation: slimo-leg-kick-l 0.45s ease-in-out 2; }
-.slimo-sprite-layer .slimo-button.is-leap .slimo-leg-r { animation: slimo-leg-kick-r 0.45s ease-in-out 2; }
-.slimo-sprite-layer .slimo-button.is-swing { animation: slimo-monkey-swing 0.95s ease-in-out; }
-.slimo-sprite-layer .slimo-button.is-wave .slimo-arm-l { animation: slimo-arm-wave 0.32s ease-in-out 4 alternate; }
-.slimo-sprite-layer .slimo-button.is-wave .slimo-arm-r { animation: slimo-arm-wave-r 0.32s ease-in-out 4 alternate; }
-.slimo-sprite-layer .slimo-button.is-backflip { animation: slimo-monkey-backflip 0.85s cubic-bezier(0.25, 1.25, 0.4, 1); }
-.slimo-sprite-layer .slimo-button.is-nap { transform: translate3d(var(--slimo-x), 6px, 0) scaleY(0.9) scaleX(1.06); }
-.slimo-sprite-layer .slimo-button.is-hop { animation: slimo-hop 0.5s ease; }
-@keyframes slimo-monkey-leap { 0%, 100% { translate: 0 0; scale: 1 1; } 18% { translate: 0 4px; scale: 1.08 0.88; } 52% { translate: 0 -46px; scale: 0.94 1.08; } 80% { translate: 0 -8px; scale: 1.02 0.98; } }
-@keyframes slimo-monkey-swing { 0%, 100% { rotate: 0deg; } 25% { rotate: -14deg; translate: -6px -14px; } 65% { rotate: 14deg; translate: 6px -22px; } }
-@keyframes slimo-monkey-backflip { 0% { translate: 0 0; rotate: 0deg; scale: 1 1; } 15% { translate: 0 6px; rotate: -12deg; scale: 1.1 0.86; } 55% { translate: 0 -54px; rotate: 180deg; scale: 0.96 1.06; } 85% { translate: 0 -6px; rotate: 350deg; scale: 1.04 0.94; } 100% { translate: 0 0; rotate: 360deg; scale: 1 1; } }
-@keyframes slimo-leg-kick-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(26deg); } }
-@keyframes slimo-leg-kick-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-26deg); } }
-@keyframes slimo-arm-wave   { from { transform: rotate(-38deg); } to { transform: rotate(26deg); } }
-@keyframes slimo-arm-wave-r { from { transform: rotate(38deg); } to { transform: rotate(-26deg); } }
-@keyframes slimo-hop        { 0%, 100% { translate: 0 0; } 45% { translate: 0 -22px; } }
+.slimo-arm-r { transform-origin: 502px 492px; }
+.slimo-ant-l { transform-origin: 332px 368px; }
+.slimo-ant-r { transform-origin: 418px 368px; }
+.slimo-leg-l { transform-origin: 331px 576px; }
+.slimo-leg-r { transform-origin: 419px 576px; }
+
+.slimo-widget--playground .slimo-arm-l { animation: slimo-claw-wave-l 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.slimo-widget--playground .slimo-arm-r { animation: slimo-claw-wave-r 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.slimo-widget--playground .slimo-ant-l { animation: slimo-ant-sway-l 3.4s ease-in-out infinite; }
+.slimo-widget--playground .slimo-ant-r { animation: slimo-ant-sway-r 3.4s ease-in-out infinite; }
+.slimo-widget--playground .slimo-leg-l { animation: slimo-leg-bob-l 2.4s ease-in-out infinite; }
+.slimo-widget--playground .slimo-leg-r { animation: slimo-leg-bob-r 2.4s ease-in-out infinite 0.3s; }
+
+@keyframes slimo-claw-float {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50%      { transform: translateY(-7px) scale(0.985, 1.02); }
+}
+@keyframes slimo-claw-wave-l {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(14deg); }
+}
+@keyframes slimo-claw-wave-r {
+  0%, 100% { transform: rotate(6deg); }
+  50%      { transform: rotate(-14deg); }
+}
+@keyframes slimo-ant-sway-l {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(8deg); }
+}
+@keyframes slimo-ant-sway-r {
+  0%, 100% { transform: rotate(4deg); }
+  50%      { transform: rotate(-8deg); }
+}
+@keyframes slimo-leg-bob-l {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+@keyframes slimo-leg-bob-r {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+.slimo-widget--playground.is-hop .slimo-svg {
+  animation: slimo-smooth-hop 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes slimo-smooth-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  20%      { transform: translateY(3px) scale(1.06, 0.92); }
+  55%      { transform: translateY(-22px) scale(0.96, 1.05); }
+}
+
 .slimo-widget--float { display: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
-  .slimo-sprite-layer .slimo-button, .slimo-widget--playground .slimo-arm-l, .slimo-widget--playground .slimo-arm-r,
-  .slimo-widget--playground .slimo-tail, .slimo-widget--playground .slimo-leg-l, .slimo-widget--playground .slimo-leg-r {
-    transition: none !important; animation: none !important;
+  .slimo-widget--playground,
+  .slimo-widget--playground .slimo-svg,
+  .slimo-widget--playground .slimo-arm-l,
+  .slimo-widget--playground .slimo-arm-r,
+  .slimo-widget--playground .slimo-ant-l,
+  .slimo-widget--playground .slimo-ant-r,
+  .slimo-widget--playground .slimo-leg-l,
+  .slimo-widget--playground .slimo-leg-r {
+    transition: none !important;
+    animation: none !important;
   }
 }
