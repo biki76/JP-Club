@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="css/ui-lang.css">
   <meta name="google" content="notranslate">
   <link rel="stylesheet" href="css/kanji-lookup-tools.css" />
+<link rel="stylesheet" href="css/dictionary-radicals.css">
 </head>
 <body>
 <a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
@@ -53,6 +54,7 @@
     <button type="button" class="dc-tab is-active" role="tab" aria-selected="true" data-tab="vocab" data-en="Vocabulary" data-bn="শব্দভান্ডার">Vocabulary</button>
     <button type="button" class="dc-tab" role="tab" aria-selected="false" data-tab="grammar" data-en="Grammar" data-bn="ব্যাকরণ">Grammar</button>
     <button type="button" class="dc-tab" role="tab" aria-selected="false" data-tab="saved" data-en="Saved" data-bn="সংরক্ষিত">Saved</button>
+    <button type="button" class="dc-tab" role="tab" aria-selected="false" data-tab="radicals" data-en="Radicals" data-bn="র‍্যাডিক্যাল">Radicals</button>
   </nav>
 
   <p class="dc-hint" data-en="Tip: Double-click or select any Japanese word inside Lessons, Kana, or Kanji Lab for instant inline lookup." data-bn="টিপস: পাঠ, কানা বা কাঞ্জি ল্যাবে যেকোনো জাপানি শব্দে ডাবল-ক্লিক বা সিলেক্ট করলে তাৎক্ষণিক অর্থ দেখতে পাবেন।">
@@ -63,6 +65,21 @@
   <div id="dc-more-wrap" class="dc-more-wrap" hidden>
     <button type="button" id="dc-load-more" class="dc-btn" data-en="Load more" data-bn="আরও দেখুন">Load more</button>
   </div>
+  <section id="dc-radical-panel" class="dr-panel" hidden aria-label="Radical and Kanji lookup">
+    <div class="dr-filters">
+      <select id="dr-level" class="dr-select" aria-label="JLPT level">
+        <option value="all" data-en="All levels" data-bn="সব স্তর">All levels</option>
+        <option value="N5">N5</option><option value="N4">N4</option><option value="N3">N3</option><option value="N2">N2</option><option value="N1">N1</option>
+      </select>
+      <select id="dr-strokes" class="dr-select" aria-label="Stroke count">
+        <option value="all" data-en="All strokes" data-bn="সব স্ট্রোক">All strokes</option>
+        <option value="1-4">1–4</option><option value="5-8">5–8</option><option value="9-12">9–12</option><option value="13+">13+</option>
+      </select>
+    </div>
+    <div id="dr-chips" class="dr-chips" aria-label="60 radicals"></div>
+    <div id="dr-grid" class="dr-grid" aria-live="polite"></div>
+    <div class="dc-more-wrap"><button type="button" id="dr-more" class="dc-btn" hidden data-en="Load more" data-bn="আরও দেখুন">Load more</button></div>
+  </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -70,6 +87,7 @@
 <script src="js/cloud.js" defer></script>
 <script src="js/i18n.js" defer></script>
 <script src="js/dictionary.js" defer></script>
+<script src="js/dictionary-radicals.js" defer></script>
 <script src="js/microcopy.js" defer></script>
 <script src="./js/slimo.js" defer></script>
 <script src="js/content-guard.js" defer></script>
